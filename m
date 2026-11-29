@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991106;
-	b=ZGPT8WvzlqnoKbDvuJPIrvFGPlxTlcC8NTjcD7BwqP6oAvB38GBKGdi+FM+r/54ffcqJ
-	 kAYEpmgHHNz/FzdMSxcDHWfM7UlEmeNqSaPpQkRUYYLIkjANITXt7ILrijxQJbt+OoLoG
-	 ri55joUuTNR5lc+snz3dpQS80sSkGZE5JSmLJUro4inJBCE3jIRt5r6cuTaQHBRCzqCQ3
-	 gI5GyGAMlRarnhcto8etCkBNn/GlU/1DNtSts8tqSxvrTlQ8yZMOJhipOwaSIXbSIXr8L
-	 /panIQJfd65i7XMkVhIZ2V9dqvOhQ+wpq3Zfi/NjpQs8M30UD4MPiDsODgTFV4pYuGQ==
+	t=1795991107;
+	b=yvym0lRhPG1QiIM6I5K8Aaonle8/G+CXW9MAOeK7X7NlbiHWK2q4LmddmBl8VL+U/ZCG
+	 o5/40HbTqxKjXA122p5B91H6ziVt3eR/YBwEEkNKfphNqlQMDwbF9c33DnvTSnAlXRB4S
+	 vfqyG/vhc27Y5/axFuy8BE4IC2wPexJRk3zTt/R58TTaGZS71YC59yQvD9JX04NTFrdCw
+	 cLyfIzEEFaxba0IriRoHxmtffwrhnm1ZXwdjy69V3I23yutu+53hy+cTso3Mpzmt/iNAG
+	 wFgN5YJrIOZSVRja8TojQNt6pl42Dmofsu0qQ5UyAuaB5zXZfgQL6v9D6plY4FIJ07g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991107;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yDczlajYia02m4hKyaGTGtNwbOXz7oom5x4XXitnWCk=;
-	b=jwOB/kt1g0mPatYIBYQgmPZGoBcl2+NXKbxA+v6Rt1Zf2i9k564/no46UY20AksonF5L
-	 9bUBJROff3my4dvU4d/KCSpfT0MY2QEDWoIm08omT97m4nr5TVWouL5BfmT/9woWGk1MR
-	 GnrYqv9A15tRDAZyK2/Kg8alOKLEmkejvipiKIkJHCrzdYie8LVZBkkxRd0+pHYqS2Mym
-	 a8yTpOpSzv2BiEkdAeX+K5iPaMY/kfDFTD6QY84PHem4vn6u35lGptyDwPONXQwX4FaLH
-	 wGdE/pjV4s1IfkWFVPWu5j9jzkb6DsjzYQLTuAi7lbcVZx3bDCCDLAOvQsLdMmgApug==
+	bh=UBk8WqonRfO2YHecyoosWIEOASojcR6JikwwKhrGskg=;
+	b=BU9mIur/GKqF6LPXpZfOtXIG8n3XUtfz2s4qgfXO5L34ANUBOiP+JFMlZlw8HsOda1sD
+	 Fdge71gsIpZsKjGwSwTCc/15mBgOmCTs57TLo0Ao6yyZPevn7l7HYdDcDI53j5z3Po33l
+	 07uHgVPnKMD/wzGwtXhDmLd3gNLfU3rH7bzVFta1W+dm9KJacJQT7zdjinh0hA+GUzoOf
+	 HXDD7ZbolkgbkjnSbFX5/UyjnvmiVYOP13n3LQZF9pROR1CiPek2UAglfcpD50Y6AyybX
+	 Rjglx4nE0Nu9QZrrim6/BfyY7NLWtc7u/K3SHrhRqw8yXO4o0/ayefqKHmQiWoSme5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matt3o12.de;
 	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK;
-	arc=none smtp.remote-ip=91.216.248.203
-Received: from mx1.mail-out.lima-city.de (mx1.mail-out.lima-city.de [91.216.248.203])
+	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=RZXN9eRC;
+	arc=none smtp.remote-ip=91.216.248.212
+Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA14C606A330;
-	Sun, 29 Nov 2026 22:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA14C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2D4606A335;
+	Sun, 29 Nov 2026 22:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2D4606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=T5EtLDLK
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=RZXN9eRC
 From: Matteo Kloiber <kernel@matt3o12.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991096;
-	bh=wkwq0cIggqoL68hPsKnOf84ct1xnnoIyDAWNQrP6pP4=;
+	s=securedbylima-20230709; t=1795991099;
+	bh=Tpwyf/tsT0BK3/PmJ4nKjVl4u6ZOdGOTRacvJdYNsKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=T5EtLDLKL3zzFZ7fljjOEuJS+st2Tcbjp38wKo7rbKVW5RllvbTUMhBNyls1wvBV/
-	 vu36vvl2ctiMxFzEyQU1rsE0RAO+PzIAvZzov6H6HxxiHos4dxRLmeXSEiunq1bht4
-	 pkJgW9eEXjd3DINJDxvxFMnfih3gb3mM3t3rAsxjP5KlBYR8JqBkMe8oGX1/0V9UTK
-	 3mJOgr5gCXoKVTKYro8gv7p8bam66tT82EQLRJW4U+9zSOHoPsh9Zb0IVi/wWr4cco
-	 vl/7k/b4Q1BSItEbbaN6emr5zS3b/aP4O/b2eYG1elz/Vd9+f58P20IDApiARSJEW8
-	 494P7oD8OEIuA==
+	b=RZXN9eRCKWmG2TnoAhjfpElNhMvwutulzazhlVrIowWOKGektPkVCeRMIMMuWTZAG
+	 YAPi4p7xt/nJgRkdOoZVIUwYkjvYACFKBuG7OAYpiwB84rxjnM01a4URhVJ4W04RrI
+	 C7uOu8Q7AFZ22ufWEQWLF/sroB32WS9fryM2o6gdcJIC1pfX9FjbOa9Ug/1PbR7iTK
+	 +Qf8ce7ghAbtNE9fnDic6NPQKx5kU5lYVHZUlD+KMmuPhPP7sYOu0k/4UzhrafwbzT
+	 x/tbmPs/Ic33z9CsW0KWbAzChjy1W8Zt2ENJX7dwEmSujKEql8ej84AEpRm1Z2fms3
+	 zAGPppc8EXtdw==
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -64,9 +64,9 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
 	nova-gpu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 02/10] rust: dma: add Setup, Params and Handle
-Date: Sun, 29 Nov 2026 23:24:21 +0100
-Message-ID: <20261129222429.2380652-3-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 04/10] drm/tyr: configure DMA through dma::Setup
+Date: Sun, 29 Nov 2026 23:24:23 +0100
+Message-ID: <20261129222429.2380652-5-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
 References: <20261129222429.2380652-1-kernel@matt3o12.de>
@@ -81,258 +81,266 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rust drivers can allocate or map DMA memory without first setting the
-DMA parameters. A missing setter leaves the existing value in use,
-which is the bus default or whatever a previously bound driver left
-behind. This happened with Nova's maximum segment size, fixed in
-commit 6bd5eaeb9827 ("gpu: nova-core: declare unlimited DMA max
-segment size").
+Tyr sets its DMA mask with the unsafe dma::Device setter.
 
-Add a dma::Setup token to the PCI and platform InitTokens passed to
-probe(). Drivers can read device registers before they configure DMA.
-Drivers that do not use DMA can discard the token.
+Take the dma::Setup token from the platform InitTokens and configure
+DMA through it instead, with the same mask. Pass None for the maximum
+segment size to keep its current value. Panthor sets UINT_MAX for the
+same hardware, so Tyr probably should too, but that is a behaviour
+change for a separate patch.
 
-Add dma::Params for the streaming mask, coherent mask and maximum
-segment size. Some(value) sets a parameter; None keeps its current
-value. Do not implement Default, so drivers must specify every field,
-including new fields.
+Pass the returned dma::Handle to the firmware loader and the VM, which
+create the IOMMU page table and map the GEM shmem SG tables. Both APIs
+still take a device, so hand them dma.device() for now.
 
-Setup::configure() consumes the token and returns a copyable
-dma::Handle on success. The handle cannot change the DMA parameters.
+No functional change intended.
 
-Nothing requires the handle yet. The DMA APIs still take a device and
-the dma::Device setters still exist, so the ordering is not enforced
-before the end of this series: the following patches convert the
-drivers, make the DMA APIs take a handle and remove the setters.
-
-Suggested-by: Alexandre Courbot <acourbot@nvidia.com>
-Link: https://lore.kernel.org/DLHH0K25NLX5.616R4D860TXU@nvidia.com
-Link: https://lore.kernel.org/DLR1JCUWS824.35QJU45D2W9ZE@nvidia.com
 Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
 ---
- rust/kernel/dma.rs      | 112 ++++++++++++++++++++++++++++++++++++++++
- rust/kernel/pci.rs      |  12 ++++-
- rust/kernel/platform.rs |  12 ++++-
- 3 files changed, 132 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/tyr/driver.rs            | 19 ++++++++++------
+ drivers/gpu/drm/tyr/fw.rs                | 11 +++++-----
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  7 +++---
+ drivers/gpu/drm/tyr/vm.rs                | 28 +++++++++++++++---------
+ 4 files changed, 39 insertions(+), 26 deletions(-)
 
-diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 580e1c3427bc..9c3cbce77ce9 100644
---- a/rust/kernel/dma.rs
-+++ b/rust/kernel/dma.rs
-@@ -31,6 +31,7 @@
-     uaccess::UserSliceWriter, //
- };
- use core::{
-+    num::NonZeroU32,
-     ops::{
-         Deref,
-         DerefMut, //
-@@ -48,6 +49,117 @@
- /// Note that this may be `u64` even on 32-bit architectures.
- pub type DmaAddress = bindings::dma_addr_t;
+diff --git a/drivers/gpu/drm/tyr/driver.rs b/drivers/gpu/drm/tyr/driver.rs
+index 7650ade4ad72..9b9c7bd0fc6a 100644
+--- a/drivers/gpu/drm/tyr/driver.rs
++++ b/drivers/gpu/drm/tyr/driver.rs
+@@ -12,7 +12,7 @@
+         DeviceContext, //
+     },
+     dma::{
+-        Device as DmaDevice,
++        self,
+         DmaMask, //
+     },
+     drm,
+@@ -119,9 +119,10 @@ impl platform::Driver for TyrPlatformDriver {
  
-+/// DMA parameters passed to [`Setup::configure`].
-+///
-+/// `Some(value)` sets a parameter and `None` keeps its current value. The current value is whatever
-+/// the bus set up or a previously bound driver left behind, so it is not necessarily the bus
-+/// default. There is intentionally no `Default` implementation, so drivers have to decide on every
-+/// parameter, including ones added later.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// # use core::num::NonZeroU32;
-+/// use kernel::dma::{self, Coherent, DmaMask};
-+///
-+/// # fn test(setup: dma::Setup<'_>) -> Result {
-+/// let dma = setup.configure(dma::Params {
-+///     streaming_mask: Some(DmaMask::new::<64>()),
-+///     coherent_mask: Some(DmaMask::new::<64>()),
-+///     max_seg_size: Some(NonZeroU32::MAX),
-+/// })?;
-+///
-+/// let _buf = Coherent::<u64>::zeroed(dma.device(), GFP_KERNEL)?;
-+/// # Ok::<(), Error>(()) }
-+/// ```
-+pub struct Params {
-+    /// Address mask for streaming DMA mappings.
-+    pub streaming_mask: Option<DmaMask>,
-+    /// Address mask for coherent DMA allocations.
-+    pub coherent_mask: Option<DmaMask>,
-+    /// Maximum length in bytes of a DMA segment supported by the device.
-+    ///
-+    /// Use `Some(NonZeroU32::MAX)` if the device has no segment size limit.
-+    pub max_seg_size: Option<NonZeroU32>,
-+}
-+
-+/// Token for configuring a device's DMA parameters.
-+///
-+/// The bus passes it to the driver's `probe()` callback. The driver can access the device, e.g. to
-+/// read its capabilities, before calling [`Setup::configure`], which consumes the token. Drivers
-+/// that don't use DMA can drop it.
-+///
-+/// # Invariants
-+///
-+/// - The bus has initialized the device's DMA parameters.
-+/// - There is only one `Setup` per driver binding, and no [`Handle`] has been created for it yet.
-+/// - No DMA allocation or mapping for this device can run concurrently with
-+///   [`Setup::configure`], and nothing else changes the DMA parameters while the device is bound.
-+pub struct Setup<'bound> {
-+    dev: &'bound device::Device<Bound>,
-+}
-+
-+impl<'bound> Setup<'bound> {
-+    /// Creates the setup token passed to a driver's probe callback.
-+    ///
-+    /// # Safety
-+    ///
-+    /// The caller must ensure the invariants of [`Self`], including uniqueness of the token.
-+    #[inline]
-+    pub(crate) unsafe fn new(dev: &'bound device::Device<Bound>) -> Self {
-+        // INVARIANT: The safety requirements of this function guarantee the invariants of `Setup`.
-+        Self { dev }
-+    }
-+
-+    /// Applies `params` and returns a [`Handle`] for DMA allocations and mappings.
-+    ///
-+    /// If a setter fails, its error is returned and parameters applied before it are not restored.
-+    pub fn configure(self, params: Params) -> Result<Handle<'bound>> {
-+        let dev = self.dev.as_raw();
-+
-+        if let Some(mask) = params.streaming_mask {
-+            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
-+            // and other parameter setters, and consuming the token prevents reconfiguration.
-+            to_result(unsafe { bindings::dma_set_mask(dev, mask.value()) })?;
-+        }
-+        if let Some(mask) = params.coherent_mask {
-+            // SAFETY: `dev` is valid. The `Setup` invariants exclude concurrent DMA operations
-+            // and other parameter setters, and consuming the token prevents reconfiguration.
-+            to_result(unsafe { bindings::dma_set_coherent_mask(dev, mask.value()) })?;
-+        }
-+        if let Some(size) = params.max_seg_size {
-+            // SAFETY: `dev` is valid and its DMA parameters are initialized. The `Setup`
-+            // invariants exclude concurrent DMA operations and other parameter setters,
-+            // and consuming the token prevents reconfiguration.
-+            unsafe { bindings::dma_set_max_seg_size(dev, size.get()) };
-+        }
-+
-+        // INVARIANT: All requested setters succeeded. The `Setup` invariants prevent further
-+        // changes while the device is bound to the driver.
-+        Ok(Handle { dev: self.dev })
-+    }
-+}
-+
-+/// Handle for DMA allocations and mappings on a configured device.
-+///
-+/// Returned by [`Setup::configure`]. It can be copied freely, but cannot change the DMA parameters.
-+///
-+/// # Invariants
-+///
-+/// The requested DMA parameters have been applied and do not change during `'bound`.
-+#[derive(Clone, Copy)]
-+pub struct Handle<'bound> {
-+    dev: &'bound device::Device<Bound>,
-+}
-+
-+impl<'bound> Handle<'bound> {
-+    /// Returns the device associated with this DMA handle.
-+    #[inline]
-+    pub fn device(self) -> &'bound device::Device<Bound> {
-+        self.dev
-+    }
-+}
-+
- /// Trait to be implemented by DMA capable bus devices.
- ///
- /// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 1d61fcb64b03..10b00b641dea 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -12,6 +12,7 @@
-         RawDeviceId,
-         RawDeviceIdIndex, //
+     fn probe<'bound>(
+         pdev: &'bound platform::Device<Core<'_>>,
+-        _tokens: platform::InitTokens<'bound>,
++        tokens: platform::InitTokens<'bound>,
+         _info: Option<&'bound Self::IdInfo>,
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
++        let platform::InitTokens { dma: setup, .. } = tokens;
+         pin_init::pin_init_scope(move || {
+             let core_clk = Clk::get(pdev.as_ref(), Some(c"core"))?;
+             let stacks_clk = OptionalClk::get(pdev.as_ref(), Some(c"stacks"))?;
+@@ -147,17 +148,21 @@ fn probe<'bound>(
+             let pa_bits = MMU_FEATURES::from_raw(gpu_info.mmu_features)
+                 .pa_bits()
+                 .get();
+-            // SAFETY: No concurrent DMA allocations or mappings can be made because
+-            // the device is still being probed and therefore isn't being used by
+-            // other threads of execution.
+-            unsafe { pdev.dma_set_mask_and_coherent(DmaMask::try_new(pa_bits)?)? };
++            let mask = DmaMask::try_new(pa_bits)?;
++            let dma = setup.configure(dma::Params {
++                streaming_mask: Some(mask),
++                coherent_mask: Some(mask),
++                // TODO: Panthor calls `dma_set_max_seg_size(dev, UINT_MAX)`; Tyr probably wants
++                // `Some(NonZeroU32::MAX)` here as well.
++                max_seg_size: None,
++            })?;
+ 
+             let unreg_dev = drm::UnregisteredDevice::<TyrDrmDriver>::new(pdev)?;
+ 
+             let mmu = Mmu::new(pdev.as_ref(), iomem.as_arc_borrow(), &gpu_info)?;
+ 
+             let firmware = Firmware::new(
+-                pdev.as_ref(),
++                dma,
+                 iomem.clone(),
+                 &unreg_dev,
+                 mmu.as_arc_borrow(),
+diff --git a/drivers/gpu/drm/tyr/fw.rs b/drivers/gpu/drm/tyr/fw.rs
+index aea151ff1f93..b4e9de26ead5 100644
+--- a/drivers/gpu/drm/tyr/fw.rs
++++ b/drivers/gpu/drm/tyr/fw.rs
+@@ -15,10 +15,8 @@
+ 
+ use kernel::{
+     bitfield,
+-    device::{
+-        Bound,
+-        Device, //
+-    },
++    device::Device,
++    dma,
+     drm::{
+         gem::BaseObject, //
+     },
+@@ -213,13 +211,14 @@ fn load(
+ 
+     /// Load firmware and map sections into MCU VM.
+     pub(crate) fn new(
+-        dev: &'drm Device<Bound>,
++        dma: dma::Handle<'drm>,
+         iomem: Arc<IoMem<'drm>>,
+         ddev: &TyrDrmDevice,
+         mmu: ArcBorrow<'_, Mmu<'drm>>,
+         gpu_info: &GpuInfo,
+     ) -> Result<Firmware<'drm>> {
+-        let vm = Vm::new(dev, ddev, mmu, gpu_info)?;
++        let dev = dma.device();
++        let vm = Vm::new(dma, ddev, mmu, gpu_info)?;
+         vm.activate()?;
+ 
+         let result = (|| {
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index 76e3d2df6afd..de7dce8e9ee6 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -12,7 +12,8 @@
+     device::{
+         Bound,
+         Device, //
+-    }, //
++    },
++    dma,
+     error::Result,
+     io::{
+         poll,
+@@ -89,7 +90,7 @@ impl<'drm> VmAsData<'drm> {
+     /// Creates VM address space data by initializing all of its fields.
+     pub(crate) fn new<'a>(
+         mmu: &'a Mmu<'drm>,
+-        dev: &'drm Device<Bound>,
++        dma: dma::Handle<'drm>,
+         va_bits: u32,
+         pa_bits: u32,
+     ) -> impl pin_init::PinInit<VmAsData<'drm>, Error> + 'a {
+@@ -101,7 +102,7 @@ pub(crate) fn new<'a>(
+             coherent_walk: false,
+         };
+ 
+-        let page_table_init = IoPageTable::new(dev, pt_config);
++        let page_table_init = IoPageTable::new(dma.device(), pt_config);
+ 
+         try_pin_init!(Self {
+             as_seat: LockedBy::new(&mmu.as_manager, Seat::NoSeat),
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 1dd11b2b1253..8465d065dceb 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -15,6 +15,7 @@
+         Bound,
+         Device, //
      },
 +    dma,
-     driver,
-     error::{
-         from_result,
-@@ -147,7 +148,11 @@ extern "C" fn probe_callback(
-         let info = unsafe { id.info_unchecked_opt::<T::IdInfo>() };
+     drm::{
+         gem::BaseObject,
+         gpuvm::{
+@@ -219,8 +220,10 @@ enum PtOpType {
+ /// Memory Management Unit (MMU) state is properly managed and Translation
+ /// Lookaside Buffer (TLB) entries are flushed.
+ pub(crate) struct PtUpdateContext<'ctx, 'drm> {
+-    /// Device used for DMA-mapping GEM shmem SG tables.
++    /// Device used for log messages.
+     dev: &'ctx Device<Bound>,
++    /// DMA handle used to map GEM shmem SG tables.
++    dma: dma::Handle<'ctx>,
  
-         from_result(|| {
--            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
-+            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-+            // setup token issued for this binding, and no driver code has run for the binding
-+            // yet.
-+            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-+            let data = T::probe(pdev, InitTokens { dma }, info);
+     /// Page table.
+     pt: &'ctx IoPageTable<'drm, ARM64LPAES1>,
+@@ -248,7 +251,7 @@ impl<'ctx, 'drm> PtUpdateContext<'ctx, 'drm> {
+     /// The context will automatically flush the TLB and
+     /// complete the update when dropped.
+     fn new(
+-        dev: &'ctx Device<Bound>,
++        dma: dma::Handle<'ctx>,
+         pt: &'ctx IoPageTable<'drm, ARM64LPAES1>,
+         mmu: &'ctx Mmu<'drm>,
+         as_data: &'ctx VmAsData<'drm>,
+@@ -259,7 +262,8 @@ fn new(
+         mmu.start_vm_update(as_data, &region)?;
  
-             pdev.as_ref().set_drvdata(data)?;
-             Ok(0)
-@@ -454,7 +459,8 @@ macro_rules! pci_device_table {
- /// Initialization tokens passed to a PCI driver's [`Driver::probe`] callback.
- #[non_exhaustive]
- pub struct InitTokens<'bound> {
--    _p: PhantomData<&'bound ()>,
-+    /// Token for configuring DMA, see [`dma::Setup`].
-+    pub dma: dma::Setup<'bound>,
- }
+         Ok(Self {
+-            dev,
++            dev: dma.device(),
++            dma,
+             pt,
+             mmu,
+             as_data,
+@@ -321,8 +325,10 @@ pub(crate) struct Vm<'drm> {
+     as_data: Arc<VmAsData<'drm>>,
+     /// MMU manager.
+     mmu: Arc<Mmu<'drm>>,
+-    /// Parent device used for DMA mapping and page-table operations.
++    /// Parent device.
+     dev: &'drm Device<Bound>,
++    /// DMA handle used for mappings and page-table operations.
++    dma: dma::Handle<'drm>,
+     /// DRM GPUVM core for managing virtual address space.
+     #[pin]
+     gpuvm_unique: Mutex<UniqueRefGpuVm<GpuVmData<'drm>>>,
+@@ -339,11 +345,12 @@ impl<'drm> Vm<'drm> {
+     /// The VM is initialized with a page table configured according to the GPU's
+     /// address translation capabilities and registered with the GPUVM framework.
+     pub(crate) fn new(
+-        dev: &'drm Device<Bound>,
++        dma: dma::Handle<'drm>,
+         ddev: &TyrDrmDevice,
+         mmu: ArcBorrow<'_, Mmu<'drm>>,
+         gpu_info: &GpuInfo,
+     ) -> Result<Arc<Vm<'drm>>> {
++        let dev = dma.device();
+         let mmu_features = MMU_FEATURES::from_raw(gpu_info.mmu_features);
+         let va_bits = mmu_features.va_bits().get();
+         let pa_bits = mmu_features.pa_bits().get();
+@@ -371,12 +378,13 @@ pub(crate) fn new(
+         })?;
+         let gpuvm = ARef::from(&*gpuvm_unique);
  
- /// The PCI driver trait.
-@@ -518,6 +524,8 @@ pub trait Driver {
-     ///
-     /// Called when a new pci device is added or discovered. Implementers should
-     /// attempt to initialize the device here.
-+    ///
-+    /// Drivers that use DMA must configure it through `tokens.dma` first.
-     fn probe<'bound>(
-         dev: &'bound Device<device::Core<'_>>,
-         tokens: InitTokens<'bound>,
-diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
-index a7b33e229a30..bdb2c5c09b21 100644
---- a/rust/kernel/platform.rs
-+++ b/rust/kernel/platform.rs
-@@ -12,6 +12,7 @@
-         self,
-         Bound, //
-     },
-+    dma,
-     driver,
-     error::{
-         from_result,
-@@ -104,7 +105,11 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
-         let info = unsafe { <Self as driver::Adapter>::id_info(pdev.as_ref()) };
+-        let as_data = Arc::pin_init(VmAsData::new(&mmu, dev, va_bits, pa_bits), GFP_KERNEL)?;
++        let as_data = Arc::pin_init(VmAsData::new(&mmu, dma, va_bits, pa_bits), GFP_KERNEL)?;
  
-         from_result(|| {
--            let data = T::probe(pdev, InitTokens { _p: PhantomData }, info);
-+            // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-+            // setup token issued for this binding, and no driver code has run for the binding
-+            // yet.
-+            let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-+            let data = T::probe(pdev, InitTokens { dma }, info);
+         let vm = Arc::pin_init(
+             pin_init!(Self{
+                 as_data,
+                 dev,
++                dma,
+                 mmu: mmu.into(),
+                 gpuvm,
+                 gpuvm_unique <- new_mutex!(gpuvm_unique),
+@@ -388,7 +396,7 @@ pub(crate) fn new(
+         Ok(vm)
+     }
  
-             pdev.as_ref().set_drvdata(data)?;
-             Ok(0)
-@@ -162,7 +167,8 @@ macro_rules! module_platform_driver {
- /// Initialization tokens passed to a platform driver's [`Driver::probe`] callback.
- #[non_exhaustive]
- pub struct InitTokens<'bound> {
--    _p: PhantomData<&'bound ()>,
-+    /// Token for configuring DMA, see [`dma::Setup`].
-+    pub dma: dma::Setup<'bound>,
- }
+-    /// Returns the parent device used by this VM for DMA mapping and page-table operations.
++    /// Returns the parent device.
+     pub(crate) fn dev(&self) -> &'drm Device<Bound> {
+         self.dev
+     }
+@@ -435,7 +443,7 @@ fn exec_op<'a>(
+         match req.op_type {
+             VmOpType::Map(args) => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self.dma,
+                     pt,
+                     &self.mmu,
+                     &self.as_data,
+@@ -457,7 +465,7 @@ fn exec_op<'a>(
+             }
+             VmOpType::Unmap => {
+                 let mut pt_upd = PtUpdateContext::new(
+-                    self.dev,
++                    self.dma,
+                     pt,
+                     &self.mmu,
+                     &self.as_data,
+@@ -630,7 +638,7 @@ fn sm_step_map<'op>(
+             return Err(EINVAL);
+         }
  
- /// The platform driver trait.
-@@ -234,6 +240,8 @@ pub trait Driver {
-     ///
-     /// Called when a new platform device is added or discovered.
-     /// Implementers should attempt to initialize the device here.
-+    ///
-+    /// Drivers that use DMA must configure it through `tokens.dma` first.
-     fn probe<'bound>(
-         dev: &'bound Device<device::Core<'_>>,
-         tokens: InitTokens<'bound>,
+-        let sgt = op.obj().sg_table(context.dev).inspect_err(|e| {
++        let sgt = op.obj().sg_table(context.dma.device()).inspect_err(|e| {
+             dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
+         })?;
+         let prot = match &context.op_type {
 -- 
 2.51.2
 
