@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795991110;
-	b=CF7hCZMiTP8bAHHiPPBBzQhtAM+8aRsdunIZYLqK9wByNkUlVXdBO4BpE0IMKvrwBlIi
-	 1LNnXNEDB8OzdOO5DfUEoApkha7619CQ50DILx8Pj7Tn8vRvIY/daYuM0Wshn2oz1dhq4
-	 h3lMceEPC4mcJ+Dasj288D3kPDITw+LWfyz0XJQd9Ngwlsp+MW2jk+XoY/X4Sto4UUkmu
-	 TKJLO89sACXFDsCIzKO66Y9V2IW2kfdhyqjd6GUkfBraZQBugG7GkJXIN5/DnnjM5dxRv
-	 FIcAGr2OXOyuu3/liSaVLB6MwJIr935ya67yqJCvdx3FsfyycPGmnHUtD8/hWbCDjog==
+	b=JIrnK4BZnN/g1HQXv8GANOBO+uygocP6VSiOGPVTdMiqoKb+mKYy4ZmRFbpTVyHhleWu
+	 dLev7lTf99ZQYu6n1SMebJKwB+XFxrN3qko4dDYcuAXfRTxdt2awcIVsxtpdyEsgw3f+4
+	 I6Y5dW0z//HBQbYMXCdQsnP9n/lYcOPH3U3YaR+3B0QC1QKvEv/KXLZuhkMmtuvR8EoWy
+	 5acJsnl/NugwW6LEeKFxzEW7K3yvaBs8Zn4I4PIjerY9WwU0D4H0xhEId/ODaDnC0PdYp
+	 NL52XHbuK0yfANPmy+ugGst30UxkgOfP95giHzcqqI2LFLTUvL5TAhxvp/haUUVsDfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795991110;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x2jhfl6xtpnlju+0zvfkef9eJegLcTHUkCV58+Hl1xo=;
-	b=2pwqq6WU3MTiT/QIBbTmoCDImhm/2T8sOT9Fo0xOZQ0w8q5foDDyfRX/Ea7tgK2B4dIB
-	 VtTqPizM+t45X2rKODmBPbqB/MXVm8ZkkGZoxC1q5DfTx+Nj62Z5kZYjjkaBHU/mfOgJq
-	 F0NqKm7VrhPla3m0WOc85onvcdXZFVzQLUnPwSphrwpCU3DWFmPVezTTohuttj8IFWcYc
-	 mjk5K71bZeIe410PQ3smHuKpxLz/tj3KQfUjhWyzhBITem5tLts+n5QJU3IgCY1V3FW9Q
-	 +8LjjcorYfC3GIs9FiLpaYhbfuYtAjG3mp5U4NfqVaNGDdi0/1TwUlVuZhXCv2SSuuA==
+	bh=Orv3E5aI4Ugbh4eRkUbcFSlFWG6BmDY1JWAPLsOtAhI=;
+	b=X0BdRIYb56ch4EL/pzfG5mHXHqTvEKvkk+icp/RKaiJOM5jR++jUs9MUchZQ1YvechfD
+	 thQopatirpR0TZFhZG0O86gTnK/UvLslndgRYTTHaMPxacBOwNQXAR1615SRSVbHN6L+x
+	 EWGSeimuNZcPqTRnqkl9WEA+Z4RVJOR0YJEVK9oSAllXYdkVSZg+IX81WHe9NqvjJ/qHV
+	 zpIU2akamp4tcQgWI/abAWQgQfMbZ/g+hzzm5tRg54VzG5j1tacHnWkC3b4HIctih2ZbJ
+	 xsjknltV8YrT3/6wn1UAOS3+207gAWaSaTkNzUhFn16dHbxQPpY3lDvmvU3YH7NQAxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matt3o12.de;
 	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=hDqSiDpY;
+	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=Ofw31vYS;
 	arc=none smtp.remote-ip=91.216.248.212
 Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B325606A69E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B387606A69F;
 	Sun, 29 Nov 2026 22:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B325606A69E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B387606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=hDqSiDpY
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=Ofw31vYS
 From: Matteo Kloiber <kernel@matt3o12.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991106;
-	bh=lNdCZ2CaeEORZ5rouOPWYPw6xYFC0DJVw6BU06VW1RY=;
+	s=securedbylima-20230709; t=1795991105;
+	bh=YSghYnUyQKu/jIyA6D3GaBh+ZOFpV+YWIvEzQ0Tetys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hDqSiDpYFX0NjcpXY1rNEeEJZAw40120Vje+h6N7rF2WcrFn7lbDRIG8BLTKUsmzx
-	 P2cpoFqaRcY4uz2MlxHE5/3chr/3jiw3rEw1JL+2DR5eem8R2CxYbabitpBq+XEhWz
-	 ocd09Sdi9Iy49jjPNDu5xEFVgSStFF9fEjzcqlvTRjf3E8lNMs1JQhfe6s+K2FXxhD
-	 uzj7AO1JpxyJPOuZ4194S73jarwlZpJPZD+cPNJBnLfMj0S0rai/txPnwIYR3QGolV
-	 TLs3UlQt+8/qkrNc4ihnfPkdhjOhVRzqFfFyUszY0hr1l02GxnCxjPcmMUz1AohmII
-	 nb8v42S3IG6kQ==
+	b=Ofw31vYSnXzBwNSqVY9geYebs6kUVOw4T8Oz0bRAbaglBlo6WZzHth2qh9Mv/lR/H
+	 6ycMMwbb6DZLiFTwANyKInvhNpcog8x2rOqa/VdDYplBQ/Oksj3HQDXDDsmySd+q5F
+	 6x9wnIVdHdt4fLGJN1vu3JdGvXBFvhMT7/UDpgKLimoSJLZK2z2vKvDUy4oAIRUCyb
+	 4g/s0mzQMVAecOezXZ6cAmgzfwRp9AdLt7czgBDL2VplREU/7rmOcRNb/kslBYxEQp
+	 svRlViBAIuJAwHpCzyvwPIndwswQTE94RTUOfSbdo/h/YVu+ojfTlEUhJ0moPcN+BP
+	 6B4WWiqrHzc8g==
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -64,9 +64,9 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
 	nova-gpu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 10/10] rust: dma: remove the Device trait and its setters
-Date: Sun, 29 Nov 2026 23:24:29 +0100
-Message-ID: <20261129222429.2380652-11-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 09/10] rust: drm: require a dma::Handle for shmem sg_table()
+Date: Sun, 29 Nov 2026 23:24:28 +0100
+Message-ID: <20261129222429.2380652-10-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
 References: <20261129222429.2380652-1-kernel@matt3o12.de>
@@ -81,190 +81,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-All drivers configure DMA through dma::Setup now, and nothing calls the
-unsafe dma::Device setters anymore. Keeping them would allow changing
-the DMA parameters behind an existing dma::Handle.
+shmem::Object::sg_table() DMA-maps the object's pages for the device
+passed in. Take a dma::Handle instead, so the mapping cannot be created
+before DMA is configured. Convert Tyr, the only user.
 
-Remove the trait, its PCI and platform implementations, and the
-dma_set_mask_and_coherent() helper, which only the trait used.
+Add Handle::new_for_test(), so that the KUnit test can build a handle
+for a faux device, which is never probed and so never gets a
+dma::Setup.
 
-With the setters gone, a driver can only change the DMA parameters
-through its dma::Setup, and all Rust DMA APIs require the dma::Handle
-that configure() returns. Update the safety comments of the PCI and
-platform probe callbacks accordingly.
+DRM C callbacks that allocate or map DMA memory on the driver's behalf
+do not go through the handle and are not covered by this change.
 
 Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
 ---
- rust/helpers/dma.c      |  6 ---
- rust/kernel/dma.rs      | 83 +----------------------------------------
- rust/kernel/pci.rs      |  5 +--
- rust/kernel/platform.rs |  5 +--
- 4 files changed, 5 insertions(+), 94 deletions(-)
+ drivers/gpu/drm/tyr/vm.rs    |  2 +-
+ rust/kernel/dma.rs           | 12 ++++++++++++
+ rust/kernel/drm/gem/shmem.rs | 23 +++++++++--------------
+ 3 files changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/rust/helpers/dma.c b/rust/helpers/dma.c
-index ff8f24dae9df..443360237606 100644
---- a/rust/helpers/dma.c
-+++ b/rust/helpers/dma.c
-@@ -17,12 +17,6 @@ __rust_helper void rust_helper_dma_free_attrs(struct device *dev, size_t size,
- 	dma_free_attrs(dev, size, cpu_addr, dma_handle, attrs);
- }
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 8465d065dceb..d3614ca602cc 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -638,7 +638,7 @@ fn sm_step_map<'op>(
+             return Err(EINVAL);
+         }
  
--__rust_helper int rust_helper_dma_set_mask_and_coherent(struct device *dev,
--							u64 mask)
--{
--	return dma_set_mask_and_coherent(dev, mask);
--}
--
- __rust_helper int rust_helper_dma_set_mask(struct device *dev, u64 mask)
- {
- 	return dma_set_mask(dev, mask);
+-        let sgt = op.obj().sg_table(context.dma.device()).inspect_err(|e| {
++        let sgt = op.obj().sg_table(context.dma).inspect_err(|e| {
+             dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
+         })?;
+         let prot = match &context.op_type {
 diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
-index 226d00397f56..6b06f57bbdd2 100644
+index 456ae9f90602..226d00397f56 100644
 --- a/rust/kernel/dma.rs
 +++ b/rust/kernel/dma.rs
-@@ -9,8 +9,7 @@
-     debugfs,
-     device::{
-         self,
--        Bound,
--        Core, //
-+        Bound, //
-     },
-     error::to_result,
-     fs::file,
-@@ -178,86 +177,6 @@ pub(crate) fn new_for_test(dev: &'bound device::Device<Bound>) -> Self {
+@@ -164,6 +164,18 @@ pub fn device(self) -> &'bound device::Device<Bound> {
+     pub(crate) fn as_raw(self) -> *mut bindings::device {
+         self.dev.as_raw()
      }
++
++    /// Creates a handle for `dev` without calling [`Setup::configure`].
++    ///
++    /// For tests only.
++    #[cfg(CONFIG_KUNIT = "y")]
++    #[allow(dead_code)] // Only used by tests of other, optional abstractions.
++    #[inline]
++    pub(crate) fn new_for_test(dev: &'bound device::Device<Bound>) -> Self {
++        // INVARIANT: No DMA parameters were requested for `dev`, and tests do not change them while
++        // the handle exists.
++        Self { dev }
++    }
  }
  
--/// Trait to be implemented by DMA capable bus devices.
--///
--/// The [`dma::Device`](Device) trait should be implemented by bus specific device representations,
--/// where the underlying bus is DMA capable, such as:
--#[cfg_attr(CONFIG_PCI, doc = "* [`pci::Device`](kernel::pci::Device)")]
--/// * [`platform::Device`](::kernel::platform::Device)
--pub trait Device<'a>: AsRef<device::Device<Core<'a>>> {
--    /// Set up the device's DMA streaming addressing capabilities.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_mask(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe { bindings::dma_set_mask(self.as_ref().as_raw(), mask.value()) })
--    }
--
--    /// Set up the device's DMA coherent addressing capabilities.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_coherent_mask(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe { bindings::dma_set_coherent_mask(self.as_ref().as_raw(), mask.value()) })
--    }
--
--    /// Set up the device's DMA addressing capabilities.
--    ///
--    /// This is a combination of [`Device::dma_set_mask`] and [`Device::dma_set_coherent_mask`].
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_mask_and_coherent(&self, mask: DmaMask) -> Result {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this mask.
--        to_result(unsafe {
--            bindings::dma_set_mask_and_coherent(self.as_ref().as_raw(), mask.value())
--        })
--    }
--
--    /// Set the maximum size of a single DMA segment the device may request.
--    ///
--    /// This method is usually called once from `probe()` as soon as the device capabilities are
--    /// known.
--    ///
--    /// # Safety
--    ///
--    /// This method must not be called concurrently with any DMA allocation or mapping primitives,
--    /// such as [`Coherent::zeroed`].
--    unsafe fn dma_set_max_seg_size(&self, size: u32) {
--        // SAFETY:
--        // - By the type invariant of `device::Device`, `self.as_ref().as_raw()` is valid.
--        // - The safety requirement of this function guarantees that there are no concurrent calls
--        //   to DMA allocation and mapping primitives using this parameter.
--        unsafe { bindings::dma_set_max_seg_size(self.as_ref().as_raw(), size) }
--    }
--}
--
- /// A DMA mask that holds a bitmask with the lowest `n` bits set.
- ///
- /// Use [`DmaMask::new`] or [`DmaMask::try_new`] to construct a value. Values
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 10b00b641dea..a98fbc252cd2 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -150,7 +150,8 @@ extern "C" fn probe_callback(
-         from_result(|| {
-             // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-             // setup token issued for this binding, and no driver code has run for the binding
--            // yet.
-+            // yet. The driver cannot use the Rust DMA allocation or mapping APIs until it
-+            // consumes the token, and has no other way to change the DMA parameters.
-             let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-             let data = T::probe(pdev, InitTokens { dma }, info);
+ /// Trait to be implemented by DMA capable bus devices.
+diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+index 2a07990ef366..f360e5bce0fc 100644
+--- a/rust/kernel/drm/gem/shmem.rs
++++ b/rust/kernel/drm/gem/shmem.rs
+@@ -11,11 +11,8 @@
  
-@@ -839,8 +840,6 @@ unsafe impl<Ctx: device::DeviceContext> device::AsBusDevice<Ctx> for Device<Ctx>
- kernel::impl_device_context_deref!(unsafe { Device });
- kernel::impl_device_context_into_aref!(Device);
+ use crate::{
+     container_of,
+-    device::{
+-        self,
+-        Bound, //
+-    },
+     devres::*,
++    dma,
+     drm::{
+         driver,
+         gem,
+@@ -253,13 +250,10 @@ pub fn vmap<const SIZE: usize>(&self) -> Result<VMapRef<'_, T, SIZE>> {
+     /// Creates (if necessary) and returns an immutable reference to a scatter-gather table of DMA
+     /// pages for this object.
+     ///
+-    /// This will pin the object in memory. It is expected that `dev` should be a pointer to the
+-    /// same [`device::Device`] which `self` belongs to, otherwise this function will return
+-    /// `Err(EINVAL)`.
+-    pub fn sg_table<'a>(
+-        &'a self,
+-        dev: &'a device::Device<Bound>,
+-    ) -> Result<&'a scatterlist::SGTable> {
++    /// This pins the object in memory. The DMA handle must belong to this object's parent
++    /// device, otherwise this function returns `Err(EINVAL)`.
++    pub fn sg_table<'a>(&'a self, dma: dma::Handle<'a>) -> Result<&'a scatterlist::SGTable> {
++        let dev = dma.device();
+         let parent = self.dev().as_ref();
+         if dev.as_raw() != parent.as_ref().as_raw() {
+             return Err(EINVAL);
+@@ -576,6 +570,7 @@ unsafe impl<T: DriverObject> Sync for SGTableMap<T> {}
+ mod tests {
+     use super::*;
+     use crate::{
++        device,
+         drm::{
+             self,
+             UnregisteredDevice, //
+@@ -702,14 +697,14 @@ fn vmap_io() -> Result {
+     fn fail_sg_table_on_wrong_dev() -> Result {
+         let (_dev, drm) = create_drm_dev()?;
+         let reg = faux::Registration::new(c"EvilKunit", None)?;
+-        let wrong_dev = reg.as_ref();
++        let wrong_dma = dma::Handle::new_for_test(reg.as_ref().as_ref());
  
--impl<'a> crate::dma::Device<'a> for Device<device::Core<'a>> {}
--
- // SAFETY: Instances of `Device` are always reference-counted.
- unsafe impl crate::sync::aref::AlwaysRefCounted for Device {
-     #[inline]
-diff --git a/rust/kernel/platform.rs b/rust/kernel/platform.rs
-index bdb2c5c09b21..a24114c212bf 100644
---- a/rust/kernel/platform.rs
-+++ b/rust/kernel/platform.rs
-@@ -107,7 +107,8 @@ extern "C" fn probe_callback(pdev: *mut bindings::platform_device) -> kernel::ff
-         from_result(|| {
-             // SAFETY: The bus initializes the DMA parameters before probing. This is the only
-             // setup token issued for this binding, and no driver code has run for the binding
--            // yet.
-+            // yet. The driver cannot use the Rust DMA allocation or mapping APIs until it
-+            // consumes the token, and has no other way to change the DMA parameters.
-             let dma = unsafe { dma::Setup::new(pdev.as_ref()) };
-             let data = T::probe(pdev, InitTokens { dma }, info);
+         let obj = Object::<KunitObject>::new(&drm, PAGE_SIZE, ObjectConfig::default(), ())?;
  
-@@ -547,8 +548,6 @@ pub fn optional_irq_by_name(&self, name: &CStr) -> Result<IrqRequest<'_>> {
- kernel::impl_device_context_deref!(unsafe { Device });
- kernel::impl_device_context_into_aref!(Device);
+-        assert_eq!(obj.sg_table(wrong_dev.as_ref()).err().unwrap(), EINVAL);
++        assert_eq!(obj.sg_table(wrong_dma).err().unwrap(), EINVAL);
  
--impl<'a> crate::dma::Device<'a> for Device<device::Core<'a>> {}
--
- // SAFETY: Instances of `Device` are always reference-counted.
- unsafe impl crate::sync::aref::AlwaysRefCounted for Device {
-     fn inc_ref(&self) {
+         // If sgt_res was not initialized mistakenly with the wrong device, this should still fail.
+-        assert_eq!(obj.sg_table(wrong_dev.as_ref()).err().unwrap(), EINVAL);
++        assert_eq!(obj.sg_table(wrong_dma).err().unwrap(), EINVAL);
+ 
+         // TODO: Someday, we should test that creating an sg_table here still succeeds.
+ 
 -- 
 2.51.2
 
