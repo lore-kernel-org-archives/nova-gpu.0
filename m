@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796041954;
-	b=cw6YZ2hhO3CMxPN/z0kgcGHxtmQZbpr9IWZbus1gFj5FlG6gpPMmPahbcL4Ib9lBXSFe
-	 JFaQWTN/1pXm5XdquXFD31n05Lm6opb4dxEqv5MLe/j3s2lVHMKr1YTt2V7ioy4GEDZIU
-	 Lh3HeY9MpoL0d/ROPuFrFxOCYgwxblDpLK8S1j2UOEaTNs6+zfe7aNoCnYKZYv2xG7Ska
-	 irnL2dTrrsVEK8V+Hu53jDGfasMdJd0s68LSiWYChkqd1B9l6g6QQW2mkl8d5uRRXICFE
-	 usALcOKcqXtQFgDEL3iPMt+CSi7Weusb2ZQpN57tPMGsp/FtxQCYHQNXgH2RUUR0x5w==
+	t=1796042038;
+	b=f0Gd9NsJGKmhdg8dQPkHfkVjp70BAWO8hYEi3Y5KBrlq/4er43er1WI1b6wLNhXo+KtR
+	 POjmaFbort5DHQhd7bQfdwHrT6bhmJnIzBIJxVYhNzzDduZPdPODRsFxBtQcFrXiW4m/Z
+	 571GtbKh76h1+mTXf5VKmx483gX/sadMWDBkJ30d6Jib22+CKHR4fXSXMna3H+H0Ov4zn
+	 FnlwJCX1XzrU/HJ7Ckuqa2jYVxhGSZTsJBy85ULFhhcY/QkeTz1xWmgLMY67Dht6W3jEA
+	 LzM74yvKRAhRDC9OAHAJU151oc2DRhz8xPw3U0yIQ1P2SBsm+F63VxVxymarIQuFniA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
-	b=ezQVZjzMoM6YIsQT6dhKbFK5VscpYum7aEP0hlyOFqx/5HjE9oC3QWpWEXCz0oMyPIBk
-	 I4EGLSX5IaW3tv16Mt5smXb1A3pIkZktTfZ5WE5lqVf3YdonGixRbx3018WwBvgeGlxY9
-	 GkgT2xc811Zbr2JxLw6wFfOlG8Pi9w7MFBGVuyBx5rl/Bx4cYxh4Fu3y1I4v9djV3AcNZ
-	 noeQppuTzwDm0u39SdhUx+qPwCmIihrEZxDa0MvYpVSllsN83k2SjP/uj6iND1J+Cki4k
-	 XcPokhvebr5yQMqe5DRQcIiKOz+fEOAy1M0Dowe5R4Hle4nji+mWQPWgFzGURV5kdTA==
+	bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+	b=5hoMIUqqAJCgscmNDZMUJmVdMZmAtdccJ030kJDhEB3L/XUql/YbVdTVa6kmAbrefIv1
+	 twfhHwMxcflV27gFOjeVhJas+cee0n5BvKtqp1DLrTeNFKeGpBYW2eTIZCXlXGJvdMgMH
+	 Y87m3bABnE8nozoK2/qFSeADadgLdIwG5uuCnjUp9NWXfqb+r7yjgiHPmj/LB+DWPGeQV
+	 4swCdA2IyMlYuodsK4nKBOllW9wnHbGjU8ryHEa/jE3ZoXpJ9K0uh83RDqRHyDgDoy77d
+	 AzSQE43c6tte+mLmJsG/9ciIHbjRKxeZz9+gifI/X75+kYUzTLDAoJSt96RNRUp8v/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nXuX5rZb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BCsJO+Gj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EE9606A689
-	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 12:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8EE9606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273AC606A320
+	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 12:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 273AC606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nXuX5rZb
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6106511f8f.2
-        for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 04:32:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796041952; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BCsJO+Gj
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so98615675e9.2
+        for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 04:33:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796042036; cv=none;
         d=google.com; s=arc-20260327;
-        b=gUGCLyiK9iWTyF1W82oO7nkuHaFE7gLX9Em1FpcmRY7bj8jPYM3KQpL6cocEQeZPBv
-         IGmKjSC0uBGNtkTzOL8WwzoP3vGP+3vDK9VXn1I5XS/sv+VJplWu3nnS/icmKcb9U4kd
-         +5hZSKOYlKQl8qjv4ZAVms2d9KeeEFr7pzpyHOYZYm80ENrb1KhBMmiGOciFB0NSXlkZ
-         DA6bRuOoG792jcZPxAzvNwCp3/kdBt5m90Hr2HtHCDbbG6ztbHh4AQOK8Am9ZuarB8Ku
-         xUxrazA+w+rGAokB42GsHdiGUqlWhChVNrQ+tB6Nn5P6BR8aX2lO9u2ZYlDjTgb8O0oQ
-         EF5A==
+        b=p4c3Z2hKw0o9sCq3MhlEf2cx4/oCpbnC8EpZzHTXhMNx4wboakKgGQH17qQb1lPY9w
+         a/G42dnzj+Dj6hMPwlSFvIvrS4DGOo+/Z2GSl2GLH4CYK7EwxV12TdGaTePPeSLEbEE5
+         Ee9vV3iMuhOzHKB7Iaq2bFac9ycyDMEBlESgx7icUVQS9hajpdRIdsBnRrKcHhwIcPb9
+         V4ObHDKz7XpliJX/aaGkzEgKtW68PaPzKSUN6xAVz2P4i4NblSR/4EtUXmyblB6Q+axM
+         5BPA3PAxiokPq/QmzX+TCNlPVtVCebLLz8fRDX+NU+X0VmnIUNjN+5gTo2DCmm9LUWpl
+         mHwA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
-        fh=qRBOPno2RyEOw+QGwEdtMYVYAQnHMSfdFIBpHWe0oOg=;
-        b=bLIgtTCUWutyDpiRmPq+BlI/8Cu+qShyIBVpEjnpPlWlNaRyFFRfh9ap3A5tK68+Ix
-         KUcbHgy4H+luh0SqH4NeftFC0GvCDGllPtomsiSns+O+3i9Ssjf0jErr2xsKWrg8FPDN
-         fGimO+VPTFw0AYZd09dbuWBfbPpxbJ5nqWFxvbI0d6V+vXCW2afWnko1sviKH/8K/S/O
-         +6EgmeE7inULU2+laGqK2ebSGwaNFEj7djlPpuXW3cm9K+/avS05sCsmEZ7MnuhqHFx5
-         JSNDS+/+Ki7w+8325toCgHfJvYT4p8HVOGiUmak9jmwWUIXkO5qVcuqdaykVHYyoN8L4
-         WVhA==;
+        bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+        fh=VgVRJE2yIRbkWKxmkBwoJElp5OdkYRRpx+5u2hJOM7U=;
+        b=d0nJaP7u+5ogyVuvD2zGQJg0GK87C/jeVnLfKDa8GHN7Ao53TTYywTO5XKufykK9pS
+         K6qGLsMuMRsZfzVe6SeBpMI/Os5YyIpfcU5qysNI3GCyq1f3idwLeVadOSCji/DZrjjz
+         T43uQutKKo9BQKo82UwIcz4Q9ynQbdQHoJGAj9eFkHE71jCqXxYtsi7TrEFll50HwEQN
+         HUNBXHE6RSCgC2zd6mJgsaZsSBCQKZrMnzeQoVRnWFyG3Ox6ZN+hoPudxMssh8+2WaZi
+         AzmWtHHcRD+dSE/YELcV8xVcMRkSXKCX8qws+m+UK22huWfd2+aoeI3JgGFVzM49Vux7
+         9+4A==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796041952; x=1796646752; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796042036; x=1796646836; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
-        b=nXuX5rZb+edefCeSfruOv3ji9jK8CEs5zYpa10tBAkGp35ClGtLlU43siLU2L0l+Gy
-         IUY4QvGzUvT1WVjp0LmHEwMQRawXBv9Wwrce2X9G8bukgXU3UKejXWZvxxRP4uiWy7da
-         DzKdXQzI5QFD5vq45i9O4UHkBAMYaADrST0pRhUTT9yWZjLrPnxOUY6MDxN/LGyLMpUp
-         j+zPFdW0Ns3+NJwHF3nz2nY3TCDqmy2noNQGzlWcLz+C+dx9Eg5fUXl3jJ7b/eyBliPy
-         q/kVmq2+/imsPlI0ya0lJktbNvOkkEphy56710pV3vQkHdjk7Ile6RTRPAJbuolfU5IR
-         3ULA==
+        bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+        b=BCsJO+Gj4Q4k+qwxb3fy8AbPOKkkutJZ0IsLYW2lsDWDDhD+yA+n+ClzcNmwawvuc+
+         DTHkKE57BHs09yUcmMzI3b/aZgql34P7R7XWNCKAtzD2WoHp2iVL3rkvSyUJ27qBAB0T
+         NZmqzK7EjhYpyIqHV3iFwyoZ8XKZMQa7h0ZSUjlHxr0tNyEE7COeVlflVvN1pzXpFhN2
+         8Izvk4zOH6InvkMmNauEsLlYDBQ7G61v63bfwLnJE67fLCOq7Zcmm2WjZaDbD2K6XMDD
+         CAdCadg6eDX30EtBEudmtb7qxw0fCvkcCPT6sNajE/NnCunX1hNYOZZLab9+mP9uQP+p
+         Qk5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796041952; x=1796646752;
+        d=1e100.net; s=20260707; t=1796042036; x=1796646836;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Evp85lcbZK6S9mO1f2V3T517roJU7gLpMJ4tPOcVmJY=;
-        b=KGZc9ivb/9Cdfvr8aGxjfAj3uJBrP9qQQmdh2hX225uqVQoNKwfRz64x6q43N4NtGr
-         C3wBG1YkgfY3YUiQfXf5lcZHw/8ANm06N1Kz7Pk0E9nt5q7qV86HTHhEBBZo3jOPYu/9
-         GsMVAQYr9bTfwqW8RO5AO4uLe1YYfY6a4S+RE0bQYkmEkuY2qC2Tg+R/xGmRRBeez3Q3
-         zHHC6by16Mz9fN6VmStC4Hijm6fuWd86Kh41cly0ua1SafmCdSs3n1iVlNH5657VWZt9
-         tQTzasuyHz+QGqHR4wSFFOgm3HNhY9AarHmRd4g8N5q5vbmhynNOTV6J/Rglb83zRnG1
-         rihA==
-X-Forwarded-Encrypted: i=1; AL+hErEt6xtNtG7TFpRgUYacTjZ6ugMu1n9qhSX18byEfcQZZc0Ibvh3XYm4ZkL0F1Aym8SpeQoDZ7Ys3w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+aitkCo2sowruEaQ5vpZUHNev6AsjFISOJ6y5yqBhkO48PyzBT
-	FpB2Te2u3lED3f02LxxEfGufTIBmQ1HtIHuuruDGNkMIVKa2Wd80vmAEoi8xFs5LFNxDhAcWiqm
-	TZTAFUR5vVjIZH6VBDuGSmBfxPMLzYrsCWVmjDF6A
-X-Gm-Gg: AZFdTZdx25SyqqVvuPuVLJxV5AkwkRo86I6l3DA8kJkoJG1srwEZnuMCX4BV3RS1Tl5
-	dLYo9aFQo+XnlXj7yXdrT5Yg6HANtcryCH2BSddlj/M1N73cPlDBj3/Jrybea2yttdvPNhgnyyq
-	PwieQh8r656Gr6/8F7qZYkPGHcSxnhaYk3xb6x+l6BztiG3/Ku6MHZB4gNx84knYI5GLMdBnhSk
-	CXXK95MZXMiSokTj0WmkcRUSjI+L8aw126k33l0Z/sRNra+5fktJSdTvBvDU0kRYsl6iSUt7HZQ
-	0ay6MY8jJkyGM/OE/kEUKKlW164JOtHLG/tMTEo0OlYkzwJN8IDfTkQXaOfRcBMNQG0jBoVbT+A
-	R561NSCCX6P+ReR3FNP6t7Asd10aJS/81nQqlYTeeWQWhim7BcVB8TwgFukTDwpQP8pwK41GTG7
-	w3jfuzX7hOPMI0KZCZRacx5iYF6ppUK5JJDfYow7vcHjRE
-X-Received: by 2002:a05:6000:4382:b0:4ac:a772:6485 with SMTP id
- ffacd0b85a97d-4aca77265d4mr65228103f8f.31.1796041951490; Mon, 30 Nov 2026
- 04:32:31 -0800 (PST)
+        bh=KxoKZwcjK1llSp3j4h8AGmwnjvh8sqh2koWA9F7RHWk=;
+        b=DC1abE/vCrDImODNebMNAsPasUTeMbIhkK+7qgPu4Hy+LTyktu3rEfIJtXe/gwDkxI
+         X+7v76KHxwcqx+uq++silY3qAn7rEN3d0Q1xZBgdzdKo3cr5aNhaarwMJpdGGKC7lHkY
+         PQS1F2wUPZaKyv1RemV4PE34Zr+LFd5sQ9vXxyL8X6gbSwxFWzkIeqwFucry0J93PaNq
+         1KRw7+Q/Ps/GMl2FNRE2J4+mCBBnknlMWcAdVeA2QidOIwVfs8QXQ/LEuv/a0iXVTdqN
+         xuuslSAb1EwLRLbexqPaS1AxCeRV3JHUPNBDDr6MToCG0kMMBmkWHFC7H1XycJDACmwW
+         +Awg==
+X-Forwarded-Encrypted: i=1; AL+hErGYcI6jfqckTMcZSYzahAXLga6ltudZkQ1AOOm/cENLVbgSE4Fr1Dl7PWVarJVeMqy3yIHlYatq3A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/y69J7coEmYDv6g98NuK8aSqiSuyQh2jMTNTV7GadZpoV5tDO4
+	Jli0hNfXGH6g1ttdNDuHvZxIywaN5hFbTFeOUuMYSyZ4zvLD9+B8kaC1FwqGUsVAF2qIE7cAo6S
+	cK+zQZgCQYasQvkYO6L/DxISfqIMjFCZdzensj4D8
+X-Gm-Gg: AZFdTZfMGNflVQna/OjR1BQ1tMMZzdwyUs83R6NzsGxdSGN0o1X6UjBvEzOJ7KEf5ko
+	R16UiuPjX8kZq/B4Ik9pSoB8DEt5FfcUVzEIRjBwTLdJjIIHNFYw4BlhAG98C86a0M+SjYj2YE6
+	WYRfvqOhaFpQ0m7fcO8ery7qpxk3bLKQVZ/vzfTUWlTckWPMyHSbXDlpTzh4ig0paWp9+1UbJw4
+	I2GlCY0ghCW16ky45AYHdW/V4XqOuTQ6qUJzfCRFn24wla5ul3Obl0cuY/XyuUPKriKaX38Us+p
+	1mq6U2G3zdTjm2JewqMXudY/S6zU5H/OVMw06Me0CtgVX8nktjLbClQB7ijwqSif0sNXtERdD2B
+	57xgXZC1rgCysvW0HIs4ov3kCF6fFwPg9CO6Tx1Zyfzc6Sw78ZPXh6s9QadIltSK8BIwxzaPClu
+	zftdMTrosjtWVU5jxhp9F3hzVqGrA2m8tHSrd414duXA+W
+X-Received: by 2002:a05:600c:a15:b0:4b6:267a:dd6e with SMTP id
+ 5b1f17b1804b1-4bb88938a62mr676919975e9.28.1796042036067; Mon, 30 Nov 2026
+ 04:33:56 -0800 (PST)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -106,14 +106,14 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
- <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com> <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
-In-Reply-To: <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+ <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com> <20261130114313.GA41778@robin.jannau.net>
+In-Reply-To: <20261130114313.GA41778@robin.jannau.net>
 From: Alice Ryhl <aliceryhl@google.com>
-Date: Mon, 30 Nov 2026 13:32:18 +0100
-X-Gm-Features: Aa3M54pQcB538YHINrvrQm-26deiqY09De5XfAGHy-0_8gmWuxcX67qZ-JoosVk
-Message-ID: <CAH5fLgjSH9nB7G-90HW97K-J0KuwSa6XpP0tVq67czNbYeCQnQ@mail.gmail.com>
+Date: Mon, 30 Nov 2026 13:33:43 +0100
+X-Gm-Features: Aa3M54p0Izt7lOhV8gqaNu8XvTZkmer9kHRxe9COyxEWLhGaKz46bHkeC1qR9tA
+Message-ID: <CAH5fLgjHcJX1iOEYC4_7nnvxe=cMHhas_CpFq7D9RGTrYcqX5A@mail.gmail.com>
 Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl handlers
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+To: Janne Grunau <j@jannau.net>
 Cc: Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
 	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
 	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
@@ -125,32 +125,35 @@ Cc: Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 12:48=E2=80=AFPM Miguel Ojeda
-<miguel.ojeda.sandonis@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 12:43=E2=80=AFPM Janne Grunau <j@jannau.net> wrote:
 >
-> On Mon, Nov 30, 2026 at 11:18=E2=80=AFAM Alice Ryhl <aliceryhl@google.com=
-> wrote:
+> On Mon, Nov 30, 2026 at 10:17:44AM +0000, Alice Ryhl wrote:
+> > Currently drm ioctl handlers return a Result<u32> where errors are
+> > translated to negative numbers and values are converted to a
+> > non-negative i32. The values above i32::MAX are considered erroronous
+> > and mapped to -ERANGE.
 > >
-> > While teaching the Rust for Linux course,
->
-> Without context, people will not know what course it means. Maybe add
-> the company name?
-
-Yeah I worded this "my" elsewhere but forgot to do so here.
-
+> > While teaching the Rust for Linux course, we ended up discussing the
+> > above after a student found it confusing and asked about this return
+> > value. Of course, the students knew that the C side returns a signed
 > > integer, so it's not clear what values about i32::MAX would mean.
->
-> "above"
->
-> > This means that there are two ways of returning a
+> >
+> > Based on this discussion, I'm suggesting here that we change the return
+> > value to Result<i32>. This means that there are two ways of returning a
 > > negative value to userspace (either Err(err) or Ok(-x)), and that
 > > userspace cannot distinguish whether the driver did one or the other.
 >
-> Yeah, I am not thrilled about having two ways that look different but
-> do the same.
+> I'd argue that userspace is not the main problem but allowing more
+> sutle variants of `Ok(EINVAL.to_errno())` in the driver may hide bugs.
+> I'm not sure what happens if the the ioctl returns a random negative
+> number and not a defined error. If that ends up in userspace's errno it
+> is probably confusing as well.
+>
+> Would be using `Bounded::<u32, 31>` as return value an option? Do we
+> even have DRM ioctls that return a different value than `0` on success?
+> If not and we don't foresee ever adding them we could simplify the
+> return value to a plain Result.
 
-Well, I don't think the current behavior that has errornous behavior
-is great either. Perhaps we can just return Result<()>, but I am not
-sure if any DRM drivers actually need non-zero return value.
+I don't think that's a good idea. Too inconvenient for the common case.
 
 Alice
