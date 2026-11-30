@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067697;
-	b=rkpFV/fc2ce6JYF+rfwliRdUOY3pC2K0VU6YHHRzIaoWGics1pXjcVcIwRJNhfU+g7Ny
-	 9S4yWRP+RunnOHgyBtcn3EKBdj1+7mOBSyfotu/Fj94FuMs+qud4MecM/vudEiQtMecUk
-	 Mtg2c2z7yIYlG8IxbtjdtS07d6prUblGnMenRUxuPdX/2w8NTLuovmJ33swhoy5migVrK
-	 ZSmygjViyhNvFzwearAGlKTxW2MG/XihZENrO24iWQxM1da4JPV8+YitNU9jjFvnzpWht
-	 lejEVxkCFGuAFGq7+HkKkZstpu4R2FzFRpyd8cWoUYvAD9Ke5/75ACMkWsfRvutwuwQ==
+	t=1796067698;
+	b=cMoZ6nFWQGBXiTIGmSlB/TFlzuRbpB7adj5uk2HVt7SnH7gJDs2Crn0j6OsQ0sGxHX16
+	 hfweqwx1olEvOa3NTCuQZqjc6dHiOveS6Wsco8bD9HZux5VXuP68Lxp44tRe1uLULrCvM
+	 ZKIij/I2ybxpPrFq9OyMtSkqURGezPVJJGbxW3K8/Yfj3GHWPWSve+YDIISyrHByH0/Lj
+	 LkWGD79kLC0NP0Ei8yPDsRc1zK3dyOz+fih8sTObHixg89bBiI4N8+9Eb0RKTpijEiv7y
+	 l0s2J3jdfyMyn4ev90UqwtFHRMdkchXkjHXoQKr5W+v7gVsIXZEQ9/OdBsBGENM7Jtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067698;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hTfst9rp7ertK90guOYfuDGGDIE9wygbpFMBIvg0kwM=;
-	b=ihDEjNhGT02/9x0lWNj+fOiZyvard2ijyTVOsAYcUs8E7gfAmUBqDQCQ9F/CoWDY1Rcs
-	 4gj1bBJJeTHY9BnBLSllTrzSS4uLKVSSLscvShh2fBjgqz6iFX7WDSZelntZMfarENatD
-	 Z6QqktsyI69eL4oPWaPzsJ7ux2jEfQMWClWWMNjYYCl+CQh7w8VCij99ktHOSSrDyDcSV
-	 F53O7lYSjubprpBVf5V3FUNAtDxpibqAJtf9k1IQfI5GcS7Gfh8vH1dUCWTUBeoMz5odE
-	 taQMn3HjMDQfqltNpMLTcEZCj+tp1t5DmeX5ce+gGa5QZUudom2vA1r86TE3TfprwHQ==
+	bh=LSKlnxZcz62H7aD755oHf4SB84DsKj/loI4WL8/FfKk=;
+	b=JKVJ520KtRhJcJsp6YGjh3ed9M//2BQkJ3jAHZXpN7nBXvFLRvbau/aTfHFqPfTbrOxN
+	 2jRKV0WVpVrEPzGDErEdHtfSSK/G9J7d8WsQrhBE1i05oc6tkPDOHE4FZ7WXeh/xx0Fpp
+	 8tduhjsAkQ9UrIqEs8wls1vdKcSyqdxPlKVa7bcyUahmvHTEi6ibvs/EB/sn8oFGMNi00
+	 iiSNAbNmN3D6qTDQgPePMELbW7rZjhlweS/SswHE3REM5VJdlfmZCckkQ++xGVBs6pSuJ
+	 /2c8xxEGgx9FxAr4T0g9Uetjbz9kHBFXa9sBFLnWWGRZ5C537dSOZNz9UvLeGJ+zqHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="p/JzqwfW";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.57
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010057.outbound.protection.outlook.com [52.101.46.57])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VtRxqQQ1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.17
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012017.outbound.protection.outlook.com [52.101.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF1F5606A325
-	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 19:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF1F5606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947EC606A329
+	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 19:41:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947EC606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p/JzqwfW
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VtRxqQQ1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mGn0gZUi/m6bmsHWnIOqZPo9UdjDarkeEruHyHi0CUFkm4kN46TZbA1UY7bqPLd97NL8C+gxtlCqBoe5xNKwdxAHM8PnegBBpJFT/fD1E0vAGnT83WBrPVUwPbv6uoeYkDMVJxnNSslQkF/l7IQRyYp3WSdRvaIzUu412njeUJYO5CkHqfLIAue7YRN0cWAashCUPYvIWDcVoWYdwShkAS7f2c+yeaQBb2OyQ6R217LiCbMxKx3fyjc++hxcQj4/dBElUSAeHhwIz3LUswIfLu8ujBUQ6j2Cjn9tjEXTsycjXdkFc0898rFHhNfPwZjQYbwavwjfNK2suLJmfehh9A==
+ b=GOYafRAb/DryXMKF8/+4xYWRAC/dEDn/i1s0sMkX19bQRn2COlkObACuTCbCzLO9qP19Fc0AcpxXHk2NBG589teTCuGXWsLWqo+7LGApc7FF3eonm2Ha1Z3RshOYvyJ4wfYciUlF+hHWAcTk/gsLeaD2njde4y5Ksgy9v40+MNffp9LaB/alHghYv+ZvQbwQwvLp43UQZ/XJyv3Mne1Mc3cLGdsGHY6eU3C6obSt7qe5YNedullEs7XqDwG0BJF9PNQ58hZogdzMz29/XkLZ69MqeGkl1swY4Mvph0aQ9wMCBwvrJnJl+FV9LalSU8b8c67HHht6LHq/zuoi+R1dcw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hTfst9rp7ertK90guOYfuDGGDIE9wygbpFMBIvg0kwM=;
- b=Uo17zXKkJx5jvP2xbFuImFx+9g/LYX1nR9Gv+FJ2EBX+sB7dTEE0YjXUMKYkkOkyOeiVAzUCwr+iZBTvxQP1YRFAykGkvKfHMyl49ZymzgDdBC2DAqbsS+CtSrQZI9E5dEF6Eae7fHuYf6kC27nx95fNRxi80Gk18YWBLaSOb+47sXHXLmPVNT4dojMYY+X1xVp1Ml9adrtLhzG1Pw53WuTVj8GLyANDd5aarzzNRz8XRi3deg/VGb6WkDJH9AN2SR3FFjQ6w8k4wx4hUzaYArEa3jWy6+qJVztnLtsiO2a4FzyJ+l5KZEgQURF+66RwiGDCcT+Swwe1fYcoADVDjA==
+ bh=LSKlnxZcz62H7aD755oHf4SB84DsKj/loI4WL8/FfKk=;
+ b=jObrBYixBuAwFRsnGqj/pFfJ15Swwm8v7QlsbV1FxIm8R91vNTsq3SRUjcGgp9xu9Tj/7yDFLGdrPbFDguFG+4/5mTpS14pZ62yXX+VGNP1JqTYdMfHDq7xJDcgmjpfESsizBjI2jhl1aIowEkVlCX/1MlPk5hTwjKYajfkLMeqAShjm5/g3cz5KYsTuffTluY0yH4nq/DnWvVTCw8r8mtqGsadlT9+VC3Yh9icAMi0OfZOvOcWbXVkQR93li5/MGqMhGmCi0Q8CQbgLae8rifyTnlZzBdh9JIXUEUNO5/maZ1e0rS996pov0C+Otca1QVcoePDNniaySnfRC1Zmpw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hTfst9rp7ertK90guOYfuDGGDIE9wygbpFMBIvg0kwM=;
- b=p/JzqwfWe5Sk4pGuyNfisEctw5wzwLlEYfk40sX2R7jchlQoTl66v++p9d2ss3BL5IYSzIUZevtC/6SV0ZiLn6cqkgWKt9Zu0iAUsy7lV2ulF8XdoxaSQZpjquiCmC1YafWlLnUsYSFbFSnPrpB9PGMqR2lS73/sVCUL2/kWJmy9AsL7jT4KuO0mham/cAcvV80EynAm/HQfhBbxr2sRVBwM4XYStBYJm9GxosNekxU1uQ3oayDLmIsn11yl3AFPZqqKPAqJ2oPDNjp3YrnsK1u44HJXK/fNYVh1H+eaefa2DgFbB6xwRFEoAwYngAP4nxhCFulP8OjOTO7rQNcfFw==
-Received: from CH0PR04CA0012.namprd04.prod.outlook.com (2603:10b6:610:76::17)
- by MW4PR12MB5627.namprd12.prod.outlook.com (2603:10b6:303:16a::8) with
+ bh=LSKlnxZcz62H7aD755oHf4SB84DsKj/loI4WL8/FfKk=;
+ b=VtRxqQQ1xwUJQ1o1esGu8ThJLErPVaSEto74dsMvAuzLKWKsAQoW1no4kGla23/swMXhrmb61H1XsECbdffB52T+fCgioNAz+Pn0tL0qkI6J6TDd01OcUUdzCk4QBnJRJNoZ5r89TDZGtRPxGfJ7C85uCbnl9psuYGxtsPfL9A6ijQ9S4QKbCxxT6wCtmRfkY4NBmEF2+UL+/LCpgMGccJpIEfW1hOajFIoG6kyapOynwXc+X4TZ9mU/uXdCbFxIPV2Pr3RfM7d96xDymGYI1VW0ivojsmystyRdt4ziNMsQtMnB0bjPYS08Fibmu2msi2vue+YJLI2/xx+NsOuYqA==
+Received: from CH0PR03CA0340.namprd03.prod.outlook.com (2603:10b6:610:11a::28)
+ by CY5PR12MB6383.namprd12.prod.outlook.com (2603:10b6:930:3d::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 19:41:31 +0000
-Received: from IA0PEPF00000040.namprd04.prod.outlook.com
- (2603:10b6:610:76:cafe::43) by CH0PR04CA0012.outlook.office365.com
- (2603:10b6:610:76::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 19:41:31 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 19:41:32 +0000
+Received: from IA0PEPF00000043.namprd04.prod.outlook.com
+ (2603:10b6:610:11a:cafe::2f) by CH0PR03CA0340.outlook.office365.com
+ (2603:10b6:610:11a::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Mon, 30
+ Nov 2026 19:41:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,24 +81,24 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- IA0PEPF00000040.mail.protection.outlook.com (10.167.249.168) with Microsoft
+ IA0PEPF00000043.mail.protection.outlook.com (10.167.249.165) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 19:41:30 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 11:41:01 -0800
+ 2026 11:41:00 -0800
 Received: from ubuntu (10.126.231.37) by rnnvmail201.nvidia.com (10.129.68.8)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 11:41:00 -0800
+ 2026 11:40:59 -0800
 From: Timur Tabi <ttabi@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot
 	<acourbot@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, John Hubbard
 	<jhubbard@nvidia.com>, <nova-gpu@lists.linux.dev>
-Subject: [PATCH v5 3/7] gpu: nova-core: use the TLV heap sizes for pmu and non-wpr
-Date: Mon, 30 Nov 2026 13:40:41 -0600
-Message-ID: <20261130194045.358943-4-ttabi@nvidia.com>
+Subject: [PATCH v5 2/7] gpu: nova-core: read GSP heap variables from TLV
+Date: Mon, 30 Nov 2026 13:40:40 -0600
+Message-ID: <20261130194045.358943-3-ttabi@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130194045.358943-1-ttabi@nvidia.com>
 References: <20261130194045.358943-1-ttabi@nvidia.com>
@@ -117,237 +117,120 @@ X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000040:EE_|MW4PR12MB5627:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0129b7ef-df1a-4b87-0dd6-08df4f19eee1
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000043:EE_|CY5PR12MB6383:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35650a51-c6ab-46ee-1b71-08df4f19ee61
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|82310400026|36860700016|1800799024|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|260925022911599003|260925021911599003|261021121427099003|260925021311599003|10067099003|56012099006|261102123227099003|261022115727099003|261022075727099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003;
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261021123027099003|261022115727099003;
 X-Microsoft-Antispam-Message-Info:
-	MlnYq45weJw8LAFD9MdoeWO15t+cMo2kPStmUShURmSSr8XxfADhrWoTye6TkEvQOIeVGSxC7wdvtC43hOZLAlqld+2Io5HxSkd+J1LlXZIOWkwc9HgI7xqtbFqB9l+ugwQeF18DJvw0ISZhwhI87Y3+jNsHDBZ1eEQnILBVWJLgVQ8l1PG5mUaijqfnp415fIkj8sboj2RKO/AgQs1Ixa+tKpXy88gHj7jLP69lglNqvuxToV4S+Cx1UbPv/yv9H+gMlSW8+9Ux1noa+n6gpEx+DuMw+937zGYLApkzyoy1/BPXRMbkNN9Q68w36bD7y2MbLGfnobjN0L1SEtbs9cgp8pPvPSbykxFhi2Y5DmoTvx8eRiYni3I+WMHxr+LvIXLLki0oTjNRTq1WU7jlRqbAJ6T6XE3g/eDa3xS+mjq/AU2TLsoFl/ieu7c9n6MYVWV+aMIjzPRRxVlr2gutdbvSM+xIUFcn+DykwSLQ6cY25dyZngdWne+9ifWBKh5jrjT8TNAD1I5xxGYy+4T/uGB17MlQ6BJ4JYf4+23IUYdayLtJ5ZKxR+RhrMSJ1RemwtDNK7xutgKbNDo4ZcKBfkZG7C9ZDA57VhC11fNoN8fPa5kqpQSeAuTOl2r8bj9eB+r/Pb4ACywYHQzH+Fm1jqwtz6KKfGUUDoagFjY36uLgyo1KOJbqQ1qEZVK5NrN2xjPwB/Bp+GEa9xNYoNIpzw==
+	LYUd4uP6fOplFncVqOOZol/Xa3bH7sDxWiOZ7lut1uLFFZsRQCDsnIvSR/0VTL736Rz6UBBbl4VUW0Y3utfj+Clch0ENvsfszequji9qOnIYsqBFht+rkr3HUJq+mDZJDSXEZhq82WVJ/nriuu02oqqs0Dj5Jsnd240bM/e7T/bf7N/HMxRprDyOPfEGR1ZY01HRaWFrIA9PTjd9A7LPaWBYBxxS7WvaCJV8Aim6aEI90DnUn6FecSs4/5AqOB+Agx5crX+L3Moa1196zqnu+ULuT1sr2lWZYwUegaiZ1D51YBPPvc9lE0XNaEqHlJobs1B4LHZcHzGjchQxe+dCeOBxmIo1ANY/BFotD/ngpdc8+OvRGIuRkj/b6ScAB+rXV3eVWRcV2x+99iCFXK2J8RyPnEOhrsG/O7mXJ7WB/8Wlitj9eM5HhYCE1dOpz7LDs/9ZswvVzhQY3fU/VaLqpOch2JDfOHyLWW4pmyNien5sd7CMZn5Hd8uropVT3asNBQhcYxzMOygJCBvaPAWU5ad5s1twGoohEgyG1WAftTEEHgrt+cT5nrF6aLUItkULPsSWYgt/+b3D2OPpFMnWs61l6gwzVlvecrNYS+ldkei0mKPzIx8IA9ik7jYGc1iWIlMns7prW03ZmzmUyuKI7cDXP1V6rh2SIqqxGiBVuNw7sISY+YvbNUx7znAl2CZUwws7X5SUBqPNJUC51OU00w==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(260925022911599003)(260925021911599003)(261021121427099003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261022115727099003)(261022075727099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022115727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	cCg/0/5PnQByZvED2i3QdQQJPncX9X+4BWDA1vbNaOQhAOqRLuIWgN+wlrI8OrBH8iICY6jjgmi8u1s/C2j1wkRbIV1bChq1UC60WPRxTRMre/PpzSBe1xpFJOQE7kkEDpSYRUAv/ZSUvC0T++W0QujkGYvLMbePbZDwD+cRWzJsvyK0i3kfpotxlQvFFFhTbfDRn7V65UztJoldOzt5m8KeJb3F6kbxgwpMvM1Co+xYRITjpKyXw+JbUXlyNrK7rIGq/zboewpwMpVKjMZIp0GNV7cuyUKuX7NosFAby0IM1tBw27JW/y9CKkCb4SDK9PjHafVXwQZuei+iy7R48B8xFZ4m9Cv5tbHZ/9ZCR4UGIxr2OxfmlpdkBQwKvW9eScZW5Gt7fvlNK0D0xM9yZ1OAv/PVTnkU1cwFZkkeh1YBm5f2SadQxxhAuHblofMH
+	j+5+jNLfcNnqIz9kLWdx86HlZi2bChSA1yOwDDiLNC1p+0e/f09fwr2o8GCgMY1ayVgrAdKr5inv3RRMDwUlMgrlTyy+R9A3nBKPhcOeFUc9GXWzDSEXENXGRn/mmAn5y57tmIEpOPK0F4lap7kAigQV/GG6YhBlE62jNImjuLd8KbComIGoahZxXHQx7X237RL6qU2IrFr0QGhXNngsE3U7XDB/CG5SIVPcQb9fNiWatLjkfft8J+FIlyAm6uoEWz2LgYZPsrdG9zua9Uc7cbDGBcRfHMm2HBbmSp3wv3+GbOtZku0taSP6ZWrMyP+yzzYuplLho2oFfXLNdouACnSfSoPpSQCHLZ51i26bWqX1g1nN7BFHho4LK/3vZaxXcUgXT9xjOvnd9hTPZHsSUJhrJus9IOI5FmPz9zcHnyTueQxh5+5riXwEAIpLCpP8
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:41:30.8711
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:41:30.0251
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0129b7ef-df1a-4b87-0dd6-08df4f19eee1
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35650a51-c6ab-46ee-1b71-08df4f19ee61
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000040.namprd04.prod.outlook.com
+	IA0PEPF00000043.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5627
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6383
 
-Instead of using hard-coded per-GPU values for the Non-WPR heap
-size and the PMU reserved size, use the values from gsp.tlv instead.
+Update Nova-core to read and store the new heap size variables from
+gsp.tlv in a GspFwHeapParams struct, which is changed from an enum.
+Also provide a constructor (currently unused) to create a GspFwHeapParams
+object from the TLV.
 
-This change will allow us to remove those HAL functions from FbHal.
+GSP-RM firmware TLVs (specifically gsp.tlv) that are based on r615 and
+later contain an additional six variables that contain values used
+to specify various heap sizes that GSP-RM needs in order to boot.
+These values are specific to each GPU and RM version, and are obtained
+by scraping them from the OpenRM source tree, just like every other
+TLV variable.
 
 Signed-off-by: Timur Tabi <ttabi@nvidia.com>
 Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/gpu/nova-core/fb.rs            | 21 +++++++++++++++------
- drivers/gpu/nova-core/fb/hal.rs        |  2 ++
- drivers/gpu/nova-core/fb/hal/gb100.rs  |  1 +
- drivers/gpu/nova-core/fb/hal/tu102.rs  |  2 ++
- drivers/gpu/nova-core/firmware/gsp.rs  |  8 +++++++-
- drivers/gpu/nova-core/gsp.rs           |  1 +
- drivers/gpu/nova-core/gsp/fw.rs        |  7 ++-----
- drivers/gpu/nova-core/gsp/hal/gh100.rs |  2 +-
- 8 files changed, 31 insertions(+), 13 deletions(-)
+ drivers/gpu/nova-core/firmware/tlv.rs |  1 -
+ drivers/gpu/nova-core/gsp/fw.rs       | 33 ++++++++++++++++++++++++---
+ 2 files changed, 30 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
-index b0c0b8fe6008..ab427c2dbe90 100644
---- a/drivers/gpu/nova-core/fb.rs
-+++ b/drivers/gpu/nova-core/fb.rs
-@@ -264,8 +264,12 @@ pub(crate) fn new(
-         };
- 
-         let non_wpr_heap = {
--            let non_wpr_heap_size = hal.non_wpr_heap_size();
--            FbRange(wpr2.start - non_wpr_heap_size..wpr2.start)
-+            let non_wpr_start = wpr2
-+                .start
-+                .checked_sub(gsp_fw.heap_params.non_wpr_heap_size)
-+                .ok_or(EOVERFLOW)?;
-+
-+            FbRange(non_wpr_start..wpr2.start)
-         };
- 
-         Ok(Self {
-@@ -278,7 +282,7 @@ pub(crate) fn new(
-             wpr2,
-             non_wpr_heap,
-             vf_partition_count,
--            pmu_reserved_size: hal.pmu_reserved_size(),
-+            pmu_reserved_size: gsp_fw.heap_params.pmu_reserved_size,
-         })
+diff --git a/drivers/gpu/nova-core/firmware/tlv.rs b/drivers/gpu/nova-core/firmware/tlv.rs
+index 6a9b318454c4..024b456a0a85 100644
+--- a/drivers/gpu/nova-core/firmware/tlv.rs
++++ b/drivers/gpu/nova-core/firmware/tlv.rs
+@@ -258,7 +258,6 @@ pub(crate) fn load_file(
      }
- }
-@@ -328,7 +332,12 @@ pub(crate) struct FbSizes {
  
- impl FbSizes {
-     /// Computes the framebuffer region sizes for GSP-FMC boot.
--    pub(crate) fn new(chipset: Chipset, bar: Bar0<'_>, vgpu_state: VgpuState) -> Result<Self> {
-+    pub(crate) fn new(
-+        chipset: Chipset,
-+        bar: Bar0<'_>,
-+        gsp_fw: &GspFirmware<'_>,
-+        vgpu_state: VgpuState,
-+    ) -> Result<Self> {
-         let hal = hal::fb_hal(chipset);
-         let fb_size = hal.vidmem_size(bar);
-         let (vf_partition_count, wpr2_heap_size) = wpr2_heap_params(chipset, vgpu_state, fb_size)?;
-@@ -336,8 +345,8 @@ pub(crate) fn new(chipset: Chipset, bar: Bar0<'_>, vgpu_state: VgpuState) -> Res
-         Ok(Self {
-             frts_size: hal.frts_size(),
-             wpr2_heap_size,
--            non_wpr_heap_size: hal.non_wpr_heap_size(),
--            pmu_reserved_size: hal.pmu_reserved_size(),
-+            non_wpr_heap_size: gsp_fw.heap_params.non_wpr_heap_size,
-+            pmu_reserved_size: gsp_fw.heap_params.pmu_reserved_size,
-             vf_partition_count,
-         })
-     }
-diff --git a/drivers/gpu/nova-core/fb/hal.rs b/drivers/gpu/nova-core/fb/hal.rs
-index 99363cfb116b..e30eb7de2a1c 100644
---- a/drivers/gpu/nova-core/fb/hal.rs
-+++ b/drivers/gpu/nova-core/fb/hal.rs
-@@ -34,9 +34,11 @@ pub(crate) trait FbHal {
-     fn vidmem_size(&self, bar: Bar0<'_>) -> u64;
+     /// Return a u64, from either a 32-bit or 64-bit little-endian tag.
+-    #[expect(unused)]
+     pub(crate) fn get_u64(&self, tag: &[u8; 4]) -> Result<u64> {
+         let value = self.find(tag)?.value;
  
-     /// Returns the amount of VRAM to reserve for the PMU.
-+    #[expect(unused)]
-     fn pmu_reserved_size(&self) -> u32;
- 
-     /// Returns the non-WPR heap size for this chipset, in bytes.
-+    #[expect(unused)]
-     fn non_wpr_heap_size(&self) -> u64;
- 
-     /// Returns the FRTS size, in bytes.
-diff --git a/drivers/gpu/nova-core/fb/hal/gb100.rs b/drivers/gpu/nova-core/fb/hal/gb100.rs
-index 7e6dc40dff32..ff04cd25fad9 100644
---- a/drivers/gpu/nova-core/fb/hal/gb100.rs
-+++ b/drivers/gpu/nova-core/fb/hal/gb100.rs
-@@ -99,6 +99,7 @@ fn write_sysmem_flush_page_gb100(hshub0: Mmio<'_, regs::Hshub0Registers>, addr:
- )
- .unwrap();
- 
-+#[allow(dead_code)]
- pub(super) const fn pmu_reserved_size_gb100() -> u32 {
-     cv!(PMU_RESERVED_SIZE)
- }
-diff --git a/drivers/gpu/nova-core/fb/hal/tu102.rs b/drivers/gpu/nova-core/fb/hal/tu102.rs
-index bf5967cbffd3..d3c3c1adb9ce 100644
---- a/drivers/gpu/nova-core/fb/hal/tu102.rs
-+++ b/drivers/gpu/nova-core/fb/hal/tu102.rs
-@@ -42,10 +42,12 @@ pub(super) fn vidmem_size_gp102(bar: Bar0<'_>) -> u64 {
-         .usable_fb_size()
- }
- 
-+#[allow(dead_code)]
- pub(super) const fn pmu_reserved_size_tu102() -> u32 {
-     0
- }
- 
-+#[allow(dead_code)]
- pub(super) const fn non_wpr_heap_size_tu102() -> u64 {
-     u64::SZ_1M
- }
-diff --git a/drivers/gpu/nova-core/firmware/gsp.rs b/drivers/gpu/nova-core/firmware/gsp.rs
-index a2db7b6ba131..f1124238071c 100644
---- a/drivers/gpu/nova-core/firmware/gsp.rs
-+++ b/drivers/gpu/nova-core/firmware/gsp.rs
-@@ -18,7 +18,8 @@
-             Tlv,
-         },
-     },
--    gpu::Chipset, //
-+    gpu::Chipset,
-+    gsp::GspFwHeapParams, //
- };
- 
- /// The GSP firmware image, its signatures, and the GSP bootloader.
-@@ -31,6 +32,8 @@ pub(crate) struct GspFirmware<'a> {
-     pub(crate) signatures: Coherent<'a, [u8]>,
-     /// GSP bootloader, verifies the GSP firmware before loading and running it.
-     pub(crate) bootloader: RiscvFirmware<'a>,
-+    /// Heap sizing parameters reported by the firmware metadata.
-+    pub(crate) heap_params: GspFwHeapParams,
- }
- 
- impl<'a> GspFirmware<'a> {
-@@ -49,6 +52,8 @@ pub(crate) fn new(
- 
-             let signatures = Coherent::from_slice(dev, tlv.get_bytes(b"SIGN")?, GFP_KERNEL)?;
- 
-+            let heap_params = GspFwHeapParams::from_tlv(&tlv)?;
-+
-             Ok(try_pin_init!(Self {
-                 radix3 <- Radix3::new(dev, fw_vvec),
-                 signatures,
-@@ -57,6 +62,7 @@ pub(crate) fn new(
- 
-                     RiscvFirmware::new(dev, &bl)?
-                 },
-+                heap_params,
-             }))
-         })
-     }
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index 908d4ea72ad1..e487efd90b22 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -29,6 +29,7 @@
- 
- pub(crate) use fw::{
-     GspFmcBootParams,
-+    GspFwHeapParams,
-     GspFwWprMeta,
-     LibosMemoryRegionInitArgument,
-     LibosParams, //
 diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
-index c74234a1a4c6..fdb7f9625686 100644
+index c396daf06f1e..c74234a1a4c6 100644
 --- a/drivers/gpu/nova-core/gsp/fw.rs
 +++ b/drivers/gpu/nova-core/gsp/fw.rs
-@@ -76,10 +76,8 @@ pub(crate) struct GspFwHeapParams {
-     vgpu_wpr2_heap_base_size: u64,
-     #[expect(unused)]
-     vgpu_wpr2_heap_size_per_vf: u64,
--    #[expect(unused)]
--    pmu_reserved_size: u32,
--    #[expect(unused)]
--    non_wpr_heap_size: u64,
-+    pub(crate) pmu_reserved_size: u32,
-+    pub(crate) non_wpr_heap_size: u64,
- }
+@@ -37,7 +37,8 @@
+     },
+     firmware::{
+         bindata::UcodesImage,
+-        gsp::GspFirmware, //
++        gsp::GspFirmware,
++        tlv::Tlv, //
+     },
+     gpu::{
+         Architecture,
+@@ -65,8 +66,21 @@
+ /// build-time constant, so the driver chooses it, and this constant is the one copy.
+ pub(crate) const GSP_MSG_QUEUE_ELEMENT_SIZE_MAX: usize = GSP_PAGE_SIZE * 16;
+ 
+-/// Empty type to group methods related to heap parameters for running the GSP firmware.
+-enum GspFwHeapParams {}
++/// Heap memory requirements and constraints for booting GSP-RM.
++pub(crate) struct GspFwHeapParams {
++    #[expect(unused)]
++    wpr2_heap_base_size: u64,
++    #[expect(unused)]
++    wpr2_heap_size_per_gib: u64,
++    #[expect(unused)]
++    vgpu_wpr2_heap_base_size: u64,
++    #[expect(unused)]
++    vgpu_wpr2_heap_size_per_vf: u64,
++    #[expect(unused)]
++    pmu_reserved_size: u32,
++    #[expect(unused)]
++    non_wpr_heap_size: u64,
++}
  
  /// Minimum required alignment for the GSP heap.
-@@ -100,7 +98,6 @@ fn base_rm_size(chipset: Chipset) -> u64 {
+ const GSP_HEAP_ALIGNMENT: Alignment = Alignment::new::<{ 1 << 20 }>();
+@@ -85,6 +99,19 @@ fn base_rm_size(chipset: Chipset) -> u64 {
+         }
      }
  
-     /// Returns the heap parameters from the TLV
--    #[expect(unused)]
-     pub(crate) fn from_tlv(tlv: &Tlv<'_>) -> Result<Self> {
-         Ok(Self {
-             wpr2_heap_base_size: tlv.get_u64(b"HBSZ")?,
-diff --git a/drivers/gpu/nova-core/gsp/hal/gh100.rs b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-index 91201b51030e..f43fbe3dd798 100644
---- a/drivers/gpu/nova-core/gsp/hal/gh100.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-@@ -151,7 +151,7 @@ fn boot<'gpu>(
-         let chipset = ctx.chipset;
-         let gsp_falcon = ctx.gsp_falcon;
- 
--        let fb_sizes = FbSizes::new(chipset, ctx.bar, ctx.vgpu.state())?;
-+        let fb_sizes = FbSizes::new(chipset, ctx.bar, gsp_fw, ctx.vgpu.state())?;
-         dev_dbg!(dev, "{:#x?}\n", fb_sizes);
- 
-         let wpr_meta =
++    /// Returns the heap parameters from the TLV
++    #[expect(unused)]
++    pub(crate) fn from_tlv(tlv: &Tlv<'_>) -> Result<Self> {
++        Ok(Self {
++            wpr2_heap_base_size: tlv.get_u64(b"HBSZ")?,
++            wpr2_heap_size_per_gib: tlv.get_u64(b"HSPG")?,
++            vgpu_wpr2_heap_base_size: tlv.get_u64(b"HBSV")?,
++            vgpu_wpr2_heap_size_per_vf: tlv.get_u64(b"HSPV")?,
++            pmu_reserved_size: tlv.get_u32(b"PRSZ")?,
++            non_wpr_heap_size: tlv.get_u64(b"GNWH")?,
++        })
++    }
++
+     /// Returns the amount of heap memory required to support a single channel allocation.
+     fn client_alloc_size() -> u64 {
+         u64::from(bindings::GSP_FW_HEAP_PARAM_CLIENT_ALLOC_SIZE)
 -- 
 2.56.1
 
