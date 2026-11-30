@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.203
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991107;
-	b=BRXGN2FNZVqDrHsJmDobsmsAHhN3szy9Us3hpVKXEIC7x0sN3ONlrzGayMXl1MEEp0cy
-	 AHjtQ7xjyJKCnyMkz+cA+Md7mLLIGuXpumAhC9oNZHBTsh1Xz5qS0+evFkYQPAeKG+b8y
-	 KKVC83NmkNNgXKujcsSoqKm+AxFcrPHUti8CI8WRiipoCOn/Z362YR1ZO7jve3+HD6FO4
-	 82gdTUhkzd7jOgOa+quDW7slr2t3eTbbaRvm6oV42PPtSPCYVm3SepZg5EX0Q3GZD8LhZ
-	 fHcyjateRKrMFGwIrTusBKYeoxK0BzPvrb1YQiOMpjYa/42D5l/ks9f39TUhrHnjuaA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991107;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=26rvoalo5kpExkptzw7mUWX07RqszcpNJjDMAmngExs=;
-	b=BZM+iskTwPrK/NsGGyldYlrVtOGPVbLZ9ZGr5Ky/a1ePF5OUetYAGP2iIa3E4Wndgk0U
-	 cOyYb5ZqP5uISvHRoBDTE58n4vil46t5/kkWbUTF7DKjQ4c5WuWAAvHJqduC0SSRqYM2h
-	 eDHTUyNE1XuwraM1TqYfFMWYWeOGjY8xhW6rmALSxC7j9ukVwoPIeUkCcsJrQC7q+IhhK
-	 Dlhsvbv3jwnkaJmXGq4pzaUrlSYIWCaDHzqTZglOwnWBqOE3E+rckUgrV7catKua+M3Ij
-	 2dsePb39L9h9erdVSA5RAWUi87Ctz3qgl4XP4v7lS+Gwq3Otl7jICxXeVEV+Wo96KJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=matt3o12.de;
-	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=bBbDuJoE;
-	arc=none smtp.remote-ip=91.216.248.203
-Received: from mx1.mail-out.lima-city.de (mx1.mail-out.lima-city.de [91.216.248.203])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796005306;
+	b=R3xpwpIpebiLRCsS8kwKNLJqmPFIWhnLhHI+NJZ5TwDnuoiTA0fU+MQn2F+WAlaMQVRL
+	 MjlS3cHBkxyVBuqc98ugb1faNqnhMVw9bxfcX/CoDE9+6nlvz4aq3lTkwXh6IzS0Q4gJu
+	 RL/2td+okltJkmL16IElrpvJ6sNc5JznjgVD+5PpxbAyEjWa+2spcZ54SYH+HCHD4m6EK
+	 XyMznMbGE/QrQ1iqLKL55MYb3Aew9i0hutlt7kMlO0FvfWQnQqzyYnGNrQi9hroWCgsiN
+	 BWfYsb+MWWGoL7biUWVkrtl042ccJxSSvm9WNjcxT1CjVkbjUR1hyvnLJqs5RpYMLFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005306;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+	b=UVL82VfQWhsxntLsB8TJxVFhOKSQLfANw2wLDsOZMJv2UakAUMXzacb1oJSr7sQM0nQ0
+	 3AgqRsrZ4NwIk0qjgI89IFXD6P7XwswLm4bCgxG/pW2a4S4k5V16cj40hANdQjz7/Zdu2
+	 SlwJUpJ89yJeu2/BLF/XUNsr05SXDr9EkSTxGdxlnVIyVt/onkL7So3w/38D8qC4oyUZ0
+	 Clik/GOca0b3K/M5tgJBaromMa/OzMbThqXQleN5rgXISfUcqRxgkM5AZzYNHxBXxRxAc
+	 rt7n+pkYi3loScm0bp0cwJMjoEfTalALqSo5gn/ToqVioIHifqUZsLsdoqEz4fixLjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S8C3+6nf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.19
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011019.outbound.protection.outlook.com [52.101.62.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B453606A32A;
-	Sun, 29 Nov 2026 22:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B453606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42797606A31C
+	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 02:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42797606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=bBbDuJoE
-From: Matteo Kloiber <kernel@matt3o12.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991098;
-	bh=aC4408tF+mJRIOo16ehQJE4ddqs0V59JTE6fB1hJb+Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bBbDuJoEGu8LghnkmKCyDxO9sumPGoFljPM04XyClJSLHSosYhgN++2bbg9AfA+dY
-	 xgir03OU8km1jb6fmQm649Pbqgml/S7h9hZF9pG6Ql5Di9cIHcKRikgCpjQMH2Mnv9
-	 ZQl1IUrbeU6JiTn9hLtOfj90wnzT+nnVA7YiQTKwow4unJfd0XNpWtlXAHJvQqLD61
-	 cKXoFi/0ri3Wi9fLduOHZyyAyX7K4162KpFELOjBBw7hon0FlGehas+q2pE+9ATIXO
-	 2WFI7pzwIk1BqiMRlYXIAvhUu6fpyZdJsrP+UEoyQstCiASvYpQyfaqr/hJWMSQpOt
-	 vjnDUQK+4qdww==
-To: Danilo Krummrich <dakr@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Gary Guo <gary@garyguo.net>
-Cc: Daniel Almeida <daniel.almeida@collabora.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	nova-gpu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 03/10] gpu: nova-core: configure DMA through dma::Setup
-Date: Sun, 29 Nov 2026 23:24:22 +0100
-Message-ID: <20261129222429.2380652-4-kernel@matt3o12.de>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
-References: <20261129222429.2380652-1-kernel@matt3o12.de>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S8C3+6nf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NFVDTrgtonNRcdqV9FWrdgCVxTKHyOd+JEHC/bjNpgsI4mD0h/D7smVQRE0CrzCSc06VyJuixm9V6Xw2MNKkwDyOfiayYuzzNwHgeraDvSE2+45MFMtv1DYsMRCIpfCIvDvV6rjGPblADS4GMHQGWpnW3/KeEGDH/6Evjdc9EAEUjqtdcDOd4n8Oa5tarp8e0CCxyvZxAO4gcjVNuezENGkqSiMk2YfGXBpy/pxf1D7a2wSmPl5SVwV7NZhSxcEVOtoZbIzxOL011vPsDQYNl6N1KbNrGyD3J3j4GYnPNZr8wFXTaqgC/81VNDU2xwkAug9zTTgB6iv0oVQgsyb8MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+ b=H9XOGJm1x5j6FK5/yM6RiGZDcUq7zVfBcvL0zbKqYkwlpIunMLbzh3h6vTQe2GLt+Tc9/yyhOYvPtNXdzrjyE/ekSYBzcrpYZku9ZazWiDjpgiDw+EZcyMe6wj8D2XQPuPUkYCjuHdgV0KCARrE87fYXbx53UNOR4ll4ilp8X9gejiFUtYRBqMaF408z52Rnw4Qb6wytzPI8yxESw1Vm3yE9sKsGeERyCJeNk6mofC2w4VJqIqNHVhz+/QHnFXoZkabtRGviA9z6Aq9CXCTUyPF0Np968JZBrlvHdOIAO7g+MRY4Tb9C4oLEImpSS24diCI6ufVgLJBA5sCjsAOc3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+ b=S8C3+6nfMJklkDe+fmZKWV795v/e32l/d+CWEsdzOApnGb+vk9hnL3uC3AkCU6l3xPrsMHfOZ5etG0W1kwHLscDl36cQnWneDfa2P9hYonydxfOo58B8z8Yk9SUeq9cM1cHGoogkX+P8cIzA1Hi7mmWzvStfsZcF4+aB4ysfKk8UYOnLYhM1BXS0wxhClx9jsUkoDY2J9TomWMwS0On3ILPflu/NyhKSNpF5m4CPVUV5RJTY7DuT8bu7omaWA0TPdYX9/amzihdz0q/nWUJeFRzcz1OSpVEhIB/vBHHt/iWwOyalIAfhDVx+XfG0hDdTT9g45ugKz4TRKoGiujKSMw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ PH0PR12MB7984.namprd12.prod.outlook.com (2603:10b6:510:26f::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Mon, 30 Nov 2026 02:20:15 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:20:15 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 11:20:11 +0900
+Message-Id: <DN86PNV506EQ.2JNUZ4VAX3GP5@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v2 02/11] gpu: nova-core: gsp: rename and move the
+ static configuration type
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
+ <20261130-nova-r000-staging-v2-2-afd079026a61@nvidia.com>
+In-Reply-To: <20261130-nova-r000-staging-v2-2-afd079026a61@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0269.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:455::20) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -79,831 +104,124 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH0PR12MB7984:EE_
+X-MS-Office365-Filtering-Correlation-Id: 145cc579-0780-46a6-67ed-08df4e88783f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6V8lgme+IpR/67J56kifmRXa+oBilfjHDKvF+bMN1BqWkwKFIKkgbRpyN1gWrDvWBYNjajPc+Su2ww/MjAExyMOjY6ZM1s6VA/AjJ8iNakhBExaUTgHcYSAtYIxcJ5cfRmtEo0Akkas2s7FFMrnP5y2Ga0zxvTSJKQCOBjt0UGraBHzxEbjWJxYUjBvVbsN0BZbDGimHJWlB79LzN+nkBCGvxzqPbUE2Ip/ZxmolIGT1oSupG5LO9XTnI+f+xymT7rX5fwgy40MuqkRTuHfZ6ynx8PWyJ01FfNwR5mZTi2LxaSt1B4RGXJVAAC4flEKnGB6Hpwl4xea9Zq31P+EBhWrpiVGVaQwl85KonrqL6/EtjJLJBU0yp0RbVAVwQ1nPYITjfnvsrk+nK/515FDGRAhTVkbmZ70cLR80uB4K+QNg6i0gshNh1c+D02Q95mqRyBoHDabKPztcMRf6NPfqu/06jYdYSvCH7hXnnWRo/wF/2hY1ChxqRaiUYFL063hDvpFvFNshrpMxWIRyA53qw4IpFSY1vu4nZAAfnaWJb7yVGKYPq7fY7H2QsSPcJ0Lb1ZhcNdN4eFFT9Q5ALfrzcsvfVyYBB05uE32c2ORDp+8UH33nb0z9Ihap5wKlz+pIwOkd7qK7pdrGAbCaWvwew5cLB6fkjzB1L3VMIkolv20=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QXhtVE8yWXo3Z3lFZ3ZSaUVTbmxoTFFyNi9GdWxTRHg4eWlEMkMvYnpFeENh?=
+ =?utf-8?B?ekY2dGNhYnhyMzBiRTFaOW9FWEF6aDd6U2MzY1Nnak42MUUzckcyZU1hNHNs?=
+ =?utf-8?B?c0xNUW1sZ0hIcG1jczV4WVJDL24rMC9kaERpeU9SbkpVTWthOUh3S2ZXbS9z?=
+ =?utf-8?B?QXpNSUttcExhakUrN25tTGhxbllZT25HVjA2YVo2NSs5UDRublYyZWcyb0xn?=
+ =?utf-8?B?WnhneStaS1p6OXZnVEV3dU0yNkppWXd0WjNCZ0FQQzNOaVY2VHkrQVJKb05W?=
+ =?utf-8?B?QnAreHRmQ3VKeFc2OFlnRCtzem1QRGFQSi9DRFE0RlJQQXV4QXhkMDRtUVB3?=
+ =?utf-8?B?czREZXBQakVYZmJISUVZb09adkFoOERtLzZjSlpITTl0R0VwOW9URWk2T3Vk?=
+ =?utf-8?B?Z25PaGk4bXlhWGFMcTBRYlhVS1JLaUpkOUJCemEyNFlHMUt2OTVCWTBtY0s5?=
+ =?utf-8?B?OHlGeWwvdGMrNThvWHRTYXcvRURJRGFhSy91SjVJK1ZwSjZOTEtLdWlyT0VQ?=
+ =?utf-8?B?RHRBbEttQUZicSs2SCt0Z3N6R0RCU1UzTU1vV3djejhDYUZybjJwS0NXanpL?=
+ =?utf-8?B?UlBSQ0FFS0VqcFRjVmMrdDJxZ0hnV3dpbDZBYm95T2Q5dEc1TTVvQkZGdERU?=
+ =?utf-8?B?T0xFWmhBZ3pvNFgvTTNEZDIwQ0xPT2JPS1k2dFJTNzI0YnlxcVFhbTZ0SEU1?=
+ =?utf-8?B?MW1Cd085dmlQUWRPOFZtZ2ZzRTBuMWdnWUs2M1FOMVJWTVRKbS9VOHJiVnpD?=
+ =?utf-8?B?Q2FTRm4xaDI0VFpEcWJzOTBxZGN5aWJVemFsbUlGY1oyTlJqa0I4a01COGVF?=
+ =?utf-8?B?cXUzMGxkOHFsVjBlTU85WlJHZENQMWM1Z0I2LzlSbWh5U05DNXFsRGlnTnhS?=
+ =?utf-8?B?RmJZeVBxa3ExeWc2MWxESnRKcS9HUDNCZys5RHJTZWE5RXRkdmdqeFJvN3Nz?=
+ =?utf-8?B?dkN4ejFHeGZSRDEzTkh0YlpTa3lKbTI0WnpIWFVFRENDVTNCVHJlNmh6MzNi?=
+ =?utf-8?B?ZXBGL2xObUVzRkQ3bE52elFRMVFvdTkrQi9qeWd3UDFVOTlHTkhPM0VhZ3FQ?=
+ =?utf-8?B?WnZMUEE2VTJSUEZFQmZvMUFaWW9Gd1NKK25PWFJrbzd2RFNMazQ5UUxocVI4?=
+ =?utf-8?B?WlhEZGZ4SVVBbnozb0RiK1NHUW9BazlPYWpVa0xWWDN3RTUxMW12REVUUyto?=
+ =?utf-8?B?WU95dGsxc2lZS3BhZGJ6c3loTHZBUE5BaWdZOWVXbVJGR0NzbTRmTjJCckdL?=
+ =?utf-8?B?UVE3UTZIVXNJdUttZ0tneW1SeWtuZEV1VXRtUVJPTk1BRmxSSFo0WkNOUkx0?=
+ =?utf-8?B?UUZJQVRjb3hSYnYrWE8zd0tjRXB3dXF4ZlA1eDgxd1RkWDVOaFhRdUxWa1Zj?=
+ =?utf-8?B?N0RzaVJoYWVSZlZXVXVrU2QzaTJnWG4wTlVJRGFVamV2ODdLekhjWisvZFQr?=
+ =?utf-8?B?RndhSVo2eVpvbnpIMkJqbUFsbTlkb28zS3diV0ZMYkNlZFRFb0VHU2pGUS9O?=
+ =?utf-8?B?Q2R2OTMrNkwyaFoxR0Uvb1dDM0xlMWNxdWE5SVMycldJbVJaaE5HdVplbTdQ?=
+ =?utf-8?B?clMyTjFPZlR4NUk2dFpidHhiVkxxSE9RSi9XRll3V3FHYWljR2I3TWhJL1FX?=
+ =?utf-8?B?K3h4MlQ0NDcxRisxaCttNTFGSFR4UHVtSFRKSFVNSzQ3M1EzdkZaYitWUlZP?=
+ =?utf-8?B?ZlZxQlpOaGRiaitjbHFxOGhadU1RSjZNb0xyRlhDQ0ZNT2pTeEl6VDdnUmVX?=
+ =?utf-8?B?NUtqNnh2WnBoaGZ3bTdRTUYxb1RxYWozN1M0K2hWMlNOQ1FiaHY2cnFBU1Nt?=
+ =?utf-8?B?V0pHRmpuMnlyYmd4Vm5aUUlpNUF4dXRZRlVuVm9rKzM4WjJHR3RqNnVhTmFE?=
+ =?utf-8?B?VnM4L0tBQkZsOUJ5SGRHWWJtbUxnK2tOYUpvTUVPN3hlTTRvTVViaHNManFS?=
+ =?utf-8?B?UjRVRm1aUTR0N0pGVkVvLzlUTWw0QmYvYXJSY1kxK1R2bWF6bmxJQUZzODRV?=
+ =?utf-8?B?cXlkUkhWUVZRR21TUkVEK3c0bmVvNnEzNG8xb2o5Nms2cC93SEFJRGhwTnM2?=
+ =?utf-8?B?cHdvbnRRVFVzcFpBNDloYlgrYzF2bkhHOFRybk9XOUR6Zy9XS0lZWHN1ZkJ0?=
+ =?utf-8?B?U0QxQi9vT3RUNU12b3ROZGx4ekNoRzZwcU5NOU81am9oQTh2Sy9xeHJNSnRR?=
+ =?utf-8?B?SjBBUklicFBQTWtGcUVVK2VxY0hmZE5TZXJWNGFvSGVUOTJ2ZklsdTdnWEpO?=
+ =?utf-8?B?YWxlQmdhRTh6eXhsSWpLTkQyR2kvSW4zSFhFQjZ3WGx3Qno1VnVFVlNRQ001?=
+ =?utf-8?B?Zi9qRUs5ZTR2QWRzbEhtWDc1b2RGc3dIdUlWY3czTE1pSnlQUHBYQW5IUkpO?=
+ =?utf-8?Q?pMMbsCsl25rtwH8gI9fc3jPyPGWJe4McHoLX9MbcXOxEg?=
+X-MS-Exchange-AntiSpam-MessageData-1: kXa1f/caWOuadA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 145cc579-0780-46a6-67ed-08df4e88783f
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:20:15.1415
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: P38smztROtq1z9e6nenkVw2DdE1GMVi5l4X4XlHGZKvRFnyR28c7EtS/Cz55KbCTv10iKn8BaB6uOF0n73vc2A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7984
 
-Gpu::new() sets the DMA mask and the maximum segment size with the
-unsafe dma::Device setters, and relies on a comment to rule out
-concurrent DMA allocations.
+On Mon Nov 30, 2026 at 12:11 AM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> With the r000 firmware, GSP-RM reports the static GPU configuration in
+> its reply to GSP_INIT, a GMC command, and no RPC command fetches it.
+>
+> The type that holds the configuration is named after the r570 RPC
+> command that fetches it, and it is defined among the RPC commands.
+>
+> In order to make the type available to a GMC reply, name it after its
+> contents, and move it out of the RPC commands, up into the commands
+> module.
+>
+> No functional changes.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
 
-Take the dma::Setup token from the PCI InitTokens and configure DMA
-through it instead, with the same mask and the same unlimited segment
-size. Store the returned dma::Handle in Gpu, so that the fields
-initialized after it can use it, and keep a copy in GspResources for
-the GSP unload path.
+[...]
 
-Pass the handle instead of the device to everything that allocates or
-maps DMA memory. The DMA APIs still take a device, so hand them
-dma.device() for now. They are converted to take the handle once all
-drivers have one.
+> +#[derive(Debug)]
+> +pub enum GpuNameError {
+> +    /// The GPU name string does not contain a null terminator.
+> +    NoNullTerminator(FromBytesUntilNulError),
+> +
+> +    /// The GPU name string contains invalid UTF-8.
+> +    InvalidUtf8(Utf8Error),
+> +}
+> +
+> +impl GspStaticInfo {
+> +    /// Returns the name of the GPU as a string.
+> +    ///
+> +    /// Returns an error if the string given by the GSP does not contain=
+ a null terminator or
+> +    /// contains invalid UTF-8.
+> +    pub fn gpu_name(&self) -> Result<&str, GpuNameError> {
+> +        CStr::from_bytes_until_nul(&self.gpu_name)
+> +            .map_err(GpuNameError::NoNullTerminator)?
+> +            .to_str()
+> +            .map_err(GpuNameError::InvalidUtf8)
+> +    }
+> +
+> +    /// Returns the short name of the GPU as a string.
+> +    ///
+> +    /// Returns an error if the string given by the GSP does not contain=
+ a null terminator or
+> +    /// contains invalid UTF-8.
+> +    pub fn gpu_short_name(&self) -> core::result::Result<&str, GpuNameEr=
+ror> {
 
-No functional change intended.
+nit: while you are here, use Result not core::result::Result ?
 
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
----
- drivers/gpu/nova-core/driver.rs               |  5 +-
- drivers/gpu/nova-core/falcon.rs               | 13 +++--
- drivers/gpu/nova-core/fb.rs                   | 11 +++--
- .../nova-core/firmware/fwsec/bootloader.rs    | 13 +++--
- drivers/gpu/nova-core/firmware/gsp.rs         | 19 ++++----
- drivers/gpu/nova-core/firmware/gsp_fmc.rs     | 10 ++--
- drivers/gpu/nova-core/firmware/radix3.rs      | 12 ++---
- drivers/gpu/nova-core/firmware/riscv.rs       | 11 +++--
- drivers/gpu/nova-core/fsp.rs                  | 20 ++++----
- drivers/gpu/nova-core/gpu.rs                  | 47 ++++++++++++-------
- drivers/gpu/nova-core/gsp.rs                  | 19 ++++----
- drivers/gpu/nova-core/gsp/boot.rs             |  2 +-
- drivers/gpu/nova-core/gsp/cmdq.rs             | 14 +++---
- drivers/gpu/nova-core/gsp/hal/gh100.rs        |  9 ++--
- drivers/gpu/nova-core/gsp/hal/tu102.rs        | 24 ++++++----
- drivers/gpu/nova-core/gsp/logbuffer.rs        | 23 +++++----
- 16 files changed, 145 insertions(+), 107 deletions(-)
-
-diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
-index 365e77ff0cc4..fbbb4f4fa55b 100644
---- a/drivers/gpu/nova-core/driver.rs
-+++ b/drivers/gpu/nova-core/driver.rs
-@@ -101,9 +101,10 @@ impl pci::Driver for NovaCoreDriver {
- 
-     fn probe<'bound>(
-         pdev: &'bound pci::Device<Core<'_>>,
--        _tokens: pci::InitTokens<'bound>,
-+        tokens: pci::InitTokens<'bound>,
-         _info: Option<&'bound Self::IdInfo>,
-     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        let pci::InitTokens { dma: setup, .. } = tokens;
-         dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
- 
-         try_pin_init!(NovaCore {
-@@ -133,7 +134,7 @@ fn probe<'bound>(
-                 crate::irq::doorbell_test::run_selftest(pdev, bar, spec.chipset)?;
-             },
- 
--            gpu <- Gpu::new(pdev, bar, bar1).pin_chain(|_gpu| {
-+            gpu <- Gpu::new(pdev, setup, bar, bar1).pin_chain(|_gpu| {
-                 #[cfg(CONFIG_NOVA_CORE_SELFTESTS)]
-                 _gpu.run_selftests(pdev);
-                 Ok(())
-diff --git a/drivers/gpu/nova-core/falcon.rs b/drivers/gpu/nova-core/falcon.rs
-index 8bcc9240d1bd..c9ffda0208b0 100644
---- a/drivers/gpu/nova-core/falcon.rs
-+++ b/drivers/gpu/nova-core/falcon.rs
-@@ -7,6 +7,7 @@
- use kernel::{
-     device,
-     dma::{
-+        self,
-         Coherent,
-         CoherentBox,
-         DmaAddress, //
-@@ -374,6 +375,7 @@ pub(crate) trait FalconFirmware {
- pub(crate) struct Falcon<'a, E: FalconEngine> {
-     hal: KBox<dyn FalconHal<E>>,
-     dev: &'a device::Device<device::Bound>,
-+    dma: dma::Handle<'a>,
-     bar: Bar0<'a>,
-     pfalcon: Mmio<'a, PFalconRegisters>,
-     pfalcon2: Mmio<'a, PFalcon2Registers>,
-@@ -381,14 +383,11 @@ pub(crate) struct Falcon<'a, E: FalconEngine> {
- 
- impl<'a, E: FalconEngine + 'static> Falcon<'a, E> {
-     /// Create a new falcon instance.
--    pub(crate) fn new(
--        dev: &'a device::Device<device::Bound>,
--        chipset: Chipset,
--        bar: Bar0<'a>,
--    ) -> Result<Self> {
-+    pub(crate) fn new(dma: dma::Handle<'a>, chipset: Chipset, bar: Bar0<'a>) -> Result<Self> {
-         Ok(Self {
-             hal: hal::falcon_hal(chipset)?,
--            dev,
-+            dev: dma.device(),
-+            dma,
-             bar,
-             pfalcon: E::pfalcon(bar),
-             pfalcon2: E::pfalcon2(bar),
-@@ -650,7 +649,7 @@ fn dma_load<F: FalconFirmware<Target = E> + FalconDmaLoadable>(&self, fw: &F) ->
-             // DMA copies are done in chunks of `MEM_BLOCK_ALIGNMENT`, so pad the length
-             // accordingly and fill with `0`.
-             let mut dma_obj = CoherentBox::zeroed_slice(
--                self.dev,
-+                self.dma.device(),
-                 fw_slice.len().next_multiple_of(MEM_BLOCK_ALIGNMENT),
-                 GFP_KERNEL,
-             )?;
-diff --git a/drivers/gpu/nova-core/fb.rs b/drivers/gpu/nova-core/fb.rs
-index 5ceb7760c78e..a2505da09a79 100644
---- a/drivers/gpu/nova-core/fb.rs
-+++ b/drivers/gpu/nova-core/fb.rs
-@@ -7,7 +7,10 @@
- 
- use kernel::{
-     device,
--    dma::CoherentHandle,
-+    dma::{
-+        self,
-+        CoherentHandle, //
-+    },
-     fmt,
-     io::Io,
-     prelude::*,
-@@ -55,17 +58,17 @@ pub(crate) struct SysmemFlush<'sys> {
- impl<'sys> SysmemFlush<'sys> {
-     /// Allocate a memory page and register it as the sysmem flush page.
-     pub(crate) fn register(
--        dev: &'sys device::Device<device::Bound>,
-+        dma: dma::Handle<'sys>,
-         bar: Bar0<'sys>,
-         chipset: Chipset,
-     ) -> Result<Self> {
--        let page = CoherentHandle::alloc(dev, kernel::page::PAGE_SIZE, GFP_KERNEL)?;
-+        let page = CoherentHandle::alloc(dma.device(), kernel::page::PAGE_SIZE, GFP_KERNEL)?;
- 
-         hal::fb_hal(chipset).write_sysmem_flush_page(bar, page.dma_address())?;
- 
-         Ok(Self {
-             chipset,
--            device: dev,
-+            device: dma.device(),
-             bar,
-             page,
-         })
-diff --git a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-index 461e5e6f7899..49651a404286 100644
---- a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-+++ b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
-@@ -11,7 +11,10 @@
-         self,
-         Device, //
-     },
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     prelude::*, //
- };
- 
-@@ -45,14 +48,14 @@ pub(crate) struct FwsecFirmwareWithBl<'a> {
- }
- 
- impl<'a> FwsecFirmwareWithBl<'a> {
--    /// Loads the bootloader firmware for `dev` and `chipset`, and wrap `firmware` so it can be
-+    /// Loads the bootloader firmware for the device and `chipset`, and wrap `firmware` so it can be
-     /// loaded using it.
-     pub(crate) fn new(
-         firmware: FwsecFirmware,
--        dev: &'a Device<device::Bound>,
-+        dma: dma::Handle<'a>,
-         chipset: Chipset,
-     ) -> Result<Self> {
--        let bootloader = GenericBootloader::new(dev, chipset)?;
-+        let bootloader = GenericBootloader::new(dma.device(), chipset)?;
- 
-         // `BootloaderDmemDescV2` expects the source to be a mirror image of the destination and
-         // uses the same offset parameter for both.
-@@ -77,7 +80,7 @@ pub(crate) fn new(
- 
-             (
-                 align_padding,
--                Coherent::from_slice(dev, firmware_obj.as_slice(), GFP_KERNEL)?,
-+                Coherent::from_slice(dma.device(), firmware_obj.as_slice(), GFP_KERNEL)?,
-             )
-         };
- 
-diff --git a/drivers/gpu/nova-core/firmware/gsp.rs b/drivers/gpu/nova-core/firmware/gsp.rs
-index 341a8b19aa38..e5fce91337a8 100644
---- a/drivers/gpu/nova-core/firmware/gsp.rs
-+++ b/drivers/gpu/nova-core/firmware/gsp.rs
-@@ -1,8 +1,8 @@
- // SPDX-License-Identifier: GPL-2.0
- 
- use kernel::{
--    device,
-     dma::{
-+        self,
-         Coherent,
-         DmaAddress, //
-     },
-@@ -37,12 +37,10 @@ pub(crate) struct GspFirmware<'a> {
- }
- 
- impl<'a> GspFirmware<'a> {
--    /// Loads the GSP firmware binaries, map them into `dev`'s address-space, and creates the page
--    /// tables expected by the GSP bootloader to load it.
--    pub(crate) fn new(
--        dev: &'a device::Device<device::Bound>,
--        chipset: Chipset,
--    ) -> impl PinInit<Self, Error> + 'a {
-+    /// Loads the GSP firmware binaries, maps them into the device's address space, and creates
-+    /// the page tables expected by the GSP bootloader to load it.
-+    pub(crate) fn new(dma: dma::Handle<'a>, chipset: Chipset) -> impl PinInit<Self, Error> + 'a {
-+        let dev = dma.device();
-         pin_init::pin_init_scope(move || {
-             let firmware = request_tlv(dev, chipset, "gsp")?;
-             let tlv = Tlv::new(firmware.data())?;
-@@ -56,15 +54,16 @@ pub(crate) fn new(
-             let filename = CString::try_from_fmt(fmt!("nvidia/{chip_name}/gsp/{file}"))?;
-             firmware::request_into_buf(&filename, dev, fw_vvec.as_mut_slice())?;
- 
--            let signatures = Coherent::from_slice(dev, tlv.get_bytes(b"SIGN")?, GFP_KERNEL)?;
-+            let signatures =
-+                Coherent::from_slice(dma.device(), tlv.get_bytes(b"SIGN")?, GFP_KERNEL)?;
- 
-             Ok(try_pin_init!(Self {
--                radix3 <- Radix3::new(dev, fw_vvec),
-+                radix3 <- Radix3::new(dma, fw_vvec),
-                 signatures,
-                 bootloader: {
-                     let bl = request_tlv(dev, chipset, "gsp_bootloader")?;
- 
--                    RiscvFirmware::new(dev, &bl)?
-+                    RiscvFirmware::new(dma, &bl)?
-                 },
-             }))
-         })
-diff --git a/drivers/gpu/nova-core/firmware/gsp_fmc.rs b/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-index 94fcc86c7dff..230d631beaf4 100644
---- a/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-+++ b/drivers/gpu/nova-core/firmware/gsp_fmc.rs
-@@ -6,7 +6,10 @@
- 
- use kernel::{
-     device,
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     prelude::*, //
- };
- 
-@@ -48,7 +51,8 @@ pub(crate) struct GspFmcFirmware<'a> {
- }
- 
- impl<'a> GspFmcFirmware<'a> {
--    pub(crate) fn new(dev: &'a device::Device<device::Bound>, chipset: Chipset) -> Result<Self> {
-+    pub(crate) fn new(dma: dma::Handle<'a>, chipset: Chipset) -> Result<Self> {
-+        let dev = dma.device();
-         let fw = request_tlv(dev, chipset, "fmc")?;
-         let tlv = Tlv::new(fw.data())?;
-         dev_dbg!(
-@@ -58,7 +62,7 @@ pub(crate) fn new(dev: &'a device::Device<device::Bound>, chipset: Chipset) -> R
-         );
- 
-         let fmc_image_data = tlv.get_bytes(b"BLOB")?;
--        let fmc_image = Coherent::from_slice(dev, fmc_image_data, GFP_KERNEL)?;
-+        let fmc_image = Coherent::from_slice(dma.device(), fmc_image_data, GFP_KERNEL)?;
- 
-         Ok(Self {
-             fmc_image,
-diff --git a/drivers/gpu/nova-core/firmware/radix3.rs b/drivers/gpu/nova-core/firmware/radix3.rs
-index 94235bd1209d..5e10263e8313 100644
---- a/drivers/gpu/nova-core/firmware/radix3.rs
-+++ b/drivers/gpu/nova-core/firmware/radix3.rs
-@@ -12,8 +12,8 @@
- //! ```
- 
- use kernel::{
--    device,
-     dma::{
-+        self,
-         Coherent,
-         CoherentBox,
-         DataDirection,
-@@ -50,11 +50,9 @@ pub(crate) struct Radix3<'a> {
- }
- 
- impl<'a> Radix3<'a> {
--    /// Builds a radix3 page table over `data`, mapped for `dev` to read. May sleep.
--    pub(crate) fn new(
--        dev: &'a device::Device<device::Bound>,
--        data: VVec<u8>,
--    ) -> impl PinInit<Self, Error> + 'a {
-+    /// Builds a radix3 page table over `data`, mapped for the device to read. May sleep.
-+    pub(crate) fn new(dma: dma::Handle<'a>, data: VVec<u8>) -> impl PinInit<Self, Error> + 'a {
-+        let dev = dma.device();
-         let size = data.len();
- 
-         pin_init::pin_init_scope(move || {
-@@ -79,7 +77,7 @@ pub(crate) fn new(
-                     // Create level 0 page table data and fill its first entry with the level 1
-                     // table.
-                     let mut level0 = CoherentBox::<'_, [u64]>::zeroed_slice(
--                        dev,
-+                        dma.device(),
-                         GSP_PAGE_SIZE / size_of::<u64>(),
-                         GFP_KERNEL
-                     )?;
-diff --git a/drivers/gpu/nova-core/firmware/riscv.rs b/drivers/gpu/nova-core/firmware/riscv.rs
-index f05cfb1c65da..ce0da2efe34e 100644
---- a/drivers/gpu/nova-core/firmware/riscv.rs
-+++ b/drivers/gpu/nova-core/firmware/riscv.rs
-@@ -4,8 +4,10 @@
- //! dedicated header.
- 
- use kernel::{
--    device,
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     firmware::Firmware,
-     prelude::*, //
- };
-@@ -28,7 +30,8 @@ pub(crate) struct RiscvFirmware<'a> {
- 
- impl<'a> RiscvFirmware<'a> {
-     /// Parses the RISC-V firmware image contained in `fw`.
--    pub(crate) fn new(dev: &'a device::Device<device::Bound>, fw: &Firmware) -> Result<Self> {
-+    pub(crate) fn new(dma: dma::Handle<'a>, fw: &Firmware) -> Result<Self> {
-+        let dev = dma.device();
-         let tlv = Tlv::new(fw.data())?;
-         dev_dbg!(
-             dev,
-@@ -41,7 +44,7 @@ pub(crate) fn new(dev: &'a device::Device<device::Bound>, fw: &Firmware) -> Resu
-         let manifest_offset = tlv.get_u32(b"MFOF")?;
-         let app_version = tlv.get_u32(b"APPV")?;
- 
--        let ucode = Coherent::from_slice(dev, tlv.get_bytes(b"BLOB")?, GFP_KERNEL)?;
-+        let ucode = Coherent::from_slice(dma.device(), tlv.get_bytes(b"BLOB")?, GFP_KERNEL)?;
- 
-         Ok(Self {
-             ucode,
-diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
-index ea08cd58346f..17da2efbf0e0 100644
---- a/drivers/gpu/nova-core/fsp.rs
-+++ b/drivers/gpu/nova-core/fsp.rs
-@@ -12,7 +12,10 @@
- 
- use kernel::{
-     device,
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     io::poll::read_poll_timeout,
-     num::TryIntoBounded,
-     prelude::*,
-@@ -359,7 +362,7 @@ impl<'a> FmcBootArgs<'a> {
-     /// Builds FMC boot arguments, allocating the DMA-coherent boot parameter
-     /// structure that FSP will read.
-     pub(crate) fn new(
--        dev: &'a device::Device<device::Bound>,
-+        dma: dma::Handle<'a>,
-         chipset: Chipset,
-         wpr_meta: Coherent<'a, GspFwWprMeta>,
-         libos: &'a Coherent<'a, [LibosMemoryRegionInitArgument]>,
-@@ -369,7 +372,7 @@ pub(crate) fn new(
- 
-         Ok(Self {
-             chipset,
--            fmc_boot_params: Coherent::init(dev, GFP_KERNEL, init)?,
-+            fmc_boot_params: Coherent::init(dma.device(), GFP_KERNEL, init)?,
-             resume,
-             _wpr_meta: wpr_meta,
-             _libos: libos,
-@@ -401,13 +404,13 @@ impl<'a> Fsp<'a> {
-     ///
-     /// If `chipset` doesn't support FSP, `Ok(None)` is returned.
-     pub(crate) fn try_new(
--        dev: &'a device::Device<device::Bound>,
-+        dma: dma::Handle<'a>,
-         bar: Bar0<'a>,
-         chipset: Chipset,
-     ) -> Result<Option<Self>> {
-         match hal::fsp_hal(chipset) {
-             None => Ok(None),
--            Some(hal) => Self::wait_secure_boot(dev, bar, chipset, hal).map(Option::Some),
-+            Some(hal) => Self::wait_secure_boot(dma, bar, chipset, hal).map(Option::Some),
-         }
-     }
- 
-@@ -417,7 +420,7 @@ pub(crate) fn try_new(
-     /// elapses. Returning an [`Fsp`] only on success guarantees, at the API level, that the
-     /// interface is not used before secure boot has completed.
-     fn wait_secure_boot(
--        dev: &'a device::Device<device::Bound>,
-+        dma: dma::Handle<'a>,
-         bar: Bar0<'a>,
-         chipset: Chipset,
-         hal: &'static dyn hal::FspHal,
-@@ -425,8 +428,9 @@ fn wait_secure_boot(
-         /// FSP secure boot completion timeout in milliseconds.
-         const FSP_SECURE_BOOT_TIMEOUT_MS: i64 = 5000;
- 
--        let falcon = Falcon::<FspEngine>::new(dev, chipset, bar)?;
--        let fmc_fw = GspFmcFirmware::new(dev, chipset)?;
-+        let dev = dma.device();
-+        let falcon = Falcon::<FspEngine>::new(dma, chipset, bar)?;
-+        let fmc_fw = GspFmcFirmware::new(dma, chipset)?;
- 
-         read_poll_timeout(
-             || Ok(hal.fsp_boot_status(bar)),
-diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-index 8ab1687847ff..2a59948169ef 100644
---- a/drivers/gpu/nova-core/gpu.rs
-+++ b/drivers/gpu/nova-core/gpu.rs
-@@ -1,10 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
- 
--use core::ops::Range;
-+use core::{
-+    num::NonZeroU32,
-+    ops::Range, //
-+};
- 
- use kernel::{
-     device,
--    dma::Device,
-+    dma,
-     fmt,
-     gpu::buddy::GpuBuddyParams,
-     io::Io,
-@@ -322,6 +325,8 @@ fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
- struct GspResources<'gpu> {
-     /// Device owning the GPU.
-     device: &'gpu pci::Device<device::Bound>,
-+    /// DMA handle used for the GPU's allocations.
-+    dma: dma::Handle<'gpu>,
-     /// Details about the chipset.
-     spec: Spec,
-     /// MMIO mapping of PCI BAR 0.
-@@ -385,6 +390,8 @@ unsafe fn new(
- #[pin_data]
- pub(crate) struct Gpu<'gpu> {
-     pub(crate) spec: Spec,
-+    /// DMA handle of the configured device, kept as a field for the other field initializers.
-+    dma: dma::Handle<'gpu>,
-     /// GSP event interrupt registration, and the enable of its subtree.
-     ///
-     /// Must be kept declared *before* `gsp_resources`, so that the handler is unregistered, and
-@@ -434,6 +441,7 @@ fn drop(self: Pin<&mut Self>) {
-             .unload(
-                 GspBootContext {
-                     pdev: device,
-+                    dma: *this.dma,
-                     bar,
-                     chipset: this.spec.chipset,
-                     gsp_falcon: &*this.gsp_falcon,
-@@ -450,6 +458,7 @@ fn drop(self: Pin<&mut Self>) {
- impl<'gpu> Gpu<'gpu> {
-     pub(crate) fn new<'a>(
-         pdev: &'gpu pci::Device<device::Core<'a>>,
-+        setup: dma::Setup<'gpu>,
-         bar: Bar0<'gpu>,
-         bar1: Bar1<'gpu>,
-     ) -> impl PinInit<Self, Error> + use<'gpu, 'a> {
-@@ -462,51 +471,53 @@ pub(crate) fn new<'a>(
- 
-             tree: Tree::new(pdev, bar, spec.chipset, irq::gsp::GSP_SUBTREE.into())?,
- 
--            _: {
-+            dma: {
-                 let dma_mask = hal::gpu_hal(spec.chipset).dma_mask();
- 
--                // SAFETY: `Gpu` owns all DMA allocations for this device, and we are
--                // still constructing it, so no concurrent DMA allocations can exist.
--                unsafe { pdev.dma_set_mask_and_coherent(dma_mask)? };
--
--                // Nova walks SG segments to build page tables, so their length is
--                // irrelevant to the device.
--                //
--                // SAFETY: `Gpu` owns all DMA allocations for this device, and we are
--                // still constructing it, so no concurrent DMA allocations can exist.
--                unsafe { pdev.dma_set_max_seg_size(u32::MAX) };
-+                setup.configure(dma::Params {
-+                    streaming_mask: Some(dma_mask),
-+                    coherent_mask: Some(dma_mask),
-+                    // Nova walks SG segments to build page tables, so their length is
-+                    // irrelevant to the device.
-+                    max_seg_size: Some(NonZeroU32::MAX),
-+                })?
-+            },
- 
-+            _: {
-                 // We must wait for GFW_BOOT completion before doing any significant setup on the GPU.
-                 Self::wait_gfw_boot_completion(dev, bar, spec.chipset)?;
-             },
- 
-             // Initialize this early because `gsp_resources` depends on it.
--            sysmem_flush: SysmemFlush::register(dev, bar, spec.chipset)?,
-+            sysmem_flush: SysmemFlush::register(*dma, bar, spec.chipset)?,
- 
-             gsp_resources <- try_pin_init!(GspResources {
-                 device: pdev,
- 
-+                dma: *dma,
-+
-                 spec: *spec,
- 
-                 bar,
- 
--                gsp_falcon: Falcon::new(dev, spec.chipset, bar)?,
-+                gsp_falcon: Falcon::new(*dma, spec.chipset, bar)?,
- 
--                sec2_falcon: Falcon::new(dev, spec.chipset, bar)?,
-+                sec2_falcon: Falcon::new(*dma, spec.chipset, bar)?,
- 
--                fsp: Fsp::try_new(dev, bar, spec.chipset)?,
-+                fsp: Fsp::try_new(*dma, bar, spec.chipset)?,
- 
-                 timer: Timer::setup(dev, bar, spec.chipset, fsp.as_ref())?,
- 
-                 vgpu: VgpuManager::new(pdev, spec.chipset, fsp.as_mut()),
- 
--                gsp <- Gsp::new(pdev, bar),
-+                gsp <- Gsp::new(*dma, bar),
- 
-                 // This member must be initialized last, so the `UnloadBundle` can never be dropped
-                 // from outside of the constructed `GspResources`, ensuring that the unload sequence
-                 // is properly run in case of failure.
-                 unload_bundle: gsp.boot(GspBootContext {
-                     pdev,
-+                    dma: *dma,
-                     bar,
-                     chipset: spec.chipset,
-                     gsp_falcon,
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index 2f1cdf8b7bec..908ecfbcd2aa 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -7,6 +7,7 @@
-     debugfs,
-     device,
-     dma::{
-+        self,
-         Coherent,
-         CoherentBox,
-         CoherentView,
-@@ -64,6 +65,7 @@
- /// - `'ctx` is a shorter lifetime during which this context borrows those subdevices.
- pub(crate) struct GspBootContext<'ctx, 'gpu> {
-     pub(crate) pdev: &'gpu pci::Device<device::Bound>,
-+    pub(crate) dma: dma::Handle<'gpu>,
-     pub(crate) bar: Bar0<'gpu>,
-     pub(crate) chipset: Chipset,
-     pub(crate) gsp_falcon: &'ctx Falcon<'gpu, GspFalcon>,
-@@ -114,25 +116,20 @@ pub(crate) struct Gsp<'gsp> {
- }
- 
- impl<'gsp> Gsp<'gsp> {
--    // Creates an in-place initializer for a `Gsp` manager for `pdev`.
--    pub(crate) fn new(
--        pdev: &'gsp pci::Device<device::Bound>,
--        bar: Bar0<'gsp>,
--    ) -> impl PinInit<Self, Error> + 'gsp {
-+    // Creates an in-place initializer for a `Gsp` manager for the device.
-+    pub(crate) fn new(dma: dma::Handle<'gsp>, bar: Bar0<'gsp>) -> impl PinInit<Self, Error> + 'gsp {
-         pin_init::pin_init_scope(move || {
--            let dev = pdev.as_ref();
--
--            let log_buffers = LogBuffers::new(dev)?;
-+            let log_buffers = LogBuffers::new(dma)?;
- 
-             // Initialise the logging structures. The OpenRM equivalents are in:
-             // _kgspInitLibosLoggingStructures (allocates memory for buffers)
-             // kgspSetupLibosInitArgs_IMPL (creates pLibosInitArgs[] array)
-             Ok(try_pin_init!(Self {
--                cmdq <- Cmdq::new(dev, bar),
--                rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-+                cmdq <- Cmdq::new(dma, bar),
-+                rmargs: Coherent::init(dma.device(), GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-                 libos: {
-                     let mut libos = CoherentBox::zeroed_slice(
--                        dev,
-+                        dma.device(),
-                         GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument>(),
-                         GFP_KERNEL,
-                     )?;
-diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gsp/boot.rs
-index 9d5da5b165ac..fc24a779305f 100644
---- a/drivers/gpu/nova-core/gsp/boot.rs
-+++ b/drivers/gpu/nova-core/gsp/boot.rs
-@@ -39,7 +39,7 @@ pub(crate) fn boot(
-         let dev = pdev.as_ref();
-         let hal = super::hal::gsp_hal(chipset);
- 
--        let gsp_fw = KBox::pin_init(GspFirmware::new(dev, chipset), GFP_KERNEL)?;
-+        let gsp_fw = KBox::pin_init(GspFirmware::new(ctx.dma, chipset), GFP_KERNEL)?;
- 
-         self.cmdq
-             .send_rpc_command_no_wait(commands::rpc::SetSystemInfo::new(
-diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
-index e2b9a5383a66..d34174998f3d 100644
---- a/drivers/gpu/nova-core/gsp/cmdq.rs
-+++ b/drivers/gpu/nova-core/gsp/cmdq.rs
-@@ -12,6 +12,7 @@
- use kernel::{
-     device,
-     dma::{
-+        self,
-         Coherent,
-         CoherentBox,
-         DmaAddress, //
-@@ -174,12 +175,12 @@ struct DmaGspMem<'a> {
- }
- 
- impl<'a> DmaGspMem<'a> {
--    /// Allocate a new instance and map it for `dev`.
--    fn new(dev: &'a device::Device<device::Bound>, bar: Bar0<'a>) -> Result<Self> {
-+    /// Allocate a new instance and map it for the device.
-+    fn new(dma: dma::Handle<'a>, bar: Bar0<'a>) -> Result<Self> {
-         const MSGQ_SIZE: u32 = cv!(size_of::<Msgq>());
-         const RX_HDR_OFF: u32 = cv!(mem::offset_of!(Msgq, rx));
- 
--        let mut gsp_mem = CoherentBox::<'_, GspMem>::zeroed(dev, GFP_KERNEL)?;
-+        let mut gsp_mem = CoherentBox::<'_, GspMem>::zeroed(dma.device(), GFP_KERNEL)?;
-         gsp_mem.cpuq.tx = MsgqTxHeader::new(MSGQ_SIZE, RX_HDR_OFF, MSGQ_NUM_PAGES);
-         gsp_mem.cpuq.rx = MsgqRxHeader::new();
- 
-@@ -489,13 +490,14 @@ impl<'cmdq> Cmdq<'cmdq> {
-     /// Default timeout for receiving a message from the GSP.
-     pub(super) const RECEIVE_TIMEOUT: Delta = Delta::from_secs(5);
- 
--    /// Creates a new command queue for `dev`.
-+    /// Creates a new command queue for the device.
-     pub(crate) fn new(
--        dev: &'cmdq device::Device<device::Bound>,
-+        dma: dma::Handle<'cmdq>,
-         bar: Bar0<'cmdq>,
-     ) -> impl PinInit<Self, Error> + 'cmdq {
-         pin_init_scope(move || {
--            let gsp_mem = DmaGspMem::new(dev, bar)?;
-+            let dev = dma.device();
-+            let gsp_mem = DmaGspMem::new(dma, bar)?;
- 
-             Ok(try_pin_init!(Self {
-                 dma_addr: gsp_mem.mem.dma_address(),
-diff --git a/drivers/gpu/nova-core/gsp/hal/gh100.rs b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-index 91201b51030e..f194df6656aa 100644
---- a/drivers/gpu/nova-core/gsp/hal/gh100.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/gh100.rs
-@@ -154,9 +154,12 @@ fn boot<'gpu>(
-         let fb_sizes = FbSizes::new(chipset, ctx.bar, ctx.vgpu.state())?;
-         dev_dbg!(dev, "{:#x?}\n", fb_sizes);
- 
--        let wpr_meta =
--            Coherent::init(dev, GFP_KERNEL, GspFwWprMeta::from_sizes(gsp_fw, &fb_sizes))?;
--        let args = FmcBootArgs::new(dev, chipset, wpr_meta, &gsp.libos, false)?;
-+        let wpr_meta = Coherent::init(
-+            ctx.dma.device(),
-+            GFP_KERNEL,
-+            GspFwWprMeta::from_sizes(gsp_fw, &fb_sizes),
-+        )?;
-+        let args = FmcBootArgs::new(ctx.dma, chipset, wpr_meta, &gsp.libos, false)?;
- 
-         let unload_bundle = crate::gsp::UnloadBundle(
-             KBox::new(FspUnloadBundle, GFP_KERNEL)? as KBox<dyn UnloadBundle + 'gpu>
-diff --git a/drivers/gpu/nova-core/gsp/hal/tu102.rs b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-index 2139279d40c4..44a758335118 100644
---- a/drivers/gpu/nova-core/gsp/hal/tu102.rs
-+++ b/drivers/gpu/nova-core/gsp/hal/tu102.rs
-@@ -5,7 +5,10 @@
- 
- use kernel::{
-     device,
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     io::Io,
-     types::ScopeGuard, //
- };
-@@ -136,13 +139,15 @@ impl Tu102 {
-     /// created the WPR2 region.
-     fn run_fwsec_frts(
-         &self,
--        dev: &device::Device<device::Bound>,
-+        dma: dma::Handle<'_>,
-         chipset: Chipset,
-         falcon: &Falcon<'_, GspEngine>,
-         bar: Bar0<'_>,
-         bios: &Vbios,
-         fb_ranges: &FbRanges,
-     ) -> Result {
-+        let dev = dma.device();
-+
-         // Check that the WPR2 region does not already exist - if it does, we cannot run
-         // FWSEC-FRTS until the GPU is reset.
-         if wpr2_range(bar).is_some() {
-@@ -165,7 +170,7 @@ fn run_fwsec_frts(
-         )?;
- 
-         if self.needs_fwsec_bootloader {
--            let fwsec_frts_bl = FwsecFirmwareWithBl::new(fwsec_frts, dev, chipset)?;
-+            let fwsec_frts_bl = FwsecFirmwareWithBl::new(fwsec_frts, dma, chipset)?;
-             // Load and run the bootloader, which will load FWSEC-FRTS and run it.
-             fwsec_frts_bl.run(dev, falcon)?;
-         } else {
-@@ -214,16 +219,18 @@ fn run_fwsec_frts(
-     /// Load and prepare the resources required to properly reset the GSP after it has been stopped.
-     fn build_unload_bundle<'gpu>(
-         &self,
--        dev: &'gpu device::Device<device::Bound>,
-+        dma: dma::Handle<'gpu>,
-         chipset: Chipset,
-         bios: &Vbios,
-         gsp_falcon: &Falcon<'_, GspEngine>,
-         sec2_falcon: &Falcon<'_, Sec2>,
-     ) -> Result<crate::gsp::UnloadBundle<'gpu>> {
-+        let dev = dma.device();
-+
-         // Load the FWSEC SB firmware, as well as its bootloader if required.
-         let fwsec_sb = FwsecFirmware::new(dev, gsp_falcon, bios, FwsecCommand::Sb)?;
-         let fwsec_sb = if self.needs_fwsec_bootloader {
--            FwsecUnloadFirmware::WithBl(FwsecFirmwareWithBl::new(fwsec_sb, dev, chipset)?)
-+            FwsecUnloadFirmware::WithBl(FwsecFirmwareWithBl::new(fwsec_sb, dma, chipset)?)
-         } else {
-             FwsecUnloadFirmware::WithoutBl(fwsec_sb)
-         };
-@@ -252,6 +259,7 @@ fn boot<'gpu>(
-         ctx: &mut GspBootContext<'_, 'gpu>,
-         gsp_fw: &GspFirmware<'gpu>,
-     ) -> Result<Option<crate::gsp::UnloadBundle<'gpu>>> {
-+        let dma = ctx.dma;
-         let dev = ctx.dev();
-         let bar = ctx.bar;
-         let chipset = ctx.chipset;
-@@ -264,7 +272,7 @@ fn boot<'gpu>(
-         // Declared before the unload guard so that if Booter fails while running, SEC2 is reset
-         // by the guard before this allocation is freed.
-         let wpr_meta = Coherent::init(
--            dev,
-+            dma.device(),
-             GFP_KERNEL,
-             GspFwWprMeta::from_ranges(gsp_fw, &fb_ranges),
-         )?;
-@@ -276,7 +284,7 @@ fn boot<'gpu>(
-         // If the unload bundle creation fails, the GPU will need to be reset before the driver can
-         // be probed again.
-         let unload_bundle = self
--            .build_unload_bundle(dev, chipset, &bios, gsp_falcon, sec2_falcon)
-+            .build_unload_bundle(dma, chipset, &bios, gsp_falcon, sec2_falcon)
-             .inspect_err(|e| dev_warn!(dev, "Failed to prepare unload firmware: {:?}\n", e))
-             .ok();
- 
-@@ -289,7 +297,7 @@ fn boot<'gpu>(
- 
-         // FWSEC-FRTS is not executed on chips where the FRTS region size is 0 (e.g. GA100).
-         if !fb_ranges.frts.is_empty() {
--            self.run_fwsec_frts(dev, chipset, gsp_falcon, bar, &bios, &fb_ranges)?;
-+            self.run_fwsec_frts(dma, chipset, gsp_falcon, bar, &bios, &fb_ranges)?;
-         }
- 
-         gsp_falcon.reset()?;
-diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-core/gsp/logbuffer.rs
-index 5455d990ffb4..57d063c15502 100644
---- a/drivers/gpu/nova-core/gsp/logbuffer.rs
-+++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
-@@ -5,7 +5,10 @@
- use kernel::{
-     debugfs,
-     device,
--    dma::Coherent,
-+    dma::{
-+        self,
-+        Coherent, //
-+    },
-     io::{
-         io_project,
-         Io, //
-@@ -47,9 +50,9 @@
- pub(super) struct LogBuffer<'a>(pub(super) Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
- 
- impl<'a> LogBuffer<'a> {
--    /// Creates a new `LogBuffer` mapped on `dev`.
--    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
--        let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
-+    /// Creates a new `LogBuffer` mapped on the device.
-+    fn new(dma: dma::Handle<'a>) -> Result<Self> {
-+        let obj = Self(Coherent::zeroed(dma.device(), GFP_KERNEL)?);
- 
-         let start_addr = obj.0.dma_address();
- 
-@@ -98,13 +101,13 @@ pub(super) struct LogBuffers<'a> {
- }
- 
- impl<'a> LogBuffers<'a> {
--    /// Allocates the log buffers of `dev`.
--    pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
-+    /// Allocates the log buffers of the device.
-+    pub(super) fn new(dma: dma::Handle<'a>) -> Result<Self> {
-         Ok(Self {
--            dev,
--            loginit: LogBuffer::new(dev)?,
--            logintr: LogBuffer::new(dev)?,
--            logrm: LogBuffer::new(dev)?,
-+            dev: dma.device(),
-+            loginit: LogBuffer::new(dma)?,
-+            logintr: LogBuffer::new(dma)?,
-+            logrm: LogBuffer::new(dma)?,
-         })
-     }
- 
--- 
-2.51.2
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 
