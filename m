@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796028179;
-	b=LOA6HtzXaGf+sQWjOiFt0ov3Wme1NoXjF30G9R0N6hVbdlkKVnqFC3IPLCptPxw9sZWA
-	 qStxjy3ZOYGWaKUuE53TSAxa1FC4Ce9XKS0w5mnI7ayUbHQBVhjibuJS/N8YnjW3SSv+w
-	 8IoJ2DPDHSGNLQrm9kH7eGNHAx9ChfYEyBWUuX4P7toZ0h6qnmh9ixnhHWByFVoHbZuXS
-	 IuVUDVh7KFbk/dgVcwOzacCyyF4jDf9flLzX7a6hrtjXhQBZACcEx/IECNiJvEW9m16+O
-	 AkVUqbF1Y5JklPnkCoKQB2Eks7H9XdbzWOXbL7MXOx03coS7wLHAck60JzwRwWRPJqg==
+	b=ZIQ43TmTEUoMaGSAkV1r+/E0peLRErVqxe3E6DOVmKSFvo0AW6n8To7R+2vgYv4U4rpg
+	 KsyZ16fGxyg6+mAoR6YowXga7R6Mw3wXQmy3b3O9jhUNwqd5BbFXw0I+kE04tcb+VLnNV
+	 VwIOtP7PAI+bGgypoR/NvJuYhwAFG73aPpZuS7ol1trnC9SQ6SGp1C1ZSoUBOcvUYguHq
+	 Og7iPyz62T/ksWCGUdri+Gnx3EUGLEUhmxlow15ABZGSIgUeKS31y3g3f9su3riCQCPyu
+	 jOsCT1kBahcGt7J+18SR0UoXsEnwVsqxRCXrEZ+V6Ux/PANE94zE6v+GgDrPKpMz81w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796028179;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
@@ -25,61 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Tm9Q817HthMtIhVJCl34rLns5fIrsDiGId56lRvW5uA=;
-	b=GdsrrPVvbaVOTe8W366t1ziyK7wsq/r1ctcrplINoq2Fzartflw5htbSzQjrvAmwn3wS
-	 Zsr6scJedaaxfRninvmyDjuRVilq3WGlzcv9Nnxe+aZHCVbdtdjKxuWXkn0YuRO/Kpzlq
-	 UPMblA9YoGBJ7IgHCvYkq6i51mF9SLLW78IFzAzte5CoywUjb6orawLKDgZJVRZ1E3PIp
-	 zcjDJ80p+6UK1EdZKGQEiefatO7LiHk0+4zVJKIQGOr2oSf0NVjqad8NXCFX062Ph8YxO
-	 sn5IY/Q/6DCTqTCW1fFM21+SMJ8CuW73vzlYI4PNccxVh590NNKfZU0Yqqj1FzP7k0w==
+	bh=7/xLoHAWYaZQqeHZ4MVon08T4fQbzvMaCd/ghCzysas=;
+	b=UdeSqD9lr0VHcY4ZYOVMMz0Y+dk+a4l/X4GTX1L/DBulcbiuGpiV50yOsQoeYeNJF2ib
+	 RtSDHv/din3pNgMCJXErodgbvPoADwDAqqcYn9Wxl4Unn+BpcFyprm/36eYuvFsFMFaeT
+	 033Mk96PSA43qAc9lLzHuKk5M0BOsoMOwY6fTZbT4EUw5S4vsTxtqSph/nREZ95olMmvl
+	 eFIkd/mTQRPQFY1kYdorMGRJlJ+C5g3NL6ZURBOHtW3KGM/LGJUPJXexdBiI1t+5q+Kn6
+	 qEa3uUptRyGHqGyEk7p67acrdVkit1Nm0WjvFtWMI5bV8k0XOtXlaqoDdAZhF7CS0YQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mBlPPOVC;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gRbSonbX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.8
 Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010008.outbound.protection.outlook.com [40.93.198.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D3606A696
-	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 08:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D3606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601B8606A6AA
+	for <nova-gpu@lists.linux.dev>; Mon, 30 Nov 2026 08:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 601B8606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mBlPPOVC
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gRbSonbX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D6+8oZHa5XkAvw6sEs1Cxfmf1cQUkh5oHheqZT0FXD2bdNh9TfjDWrg1TBnNFyeoeiROc3z1DYqF3sPnEi8ZWBxr19+Ny6i5bHGPZp+G984gMo67K3a+4idiXUy/3ozrNWG+jvW4eUquCwBZf5fndEl+bmRVPxNXuZAl1T5kkvyVUPgC9mhUbWssH0IqrmKZkMT0T7GHUJL1zB4mkQtBRjmRH9Xq17X8tFIa5iDnNyfKWmxBxRYugvr30mPbuVuir0BO6OEaZD00hHXRmIrkOpSeZBlSEcxguuMI/wIueKdxEqxE0r9exoXAXOqvutQ8G8hUl/jJbqiiYCiP0Dmiog==
+ b=uLTWbBxDkhl0oViAHssI0ff6Z2bgKhKjBXOWqhJlU7QjU84OhQ32q7CsTtHQFIcANJYsqHo3IqBCOINnRn4vB8KaFGqkDzZrXn9CLeAtsCNfiOVCP6nyo9ozBXpTuafbWKqYk7CuKoyCJxGB0gs7yAl+6IWxS9S5PWZ/AVjqBmQ4rJ56S+fCOHXmpqwu/BYPCCurN0nDZswSKXxPDeBbgodqmiEw9LgMteyuYfNav9ZGxvts7URjtUs8nnXJ7hvNLR5RnBd7aS6sRvrf53wBVUCl1vBz7h88jXyOi2ftVoFCAlkG8FqXYTj4Y7ZiyKfqfDaGSkw5fntcReIJM+14dQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tm9Q817HthMtIhVJCl34rLns5fIrsDiGId56lRvW5uA=;
- b=Qj9xrfEgXgBeepZewEK8EgDtjO65RjKwJfmciawRBrt1fT80IgWn2nFUJTDM5otAWJlrnsoGqODmecVVIbJoOjoGmQTxldIC1SLKkQb83juGXM8nzoVSvX2lEjkgSwUR6EA6qqMHczFgZGwAVdtRwuBemAQ7fWmGudle5Klsbh0z9Q1f5DRQqDzwDtQoi3S6BRhrRkV2erfnqH/eq/fLBtULlk9dFWzmh7COKoQQZRuRjaj6rrYTBwLsyt+rrVVzSoZykSi2wegVZr84+9pJ6UmD0WA0LnEafUjfnkc+atmdNeoE9D3bH9E+3Mr8+QlnyuD58hygfI07Nqr3MXqCBA==
+ bh=7/xLoHAWYaZQqeHZ4MVon08T4fQbzvMaCd/ghCzysas=;
+ b=x3QUGT0KT0gkLwiBhz+ZZ646KYvMaZJPlMusjZKhcG0/TTncIijbXcGwNgGrlYbuzUdyPraPDBfwPObYSDo9hg9YODK6+w3nfHOLJ3nOHz9ykCYg6a8f6ZITD2A7c1t7UlotpVzm2gkcPpYLNk14hRnJfnimtbWP+D75i4v0laQEh4PZAvdzp9uKfRohuIQ84VyUMYsJwq4XdRgxa9UJgKUZ2xATYT8tUgKs8cPFbJeBCqppHfeNsPDmcR04RwqEk8fAc9caTWPP+zq5fioqWO5uZy+1hQBgwS+X+cErsabR7Lmbr6v/sR0wDkJro/ijD+X3pMW1S59b5UWYTug16A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tm9Q817HthMtIhVJCl34rLns5fIrsDiGId56lRvW5uA=;
- b=mBlPPOVCsQrC1YjfWjXkLKQIig2prsixccqU5Qn3U1v6vrJXQCUXCOFuTRnQ2KK6GDO1Wt8/SXUQNcvSn5urQ+VLuQgTB3UMtVaSYVWy+MgWnt5p8UpxKC07uPOSOq3f4/t2fPSnLj2lKe2Y42xXsPdNqSRLEn6GMyGpBFKDf3+X8m38cYZNK/ZMKkM5rs5nMa22spByYz3vBZapC1RAf65H507hUAv0hjqN+7FqYH4tcEz+YikELAN4WanXtnun5TcrqruOGXfTSbsqeSDydCieJpa1M1+O3t78A56VMZLARmPLxk82AmFXOPW758j9SWWf2Df1Ckhg+Z75lfYd2Q==
+ bh=7/xLoHAWYaZQqeHZ4MVon08T4fQbzvMaCd/ghCzysas=;
+ b=gRbSonbX4VRleTy88HOR0VfR0Lv8PvzMWeoc5Id7xyamcydtb9HEmbjQVLUkP784Obqjz2xBOUBieDlJ6Cdd+gqBCUoXJAHLkCuklLv6ALBMCfhrEZDsTJVDqgOVZnFlNDCj7FXsyquVGmvgon2NFbwOUoHbvaO0F+VbGP6eBx7lSplcMy+Kb9riw8myl5lNK9ZD/guA5MTfXFz2klb1xNb6LD9Ej2ts7HEbGk+FTL5u4rKbkeG1m4zUE4gDofdVRR0SbleuKg6kfNQ8TN/2e3qRs2OjrIGpzWr6QSy/R2Og4pBzQsQ5S1X8pMo9PCqDreoNn+1UtagK1RVpzvi9+A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by DS7PPF5A996E821.namprd12.prod.outlook.com (2603:10b6:f:fc02::946) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 08:42:47 +0000
+ 2026 08:42:51 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Mon, 30 Nov 2026
- 08:42:47 +0000
+ 08:42:51 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Mon, 30 Nov 2026 17:42:31 +0900
-Subject: [PATCH v3 05/11] gpu: nova-core: gsp: logbuffer: add
- LogBuffers::init_arguments()
+Date: Mon, 30 Nov 2026 17:42:32 +0900
+Subject: [PATCH v3 06/11] gpu: nova-core: gsp: logbuffer: make LogBuffer
+ generic over its size
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nova-r000-staging-v3-5-55aceca8e958@nvidia.com>
+Message-Id: <20261130-nova-r000-staging-v3-6-55aceca8e958@nvidia.com>
 References: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
 In-Reply-To: <20261130-nova-r000-staging-v3-0-55aceca8e958@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -90,8 +90,8 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCP301CA0050.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:400:384::14) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY4P301CA0106.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:37b::17) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
@@ -104,212 +104,183 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS7PPF5A996E821:EE_
-X-MS-Office365-Filtering-Correlation-Id: fdb127cc-c8e6-4c8c-3ac6-08df4ebde923
+X-MS-Office365-Filtering-Correlation-Id: a85500f5-7caf-48be-d34a-08df4ebdeb31
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10070799003|10067099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|6133799003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10070799003|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	Q6hCOXRzgyip7G8GymzTorwZArXmapEQhYJuqgTqgGjRrPra5Lv5RMPut0E1rOFCLxGCF1a3rjWSHh2ma8Z8LIEZjKe+OL3LV2y5LGCmIm+Vn4OkDE748UsyEDe+YbaBdDXCOH9+SEllhBNnH41EMcyrhgEeYDbvIRCTEphIvDEYP+FFw/U75XbWnLPO5Bw2o6wNDNaMf5fen1k8T31a2HP9XFdcMOUAlQzRnd97uICQRVnCl2aTzeb6dqQ7zov7YTSj0DYROTHhFnzM4wMe5ApHnhuSq72KtLneOzwazbQCWgZEMASCkGKuwL2gQyreKQVOPZUuHJ6dlhPuaFBDBqthyJwTjgR2zmVR4moFptfCaW3Cx7ZNvskndN3A0afJbkTjinzIp3XZUAbKLNSQPi2jVPMrNO0Nd9bkRiA0be2URxMU9X5M8IammfiBEPkoNx7mh2S+Jaoq0RHz3dFOefuF66ksiNvFjmKCe1a567Uc8aixyyeur6UhJ47+GfBd16TgEnxrpeELYUpJD1S8vsVJHMmrFDeDfJtk4fj552kgw6glZuUOuhXbMovZbNWkQ2qthUTtgy0yJP7hHHDMhTUkKEezzMAaZXdP+DDF4FG7pYLnb9wY4BRF3OWNksbtk+WVlwy8ZvdXeFAqj6dmPNyXotu3gZEgANtFV2kap6k=
+	to8B/vES+EHCwIV33Bfi1UPhZkGkxrhO2ycHY1/79j2GT2bBj9P7Q27MQV0s2J1Ra0aw9koA0LGRzNNpqcQAjQjyiDgd1YboxzCveGxlO1feUROE4dbCxhoZc8cmTb5ZlXCNaa/PgJu9mQKt6wVHYd12SreyEe1cqUcgSNroWn23VBzWL1XJyKGW9CeR/5VZSC6iQMv/YwFVJeFWpzWKDwh32VOF1ZLpn+HSDQW1IcGkvi7u7BxmBjc6bsymrbcEkaHzxchlf4n0/K2zK/DY/zySug0cEHVXg63uOETAxfvS47jhE4TpESP8zvbmt4jAA+3IxMCbmyVCZWtURcA3O1Ojc745yzKWei8sHjBh7Hf7kZX1D0HcmoN2YPvj9tHrer4hnalC9+bv0N3QPUzTbLBKysDxu06dmarITq4dH/meRTzVPrusFFC16OE3ALL2aoX1TNpz75BUY6ayrZjEGCxbg9ogGmyfsnlz63vwIq639VXC68sXq/Iw9AFeuwj6zZ1jD76GmAqKmTgUpBnOwtExThKbgvs2LKVHGqa6dUf8y3iO56UJJvIpcTverUasvKPR9L8z8J/jg3d2odoAkZ1XKEzpbsl9/TXMFX93zfBINgiJ1i8nEx6O4ffVR8Alb1vjgXQHC4KrSuyEdzuqBgMcTKWzQZPgsJ6dFIYJ/NI=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10070799003)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10070799003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UHlnNUpscFVFbHVOc2JrN3p1Ymh6cURtbGg2aVlXRWYyRFEwTlBTVmNGcGRo?=
- =?utf-8?B?clV0WjJYL3A2RWhSSlRVWnIvTFZWUjI3SUl2Ri9uVUZqelhGc2V0TFpYMjZv?=
- =?utf-8?B?cWsrc0h2Yy9OWXZ4RnFVR1Y4dzg4alVMT2N6bUFHWDJUbXk0M2w1d2tua05H?=
- =?utf-8?B?cEhEZGswR0FIN1pITW9PYXZnV3I1QXhPa0FkR3dQbmJkajBHTUhMSjJ4WmJp?=
- =?utf-8?B?WDA4ZDB2Unc1MDhqTjVtYzVvc01VdXZHTklOd2FOYytLdlNUakhTT1E5T09s?=
- =?utf-8?B?OHUyeTU0NzdhVnQ2VUdZRVk4MDZVN3RhNFRWSlRtaXJtTUMxZ3BlQzZYdmxJ?=
- =?utf-8?B?eEl4bFlRbVpvd0Q1a25JZ0xORUF6YkhOOThiUVYrTlVldmdDVmczTTRhZm41?=
- =?utf-8?B?T2F6QmRSbmRuZi96WjBzVUJkRkNPSnhmYXNNMVc1eGx4Nk4reTFFV0N0ZzRF?=
- =?utf-8?B?L3Y4Y2w2UWgyVFBvdHRTeUsvS1FGdENlUnFHTmtCb1loeFN1S3duYkIza0Nl?=
- =?utf-8?B?b0NPUThTT3pLTWxSWUdSeWlyVE5aUUZDSzRCZjZTNGpqcGtTK2tPeFJoN2xR?=
- =?utf-8?B?S2VGa1FwRkZjSE1TTDMyMllZT3V6eWpMN3lWMm5pbXFXL01xUUxOT2FYQlZD?=
- =?utf-8?B?WDdxeVRJMXdpam1Cd3M1aE8wOVFvcUEwWHJ4dWNGMTVrK1NiNHE0OTRueDJU?=
- =?utf-8?B?ZVp5aXlmR2lsVWQrVEt0YXRpY3NOUnZvemx3MmNjVmZoZVNNdEF0dEd2QkFJ?=
- =?utf-8?B?czNDNkNtMVhNRm83clUrUVJubXBycStaanhQK2tyUkZRM3N1OWlJaUdacW51?=
- =?utf-8?B?Q0pYQnlxM1FreU53ejFZS3pqSDZ6Ykk2QTNiY0FTb2JDNC9WSGQ5S3JWM2ox?=
- =?utf-8?B?VU92SlJiRGtpYSswNWNEWDVDTUh5U1AyeDlpYURwR1prcWxHQjlTcjZkL2xx?=
- =?utf-8?B?K3RJc2M2WHhCTzMvQkNaODluYXdmWU5JWDVoOU5iQVRCc0RBOEhFSkUyVisr?=
- =?utf-8?B?ZVVEZ2xyNU1mdlRicVlMdGJ6ck9ZalFjMHdVZzBqajB5Z3JvUmpxZjVoMklQ?=
- =?utf-8?B?UUFIMlN5K2JHUm1ScG9UWGtBZ1AxWDJ2cWZYZGJqVjNHczJpQXlIcXNGSGdG?=
- =?utf-8?B?S3Mvbm1qUWV2N1RkSUZPU3k4NkwrWDZOQTV0U3FMK2Z1Njg5aEk0bDNzTlhq?=
- =?utf-8?B?eWVvd004aTVBTDNxTWp6QWlCUm85dm41Zm92M1lxWHI2MFM3K0hRaUlxSHRZ?=
- =?utf-8?B?S2J4UFB6aVZ4MW5zTFZHSHJXWUJ5SHhVL0JTYXlmOERYZ1VCRFZiQWV0UFd6?=
- =?utf-8?B?VmREQWExQU1sUjlSVTI5OERsaUZlRUFxcHoraHplY1cvTC9EVEp2SFk4NC83?=
- =?utf-8?B?NDlFanJCeTgrMTc2M2E0RXAva2lucEFna1RnVFJjbUhWWlZsYUxiK0lDVkla?=
- =?utf-8?B?RVZxZXhNZWxqcGhRNHplQjBKUkFQS3hWN1ZQUHQ0S2lCWUppMmpRamt2S0dr?=
- =?utf-8?B?RU5ZTnJpU0dLc0daeEwvRWVoMk1FN2RMcitpNStjZXl2bThzdFh2WUlLZHVS?=
- =?utf-8?B?WlR2Mzl3ODlSYnRTVnc0TWhVbGNWc0dHQ015UCsrVFM0WWQwWnYvbTg4MzhD?=
- =?utf-8?B?dllmK0c2K1RKdDNNRDBKNmVYaFd6Qmt4Z1pldS9sVGpGdFBjN1JkMStveHBz?=
- =?utf-8?B?Q1hiSWtWaFRvdkRyKytsSHpDSkx4N2dtSGQ0NVA3VUJwUjk0RUJsVlUzSXov?=
- =?utf-8?B?NlZSajlmN2hmVkxGeUVFNXJyT3pKVXBIWmcwT0F5UWYrMGZKTzNEWkY3dW5Z?=
- =?utf-8?B?Sm9vU0dhbzc2MWY1NVFUZUkvcmRReFdMSHQ1UEtmb2tqc00rTml3SmVNL2dE?=
- =?utf-8?B?NGFzQVprRS9Fdy9lTk5jNHo4S2l1UlM5UmU0NVRjWjZzQmVSMEtpeWx1dkRk?=
- =?utf-8?B?WCtHRXVYNm9icXd2WktGYkFzbFR0a3NQOXlMZTlRYTN1WG1oU2RYTjgxL2U1?=
- =?utf-8?B?d0szVDFkdmhNdVdqK0Z5ZG5QcEkya3BUM0M3TGlaaW82cWNlV0RTaWI5WHVW?=
- =?utf-8?B?VGh1OXRTOTBuSDVJUjYxRmhJUEJ6c2ozRkxzVEFnT1NITVF4S05YNVZXV1Y2?=
- =?utf-8?B?RVNvakRZWlVLbVh2ZGUzSlE5ZGlqRGFHTUNXMlVaNUZMMWdvTm5aNzQvRzk4?=
- =?utf-8?B?T3M1dU5GWW40Zy9kNUZRS2pZMTAzWWxUbFphdFdzY3lNdm5tbkpwMXFYV1RJ?=
- =?utf-8?B?NzdUUWY5dnNDSzVMSGh3RTB1KzhhcjVDYVQ1TFRWcVBmVlJYQXRNMm5GaHI5?=
- =?utf-8?B?QTZjNXcwS3VEZUVVZFdOUFFrK3JmZ1dZZVhOZi9Gd3JGWm9ZZnp0S2svbUpv?=
- =?utf-8?Q?DzuDOiIW3WoxYIIwGzlfj8utG25w19WrqtmdYN8GPLclQ?=
-X-MS-Exchange-AntiSpam-MessageData-1: /AwvIBHax3VUsA==
+	=?utf-8?B?SkpKZDNUb3RqTGNWbmJXVjJWTjJpS3ZnVW9FNmJ0WGV2TGVpb3crcnF2d2Yr?=
+ =?utf-8?B?N0I4ZFUza2EvczBSR3Z6MUdsN0lHSGRCTnoxRmNaOHVDbWtJTHZQM3l6Witr?=
+ =?utf-8?B?NUJMcFhHWjR4WThmVjB0QUVlOHlDV3ZtWlpHQUR1RGdGUnBsMEI0NFpGc1Bo?=
+ =?utf-8?B?NGxDZDZOd3NCVGRmZ0UvOW4zQWNUd0FZQjZjbitOMzZhTWlJUDB0SHFKbmhY?=
+ =?utf-8?B?aHNIbTVKY2NhNU1NZmNHVlVKVUFYNnlDMVgxdGlGT0hvSDJGZy8wemc3eVdU?=
+ =?utf-8?B?R213YU5ZcE1MNi9tVlhuS3JmZ1VJc0NRRjJlK0ZUSTJYMW1nWGxPVkF5TnAx?=
+ =?utf-8?B?b2hRZWhsSno4djl6ejVVRXdiOXoranpqRURQTTRtVzNRWUNvYnpDTnRLNUJO?=
+ =?utf-8?B?cjNHK1RORzVZaWZtMFh5K0N5OXZuR3VGb1VBMHVaQ09kbi9acko5dncwVnpY?=
+ =?utf-8?B?L0lXZWY3TytMV1NlUGpkOHdmWklBUy9zKy9nWEVpa0xMSGVSQVB2OHk4cWRr?=
+ =?utf-8?B?eDBtYWw4elNjNVdZRnJ0Q2NkRjNZZGRiTEhhNDVBbjZDVzFmS3I2UTJxS0Y3?=
+ =?utf-8?B?ZkZmOThyZTBjMmwwMzZ5RXJ5eFJUMFhYQ3FuTVNObTJoMmQzejlGVzEwV2Vi?=
+ =?utf-8?B?dWZ1OGxKR0N1SDQ1Um5BZms1eUJJVTFPZFhicUUzSnVaWjhNdTdqTmkvQ3ZJ?=
+ =?utf-8?B?WldLcWk1c1NvbjVpanQ5RlFvSzJ3Zm91UjZIY2pqK1NsRlBYQzE5SzBrT0VW?=
+ =?utf-8?B?MitQbmltNk4yTTBOUnVUMTZLcURya283bHNJTjZkZThJQ1BsZTVOYmwrUFd0?=
+ =?utf-8?B?SklPK3o4NWNRbnlZaGtPM2hNWVNSVENTbmRwY1pzaVY2TFNxWGpDNlg0OTlK?=
+ =?utf-8?B?eTFQanNxdHg0ZU1ETUVYeTJycFlsbnBGSXUwNGhPNTJUK2VHVGc1eFNONkZz?=
+ =?utf-8?B?elJhcWd2ZWp5cUdZQnJxQnY0Szd1UUdXYXZoUUQzN0g2UmV6b1JyNmhLQVp2?=
+ =?utf-8?B?UW9BQ2pmL0NXY2tEMjNXbS96QjQwTWYwaVlFekEvUGRkK0t5VGJ4ek4vSjRo?=
+ =?utf-8?B?V3lTcXJ5dit6Q1FUMGRkWUxHRlNHL28rc1BXTHpSTWY0NVVTZnVSWWxlWEJ1?=
+ =?utf-8?B?dTJFVCtLdm9vU2EyVWdXenp0UG8vZzJkdzA4SDNNOTErcU0vRTRDQnEwUUww?=
+ =?utf-8?B?THRZSmN6Z25zV2lnMjNzcFNDQ29YMlVBb3BHSnMrMHRPbHJiMi9rdXdsRXRq?=
+ =?utf-8?B?TkhKVDRjM3gwOURzV1pja05hMlpUc1A3TDcvSWJCQWtvTUNoUERjZW1tUXJU?=
+ =?utf-8?B?MG41M0ZOUExmeHhWelRGNTlFcDRmdnJQVlY2OElLeTJEMnMrU0NZSkd1c0dO?=
+ =?utf-8?B?ZnF5aVd4M21TSEZNQTJwc0J3bnVBVkx3S3JSTU1xMUFFYjJmVjJLUVBrRGE3?=
+ =?utf-8?B?MHIvZWtSeXZ0blAvN3VXcjhkenNnQ3F2cUgvQ0FyeitXcElFTUpwdnpVMDBQ?=
+ =?utf-8?B?aWtSNGhRcVhxaFRVWlJzak9vMk8zRGZweHdlYkJoMkRYaXBodC9KeEtBT1Vp?=
+ =?utf-8?B?dXl0NGlGSkVYRU1jVlpjNm9KSEZkN3lPVkU3R2ZQRlZYbXlXOWFIMy8zc0Zt?=
+ =?utf-8?B?YkVhL2Q1TkRrZDU3UjZ4OVZmS0owT0JncmRXcXRpZDAvV0NVand1RDZpMVJj?=
+ =?utf-8?B?dVB0eldBYll0UFdKVnZ2MjFYNExON2F5Q0VCdHBRM2ljZklGcDJmVzJyRk16?=
+ =?utf-8?B?Nmd6M203Ykp2MkFMWFNhNWVjNWNNaFE3MlExdTExaHhlTWVtZ3dnWGZhWjdk?=
+ =?utf-8?B?a1dYVmNqVk5SWU9JNmxYZTIxOC9sR3p0ODIwTmdlMHhJZ2t5ekMrUno0aGpT?=
+ =?utf-8?B?THNQZjA4cWVLbFdSRnlwNXJ6cU92em5zTXBLSytzOFE2MjRoNUVaVEQ1RnpC?=
+ =?utf-8?B?TU9qSlFnWGZpSVQyejJER2FONFBWMG5vekgrSjdEU1VmdlVPRGlvbnFZeWVp?=
+ =?utf-8?B?U3pJcnZzNk01YyswKzNQQnhvTldWdGxTczZPck11akYyMjRnV21Mc0FYK1Q2?=
+ =?utf-8?B?OXVRdUt5UU56djJINklvT2tzY1JSQXJXb3BFOGFGV0VhZWp5cVc0ODBleTYw?=
+ =?utf-8?B?QW8rN3FJcE9pd0Rnb2pDZEszQTRSdk9uNkplczloUXYwaE5SUGlyRFN2SHY5?=
+ =?utf-8?B?M0tIR0hFejZiUThLaUNXOHd6SHdWUGU5aW52V0ZUcFllZGYrOFJvYlpNcHpB?=
+ =?utf-8?B?cmJaWjlWQ0pxREZvRHlOaG5KOWdWRnhicjVrYWxoWGpuNEE4TiszZmxVK2xB?=
+ =?utf-8?B?Y2NaeVJ5alZBblMwMVhiTTlNblp3Rm5DRnJDMHV0L2NqRTJjdVNJN0ZPOFVw?=
+ =?utf-8?Q?cTHISW1PBtVfy1VjjJW9lR6oLQ7lO2xpyvyGJOEUl9/+3?=
+X-MS-Exchange-AntiSpam-MessageData-1: kFshLSOdQvgSBQ==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fdb127cc-c8e6-4c8c-3ac6-08df4ebde923
+X-MS-Exchange-CrossTenant-Network-Message-Id: a85500f5-7caf-48be-d34a-08df4ebdeb31
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:42:47.8464
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:42:51.2807
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: C+v31uZiSgLHvFEMUo/hu7GUjVFK1zz7A8bjepzZbP35x1KJoTEycJvmCqXAoTYwCtp2fEjPqvHZzQXa3uWsMw==
+X-MS-Exchange-CrossTenant-UserPrincipalName: QK+ZEMeQ5eWGtitkT0Y0xfpsysVrH9LrDl22E4ERJwtabWiJL4RwUqgig86gKCC/SVou8I5n92gll1sizOdddg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PPF5A996E821
 
 From: John Hubbard <jhubbard@nvidia.com>
 
-`Gsp::new()` names each log buffer in the init argument array itself,
-which requires the buffers to be visible outside of their module.
+The r000 firmware has more log buffers than r570, of two sizes.
 
-Move that code into `LogBuffers::init_arguments()`, using a new
-`LibosInitArgs` writer type to fill the arguments while transparently
-keeping track of the current position.
+Make `LogBuffer` generic over its number of pages. An array length
+cannot be computed from a const parameter, so the buffer becomes an
+array of pages instead of an array of bytes, and a snapshot is copied
+page by page.
 
 No functional change.
 
 Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp.rs           | 57 +++++++++++++++++++++-------------
- drivers/gpu/nova-core/gsp/logbuffer.rs | 21 +++++++++++--
- 2 files changed, 54 insertions(+), 24 deletions(-)
+ drivers/gpu/nova-core/gsp/logbuffer.rs | 38 +++++++++++++++++++++-------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/gsp.rs b/drivers/gpu/nova-core/gsp.rs
-index bf0028e52e3c..28bd76626cf6 100644
---- a/drivers/gpu/nova-core/gsp.rs
-+++ b/drivers/gpu/nova-core/gsp.rs
-@@ -98,6 +98,38 @@ fn init(view: CoherentView<'_, Self>, start: DmaAddress) -> Result<()> {
-     }
- }
- 
-+/// Writer for the `LibosMemoryRegionInitArgument` array passed to the GSP bootloader.
-+struct LibosInitArgs<'a> {
-+    buf: CoherentBox<'a, [LibosMemoryRegionInitArgument]>,
-+    len: usize,
-+}
-+
-+impl<'a> LibosInitArgs<'a> {
-+    /// Allocates a zeroed `LibosMemoryRegionInitArgument` array for `dev`.
-+    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
-+        Ok(Self {
-+            buf: CoherentBox::zeroed_slice(
-+                dev,
-+                GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument>(),
-+                GFP_KERNEL,
-+            )?,
-+            len: 0,
-+        })
-+    }
-+
-+    /// Appends an entry to the array.
-+    fn push(&mut self, arg: impl Init<LibosMemoryRegionInitArgument>) -> Result {
-+        self.buf.init_at(self.len, arg)?;
-+        self.len += 1;
-+        Ok(())
-+    }
-+
-+    /// Consumes the writer and returns the underlying coherent DMA allocation.
-+    fn finish(self) -> Coherent<'a, [LibosMemoryRegionInitArgument]> {
-+        self.buf.into()
-+    }
-+}
-+
- /// GSP runtime data.
- #[pin_data]
- pub(crate) struct Gsp<'gsp> {
-@@ -131,27 +163,10 @@ pub(crate) fn new(
-                 cmdq <- Cmdq::new(dev, bar),
-                 rmargs: Coherent::init(dev, GFP_KERNEL, GspArgumentsPadded::new(&cmdq))?,
-                 libos: {
--                    let mut libos = CoherentBox::zeroed_slice(
--                        dev,
--                        GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument>(),
--                        GFP_KERNEL,
--                    )?;
--
--                    libos.init_at(
--                        0,
--                        LibosMemoryRegionInitArgument::new("LOGINIT", &log_buffers.loginit.0),
--                    )?;
--                    libos.init_at(
--                        1,
--                        LibosMemoryRegionInitArgument::new("LOGINTR", &log_buffers.logintr.0),
--                    )?;
--                    libos.init_at(
--                        2,
--                        LibosMemoryRegionInitArgument::new("LOGRM", &log_buffers.logrm.0),
--                    )?;
--                    libos.init_at(3, LibosMemoryRegionInitArgument::new("RMARGS", rmargs))?;
--
--                    libos.into()
-+                    let mut libos = LibosInitArgs::new(dev)?;
-+                    log_buffers.init_arguments(&mut libos)?;
-+                    libos.push(LibosMemoryRegionInitArgument::new("RMARGS", rmargs))?;
-+                    libos.finish()
-                 },
-                 logs <- log_buffers.into_debugfs_scope(),
-             }))
 diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-core/gsp/logbuffer.rs
-index 5455d990ffb4..8ae80fa682a3 100644
+index 8ae80fa682a3..4aba4919d110 100644
 --- a/drivers/gpu/nova-core/gsp/logbuffer.rs
 +++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
-@@ -20,6 +20,8 @@
+@@ -30,7 +30,6 @@
  
- use crate::{
-     gsp::{
-+        LibosInitArgs,
-+        LibosMemoryRegionInitArgument,
-         PteArray,
-         GSP_PAGE_SIZE, //
-     },
-@@ -90,11 +92,11 @@ pub(super) struct LogBuffers<'a> {
+ /// Number of GSP pages to use in a RM log buffer.
+ const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
+-const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
+ 
+ /// The logging buffers are byte queues that contain encoded printf-like
+ /// messages from GSP-RM.  They need to be decoded by a special application
+@@ -46,9 +45,17 @@
+ /// then pp points to index into the buffer where the next logging entry will
+ /// be written. Therefore, the logging data is valid if:
+ ///   1 <= pp < sizeof(buffer)/sizeof(u64)
+-pub(super) struct LogBuffer<'a>(pub(super) Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
++pub(super) struct LogBuffer<'a, const NUM_PAGES: usize>(
++    pub(super) Coherent<'a, [[u8; GSP_PAGE_SIZE]; NUM_PAGES]>,
++);
+ 
+-impl<'a> LogBuffer<'a> {
++/// A log buffer at the default size, [`RM_LOG_BUFFER_NUM_PAGES`] pages.
++///
++/// Matches the registry defaults for the init, interrupt and RM tasks
++/// (`NV_REG_STR_RM_GSP_LOG_BUFFER_SIZE_TASK_*_DEFAULT`).
++type TaskLogBuffer<'a> = LogBuffer<'a, RM_LOG_BUFFER_NUM_PAGES>;
++
++impl<'a, const NUM_PAGES: usize> LogBuffer<'a, NUM_PAGES> {
+     /// Creates a new `LogBuffer` mapped on `dev`.
+     fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+         let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
+@@ -57,9 +64,9 @@ fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+ 
+         let pte_view = io_project!(
+             obj.0,
+-            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
++            [build: 0][build: size_of::<u64>()..][build: ..NUM_PAGES * size_of::<u64>()]
+         )
+-        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
++        .try_cast::<PteArray<NUM_PAGES>>()?;
+         PteArray::init(pte_view, start_addr)?;
+ 
+         Ok(obj)
+@@ -67,7 +74,7 @@ fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+ 
+     /// Copies the buffer, or returns an empty vector if the GSP never wrote to it.
+     fn snapshot(&self) -> Result<VVec<u8>> {
+-        let put = io_project!(self.0, [build: ..size_of::<u64>()])
++        let put = io_project!(self.0, [build: 0][build: ..size_of::<u64>()])
+             .try_cast::<u64>()?
+             .read_val();
+         if put == 0 {
+@@ -78,8 +85,11 @@ fn snapshot(&self) -> Result<VVec<u8>> {
+         // GSP that failed to boot may still be writing.
+         dma_mb(Read);
+ 
+-        let mut snapshot = VVec::zeroed(LOG_BUFFER_SIZE, GFP_KERNEL)?;
+-        io_project!(self.0, [build: ..]).copy_to_slice(&mut snapshot);
++        let mut snapshot = VVec::zeroed(NUM_PAGES * GSP_PAGE_SIZE, GFP_KERNEL)?;
++        for (i, page) in snapshot.chunks_exact_mut(GSP_PAGE_SIZE).enumerate() {
++            // PANIC: `snapshot` holds `NUM_PAGES` pages, so `i` is below `NUM_PAGES`.
++            io_project!(self.0, [panic: i][build: ..]).copy_to_slice(page);
++        }
+ 
+         // The copy reads "put" again, unordered against the data, so keep the value read above.
+         snapshot[..size_of::<u64>()].copy_from_slice(&put.to_ne_bytes());
+@@ -92,11 +102,11 @@ pub(super) struct LogBuffers<'a> {
      /// Device the buffers belong to.
      dev: &'a device::Device<device::Bound>,
      /// Init log buffer.
--    pub(super) loginit: LogBuffer<'a>,
-+    loginit: LogBuffer<'a>,
+-    loginit: LogBuffer<'a>,
++    loginit: TaskLogBuffer<'a>,
      /// Interrupts log buffer.
--    pub(super) logintr: LogBuffer<'a>,
-+    logintr: LogBuffer<'a>,
+-    logintr: LogBuffer<'a>,
++    logintr: TaskLogBuffer<'a>,
      /// RM log buffer.
--    pub(super) logrm: LogBuffer<'a>,
-+    logrm: LogBuffer<'a>,
+-    logrm: LogBuffer<'a>,
++    logrm: TaskLogBuffer<'a>,
  }
  
  impl<'a> LogBuffers<'a> {
-@@ -108,6 +110,19 @@ pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+@@ -104,9 +114,9 @@ impl<'a> LogBuffers<'a> {
+     pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+         Ok(Self {
+             dev,
+-            loginit: LogBuffer::new(dev)?,
+-            logintr: LogBuffer::new(dev)?,
+-            logrm: LogBuffer::new(dev)?,
++            loginit: TaskLogBuffer::new(dev)?,
++            logintr: TaskLogBuffer::new(dev)?,
++            logrm: TaskLogBuffer::new(dev)?,
          })
      }
  
-+    /// Appends the log buffers to `libos`, under the names that GSP-RM looks them up by.
-+    pub(super) fn init_arguments(&self, libos: &mut LibosInitArgs<'_>) -> Result {
-+        libos.push(LibosMemoryRegionInitArgument::new(
-+            "LOGINIT",
-+            &self.loginit.0,
-+        ))?;
-+        libos.push(LibosMemoryRegionInitArgument::new(
-+            "LOGINTR",
-+            &self.logintr.0,
-+        ))?;
-+        libos.push(LibosMemoryRegionInitArgument::new("LOGRM", &self.logrm.0))
-+    }
-+
-     /// Exposes the buffers in debugfs, in a directory named after their device.
-     pub(super) fn into_debugfs_scope(self) -> impl PinInit<debugfs::Scope<Self>> + 'a {
-         let dev = self.dev;
 
 -- 
 2.56.1
