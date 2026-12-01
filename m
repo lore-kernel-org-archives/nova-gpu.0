@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134350;
-	b=Q8IrzI6nmwvrePQqSF018MbGEDCG4EWjRDf6mCses2kCbafOYg81X3d/K8SJ1NVm56oY
-	 Uy2Oz9syTmqsg8euR1ZXPGU2qkSEVB3Az8tMAB6PXqUdZB4TSEY/QjK5PttV5myo/2/0c
-	 SVYpxsYs+7E09w2cj5fVAEAXih5QuqMQMJzPyR1E/USEQG7w/bl4FJBYJYYWVQxVkDWeo
-	 uFPvWAQIF/vS6I+Q8A0WkXEEGzp1P/loGvfvtIVNWiFt6Yo04Px9R0aS6+kM0sLe42+A7
-	 HTW5nfYtKUQmo03lXGOxA6m2fwnQ/jRLnmciS6/nbTkU7dIaMFB9FNOMZXJuQOZJJTw==
+	t=1796134940;
+	b=2jylWn/LLjzdoH51OyoSn+vMOK3JLWa5n1KlpXZrPlnEbnD6VT6JTI1yBKSrXdqGrU0w
+	 eZ1Lb8Moq4nNHu4BuxA0S44eAaBAmrGe3POLWkUJO381OBCShZYpRmGgvMgXDSL7xEJob
+	 Nu/lj84ZNISTawVd9YUDV0lOMOPz4NJN2eChBOa5nUi/BSuRvGA0WcWbImVaQOGNigf5P
+	 1i55yNR9A8xmNgEbXUgIBo4ohvQnjAmFCiAXfNb3FCpO07UVkE1BXgOINi62YNpkzFQap
+	 dGCq0OCfCAHKSQULdnGkTe/bVWkYuNnMANJi3RJMQbG8fV+bcFC5iJpSDca0TkKP4og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134940;
 	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
 	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
 	 In-Reply-To;
-	bh=LUX4D2pZeqcT0SB1JYJypy9r9UAWqoJ5G795Bo8wt8o=;
-	b=nzR2cw5q7vf4OEtE1mZZ0CorZbXLDfkQVHd2jNAacgSLRPWxncsJbnrQSdPjjiojX2gJ
-	 WinF7xkRLKGGXYUy4E0CnGesofJb1kWkJiDB8IIMQSuK/TqSFU3D5hjHmcyjdcHtw06O5
-	 2gTMmJxL/g3Fl7N4rTnXbLr2qN7EaGCuflUb252UaR33DKLM5hwbY/4agLdEUc5bInMrN
-	 0CSNbwDyqj31HTJ0paA8X55rBYOH47dZm7oOzKZ+wC/MF7yAa6ckb8A7Whp7PeM4mHbcZ
-	 fLTMUGIItRfn4rEnRpyXAxdb6U2rzrU/umI4Xs1FNshIjavAXZTxkAg/B/KC10rPdsg==
+	bh=WsRwamN/CUptz2F+2P7sj6AMuzSUXTffitNCFMShC9Q=;
+	b=AMHifGmEo7zlK05YZKtl3RTuotMDa8JWnEVtorm8IHPfIvkrXIouZi8sIigaqPgr+w7J
+	 NhFHOLxv0nS2en4LFb+Y3eF48U+AOfkmcSSXGAm4bJ/BcPinswe2nIV0jdi7Qy8/G8eww
+	 unmub3UYGv822oJ1Ov6WOPjt+6lRgFiuwYYOdxkIdqLs3yEiyJw7nvJtW8SfsXYxt0QZN
+	 GfhmuVKNfudwHKRqFw6+f6fzrpAyh8+zIGK23P1ZdRKe8HLk2ByORTEKJS6RmXR+kzdGp
+	 nkC/nHH7EaySRZkDZorgljRK92KwAN/hLePg4U8FwlPfPjRit8koH22z21HWtNlvDXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnDWU7ZF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8fyEdCK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD501606A322;
-	Tue,  1 Dec 2026 14:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EB4606A684;
+	Tue,  1 Dec 2026 14:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnDWU7ZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6401F0089B;
-	Tue,  1 Dec 2026 14:12:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8fyEdCK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840E31F000C1;
+	Tue,  1 Dec 2026 14:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134350;
-	bh=LUX4D2pZeqcT0SB1JYJypy9r9UAWqoJ5G795Bo8wt8o=;
+	s=k20260515; t=1796134939;
+	bh=WsRwamN/CUptz2F+2P7sj6AMuzSUXTffitNCFMShC9Q=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=SnDWU7ZFjjn0+tqSIhAAT1KT99mHxvFkI2bJ88WY0YkqjZ2SrgaRby2KclGRG9yj2
-	 Y3E9Ecvnz+domajZLyw8bl26fPyq6ID42NYauGY9I70D3dBuY1q3RMakPMfRQdRfI8
-	 0zERrbn+ZDhZl5XFKNP7S7L3lXjJF/ZPEtJBmAaAuPvkU5Kj1Po1Cxhqm+3VVjlg6D
-	 QLV3ew//fudf4shiGrVJNFzfzhiY9y8isaRtlqpVuudoAUqu4ry6N4R0EJ1c96gdAH
-	 LUh//z4vF3suXw20498IgunpujKwOvLXbG4aJ/McJ/okvVejBaTndg3XvBdjlk45oY
-	 lcD26i/4RMDMA==
+	b=D8fyEdCKs+s6GZUNT8vrJDHHdS4ddPzp5tlM6qFXdhTBjxCI3ZGf7u9qyuQUOnmon
+	 Hu+wO60czPZQsYNwry/lFtpRZL9MfVx2pHfRrWEt2P02NgqI5iWEkPZJrFkBFzqNQv
+	 KuTzUS1hHkl0z3H1M1sH+DEaFMgZPf5G+Ytjf9al70uA4VTtTJpbjy65wCSzXy7t/r
+	 OGXXU5/LM1Y8uv/X5uhdKP771aC3kT8XAtuwFUfGEeM8m3PcGqBweXzT8+GfKmTiGU
+	 1LIMD3dsjeip8IoJpkrE/j1guHt9AHmifDrZeW+PJZgAZzpVtkOj8n8GpXWbc42UkW
+	 B3VWnrQb2iLfA==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -51,10 +51,10 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 15:12:26 +0100
-Message-Id: <DN9GHJNGXGDN.4VNE2XPYV3F8@kernel.org>
-Subject: Re: [PATCH v4 1/6] gpu: nova-core: gsp: add the r000 queue element
- header
+Date: Tue, 01 Dec 2026 15:22:16 +0100
+Message-Id: <DN9GP2K1ETF3.1M0LPHV0Q5LXV@kernel.org>
+Subject: Re: [PATCH v4 3/6] gpu: nova-core: gsp: logbuffer: add
+ LogBuffers::init_arguments()
 Cc: "Alice Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>,
  "Simona Vetter" <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>,
  "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
@@ -64,56 +64,47 @@ Cc: "Alice Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>,
 To: "Alexandre Courbot" <acourbot@nvidia.com>
 From: "Danilo Krummrich" <dakr@kernel.org>
 References: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
- <20261201-nova-r000-staging-v4-1-de45770a47a1@nvidia.com>
-In-Reply-To: <20261201-nova-r000-staging-v4-1-de45770a47a1@nvidia.com>
+ <20261201-nova-r000-staging-v4-3-de45770a47a1@nvidia.com>
+In-Reply-To: <20261201-nova-r000-staging-v4-3-de45770a47a1@nvidia.com>
 
 On Tue Dec 1, 2026 at 9:15 AM CET, Alexandre Courbot wrote:
-> +    pub(crate) fn validate(&self) -> Result {
-> +        if self.mctp_magic !=3D Self::MCTP_MAGIC
-> +            || !self.mctp_header.has_expected_version()
-> +            || !self.nvdm_header.has_nvidia_vendor()
-> +        {
-> +            return Err(EIO);
-> +        }
+> +/// Writer for the `LibosMemoryRegionInitArgument` array passed to the G=
+SP bootloader.
+> +struct LibosInitArgs<'a> {
+> +    buf: CoherentBox<'a, [LibosMemoryRegionInitArgument]>,
+> +    len: usize,
+> +}
 > +
-> +        let element_len =3D self.element_len();
-> +        if element_len < size_of::<Self>() + self.message_len()
-> +            || element_len > GSP_MSG_QUEUE_ELEMENT_SIZE_MAX
-> +        {
-> +            return Err(EIO);
-> +        }
+> +impl<'a> LibosInitArgs<'a> {
+> +    /// Allocates a zeroed `LibosMemoryRegionInitArgument` array for `de=
+v`.
+> +    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+> +        Ok(Self {
+> +            buf: CoherentBox::zeroed_slice(
+> +                dev,
+> +                GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument>=
+(),
+> +                GFP_KERNEL,
+> +            )?,
+> +            len: 0,
+> +        })
+> +    }
 > +
+> +    /// Appends an entry to the array.
+> +    fn push(&mut self, arg: impl Init<LibosMemoryRegionInitArgument>) ->=
+ Result {
+> +        self.buf.init_at(self.len, arg)?;
+> +        self.len +=3D 1;
 > +        Ok(())
+> +    }
+> +
+> +    /// Consumes the writer and returns the underlying coherent DMA allo=
+cation.
+> +    fn finish(self) -> Coherent<'a, [LibosMemoryRegionInitArgument]> {
+> +        self.buf.into()
 > +    }
 > +}
 
-[...]
-
-> -    /// Validates this header against the expected NVIDIA NVDM format an=
-d type.
-> -    pub(crate) fn validate(self, expected_type: NvdmType) -> bool {
-> +    /// Returns `true` if this NVDM header belongs to a PCI vendor-defin=
-ed message from NVIDIA.
-> +    ///
-> +    /// The GPU firmware only ever sends such messages, so a mismatch is=
- a sign of corruption.
-> +    pub(crate) fn has_nvidia_vendor(self) -> bool {
->          u8::from(self.msg_type()) =3D=3D MSG_TYPE_VENDOR_PCI
->              && u16::from(self.vendor_id()) =3D=3D Vendor::NVIDIA.as_raw(=
-)
-> +    }
-> +
-> +    /// Validates this header against the expected NVIDIA NVDM format an=
-d type.
-> +    pub(crate) fn validate(self, expected_type: NvdmType) -> bool {
-> +        self.has_nvidia_vendor()
->              && matches!(self.nvdm_type(), Ok(nvdm_type) if nvdm_type =3D=
-=3D expected_type)
->      }
->  }
-
-NIT: I find has_nvidia_vendor() slighly confusing, as it reads as if it can
-legitimately return false. I think it should either be validate() and
-validate_type(), or define validate() as done by this patch and rename
-has_nvidia_vendor() to has_expected_vendor(), matching has_expected_version=
-().
+NIT: Should this be named LibosBuilder instead? Or since it's not exactly t=
+he
+builder pattern maybe just LibosWriter?
