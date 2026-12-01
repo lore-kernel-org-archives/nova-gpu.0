@@ -1,98 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138089;
-	b=5PpGjwUtAmFV5ub+EccO4CG5qclNLQacRkgpx0S/Qig/mrw3mM+LSc/Drno/iJ8U8ZDk
-	 1ptQ8k1lTKWJbWtrr6cfS20lT51dcwNUsG3tWrxkFjXLr4C6FHlyXunBIglNz8b/6rScT
-	 cYjpjxEcKASTqZzEF+mgfviewQinN6GId0kmqK2DQrZpL/5Nd7fyq9ZEOIZ3OVvJUZryL
-	 1ljEESIMB0zNPwQs1XCUkN+0LrkTAaD7H0tOi8lkmVySwa67D47+NYde3LX0l92WMb4ge
-	 9dpYcF8OtXnOrirKUNerbNY3BZ/z/Z8J2XLF6VowsoWEGz9OdIyJrZuRwK4TojtccFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7sFF/q6u/v4Eem3njUQgws1T10RMf7yd46KOonyY4sc=;
-	b=GWDUZmYhKPPDB6qmX8SdR4Rr8hF6VvKFtvuYaSXw5yS14RQL7uJh+TIJFSTolgGkhElQ
-	 ZMymzBUKEDFPCbivWQRHUriRINvCUHpi59zTQgaFj4QsSv2TS2LxU9VV2f2+67FisshUY
-	 ztODNOOipvIkwztB1av9qAp9LORU53Pk0qNiYje9qoOrvKeS64J79kSApWNFq0jdty9NY
-	 KWU0tfCkj3XSHAuu3rc67AbPWj3RzDZLslYAOZuvzCfBRIox2pCHpB65mmQ6tTAw8LF61
-	 Hp1z2wr4ahGu64CQ4Q+q+L+cfsHkEIor58Db3R1l7lYe4Ts9kAYHb90l+RDgt2uFEcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="WZ9h4/Zp";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.24
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013024.outbound.protection.outlook.com [40.107.201.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796152798;
+	b=RcUlnINswfXVva+ANwtyL+bOoGK9xENtjDZXzoV4zVbsmAR/2S2/lnTksON/BeY90oXE
+	 42WVLb8YLtH8eMOVNmCp316+OnNPIK0lNTM49E5uB27BB6R+0BFGXhraoPqh+w709qbsL
+	 ID3RQvI71Wmhte7NI8CDihadgHcFL6nsgPxCxpLO3vmUnx8BYVWbo+ZCDC7ovEEmMGPHU
+	 HA2MGloB+VZHV9ZnZu8dkO429Gr7ioWA3V1YrEERKZz6ODySy4tyClakIGXipU0xWLQOv
+	 8GZYT/GeYm5lYSfoUnlM9PFN/WNNDrEPe//fhd3FHfLliUqsKgXxp86xopXyKU91Grg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796152798;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FDMyzBPw6Z6tSyOxXANXQlQh3k5S0mO+rwUAmjyx5mQ=;
+	b=Uk8XcGXA2+rvd5LhE/7AKQTF+mWfdlYQ5ZkLirRa0HysPUOcYt8Chdf/LxE3bApS/vxG
+	 QZIbruuowjjA2fORdL1WZpfWp/yLVytAXdu9PaPNVwXIpiCQRfmHfrBKkXDJm9vIPsFNO
+	 yvrv7VUDB1ZbBWySA7jIJiY2IAW9mWFgRZAQNHux5XbnHPBMmj4+Sbdq2EXtFcbeET9Uj
+	 SFsFHYRI5KLi+QA9Yvm7Lr1wJBi8bhhX5ZGx08PY+w3BHicM3IQJBU7CR1Ua9h0XiN5x9
+	 wXJGXcFzVOHhch17ZEJUdrIkgFf7XIwxuRJgQcvQ40xWiFnaCMbkLr/WkMk8Jd2eQbw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVKiSKMo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350C6606A337
-	for <nova-gpu@lists.linux.dev>; Tue,  1 Dec 2026 15:14:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350C6606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583A2606A31A;
+	Tue,  1 Dec 2026 19:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WZ9h4/Zp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BBf+X3DP02cQ2En9rweBn7jAwTg7y0Hpao2chXFQsEel1IOYPx08OC6TJNizcR9J5OFbwlmc6v7Tv13W7O64qJSuvPmCSxAe+qNY1XYevN692BwhMoaRExox9ss0yfTZ0iBBbA+2KAHFWzr/nxDFqpJ1PKC0xlu4my8sAI1vY06h6Oa3KYe4RYrX702DFt+YEqzx161PQNAxr7K5+nzoiXL1XxYRFjvs+aU35p8Vu06ntvBACufCji7XzxXMNk/PMDA/zlPamjt+F4gZQG5G/rBWgGHKdU+9T0QVVLFrEnCuF1gbJUGLf7z8YNWDFM3Fk9n8L9jwGWRIww5XsXK39A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7sFF/q6u/v4Eem3njUQgws1T10RMf7yd46KOonyY4sc=;
- b=QPyOSIA2Z19jTivP7LoS4vKjbHEp47Nv69MDwX7F7PIPdP4EghiaP6GGFRjaSrFhDwG6W5NGsmqSNlJ20HDe3nGPZbtET9up7BLfNoLxrA3JTg0qE4uffDRs3GGZItoOwuZWD2e+CrfbBST+g4kfuhitsk+vA+nCo/3Qmjv+6HX6x/IeAvCAjPUVrJBI7SeuTJRU6A8st3NsydgWpK1ljZTVnbdqo1vKHSR42FTlcuLn0s59ucBKYlC7HHXQ0S+GQOicK07R2OpCUaDA1VSIkgM35kUOOWHDrXAtPVpAaE6ieK/uBHDqg1ThnvnjD+MQrQviE21r4Y+OE/O6yNIFYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7sFF/q6u/v4Eem3njUQgws1T10RMf7yd46KOonyY4sc=;
- b=WZ9h4/ZpbMbH9+/dukvuhF2v1ofCUys6RWP27z1ehBgk5QJGbGYfHNTInDE17PEFKYOwhclXCwJ4AfdzpeX6qpE8DxSk5i+rORL67W+MEvsxqQHUnp7qZGp24XwH9uqRa0G6Emp2IeRUDLUSCMWtDi0X42pUvcsiQwRlbXB0cBTY1JOxClSjX5VIG2xsMrbnz22f2/tgmnIBsD2GfRY66KnrNexPsJ4tu/fJJJ3+pp13GMD5ovfLBBdA2nkMFjNkkB5dS89m/un9qT2LF31o2fRAwGoZ95tdK+mGdy/ug4xevL8LSKyOnsNq+uU47eP5VNPVicSjGFxEnvAqK4Vs3A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by CH2PR12MB4214.namprd12.prod.outlook.com (2603:10b6:610:aa::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 15:14:42 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Tue, 1 Dec 2026
- 15:14:42 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 00:14:38 +0900
-Message-Id: <DN9HT6B0MZEZ.CMX0TSZ161VO@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
- <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 14/14] gpu: nova-core: gsp: add the load-and-execute
- event dispatcher
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Eliot Courtney" <ecourtney@nvidia.com>
-References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
- <20261130-falcon-v1-14-cb94f87b5674@nvidia.com>
-In-Reply-To: <20261130-falcon-v1-14-cb94f87b5674@nvidia.com>
-X-ClientProxiedBy: TYCPR01CA0199.jpnprd01.prod.outlook.com
- (2603:1096:405:7a::13) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVKiSKMo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C56291F000C1;
+	Tue,  1 Dec 2026 19:19:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152797;
+	bh=FDMyzBPw6Z6tSyOxXANXQlQh3k5S0mO+rwUAmjyx5mQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LVKiSKMoAuj8onxaRLG7Dr1qBjT60jDlexsX1fINdlMsu7iBen7x4tcNuZ/iv1ykp
+	 n82DcbOEEWTY0TJVh6FTuCsfw424xNn9yo5SlpXdIUC9yFTAUW0IhxUKNaNLdZu8lZ
+	 UJMHUiwem/VNTFgRbj/2B/NEt0se5XJ5ibvOub/swbRPjMUpCTalWox2NFdEoAcB5j
+	 rMNeGF1Sel3hWQm0omyloETu3SUSwZpth3QVkdOTOrlrJh8Hyf95mFn9OOWQDbxlca
+	 GBU0nZFbsx5usumurVN8DQ0Pg7AlhSzLHYDc7g+aT4cmjH0VKTQYgNvfB1ljlTTnlU
+	 FV4FF4vSK2xAQ==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: acourbot@nvidia.com,
+	aliceryhl@google.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	lossin@kernel.org,
+	gary@garyguo.net,
+	ecourtney@nvidia.com,
+	jhubbard@nvidia.com,
+	nova-gpu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/4] gpu: nova-core: prepare GpuMm for shared access
+Date: Tue,  1 Dec 2026 20:19:52 +0100
+Message-ID: <20261201191952.1452375-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261126213652.3716162-1-dakr@kernel.org>
+References: <20261126213652.3716162-1-dakr@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -102,192 +69,33 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|CH2PR12MB4214:EE_
-X-MS-Office365-Filtering-Correlation-Id: 716f4e4f-0c9f-4785-2faf-08df4fbdd30c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|10070799003|23010399003|1800799024|10067099003|56012099006|11063799006|261009221227099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|18002099003|22082099003|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	mBj7jQmZTTaDcerxwnQnZdNwHZ9SqrPx2XYgKd4FRtlqcoef2VPJp6swG4wpHSLoIlzC9tTAzoCm/AVWmv9p6v4U+dpRKhbk8E4TK0CojKHx9uAUbdrYh6GPbsLJt2sKNuXDn69e1bprxGPsCJzKY9PdYEdSfQkEyfoiIxTC9u8T1xO67rVDwrd1lIMUppbMCmJYIiHeq1YJg+Mym4VwDtjSqfRWOi2bKpr4muEvUVdF9otPsabTjaAv6mluUERzFS6I6AAiVNXZiTZxGPg4uWYRmnRd2j46NCqYa39PH+RGEwdX7RF5S+9hz2ixwAn7vUvHSme+eDBnDT/gqUoIZaRPJ/FHFfIddghUUavwPGJNCFssN3CCovcVviCDUkvX+ECQr21o0YGYrGA+e0Tr6g2kog8NX2WCZs++FJMxsj8wsCbv1QLXxEX2y/ruE0WD7lGpw63p+1iJD72NY7iqB4B1uAgiZQ1v52qwRxnvQJsAM62yD7TgwLCKrR0rWV2QLYp3lb1qzoIVesopVc96+hnmKF3c009iHB1ErOd5dIBIScQxmyEtOrtMxaBDmCge78eKGilHFa+u19Q3Cls7f4ed5XXq1Qp5e5D2i4DzZzMVjVIeGvdqI0dQ/jzzOu4kraD0VMK31OoGC04uKo9o6qYISr4d0Cv6U0XKyVtvSfw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(10070799003)(23010399003)(1800799024)(10067099003)(56012099006)(11063799006)(261009221227099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UUp3c1IzcWM2aFZ2UGxQRXpxVytESm5FUG9ydnJ5WWp6Y1dOa3dGTm4rWTFn?=
- =?utf-8?B?Rm5IOEIrdldOSHVEcElYV1F2WEFPcEcvQ2I2M2VMY2tEZzNxeDBvWTJpN3c4?=
- =?utf-8?B?ZWVuNHdKYUpXOU1YWG9NVFpWQVd1Um8zOHM1dWVxYjUxU1V6Tmw4aG53RUZw?=
- =?utf-8?B?SVlSQTZaMHlIQ1d5RWpoNFQwRzJDeVZzT3VWb2x2eDdiaDFFYlY2U0hlb1ls?=
- =?utf-8?B?Umo2dkt1VDZZMklYd3R6aGgzTGNTcENtOGxxZnc4RGhwM0lYdWh1U3NIQ1pL?=
- =?utf-8?B?cWpQNjNPdW1jUmY1aU4vZVNaSlB0LzVsUnBWUCt6SElpSjlWVEZ6WFBxRkU4?=
- =?utf-8?B?eHB4UHV6ZVVJdjlUTlFyRjhFaldRdzBCTnpFUmdXS3UvN3MySFVHRWhGY2lS?=
- =?utf-8?B?MGYxNjAxZFpEUGx2QnNteXMwNzRhaWxDREl3aWRkMTFNVXBlTllQTm9xZ2cr?=
- =?utf-8?B?ckpZVHVQdi83Y2k3dzFjbHY3Vk5FdmxjL2dpNXlPNzJXTU85VGg3Rld2U25y?=
- =?utf-8?B?K1F1MGNjbCtjUXRKZ3VuVWF4WTFGSlpzbWlmSXFIa2hSN0Z1a2J6NkJPVkty?=
- =?utf-8?B?cUFUZ2lGRzJPRWRuVERUaG8vQzV2YzRjaERhYWYreHVndGl2RStwcHMvTUtM?=
- =?utf-8?B?d3FESVVCVUxNaEoweFlwbmNRWStKUFJLVkM3ZjRPeXhnbVBhdWRqUnZSdllQ?=
- =?utf-8?B?UUZOcEtySUlCQ3VLNDVHSzVwS3VIa1N5ZnA3L3RmNW9XempFVzZUcDNwUzRY?=
- =?utf-8?B?RFh0TVZuQnhDWUdsUzIzcmxtdFR0bE5CamR4SzJEYUZSSGROS1dpVUlQVTNa?=
- =?utf-8?B?UDVteFhWcklXSlJZaGY3UUVBN2RTTXA4bC9oU0R4ekNlYzZIdCt3OVRKVGNr?=
- =?utf-8?B?akhqNVJhSU1aZGczZWUvNzVaZmkvb013NDlleHU4YWU3R3oyYUhqaVFWbklP?=
- =?utf-8?B?MFQ4VTdPa3ZDMk1BOU0yK2pTMzBNcnVFYnRicFNVNzhuaGQyeW04Z2JnalA3?=
- =?utf-8?B?SGNnUXJhaDE3RVNzbWhQWnVVR1UzQmVadi9WZ3l0QS9Zc1B0bU8zOXVCcTZX?=
- =?utf-8?B?Q0VGWU51RFdjSVRBNldKd3lEeUVFeXRlQ2tMR0FCSWFWNEluTE55dk9uOTR2?=
- =?utf-8?B?YUhtMWM5UHhrMitCZGRwRjAya08vL2Z1a3NNY0oyWUgzRkVDa1paNjFGZ1Uy?=
- =?utf-8?B?TjAvREFkaSs1UXlzbmNRTEUvOGx2Tk9TQlRDZTR1STY3NlU2RHd5UU5tSTJk?=
- =?utf-8?B?Z3R6SEZHem1HUElQSSttRU9mSjVDSmJFbElPb0IvWEdRUmsrbjJEb2FuZkto?=
- =?utf-8?B?L01YVVRrT3RKd2FtTGt1dEVLVzBKM05UQ3hTbEF6MkpaZHlVUXdrZTNub0FR?=
- =?utf-8?B?VmpEeFE0RVNYZkdXOUdLL011dE1nOWNxUHpJRFk2NTg3L085ekVJSXRKY1Y3?=
- =?utf-8?B?akZtenVDcStQVkJHa1lGZ0pSUGpiekdEcHlwV2VlZmxsZEp0WHhEVExBOFZQ?=
- =?utf-8?B?K3IxYXNlOG11ajdEclZTMVV5WVJIU2dxUEJBdEV2eUJiZlJ5SWtRTlg0empQ?=
- =?utf-8?B?LzdTSWVXRmZ1Y0ZzaExXdzBPZWVMamRtWGpjQkVtMUk0cHVFbCttZUdNRm5Z?=
- =?utf-8?B?VXJWTTMxR0h1bXNRT21OT1VzdG43czJQdFhBb1V2R2M0NW1Sc2MzbjlHdFBk?=
- =?utf-8?B?VXBkbDhJcndXd0dZa25DOFJFZncvVFdVMGk5Z1czeEMwdDBvOVFLMXFzemdu?=
- =?utf-8?B?S29pUlJxWG5KTGxydUY5ZHQxRnk3ZDJSNCtScFhnR0Zrbk9iclhld3A3SFdj?=
- =?utf-8?B?QWY5SUJLdFFOTDY0SVlVdGd6RUFKem8rMC9rektGaUFVeHZodWxpQjJqcmpr?=
- =?utf-8?B?bFpGY0NEeG13MFpmemJlYk5LVnFzNU1vWFJPZEZCWSs2N2xLMTFnNFpZZlJU?=
- =?utf-8?B?NjVaQ1NEWE4rNVIxNmsxSXJkcnFxRVVES0IvbXM2N2c3V3dLMjc2b2djVzhw?=
- =?utf-8?B?U25iMENzT2ZaY1A1RVZtbllZcmxPZENXbjVTNHQ4SFJ3UlZhbEdDWHVrOE5j?=
- =?utf-8?B?Q2JseDR2YXZFY3lGNlB4VnMyeTRHTFVibXQ5SFJ3eWtLeXBFdkdBbFMvdU9J?=
- =?utf-8?B?T2hGQjJjZ1RValpsdEdTai8wTll6cGhud3FTMkdNNVM1K2hHbHhFNk1aUHdS?=
- =?utf-8?B?ZVExQWZxZWRYRklNMG5FZWF6Tit6Z0thTmQxRUJLS2p4d1ZYQmYyeFFVOWNa?=
- =?utf-8?B?YXhXYWdwdUVBU2RLdHVMT2Vza0NNWWhpcXlLRTAwVVVXdjNUbEJJOGRhRFVD?=
- =?utf-8?B?cVRBQVBBVFpjeU5TbWNGN24vWkkrSi9CS3BjdUFsdWhMazFoSzJQL2JxcEFs?=
- =?utf-8?Q?pncuBnbzBt8TOHH/X5s3OyppOQ3haaOsMz2wrVCTwdIDd?=
-X-MS-Exchange-AntiSpam-MessageData-1: K3+hvA6grIWqIA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 716f4e4f-0c9f-4785-2faf-08df4fbdd30c
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:14:41.9469
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3f7UZZQ2q0cUo6NMH7zuzQccPfE40DRtZjp8jnTVm+dbQgDleQJHPtuqf8j2w4TbwvuU0a7CdJ7rK1MeBQL5hg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4214
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon Nov 30, 2026 at 6:28 PM JST, Eliot Courtney wrote:
-<...>
-> @@ -113,6 +117,82 @@ pub(super) fn resume_gsp_rm(
->  }
-> =20
->  impl GspBootContext<'_, '_> {
-> +    /// Runs the handler of the load-and-execute event `event`.
-> +    ///
-> +    /// The command ID of `event` selects the handler, and the payload o=
-f `event`
-> +    /// holds the parameters of that handler. `bootloader` is the generi=
-c falcon
-> +    /// bootloader, which the handler of a `GMCAPI_CMD_EXEC_GENERIC_BOOT=
-LOADER`
-> +    /// event requires. Each handler is followed by [`resume_gsp_rm`], w=
-hich
-> +    /// receives `libos_dma_address` and `bootloader_app_version`.
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `EINVAL` if the command ID of `event` is not that of a load-an=
-d-execute
-> +    ///   event, or if the payload of `event` is shorter than the parame=
-ters of
-> +    ///   the handler.
-> +    ///
-> +    /// Errors from the handlers and from the resume of GSP-RM are propa=
-gated
-> +    /// as-is.
-> +    #[expect(dead_code)]
-> +    pub(super) fn handle_load_exec_event(
-> +        &self,
-> +        bootloader: Option<&GenericBootloader>,
+On Thu, 26 Nov 2026 22:36:01 +0100, Danilo Krummrich wrote:
+> [PATCH 0/4] gpu: nova-core: prepare GpuMm for shared access
 
-Same as the previous patch, we shouldn't need this - please check the
-proposed patch below.
+Applied, thanks!
 
-> +        libos_dma_address: DmaAddress,
-> +        bootloader_app_version: u32,
-> +        event: &GmcMessage<'_>,
-> +    ) -> Result {
-> +        let dev =3D self.dev();
-> +        let command =3D event.header().command();
-> +        let (slice_1, slice_2) =3D event.payload();
-> +        let mut payload =3D SBufferIter::new_reader([slice_1, slice_2]);
-> +
-> +        let (id, result) =3D match command.id() {
-> +            Ok(id @ GmcCommandId::ExecGenericBootloader) =3D> (
-> +                id,
-> +                GenericBootloaderParams::read(&mut payload)
-> +                    .and_then(|params| self.handle_generic_bootloader(bo=
-otloader, &params)),
-> +            ),
-> +            Ok(id @ GmcCommandId::ExecHsBinary) =3D> (
-> +                id,
-> +                HsBinaryParams::read(&mut payload)
-> +                    .and_then(|params| self.handle_hs_binary(&params)),
-> +            ),
-> +            _ =3D> {
-> +                dev_err!(dev, "Not a load-and-execute event: {:?}\n", co=
-mmand);
-> +                return Err(EINVAL);
-> +            }
-> +        };
-> +
-> +        result
-> +            .and_then(|mbox0| {
-> +                if mbox0 =3D=3D FLCN_ERR_BINARY_NOT_STARTED {
-> +                    dev_err!(
-> +                        dev,
-> +                        "Binary of load-and-execute event {:?} did not s=
-tart\n",
-> +                        id
-> +                    );
+  Branch: drm-rust-next
+  Tree:   https://gitlab.freedesktop.org/drm/rust/kernel.git
 
-Shouldn't we return an error if the binary hasn't been started at all?
+[1/4] gpu: nova-core: mm: serialize PRAMIN access
+      commit: 7ababc20f587
 
-I'd suggest to apply this, then the r000 switch series can be simplified
-some more.
+      [ Update the PRAMIN comments to refer to lock release and explain the
+        rationale behind the existing restriction on reclaimable allocations.
+        - Danilo ]
 
-diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core=
-/gsp/load_exec.rs
-index 374e851d2b60..1ecf4e4dd5e3 100644
---- a/drivers/gpu/nova-core/gsp/load_exec.rs
-+++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-@@ -120,10 +120,9 @@ impl GspBootContext<'_, '_> {
-     /// Runs the handler of the load-and-execute event `event`.
-     ///
-     /// The command ID of `event` selects the handler, and the payload of =
-`event`
--    /// holds the parameters of that handler. `bootloader` is the generic =
-falcon
--    /// bootloader, which the handler of a `GMCAPI_CMD_EXEC_GENERIC_BOOTLO=
-ADER`
--    /// event requires. Each handler is followed by [`resume_gsp_rm`], whi=
-ch
--    /// receives `libos_dma_address` and `bootloader_app_version`.
-+    /// holds the parameters of that handler. Each handler is followed by
-+    /// [`resume_gsp_rm`], which receives `libos_dma_address` and
-+    /// `bootloader_app_version`.
-     ///
-     /// # Errors
-     ///
-@@ -136,7 +135,6 @@ impl GspBootContext<'_, '_> {
-     #[expect(dead_code)]
-     pub(super) fn handle_load_exec_event(
-         &self,
--        bootloader: Option<&GenericBootloader>,
-         libos_dma_address: DmaAddress,
-         bootloader_app_version: u32,
-         event: &GmcMessage<'_>,
-@@ -150,7 +148,7 @@ pub(super) fn handle_load_exec_event(
-             Ok(id @ GmcCommandId::ExecGenericBootloader) =3D> (
-                 id,
-                 GenericBootloaderParams::read(&mut payload)
--                    .and_then(|params| self.handle_generic_bootloader(boot=
-loader, &params)),
-+                    .and_then(|params| self.handle_generic_bootloader(&par=
-ams)),
-             ),
-             Ok(id @ GmcCommandId::ExecHsBinary) =3D> (
-                 id,
+[2/4] gpu: nova-core: mm: use shared references to GpuMm
+      commit: e12d79a3482e
+[3/4] gpu: nova-core: mm: initialize GpuMm in place
+      commit: 6065956b4e47
+[4/4] gpu: nova-core: mm: remove SharedPramin
+      commit: 73a8f8366b23
 
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patches are queued up for the upcoming merge window for the next major
+kernel release.
