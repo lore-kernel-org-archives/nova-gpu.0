@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236648;
-	b=t53X+sYiYTW9rQ5X1bSC2J69VzdLyVpoxOFiWicGKPpTQ3IRQEx1sXQAqbeV1FbjjxPG
-	 m4dce86OBLbeVuZ0pik9Ouwa4fTFqKQR6mWwnDIXkD7EFTUoBIsugYZFlUXXRmmM5BiPe
-	 YY0XsCFAPJrW+a0nR4wYqyUn87kj3ZxavtX95ibEzh//XC02NMwTrYxkvYHBvGpGJAOwO
-	 Zt5UC1nX+ATJ0DZBcyKG7C3/0kySe09u7HX9cJ02oRR39CGlO0r/eUcoSCbVsax/4E1BC
-	 1kV/dPgyIe1pCTJe0WqrTbyuX4wiRcjgA6AJ5BBFlVdK3tnDFK+SLJRZw6mCY5roC/A==
+	t=1796236657;
+	b=RHHBoT7tnMetZvC7i+bG+GSBGbCvYNgh9PnK+UzDWlnku1BANmg+ukx9HPnIVL6yVRlF
+	 ryIbatWBVhWGX9/zxFUfA0RZ0XKtgfgx57pBda4BOHMzRMqB2bXLtZxkZ2vYJcryrXRa9
+	 IixjvIGar1dVQ6hJ+woAwqVs7hC5g5wCnQ2++LrJbmOFRm/dGi7P/+KNKJTj4oaVtEk2D
+	 +ieAaIBXxBhVUhzlModhOdqrITPfgcHlKPSfvA0FK5kgwF9NCeoRbmpocew9OEQRR+jyt
+	 q7lUyBVR2wO6Gb+JEqeTeoSM2SIlXOLUyPzRaz0RvI3s87SPLAOzdhkS7Dki3LPVWWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236657;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=YHCQt0B3lAl1C1v9cbC4CbXI9LtgpC4kU34MKxj8HAU=;
-	b=ekJo/OD623t3e9a2eKd/5g0xDyIgYu0ZjBjHCCNsvd3LFeYCcq6D/LPmJP6jUgmz3S73
-	 i5jtRteymjq/L+BTohGWGeZspiEvZb/0jDKpztDmAswtDvrUa3BYIFCGV8kWRi3gdLzOK
-	 e413twcUdpgepgmPoc7nI+VpVJcRJLLTAxE/ukSXuO4mt4xICpWWhH8YHnE99JgcRUzBV
-	 zqC1BR2FMSL6AnvgOTxqDMmW2mMmJmDBtopM2/MCDF3xaYNlGXCJgFKhxoDVa98azI4Vh
-	 LAgIfd++euqvS84AQK0kpkwWfkeSeK1BtPrTA0YF8thDkwmiD4EGTSgUVMH8LGdVPrA==
+	bh=/kwKoWe8oRN/B/WLHNqVouEuktEUCySvmCVNHQKUR0E=;
+	b=J0ZbdW7W/qCh7JL+6S7pyrU2CaUt150+IZTvDUeqmUWZiJNcy4Phi69Idq7rV4y7ljuR
+	 La7G1nMudDowHKTVVNRCnvk9bUZf8M9YbKM1+3UX62R/VFBBi+5Pa366zCIN+LJ/Soe8O
+	 HpjBCy4k7BxZeMbHo8vWZkRK13U7UFvkDrXL2NZWnmhMR01/T8rkbQJUrbZk8s8pbMBbj
+	 Yny5bV/pK+QABz3hrNkD15vNEcc5LES0z00pywr8OkjDJBlutcAeRCkJ282QIKOUjnYVd
+	 Qnw7L1xMRmOf6hw8r/WGLqkBAdscHv8wkY6MfMavAkWG7nAjRyvQa9iGE0IantIkfnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FMOKWPcT;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=irutIsY0;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2D760A2615
-	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 18:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2D760A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20E360A263E
+	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 18:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F20E360A263E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FMOKWPcT
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=irutIsY0
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfmh76Bn9zKmFm;
-	Wed, 02 Dec 2026 19:37:11 +0100 (CET)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jfmhL0QyYzMkvm;
+	Wed, 02 Dec 2026 19:37:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796236631;
+	t=1796236642;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=YHCQt0B3lAl1C1v9cbC4CbXI9LtgpC4kU34MKxj8HAU=;
-	b=FMOKWPcT1h+qloa4cMkIhEdkhN0H/uzCky0FyHuTU9NapBBRGyutm7bTAFC+xpOK86rpSE
-	SqbejnLZMYZn3k2f3kcSDkcCx/xubfuTU9HPLwDShlXc8eaNHkVpuURAzUU8yMoBv4MGwu
-	ZdJewpiFLT9+3ZA7k0XBdcIUgzKFqk6UM7GirgvCznTE02c2WCeAiRpCPLbOgtRjZnCT12
-	kETkS6ssg5upDxgpY6DHg/rKDGbR3bqoKkuzAX97rCIU/ZS0khzh0k7vfYLN5QDHFmA7Dj
-	K1lq6ByHPI58QzPu8fPs0PcjuuHBLV/25ttJwTzW1hYufnCUJv1xYOAI2iewlQ==
+	bh=/kwKoWe8oRN/B/WLHNqVouEuktEUCySvmCVNHQKUR0E=;
+	b=irutIsY0GFqr2rzVQXuEmbIMFy7m57olD3cnMj7cftCJGoA35M28SSAFv6p7x+PdGD0dx+
+	NIRDLcX5tEzNGtoEL2cJNGSQTRBJQ/Al0MQ2mRq8ekV76RbGF+3rGCrQdiJE7bYe6BfB/1
+	h3o69RBAvH/PqdpjQYP/7W7E5P3QIlkP4jUYThXp4+bYp7n8e0qvBFb1mk+FiDkfgpUPVz
+	5ugaoypLFE3oV6a9Dn/8KZ6i6/Bi+axk3QP4sXL5U+salW9xW6VWbo/pMhTronZLG+zDY+
+	WZvRvtwQouKLG1V9CRalai+KebqwfmrvNq9I3Vu2WWWQJpxqUs0oWsWykJMxPw==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Wed, 02 Dec 2026 19:37:02 +0100
-Subject: [PATCH v5 2/7] rust: pci: rework device enabling API
+Date: Wed, 02 Dec 2026 19:37:07 +0100
+Subject: [PATCH v5 7/7] samples: rust: add EDU PCI driver sample
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -65,8 +65,8 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-2-f7d23d6dbe20@mailbox.org>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-7-f7d23d6dbe20@mailbox.org>
 References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -88,122 +88,564 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=4438;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=16533;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=81VlA5iaUt98riKSNMw5MPqDlaBC+4uzl++gvtNkxPI=;
- b=lBEHIPHyhr3kgEFY0g88N2LksIRQpWDDnQ55eEDHRQufK7KhFsWpNLYvgSNsZY0CF5mF77FX3
- rBZIkcr6YIqDuP9HlgNNV+v/3seg4p4K6NF5LRHt1jHYG6VrcMTb0VL
+ bh=z5OqvPRPu2d/gW78UCdw5cfsppgnzUzzrJiXGmaftL0=;
+ b=/gVrqFKUMQRIWqm6CZIO049et9ulIEB3TzKJ2dTypc5wL7Z3cAv7u88vskDU+mISTH1zGS4IO
+ v3Igy5K75HaDenzNZ0Wb9TI0WGxlv4/+ALLoueTmskPfO41chovFQsQ
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: p5jtwhe9gmat63tjq4735hdirywfpran
-X-MBO-RS-ID: dfb91ae344b50950066
+X-MBO-RS-META: iburpgeqfsgq4amjp51eday5nnmt7dob
+X-MBO-RS-ID: ce3d95274d38073981d
 
-`enable_device_mem()` wraps the unmanaged `pci_enable_device_mem()` and
-has no disable counterpart, so the enable count is leaked on driver
-unbind and the device does not come back up on a subsequent probe.
+Add a driver for QEMU's EDU device to demonstrate and exercise Rust PCI
+driver abstractions without physical hardware. Its probe-time selftest
+reads PCI config space, checks BAR MMIO and factorial computation, tests
+MSI delivery through an IRQ handler, and performs a coherent DMA roundtrip.
 
-Replace it with `enable_device()`, which wraps `pci_enable_device()`
-and returns a `DeviceEnableGuard<'a>`: dropping the guard runs
-`pci_disable_device()`. The guard borrows the device's bound scope
-(`&'a Device<Bound>`), so it cannot outlive the driver binding, and
-since it is the only way to enable the device from safe code, the
-enable count always stays balanced.
+The sample uses `pci::Driver`, `DeviceEnableGuard`, typed I/O registers,
+PCI IRQ vectors, `irq::Registration`, `dma::Coherent` and `Completion` to
+manage resources and wait for interrupts.
 
-Obtaining the guard still requires a `&Device<Core>`, i.e. a bus
-callback. Unlike `pci_enable_device_mem()`, `pci_enable_device()`
-enables I/O and memory resources.
-
-Convert nova-core, the only user of `enable_device_mem()`, storing the
-guard as the last field of `NovaCore` so the device is disabled only
-after the GPU teardown.
-
-Link: https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@kernel.org
-Suggested-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- drivers/gpu/nova-core/driver.rs |  7 +++++--
- rust/kernel/pci.rs              | 34 +++++++++++++++++++++++++++++++---
- 2 files changed, 36 insertions(+), 5 deletions(-)
+ MAINTAINERS                     |   1 +
+ samples/rust/Kconfig            |  15 ++
+ samples/rust/Makefile           |   1 +
+ samples/rust/rust_driver_edu.rs | 475 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 492 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
-index 560a70c4f5a7..f0aebfe705ba 100644
---- a/drivers/gpu/nova-core/driver.rs
-+++ b/drivers/gpu/nova-core/driver.rs
-@@ -38,6 +38,8 @@ pub(crate) struct NovaCore<'bound> {
-     pub(crate) gpu: Gpu<'bound>,
-     bar: pci::Bar<'bound, BAR0_SIZE>,
-     bar1: pci::Bar<'bound>,
-+    // Declared last so the device stays enabled until everything above is torn down.
-+    _enable: pci::DeviceEnableGuard<'bound>,
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f31a8a175125..a80ec234a475 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -21696,6 +21696,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git
+ F:	rust/helpers/pci.c
+ F:	rust/kernel/pci.rs
+ F:	rust/kernel/pci/
++F:	samples/rust/rust_driver_edu.rs
  
- pub(crate) struct NovaCoreDriver;
-@@ -103,9 +105,10 @@ fn probe<'bound>(
-         dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
+ PCIE BANDWIDTH CONTROLLER
+ M:	Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
+index 7fbd49df30ce..8226a21fc5e4 100644
+--- a/samples/rust/Kconfig
++++ b/samples/rust/Kconfig
+@@ -107,6 +107,21 @@ config SAMPLE_RUST_I2C_CLIENT
  
-         try_pin_init!(NovaCore {
--            _: {
--                pdev.enable_device_mem()?;
-+            _enable: {
-+                let enable = pdev.enable_device()?;
-                 pdev.set_master();
-+                enable
-             },
+ 	  If unsure, say N.
  
-             bar: pdev.iomap_region_sized::<BAR0_SIZE>(0, c"nova-core/bar0")?,
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 769d01d23429..984ee21fe3bc 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -469,6 +469,26 @@ pub fn pci_class(&self) -> Class {
-     }
- }
- 
-+/// A guard that keeps the device's I/O and memory resources enabled.
-+///
-+/// # Invariants
-+///
-+/// The device's enable count was incremented once for this guard; dropping the guard decrements
-+/// it again.
-+#[must_use = "if unused, the device will be immediately disabled"]
-+pub struct DeviceEnableGuard<'a> {
-+    dev: &'a Device<device::Bound>,
++config SAMPLE_RUST_DRIVER_EDU
++	tristate "EDU Driver"
++	depends on PCI && 64BIT
++	help
++	  This option builds the Rust PCI driver sample for QEMU's EDU device.
++	  Start QEMU with -device edu to use this sample.
++	  The sample requires 64BIT because it accesses the device's DMA
++	  registers using 64-bit MMIO operations, which the Rust I/O
++	  abstractions only support on 64-bit kernels.
++
++	  To compile this as a module, choose M here:
++	  the module will be called rust_driver_edu.
++
++	  If unsure, say N.
++
+ config SAMPLE_RUST_DRIVER_PLATFORM
+ 	tristate "Platform Driver"
+ 	help
+diff --git a/samples/rust/Makefile b/samples/rust/Makefile
+index 20b55e0bdbb7..9b0b3d7f8cc2 100644
+--- a/samples/rust/Makefile
++++ b/samples/rust/Makefile
+@@ -9,6 +9,7 @@ obj-$(CONFIG_SAMPLE_RUST_DEBUGFS_SCOPED)	+= rust_debugfs_scoped.o
+ obj-$(CONFIG_SAMPLE_RUST_DMA)			+= rust_dma.o
+ obj-$(CONFIG_SAMPLE_RUST_DRIVER_I2C)		+= rust_driver_i2c.o
+ obj-$(CONFIG_SAMPLE_RUST_I2C_CLIENT)		+= rust_i2c_client.o
++obj-$(CONFIG_SAMPLE_RUST_DRIVER_EDU)		+= rust_driver_edu.o
+ obj-$(CONFIG_SAMPLE_RUST_DRIVER_PLATFORM)	+= rust_driver_platform.o
+ obj-$(CONFIG_SAMPLE_RUST_DRIVER_USB)		+= rust_driver_usb.o
+ obj-$(CONFIG_SAMPLE_RUST_DRIVER_FAUX)		+= rust_driver_faux.o
+diff --git a/samples/rust/rust_driver_edu.rs b/samples/rust/rust_driver_edu.rs
+new file mode 100644
+index 000000000000..a83095d2a988
+--- /dev/null
++++ b/samples/rust/rust_driver_edu.rs
+@@ -0,0 +1,475 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! Rust EDU driver sample (based on QEMU's `edu`).
++//!
++//! To make this driver probe, QEMU must be run with `-device edu`.
++
++use kernel::{
++    bitfield,
++    device::Bound,
++    dma::{
++        Coherent,
++        Device,
++        DmaMask, //
++    },
++    io::{
++        io_project,
++        io_write,
++        poll::read_poll_timeout,
++        register,
++        register::Array,
++        Io, //
++    },
++    irq::{
++        self,
++        Flags, //
++    },
++    num::casts::IntoSafeCast,
++    pci,
++    prelude::*,
++    sync::Completion,
++    time::Delta, //
++};
++
++const QEMU_EDU_DEVICE_ID: u32 = 0x11e8;
++
++const IRQ_MAGIC_VALUE: u8 = 42;
++
++mod regs {
++    use kernel::io::Region;
++
++    use super::*;
++
++    register! {
++        base: Region<{ END }>;
++
++        pub(super) IDENTIFICATION(u32) @ 0x0 {
++            31:24 major;
++            23:16 minor;
++            7:0 magic;
++        }
++
++        pub(super) LIVENESS_CHECK(u32) @ 0x04 {}
++
++        pub(super) FACTORIAL(u32) @ 0x08 {}
++
++        pub(super) STATUS(u32) @ 0x20 {
++            0:0 computing;
++            7:7 raise_interrupt;
++        }
++
++        pub(super) IRQ_STATUS(u32) @ 0x24 {
++            8:8 dma;
++            7:0 test;
++        }
++
++        pub(super) IRQ_RAISE(u32) @ 0x60 {
++            7:0 test;
++        }
++
++        pub(super) IRQ_ACK(u32) @ 0x64 {
++            8:8 dma;
++            7:0 test;
++        }
++
++        pub(super) DMA: Dma @ 0x80;
++    }
++
++    impl core::ops::Not for LIVENESS_CHECK {
++        type Output = Self;
++
++        fn not(self) -> Self::Output {
++            Self::from_raw(!self.into_raw())
++        }
++    }
++
++    bitfield! {
++        #[derive(FromBytes, IntoBytes)]
++        pub(super) struct DmaCommand(u64) {
++            0:0 start_transfer;
++            1:1 direction;
++            2:2 raise_irq;
++        }
++    }
++
++    /// DMA register block. Its 64-bit registers need more alignment than `Region` guarantees, so
++    /// project it with `io_project!(bar, try: DMA)`, which checks the alignment at runtime.
++    #[repr(C)]
++    #[derive(FromBytes, IntoBytes)]
++    pub(super) struct Dma {
++        pub(super) src: u64,
++        pub(super) dst: u64,
++        pub(super) count: u64,
++        pub(super) command: DmaCommand,
++    }
++
++    pub(super) const END: usize = 0xA0;
 +}
 +
-+impl Drop for DeviceEnableGuard<'_> {
-+    #[inline]
-+    fn drop(&mut self) {
-+        // SAFETY: `self.dev.as_raw()` is a valid pointer to a `struct pci_dev`, and by the type
-+        // invariant this guard holds one increment of the device's enable count.
-+        unsafe { bindings::pci_disable_device(self.dev.as_raw()) };
++type Bar0<'a> = pci::Bar<'a, { regs::END }>;
++
++struct EduDriver;
++
++#[pin_data(PinnedDrop)]
++struct EduDriverData<'bound> {
++    pdev: &'bound pci::Device<Bound>,
++    #[pin]
++    irq_handler: irq::Registration<'vectors, IrqHandler<'vectors>>,
++    vectors: pci::IrqVectorRegistration<'bound>,
++    // Declared last so the device stays enabled until the IRQ handler is freed.
++    _enable: pci::DeviceEnableGuard<'bound>,
++}
++
++#[pin_data]
++struct IrqHandler<'a> {
++    pdev: &'a pci::Device,
++    bar: Bar0<'a>,
++    #[pin]
++    irq_test_completion: Completion,
++    #[pin]
++    irq_dma_completion: Completion,
++    dma: Coherent<'a, u64>,
++}
++
++impl EduDriverData<'_> {
++    fn selftest(&self) -> Result {
++        self.config_space();
++        self.magic()?;
++        self.liveness_check()?;
++        self.factorial()?;
++        self.test_irq()?;
++        self.test_dma()?;
++        Ok(())
++    }
++
++    fn config_space(&self) {
++        let pdev = self.pdev;
++        let config = pdev.config_space();
++
++        // Some PCI configuration space registers.
++        register! {
++            base: pci::Normal;
++
++            VENDOR_ID(u16) @ 0x0 {
++                15:0 vendor_id;
++            }
++
++            REVISION_ID(u8) @ 0x8 {
++                7:0 revision_id;
++            }
++
++            BAR(u32)[6] @ 0x10 {
++                31:0 value;
++            }
++        }
++
++        dev_info!(
++            pdev,
++            "config space read8 rev ID: {:x}\n",
++            config.read(REVISION_ID).revision_id()
++        );
++
++        dev_info!(
++            pdev,
++            "config space read16 vendor ID: {:x}\n",
++            config.read(VENDOR_ID).vendor_id()
++        );
++
++        dev_info!(
++            pdev,
++            "config space read32 BAR 0: {:x}\n",
++            config.read(BAR::at(0)).value()
++        );
++    }
++
++    fn magic(&self) -> Result {
++        const EXPECTED: regs::IDENTIFICATION =
++            regs::IDENTIFICATION::from_raw(0).with_const_magic::<0xed>();
++
++        let pdev = self.pdev;
++        let bar = &self.irq_handler().handler().bar;
++
++        let identification = bar.read(regs::IDENTIFICATION);
++
++        if identification.magic() != EXPECTED.magic() {
++            dev_err!(
++                pdev,
++                "magic mismatch: expected {:#x} got {:#x}\n",
++                EXPECTED.magic(),
++                identification.magic()
++            );
++            return Err(ENODEV);
++        }
++
++        dev_info!(
++            pdev,
++            "major: {:#x} minor: {:#x}\n",
++            identification.major(),
++            identification.minor()
++        );
++        Ok(())
++    }
++
++    fn liveness_check(&self) -> Result {
++        let pdev = self.pdev;
++        let bar = &self.irq_handler().handler().bar;
++
++        let pattern = regs::LIVENESS_CHECK::from_raw(0xdead_beef);
++        bar.write_reg(pattern);
++
++        let inversed = bar.read(regs::LIVENESS_CHECK);
++        if inversed != !pattern {
++            dev_err!(
++                pdev,
++                "inverse mismatch: expected {:#x} got {:#x}\n",
++                !pattern.into_raw(),
++                inversed.into_raw()
++            );
++            return Err(ENODEV);
++        }
++
++        dev_info!(pdev, "inverse test successful\n");
++        Ok(())
++    }
++
++    fn factorial(&self) -> Result {
++        let pdev = self.pdev;
++        let bar = &self.irq_handler().handler().bar;
++
++        self.wait_until_compute_has_finished()?;
++
++        bar.write(regs::FACTORIAL, 4.into());
++
++        self.wait_until_compute_has_finished()?;
++
++        let result: u32 = bar.read(regs::FACTORIAL).into();
++
++        let expected = 24;
++
++        if result != expected {
++            dev_err!(
++                pdev,
++                "factorial result wrong: expected {} got {}\n",
++                expected,
++                result
++            );
++            return Err(ENODEV);
++        }
++
++        dev_info!(pdev, "factorial test successful\n");
++        Ok(())
++    }
++
++    fn test_irq(&self) -> Result {
++        let pdev = self.pdev;
++        let handler = self.irq_handler().handler();
++
++        dev_dbg!(pdev, "raising irq\n");
++
++        handler.bar.write(
++            regs::IRQ_RAISE,
++            regs::IRQ_RAISE::zeroed().with_test(IRQ_MAGIC_VALUE),
++        );
++
++        handler.irq_test_completion.wait_for_completion();
++
++        dev_info!(pdev, "irq test successful\n");
++        Ok(())
++    }
++
++    fn test_dma(&self) -> Result {
++        let pdev = self.pdev;
++        let handler = self.irq_handler().handler();
++
++        const QEMU_DMA_BASE: u64 = 0x40000;
++
++        dev_dbg!(pdev, "testing dma\n");
++
++        let dma = &handler.dma;
++
++        const DMA_VALUE: u64 = 42;
++
++        dma.write_val(DMA_VALUE);
++
++        let dma_regs = io_project!(handler.bar, try: regs::DMA);
++
++        io_write!(dma_regs, .src, dma.dma_address());
++        io_write!(dma_regs, .dst, QEMU_DMA_BASE);
++        io_write!(dma_regs, .count, dma.size().into_safe_cast());
++        io_write!(
++            dma_regs,
++            .command,
++            regs::DmaCommand::zeroed()
++                .with_start_transfer(true)
++                .with_direction(false)
++                .with_raise_irq(true)
++        );
++
++        handler.irq_dma_completion.wait_for_completion();
++
++        // Destroy previous value to test roundtrip
++        dma.write_val(0);
++
++        io_write!(dma_regs, .src, QEMU_DMA_BASE);
++        io_write!(dma_regs, .dst, dma.dma_address());
++        io_write!(dma_regs, .count, dma.size().into_safe_cast());
++        io_write!(
++            dma_regs,
++            .command,
++            regs::DmaCommand::zeroed()
++                .with_start_transfer(true)
++                .with_direction(true)
++                .with_raise_irq(true)
++        );
++
++        handler.irq_dma_completion.wait_for_completion();
++
++        let result = dma.read_val();
++
++        if result != DMA_VALUE {
++            dev_err!(
++                pdev,
++                "dma result wrong: expected {} got {}\n",
++                DMA_VALUE,
++                result
++            );
++            return Err(ENODEV);
++        }
++
++        dev_info!(pdev, "dma test successful\n");
++        Ok(())
++    }
++
++    fn wait_until_compute_has_finished(&self) -> Result {
++        let pdev = self.pdev;
++        let bar = &self.irq_handler().handler().bar;
++
++        read_poll_timeout(
++            || Ok(bar.read(regs::STATUS)),
++            |status| status.computing() == 0,
++            Delta::from_millis(10),
++            Delta::from_millis(100),
++        )
++        .inspect_err(|_| dev_err!(pdev, "computation bit did not clear before timeout\n"))
++        .map(|_| ())
 +    }
 +}
 +
- impl<'a> Device<device::Core<'a>> {
-     /// Returns the total number of VFs, or [`None`] if SR-IOV is not available.
-     #[inline]
-@@ -482,10 +502,18 @@ pub fn sriov_get_totalvfs(&self) -> Option<NonZero<u16>> {
-         NonZero::new(total_vfs as u16)
-     }
- 
--    /// Enable memory resources for this device.
--    pub fn enable_device_mem(&self) -> Result {
-+    /// Enable I/O and memory resources for this device.
-+    ///
-+    /// The device stays enabled for the lifetime of the returned guard; dropping the guard
-+    /// disables the device again. The guard borrows the device's bound scope, so it cannot
-+    /// outlive the driver binding.
-+    #[inline]
-+    pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
-         // SAFETY: `self.as_raw` is guaranteed to be a pointer to a valid `struct pci_dev`.
--        to_result(unsafe { bindings::pci_enable_device_mem(self.as_raw()) })
-+        to_result(unsafe { bindings::pci_enable_device(self.as_raw()) })?;
++impl pci::Driver for EduDriver {
++    type IdInfo = ();
++    type Data<'bound> = EduDriverData<'bound>;
 +
-+        // INVARIANT: `pci_enable_device()` succeeded, so the enable count was incremented once.
-+        Ok(DeviceEnableGuard { dev: self })
-     }
- 
-     /// Enable bus-mastering for this device.
++    const ID_TABLE: pci::IdTable<Self::IdInfo> = &PCI_TABLE;
++
++    fn probe<'bound>(
++        pdev: &'bound pci::Device<kernel::device::Core<'_>>,
++        _id_info: Option<&'bound Self::IdInfo>,
++    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
++        try_pin_init!(EduDriverData {
++            _: {
++                dev_dbg!(
++                    pdev,
++                    "Probe Rust EDU driver sample (PCI ID: {}, 0x{:x}).\n",
++                    pdev.vendor_id(),
++                    pdev.device_id()
++                );
++            },
++
++            _enable: {
++                let enable = pdev.enable_device()?;
++                pdev.set_master(&enable)?;
++                enable
++            },
++
++            _: {
++                // SAFETY: There are no concurrent calls to DMA allocation and mapping primitives.
++                unsafe { pdev.dma_set_mask_and_coherent(DmaMask::new::<28>())? };
++            },
++
++            vectors: pdev
++                .alloc_irq_vectors(1, 1, pci::IrqType::Msi.into())
++                .inspect_err(|e| dev_err!(pdev, "alloc_irq_vectors failed: {:?}\n", e))?,
++
++            // SAFETY: `irq_handler` is owned by `EduDriverData`, which the driver core drops on
++            // unbind, so the Registration is not leaked.
++            irq_handler <- unsafe {
++                irq::Registration::new(
++                    vectors.index(0)?.into(),
++                    Flags::TRIGGER_NONE,
++                    c"rust_edu_irq",
++                    try_pin_init!(IrqHandler {
++                        bar: pdev.iomap_region_sized(0, c"rust_driver_edu")?,
++                        // Ack interrupts left pending by a previous binding.
++                        _: {
++                            let status = bar.read(regs::IRQ_STATUS);
++                            bar.write(regs::IRQ_ACK, regs::IRQ_ACK::from_raw(status.into_raw()));
++                        },
++                        irq_test_completion <- Completion::new(),
++                        irq_dma_completion <- Completion::new(),
++                        dma: Coherent::zeroed(pdev.as_ref(), GFP_KERNEL)?,
++                        pdev,
++                    }? Error),
++                )
++            },
++
++            pdev,
++        })
++        .pin_chain(|this| {
++            this.selftest()?;
++            dev_info!(this.pdev, "rust_driver_edu successfully initialized\n");
++            Ok(())
++        })
++    }
++}
++
++impl irq::Handler for IrqHandler<'_> {
++    fn handle(&self) -> irq::IrqReturn {
++        dev_dbg!(self.pdev, "irq handler called\n");
++        let status = self.bar.read(regs::IRQ_STATUS);
++        let mut ret = irq::IrqReturn::None;
++
++        if status.dma() != 0 {
++            dev_dbg!(self.pdev, "handling dma completion in irq\n");
++            self.bar
++                .write(regs::IRQ_ACK, regs::IRQ_ACK::zeroed().with_dma(true));
++            self.irq_dma_completion.complete();
++            ret = irq::IrqReturn::Handled;
++        }
++
++        if u8::from(status.test()) == IRQ_MAGIC_VALUE {
++            dev_dbg!(self.pdev, "handling test completion in irq\n");
++            self.bar.write(
++                regs::IRQ_ACK,
++                regs::IRQ_ACK::zeroed().with_test(IRQ_MAGIC_VALUE),
++            );
++            self.irq_test_completion.complete();
++            ret = irq::IrqReturn::Handled;
++        }
++
++        ret
++    }
++}
++
++#[pinned_drop]
++impl PinnedDrop for EduDriverData<'_> {
++    fn drop(self: Pin<&mut Self>) {
++        dev_dbg!(self.pdev, "Remove Rust EDU driver sample.\n");
++    }
++}
++
++kernel::pci_device_table!(
++    PCI_TABLE,
++    <EduDriver as pci::Driver>::IdInfo,
++    [(
++        pci::DeviceId::from_id(pci::Vendor::QEMU, QEMU_EDU_DEVICE_ID),
++        ()
++    )]
++);
++
++kernel::module_pci_driver! {
++    type: EduDriver,
++    name: "rust_driver_edu",
++    authors: ["Maurice Hieronymus"],
++    description: "Rust EDU driver",
++    license: "GPL v2",
++}
 
 -- 
 2.54.0
