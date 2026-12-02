@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180466;
-	b=QZ1x++Ka5LGYi8i6Wma/4CTgSBdiBiwaUgHuRBNGyhFEKBpbro3t+2gQBdo+WtvdCzHR
-	 WHjeGKWg2/JPYCvbjKtQBPqbYB8nKdlHATJ0QDlXx1pbDzqnLBmRNdaX7xdYyTiLGjpPR
-	 MrtkbKvZ+f+8qiYq5Vwethkj/gALJbpAV3f8heTpyPxYZttzUs71IUvENILFa2esDMeTZ
-	 EFWQoR/ddAocl++fOYCAr5zz75JkQerXjqpzr8kBWoxNB32dw3gcn6F4/O31J5QE0EYjR
-	 Uiv9N0s6azplaSrtgfQ/5yPIsO/FsxVNlgACJrZd071svrFgZDUOju2koRJbv1R6IEQ==
+	t=1796180707;
+	b=kJeiHaSgbUDaNG4kOHMDXXZdRecah2ki4j4/wP5o5Zw5yXG8QW41ixiQIzhbgOCcquMO
+	 qMRyq6QUlE0/ksAzy4cJYxOQr8eeJH/V5WURCFJUR7u1v2PdKBUoPucVKioU5OmC/ZCfG
+	 55aB3PuELrClj3rnWcQKfPR4m7jzlYC63K7JctB0XdZfE5Gcr/ceGTnbDnbknqyHKr5I6
+	 3wwcIn1TQFEu6Yz2amjJwdSXF+8oKt1DYjo4XFEVgquhpGPD2G8ERBXEdzVY36KMeDG/7
+	 A0r3Xgg/Wa5rzGVwPOW6p08Ag2lWyBHIQLXquc4PMkka+tzhpbzglejPvU9dzqcfPXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180707;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nOQhYsOo8wtbNOOZLxrHJlq4bou5mLzC6rSvcb//5HA=;
-	b=vBuvvIqVBLEXmByI4gSlB2LkmMhKQx0UUcyJ6xpwP4Bz8uBgoDbKBeMKI4VZlBJDjDyS
-	 86he4nbIcdwv2sTznvx5m1/EbPadXy/LvcP0zgocq98Rz1A/OaRPEWvJfrgaJEynDHDLq
-	 8c1sfOunT1v02zoX+0YMQOPRcdElnJdcyuBtWYerY7q7Y8jstJdGkXczQxok+E4ailUNE
-	 TU0SbAOaQsBe4YF5PUx5Zvc8j7GFwf81WBrdQ8zAIxxiRHSAhaLs1vtCheLUg5ykEC5uy
-	 1YEf03+8WmMvH7Mbkv+2u/mwQTV9bTDt0saI+iEDtzQ8ZTiJHoLuJU5mXAhrEm9LpbQ==
+	bh=IwZOrghJSQU2K11UHjl1C7HMLukehWvKVT4nXwSz3LY=;
+	b=mu3TTD+0NIxlUA7ITKrMecjL+fRFP/M+fmzZ6DYnq9o4VynppYu6V/4h5FJr7ziQGCEe
+	 pDExBSPYTTJMxJ0dwS91Fs612+YdKANIZ016YryZy6lDZlZfTEa2J8q/iJNcht8/6nS3K
+	 JK5gsNYkITgn0rYtPyoyZyfAYYNfxIac0XP7sSsJkAM6sw1hPOQFDc6zTbzt/sTmF0on/
+	 GEiBoS85OVuEeJ+KTcAKxFXP2IGIJeAV2NaJ+VH9i+UAAmp9bNZ3wGI5/zOc6spuC6KKK
+	 R9UBc5MaH/EKjqVwsbcVzM6BBB1mQOeXWyU7swEVKv2hgXCGXosC7q+TD2cBAGg29SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hquQjH8E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cCZHu/f5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EC8606A322
-	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 03:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12F3606A322
+	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 03:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hquQjH8E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445841F00893;
-	Wed,  2 Dec 2026 03:01:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cCZHu/f5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341C31F00896;
+	Wed,  2 Dec 2026 03:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796180465;
-	bh=nOQhYsOo8wtbNOOZLxrHJlq4bou5mLzC6rSvcb//5HA=;
+	s=k20260515; t=1796180706;
+	bh=IwZOrghJSQU2K11UHjl1C7HMLukehWvKVT4nXwSz3LY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hquQjH8EPwnvF80J5ZFnrAfXH60NsYHPebDCN4DlUAGXoMBxgfimYaZqmgjYJvlVZ
-	 rqpN5WA/OIWoIEP0jnODQv4fH5FX/8bOc3bOJ3hiVo/DA+4hZ9APi4gWass5N0Ry06
-	 sZ5oFT6EZSQKfcApeCgZWxLt5dQhm1ypM+GqD0rV5myPm3DAwzfXB3ILcMfDvLQFBt
-	 AoB90HV/wO3cX8QwKcBwdWCnTJU36Vv8An2GzO8USjUdlbxEhgbEVUQ02fcXA7jpdW
-	 cvcDdn0JXqVvZJ6NS5wxL6J9gmnWfoRDuRA/5vYi4ZTynr5Q/WeIjqqFsX9a0KSbGl
-	 tLqARA+DkOfAQ==
-Message-ID: <sashiko-outbox-244740@kernel.org>
+	b=cCZHu/f5Q8gkj/mxdGsnwP+hF8BgmXMIRJ9S8qWGeozGtEwNaRQi1jEBnI6SzWTFl
+	 hnA3WaWbtkKlDJjxqc0TPtVPHMW9FutEvZST1mGzxFSKoK/LRPhBE61jkcca2iFnlv
+	 7igUe71Hp++SeVD9Wn24F8g70DLsbXu/Mb4974vZBPJkb3RFTbWtlOsL3A28Gp/ypl
+	 hsdO8X0zMx4AekahwnBNjoctbmaa6Ixw4uZdRIBQy8fTQ9pgOPCJDjx10acsHFYOuL
+	 qiWNhLAKKtN9Wo3UmfXmnioHIu27v0w2qOEYptC2bLDkd8DqFtwdtIMehF9wlVVW1Y
+	 QzDkdZwA+4Ypg==
+Message-ID: <sashiko-outbox-244742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2] gpu: nova-core: gsp: add RM alloc/control/free
- RPCs and client/device API
+Subject: Re: [RFC PATCH v2] gpu: nova-core: gsp: retain debugfs logs on
+ teardown and capture logpmu
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QWd1c3TDrW4gUGVyZWlyYQ==?= <agustin.pereira.ro@gmail.com>, "Danilo
  Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
 Cc: "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel
  Ojeda" <ojeda@kernel.org>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, gary@garyguo.net
-In-Reply-To: <20261202025028.43497-2-agustin.pereira.ro@gmail.com>
+In-Reply-To: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
 References: <20261202025028.43497-1-agustin.pereira.ro@gmail.com>
- <20261202025028.43497-2-agustin.pereira.ro@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 03:01:04 +0000
+Date: Wed, 02 Dec 2026 03:05:05 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -63,103 +62,100 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] gpu: nova-core: gsp: alloc_object() does not tie RmObject to
-  parent lifetime
-- [Low] gpu: nova-core: gsp: unaligned buffer in
-  rm_control_roundtrip_and_error()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] gpu: nova-core: skipped DebugfsRootGuard cleanup in
+  NovaCoreModule::init()
 --
 
-commit 3fa3eea017ee1413da688a66f0c79d30aaad55dc
+commit 1dbb3872186b6930edbf1c3b16aa11754d3182d1
 Author: Agust=C3=ADn Pereira <agustin.pereira.ro@gmail.com>
 
-gpu: nova-core: gsp: add RM alloc/control/free RPCs and client/device API
+gpu: nova-core: gsp: retain debugfs logs on teardown and capture logpmu
 
-This commit implements the GSP-RM object allocation, control, and free RPC
-commands along with RAII handle wrappers for RM clients, devices,
-subdevices, and child objects.
+This commit captures PMU UCODE_LIBOS_PRINT events into a debugfs logpmu
+buffer and adds a keep_gsp_logging module parameter to retain snapshots
+of non-empty GSP debugfs log buffers after probe failures or device
+unbind.
 
-> diff --git a/drivers/gpu/nova-core/gsp/rm.rs b/drivers/gpu/nova-core/gsp/=
-rm.rs
-> new file mode 100644
-> index 0000000000000..29bddfb699de8
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/gsp/rm.rs
-> @@ -0,0 +1,640 @@
+> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/n=
+ova_core.rs
+> index a8f6dc22057be..f182ebb6b928f 100644
+> --- a/drivers/gpu/nova-core/nova_core.rs
+> +++ b/drivers/gpu/nova-core/nova_core.rs
+> @@ -35,11 +35,53 @@
+>  // TODO: Move this into per-module data once that exists.
+>  static mut DEBUGFS_ROOT: Option<debugfs::Dir> =3D None;
 
 [ ... ]
 
-> +    /// Allocates an arbitrary RM child object under `parent` using type=
-d parameters `P`.
-> +    #[expect(dead_code)]
-> +    pub(crate) fn alloc_object<P: AsBytes + FromBytes>(
-> +        &self,
-> +        parent: RmHandle,
-> +        object: RmHandle,
-> +        class: u32,
-> +        params: &P,
-> +    ) -> Result<RmObject<'_, 'gsp>> {
-> +        self.cmdq.send_command(RmAlloc::new(
-> +            self.handle.raw(),
-> +            parent.raw(),
-> +            object.raw(),
-> +            class,
-> +            params,
-> +        ))?;
+> +/// Guard that clears retained logs and `DEBUGFS_ROOT` when dropped.
+>  struct DebugfsRootGuard;
+> =20
+>  impl Drop for DebugfsRootGuard {
+>      fn drop(&mut self) {
+> +        // Drop retained `debugfs` scopes and free the `KVec` backing al=
+location
+> +        // before removing `DEBUGFS_ROOT`.
+> +        *RETAINED_LOGS.lock() =3D KVec::new();
 > +
-> +        Ok(RmObject {
-> +            cmdq: self.cmdq,
-> +            client_handle: self.handle,
-> +            handle: object,
-> +        })
-> +    }
+>          // SAFETY: This guard is dropped after `_driver` (due to field o=
+rder),
+>          // so the driver is unregistered and no probe() can be running.
+>          unsafe { DEBUGFS_ROOT =3D None };
+> @@ -49,7 +91,7 @@ fn drop(&mut self) {
+>  #[pin_data]
+>  struct NovaCoreModule {
+>      // Fields are dropped in declaration order, so `_driver` is dropped =
+first,
+> -    // then `_debugfs_guard` clears `DEBUGFS_ROOT`.
+> +    // then `_debugfs_guard` clears retained logs and `DEBUGFS_ROOT`.
+>      #[pin]
+>      _driver: Registration<pci::Adapter<driver::NovaCoreDriver>>,
+>      _debugfs_guard: DebugfsRootGuard,
+> @@ -59,6 +101,10 @@ impl InPlaceModule for NovaCoreModule {
+>      fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, E=
+rror> {
+>          let dir =3D debugfs::Dir::new(c"nova-core");
+> =20
+> +        // SAFETY: We are the only driver code running during init, so `=
+RETAINED_LOGS`
+> +        // is initialized exactly once before any driver callback can ac=
+cess it.
+> +        unsafe { RETAINED_LOGS.init() };
+> +
+>          // SAFETY: We are the only driver code running during init, so t=
+here
+>          // cannot be any concurrent access to `DEBUGFS_ROOT`.
+>          unsafe { DEBUGFS_ROOT =3D Some(dir) };
 
-[Severity: Low]
-Can an RmObject returned by RmClient::alloc_object() outlive its parent
-RmDevice, RmSubdevice, or RmObject?
+[Severity: Medium]
+Does this leak RETAINED_LOGS and DEBUGFS_ROOT if Registration::new() fails
+in NovaCoreModule::init()?
 
-Unlike RmClient::alloc_device() and RmDevice::alloc_subdevice(),
-alloc_object() takes parent by value as a Copy RmHandle and ties the
-returned RmObject's lifetime only to &self (the RmClient).  If the parent
-object is dropped first, GSP-RM frees the child in its resource database,
-and later RmObject::control() or Drop::drop() calls on the surviving
-RmObject will operate on an already-freed handle.
+try_pin_init! runs field initializers in the order they appear in the
+initializer block and only drops fields that have already been
+initialized:
 
-[ ... ]
-
-> +        // Simulate a non-zero NV_STATUS error in reply header (`NV_ERR_=
-NO_MEMORY`).
-> +        let mut err_hdr_bytes =3D [0u8; size_of::<GspRmControlHeader>()];
-> +        err_hdr_bytes.copy_from_slice(hdr.as_bytes());
-> +        // `status` is the 4th `u32` field (byte offset 12) in `rpc_gsp_=
-rm_control_v03_00`.
-> +        err_hdr_bytes[12..16].copy_from_slice(&0x51u32.to_le_bytes());
-> +        let err_hdr =3D GspRmControlHeader::from_bytes(&err_hdr_bytes).o=
-k_or(EIO)?;
-
-[Severity: Low]
-Can GspRmControlHeader::from_bytes(&err_hdr_bytes) fail spuriously with EIO
-when err_hdr_bytes is not 4-byte aligned on the stack?
-
-err_hdr_bytes is a [u8; 24] array with 1-byte alignment, whereas
-GspRmControlHeader requires 4-byte alignment and FromBytes::from_bytes()
-returns None when slice_ptr.is_aligned() is false:
-
-rust/kernel/transmute.rs:FromBytes::from_bytes() {
+drivers/gpu/nova-core/nova_core.rs:NovaCoreModule::init() {
     ...
-        if bytes.len() =3D=3D size && slice_ptr.is_aligned() {
-            // SAFETY: Size and alignment were just checked.
-            unsafe { Some(&*slice_ptr) }
-        } else {
-            None
-        }
+        try_pin_init!(Self {
+            _driver <- Registration::new(MODULE_NAME, module),
+            _debugfs_guard: DebugfsRootGuard,
+        })
 }
 
-Using GspRmControlHeader::from_bytes_copy(&err_hdr_bytes) or mutating the
-aligned KBox<GspRmControlHeader> in place avoids depending on stack
-alignment.
+Because _driver is initialized before _debugfs_guard, an error from
+Registration::new() returns before DebugfsRootGuard is constructed, so
+DebugfsRootGuard::drop() never runs.  Any RetainedLogEntry pushed into
+RETAINED_LOGS during synchronous probing in bus_add_driver() before
+registration fails (along with DEBUGFS_ROOT itself) will be leaked and its
+debugfs entries will remain dangling under /sys/kernel/debug/nova-core.
+
+Initializing _debugfs_guard before _driver inside try_pin_init! (while
+keeping the struct field declaration order unchanged for module unload)
+ensures DebugfsRootGuard::drop() runs if Registration::new() fails.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202025028.4349=
-7-2-agustin.pereira.ro@gmail.com?part=3D1
+7-1-agustin.pereira.ro@gmail.com?part=3D1
