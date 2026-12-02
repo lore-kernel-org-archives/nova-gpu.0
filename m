@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236638;
-	b=TksMXroEwyIURfROAVp0827l3aQSs2qeARlPkz3GkMP7xhQvgJk6kIFIkl7VmxYuBExU
-	 5b80PQcjrqyAhT/Wbo8srQPsWz27YbfKGQOtwSAEv46OPxRb9ZQ3+EmbkMJO0TvERx1Gp
-	 OGEK7ziZFWqCIlVLSvOPlHETHcUYWAv1jysk3MFbIBxq9qpCiAKSkDH9J2bEEl5C1cByO
-	 8cTp4VGiSTeXJZMbjdkyKNhcuTZByema9bJYRQ2UuBfFsSRSAxsD3ZVf8Wck1pC87Ei3g
-	 3HepmC2ZCu6+423U8vXO99CTLdpj/gCbxWQH7vLi1/403/J6JVk2obHtSwN3IllGNxQ==
+	t=1796236640;
+	b=InQaKISgqFVWXylwsLE4WxJVLBnxggH+IuFmzhLvi+JM7S1rI0z4POPyA4RtY87PEtK4
+	 fE6uNcbDTlisXrZ/4/0eCcBqYez2XUtL/0i04yqaXTs/peiZv7eASf0UGwopKUXD6xb17
+	 oog/Zj4QGW1TFDiDx3u96aHDpq00FbyU155dQaXHiIQPamR/7ZU11DdVUgC+gPYgvFyJC
+	 J0JDABlRBzu2aqf5kAEbS0M6ifSJROxodzJXYn4BeGZCxCmwZmqRZy/j1rLKWhIkt07PD
+	 ngDriisHa0k3Ljc6MJceKzcaJMEPGse0dxEH882AbzepCL/okYstgAhy8QSEtyEPj7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236640;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=dxjnKF/hvgU0/0cUkFT35+0SyWlWN6X6Ktvh20VHbEE=;
-	b=b8UDZQiTjQYkcNo5Rh//FIXQCdyBfTQZ4Om+l7e6iQBpoAmyIpPo+kb3llSWuV24LSqO
-	 mgggTSASYJKx9Qn1VCJGuq/q0MT5Ojx6YRnCKT+WC9qwXuYd5y93ciYuCTBTZ095tkKSq
-	 I4Vwa/1lNs/aCpjmlRTV8wH25xKZehsY0eKKy0GWXtBb8VZWShxL0ZB7nbb1vIrDT6bIs
-	 yEUP42qrMMKW/vWGxdgxCfPNG0UJbXjfKwgp47nKE1eOv8HoJcIAFt3m9gvOKb8RNYLBj
-	 J58HIXMq6PU+36jGGEu/kKHuvAudXRSTritJduALSwcJEe4Qqg+WwL9U6uOiJa6Pa2w==
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=JVwxFl3i87ACzzY01jF8iJtpR7V56BeeEyd69JLDfds=;
+	b=zg6G/0TS+vGL9owuKYdojJ8QzQqq3G44uIxSs2OuVqyRpu+vi5nJbyvRsoTcCrcuL32y
+	 xaVlMJoQeEheaiu8Hf+sXgmCdo1fsg/xasyci8IH7LdspPmXwmghgCnnRUgelxCBiDodS
+	 Jrp/RZojOQwAtHWowr2RVO96U1zC/MHy5M1AoC5zfZTD4HsHWoEom7GfHtwGeD90XlIKw
+	 eIFo7lUwGS+dwB4cg6xwu0RfMmBKXYfpjWsOanR+DZITTESWOdtmHPryC75Ex+dUxd3+Q
+	 3cwxAit1dNACGVCLRRlbIkpxCGtijwMvXvLqd7NeKxzvsLUhh8H08cyYY1Xp03a5xCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tnbpy90b;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="h//Pb6Pj";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75A060A260E
-	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 18:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D75A060A260E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F352606A6AF
+	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 18:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F352606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Tnbpy90b
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h//Pb6Pj
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfmh56HrMzKvhx;
-	Wed, 02 Dec 2026 19:37:09 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfmh96ZvbzMlmh;
+	Wed, 02 Dec 2026 19:37:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796236629;
+	t=1796236633;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=dxjnKF/hvgU0/0cUkFT35+0SyWlWN6X6Ktvh20VHbEE=;
-	b=Tnbpy90b6VwVD5f+YX+bEdwL4DDzlxbDNFrtElFQBZYu5hhs3gxwiCl5oKcfQFF9sJmeFZ
-	XelwjnzIKuczM3GxlqXa2aj7Q67Hw5yU2bLhrM/1dbNGxpz7hDdmwKPqbNyHWxb9jscoOE
-	URpqNbBNVxCajZBQxHrGVdrUDeb7qjs982DqLVTBhc4w9jiTW+8Szlp2ft+yErvjkxmlXV
-	Tj416V8HIJoPsGnzJkzZ/78G9PWhRjBD5HQQ7fWMgIkHx67+xEqAS3UvczJcjGKrsN85/E
-	15E9WipkooAVlRMob3RE2zqIag4nslnkPk+7Mv6qTYxIZRclOkJ0N1gFZfGN2A==
+	bh=JVwxFl3i87ACzzY01jF8iJtpR7V56BeeEyd69JLDfds=;
+	b=h//Pb6Pj1kdoNl9HKFAJ814yoSve9/+1lp9bH7K+j7mbikuLVSB9cq/M0RSsHomwXPdaJz
+	MdRND4At2CgV4EGceSzXFg+ZSScUbS1QsJY2wxhQyruznxnhQqnk1L8T9wuEQchhjsYeFF
+	JY5whQvPnGT+1HdvzOkRS1bnwgVexuWoD01Cu8zGgeiP4EQyZv4mmnne/xhcoDgzEbFhtA
+	tiBtdqwbpViXWmzl4k+NwHVC4nSrV+vPf2hpVbOREfS+Zq8C2nbTj5lT460btTewNvoWZY
+	nIKL+PmngLTQ16QfDD6aVQAtwt4+wBL6JpDAaxpV1kEHNTab+WTa090oyTetYA==
 From: Maurice Hieronymus <mhi@mailbox.org>
-Date: Wed, 02 Dec 2026 19:37:01 +0100
-Subject: [PATCH v5 1/7] samples: rust: remove the rust_driver_pci sample
+Date: Wed, 02 Dec 2026 19:37:03 +0100
+Subject: [PATCH v5 3/7] rust: pci: require an enable guard for
+ `set_master()`
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -65,8 +66,8 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261202-b4-rust-pci-edu-driver-v5-1-f7d23d6dbe20@mailbox.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-rust-pci-edu-driver-v5-3-f7d23d6dbe20@mailbox.org>
 References: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 In-Reply-To: <20261202-b4-rust-pci-edu-driver-v5-0-f7d23d6dbe20@mailbox.org>
 To: Danilo Krummrich <dakr@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
@@ -88,282 +89,70 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
  Maurice Hieronymus <mhi@mailbox.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=7577;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796236624; l=2151;
  i=mhi@mailbox.org; s=20260525; h=from:subject:message-id;
- bh=n9jOLsZ8U1jgkosDJIFVC68aZA3pXAnFNY72kvNbrfc=;
- b=kKMgjjaiJGlqlfAVkJhb/dKV6lCvwwHuIFddQl8xBDCqjUwYKFfbCpyeFVV6KnNfdtn95OWhq
- UBQ82mTQnM8C/v0ufxOfZgVZGvHu195eWOgKOLGoDaPQ7oGzgjSEVVg
+ bh=DcCDk8OolS6c4i/drxuX/6x0LnX3geRMpJS4FypfjeU=;
+ b=v0u6DEjQMEfOwvzpkSzeBDO2+aTDzMOx4XXfHn+VBtzdWCLByLdKLF/vxJRqAYj1Uo4g7IVyc
+ IeTbEhixlmoCxnSQtcbMcaW9Ctj+E1mfoTx0WGrbU6pGomjfVMT025C
 X-Developer-Key: i=mhi@mailbox.org; a=ed25519;
  pk=AHlEkGG3hpXZHntlEzF42Ip/LFyXWOgsNUvaHqAnV80=
-X-MBO-RS-META: 946hapwcfrqwgyqhxyd367u8armf8jjc
-X-MBO-RS-ID: 83b7ea49b4151f38d43
+X-MBO-RS-ID: eadeb0c0c7804d850fa
+X-MBO-RS-META: hquzz1bx9ijy1r4y5jg7iddo5kprmopo
 
-The EDU sample added later in this series covers everything
-rust_driver_pci demonstrates (device matching, BAR mapping, MMIO) and
-exercises interrupts and DMA on top, against a device every QEMU ships.
-Remove the old sample in favor of it, as requested by Danilo during
-review of the EDU series.
+Require a borrowed `DeviceEnableGuard` for the same device before enabling
+bus-mastering. Check device identity so a guard for another device cannot
+satisfy this requirement.
 
-Link: https://lore.kernel.org/rust-for-linux/DJEQ64V8HE19.2DMBHY4XRPMG6@kernel.org
+Keep `set_master()` on `Device<Core>` to retain callback synchronization:
+the guard is shareable, while `pci_set_master()` modifies device state
+without locking. Convert nova-core to pass its enable guard.
+
+Link: https://lore.kernel.org/rust-for-linux/DLNQ5C9BTIAJ.1XEWLZ13TU1VF@kernel.org
 Suggested-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
 ---
- MAINTAINERS                     |   1 -
- samples/rust/Kconfig            |  11 ---
- samples/rust/Makefile           |   1 -
- samples/rust/rust_driver_pci.rs | 198 ----------------------------------------
- 4 files changed, 211 deletions(-)
+ drivers/gpu/nova-core/driver.rs |  2 +-
+ rust/kernel/pci.rs              | 12 ++++++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5f59c08e6f15..f31a8a175125 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -21696,7 +21696,6 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git
- F:	rust/helpers/pci.c
- F:	rust/kernel/pci.rs
- F:	rust/kernel/pci/
--F:	samples/rust/rust_driver_pci.rs
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index f0aebfe705ba..94f207c6078d 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -107,7 +107,7 @@ fn probe<'bound>(
+         try_pin_init!(NovaCore {
+             _enable: {
+                 let enable = pdev.enable_device()?;
+-                pdev.set_master();
++                pdev.set_master(&enable)?;
+                 enable
+             },
  
- PCIE BANDWIDTH CONTROLLER
- M:	Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-diff --git a/samples/rust/Kconfig b/samples/rust/Kconfig
-index 31d62533ef25..7fbd49df30ce 100644
---- a/samples/rust/Kconfig
-+++ b/samples/rust/Kconfig
-@@ -107,17 +107,6 @@ config SAMPLE_RUST_I2C_CLIENT
+diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
+index 984ee21fe3bc..35a36b4a946e 100644
+--- a/rust/kernel/pci.rs
++++ b/rust/kernel/pci.rs
+@@ -517,10 +517,18 @@ pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
+     }
  
- 	  If unsure, say N.
+     /// Enable bus-mastering for this device.
++    ///
++    /// Returns `EINVAL` if `enable` belongs to another device.
+     #[inline]
+-    pub fn set_master(&self) {
+-        // SAFETY: `self.as_raw` is guaranteed to be a pointer to a valid `struct pci_dev`.
++    pub fn set_master(&self, enable: &DeviceEnableGuard<'_>) -> Result {
++        if self.as_raw() != enable.dev.as_raw() {
++            return Err(EINVAL);
++        }
++
++        // SAFETY: `self` is a valid device in core context, and `enable`
++        // keeps this device enabled for the duration of the call.
+         unsafe { bindings::pci_set_master(self.as_raw()) };
++        Ok(())
+     }
+ }
  
--config SAMPLE_RUST_DRIVER_PCI
--	tristate "PCI Driver"
--	depends on PCI
--	help
--	  This option builds the Rust PCI driver sample.
--
--	  To compile this as a module, choose M here:
--	  the module will be called rust_driver_pci.
--
--	  If unsure, say N.
--
- config SAMPLE_RUST_DRIVER_PLATFORM
- 	tristate "Platform Driver"
- 	help
-diff --git a/samples/rust/Makefile b/samples/rust/Makefile
-index b986b681cde5..20b55e0bdbb7 100644
---- a/samples/rust/Makefile
-+++ b/samples/rust/Makefile
-@@ -9,7 +9,6 @@ obj-$(CONFIG_SAMPLE_RUST_DEBUGFS_SCOPED)	+= rust_debugfs_scoped.o
- obj-$(CONFIG_SAMPLE_RUST_DMA)			+= rust_dma.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_I2C)		+= rust_driver_i2c.o
- obj-$(CONFIG_SAMPLE_RUST_I2C_CLIENT)		+= rust_i2c_client.o
--obj-$(CONFIG_SAMPLE_RUST_DRIVER_PCI)		+= rust_driver_pci.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_PLATFORM)	+= rust_driver_platform.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_USB)		+= rust_driver_usb.o
- obj-$(CONFIG_SAMPLE_RUST_DRIVER_FAUX)		+= rust_driver_faux.o
-diff --git a/samples/rust/rust_driver_pci.rs b/samples/rust/rust_driver_pci.rs
-deleted file mode 100644
-index 13b035a95756..000000000000
---- a/samples/rust/rust_driver_pci.rs
-+++ /dev/null
-@@ -1,198 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--
--//! Rust PCI driver sample (based on QEMU's `pci-testdev`).
--//!
--//! To make this driver probe, QEMU must be run with `-device pci-testdev`.
--
--use kernel::{
--    device::{
--        Bound,
--        Core, //
--    },
--    io::{
--        register,
--        register::Array,
--        Io, //
--    },
--    num::Bounded,
--    pci,
--    prelude::*, //
--};
--
--mod regs {
--    use super::*;
--
--    register! {
--        base: kernel::io::Region<END>;
--
--        pub(super) TEST(u8) @ 0x0 {
--            7:0 index => TestIndex;
--        }
--
--        pub(super) OFFSET(u32) @ 0x4 {
--            31:0 offset;
--        }
--
--        pub(super) DATA(u8) @ 0x8 {
--            7:0 data;
--        }
--
--        pub(super) COUNT(u32) @ 0xC {
--            31:0 count;
--        }
--    }
--
--    pub(super) const END: usize = 0x10;
--}
--
--type Bar0<'bound> = pci::Bar<'bound, { regs::END }>;
--
--#[derive(Copy, Clone, Debug)]
--struct TestIndex(u8);
--
--impl From<Bounded<u8, 8>> for TestIndex {
--    fn from(value: Bounded<u8, 8>) -> Self {
--        Self(value.into())
--    }
--}
--
--impl From<TestIndex> for Bounded<u8, 8> {
--    fn from(value: TestIndex) -> Self {
--        value.0.into()
--    }
--}
--
--impl TestIndex {
--    const NO_EVENTFD: Self = Self(0);
--}
--
--struct SampleDriverData<'bound> {
--    pdev: &'bound pci::Device,
--    bar: Bar0<'bound>,
--    index: TestIndex,
--}
--
--struct SampleDriver;
--
--kernel::pci_device_table!(
--    PCI_TABLE,
--    <SampleDriver as pci::Driver>::IdInfo,
--    [(
--        pci::DeviceId::from_id(pci::Vendor::REDHAT, 0x5),
--        TestIndex::NO_EVENTFD
--    )]
--);
--
--impl SampleDriverData<'_> {
--    fn testdev(index: &TestIndex, bar: &Bar0<'_>) -> Result<u32> {
--        // Select the test.
--        bar.write_reg(regs::TEST::zeroed().with_index(*index));
--
--        let offset = bar.read(regs::OFFSET).into_raw() as usize;
--        let data = bar.read(regs::DATA).into();
--
--        // Write `data` to `offset` to increase `count` by one.
--        //
--        // Note that we need `try_write8`, since `offset` can't be checked at compile-time.
--        bar.try_write8(data, offset)?;
--
--        Ok(bar.read(regs::COUNT).into())
--    }
--
--    fn config_space(pdev: &pci::Device<Bound>) {
--        let config = pdev.config_space();
--
--        // Some PCI configuration space registers.
--        register! {
--            base: pci::Normal;
--
--            VENDOR_ID(u16) @ 0x0 {
--                15:0 vendor_id;
--            }
--
--            REVISION_ID(u8) @ 0x8 {
--                7:0 revision_id;
--            }
--
--            BAR(u32)[6] @ 0x10 {
--                31:0 value;
--            }
--        }
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read8 rev ID: {:x}\n",
--            config.read(REVISION_ID).revision_id()
--        );
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read16 vendor ID: {:x}\n",
--            config.read(VENDOR_ID).vendor_id()
--        );
--
--        dev_info!(
--            pdev,
--            "pci-testdev config space read32 BAR 0: {:x}\n",
--            config.read(BAR::at(0)).value()
--        );
--    }
--}
--
--impl pci::Driver for SampleDriver {
--    type IdInfo = TestIndex;
--    type Data<'bound> = SampleDriverData<'bound>;
--
--    const ID_TABLE: pci::IdTable<Self::IdInfo> = &PCI_TABLE;
--
--    fn probe<'bound>(
--        pdev: &'bound pci::Device<Core<'_>>,
--        info: Option<&'bound Self::IdInfo>,
--    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
--        let vendor = pdev.vendor_id();
--        dev_dbg!(
--            pdev,
--            "Probe Rust PCI driver sample (PCI ID: {}, 0x{:x}).\n",
--            vendor,
--            pdev.device_id()
--        );
--        let info = info.ok_or(ENODEV)?;
--
--        pdev.enable_device_mem()?;
--        pdev.set_master();
--
--        let bar = pdev.iomap_region_sized::<{ regs::END }>(0, c"rust_driver_pci")?;
--
--        dev_info!(
--            pdev,
--            "pci-testdev data-match count: {}\n",
--            SampleDriverData::testdev(info, &bar)?
--        );
--        SampleDriverData::config_space(pdev);
--
--        Ok(SampleDriverData {
--            pdev,
--            bar,
--            index: *info,
--        })
--    }
--
--    fn unbind<'bound>(_pdev: &'bound pci::Device<Core<'_>>, this: Pin<&Self::Data<'bound>>) {
--        this.bar
--            .write_reg(regs::TEST::zeroed().with_index(this.index));
--    }
--}
--
--impl Drop for SampleDriverData<'_> {
--    fn drop(&mut self) {
--        dev_dbg!(self.pdev, "Remove Rust PCI driver sample.\n");
--    }
--}
--
--kernel::module_pci_driver! {
--    type: SampleDriver,
--    name: "rust_driver_pci",
--    authors: ["Danilo Krummrich"],
--    description: "Rust PCI driver",
--    license: "GPL v2",
--}
 
 -- 
 2.54.0
