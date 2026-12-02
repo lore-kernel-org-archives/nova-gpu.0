@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.5
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796187108;
-	b=u4a2tZ2rPpgIyDBlZU+UOdcMoJ3KAAnrR5KP09vPt5kGwmItnyGGjfQ+xuhQObeWgUxv
-	 jQUKYzU8ChIS0XBuF403kIkjj5Enr2yuWA7ONugiYdW6hA9v1Q1+0wDO+A0WuM+FrgLSV
-	 Poa0hhHPQGrk6rPYqnWAzX5Zz5chqVaL7rXVrFGiE/OXV2VUP82wMEQJAm0oboChakVEb
-	 fiNRo7AzNazlPa6CN7BSQEd3BNJynDByec+dihTHcIVU9nMmy93cWyI/9XlLqpcUDTh+U
-	 n/dxICg8imEr7tGvxgZwIMT6x/0u+zY2eHGTfuvlfh+CetDxMSRAELQZZfxZ19N/Imw==
+	t=1796189432;
+	b=E6yKYBJ+ju+cvZHTVuL2u8bAb9DrTb9abXbkuiTbhulYS+LVfWLzZHN/n6876pHcY//e
+	 Opd9Qx58srw3omEckgfhznK6AL/ZCXjO0uI4jIEuU0QgyKHpck1ESr8v05fNXpdB35shv
+	 /fRMDrRGfu/gS4TXTTydb76NvsZKD7I7zhPPhcKOWK/JBSRIrTCLCTgdyBIuh4zqoMZDu
+	 onDPtiESO3ozn/weZA4C/M63Wxn9HHAfEgweOnVGpiZ1mMLCf+tP2NfY6Gsw+kLXpZv5S
+	 bsLQ9H7xau9YeCXwo4pg7K3Dl8JsfHG4jhG4ktshM7Co7+q43C6NzANUrG4y3/qXvSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187108;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189432;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -25,74 +25,66 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=onfKBEgc5HcSDape2rIASXX1aNYJ4OSj6up7iAjxIVs=;
-	b=QdttYpHTfyYwycBwkz6iektaD8EpwtEuTDT81QRplsndsMe3xtGTNTflRgeXEMYKL0sa
-	 Gs1Z741XcDDwItozenih82IMewBGXr1U7FFi7gYP/QaVklwR7ab8hOf37zW8a9/fqHO+e
-	 ILFAqX8Xy083bua1ElHrg/3R+XuXEItcqddeKlq8rpbLfmHbi21GeqH0omLL8cbGCFYOi
-	 D6n53W2nUf6yvqo2UKq1MOgAN5FMqaDbg1pYZ028/y8bR69uHLVozv+IaXzp7G6jvY9QD
-	 9Kj8YHxb3m1D9kkmPrvI/xFguGZsnuDnCjcpHBBqiVauw9IgAYof7lIYYkx1QIsmnsA==
+	bh=E3bJGeQKln48IFExtsMGZIk/b29oSPW+77MOi4plc1s=;
+	b=3s6TSRFkwc7h2ac8PVaeD8olnswi885+yjsLz01mevDZnVk0rME9t3q/i21oJcemkgyC
+	 RHY32ygCqhebIFtB+s48caDffCll1qMZKpyNlzknuEU6kqoVUj2TqIXcgtxujehJkkax+
+	 PsGqFbSel5p19GmYn8RwO/+sxNB6DSYmAdC3gzcQm7Pth3HNYYhBw+GcSPBU0lERJM1An
+	 byVbHDeou6QoMYltcEn8yK73olHrgVYj72YtWQZtnLE9byXulwnzITwo2b7B1NVDuiYuz
+	 P3MRKicXDQK1/HSeANI9AZ2w5le+vRulJkMKppO+O7IPYepxfz1xjiE4+6yJZ+6DI/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AQylj1WN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.10
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010010.outbound.protection.outlook.com [52.101.193.10])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LeYsRyz6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.5
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010005.outbound.protection.outlook.com [52.101.46.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D117606A31A
-	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 04:51:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D117606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6C7606A327
+	for <nova-gpu@lists.linux.dev>; Wed,  2 Dec 2026 05:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6C7606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AQylj1WN
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LeYsRyz6
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ilaSaXahS0PmNg4UNamvN+bO9XSVPlsFuLZp4nZHAZ9k4nOFyKIdwuBMk8Y5+zJeGZbC1RBVY0aTl5vpfsl51nF48x8kQSTwok6ankKuwiTarRxcccOwf300dAhTOqcnSkM5KaavE9p35mEzmCqILkhB6hSM8OK5HKYj9AmDwuuM2lG7+5zUxj8Ky13+QEmyMNr73Emquw2ooEyy8In0osi3sr916rmfKbIdiMRDw7y3lJQL+QnrlnnMU6QJfonBdiHVb0s026S90Qk27DfWj2XFhhzegQD8CYT9PLT2R47Zk9l0yRIga9ClYuhGYTnjH//9Fj/QCEO/iO9/J7AJcQ==
+ b=J7m6nrEMrPqLIXdcxJMwXOj4D55D7Fxq3Y3Mf7/kd+1zv4H/lqK5bbIU6w/K+wkLeP2baBuiJIPYylfZYKZXv2omSgpGpFE2clEGOUWQwFSYMnGJdG54E84gxYNkrm8PSA6XiO+n81Kwt9hTcz7kpMJJ+UfyTaOTLkQ/QYaoLuXHoJS+6Hsgl2ZE+Rgenhd4UXahrppX1Ffd46WHCOiWVh5EAcNfueqSJEgVyaAQzECrycryzGwdf6+yKsUa6h/LZ/vHhBjmFwQF3bGLyjea4+d/IQhghD1uWnQ2sBJ3cE2Skb/AGwOENv//SoW+6ECuNQjb6yoBcoCpdHlj3pubdw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=onfKBEgc5HcSDape2rIASXX1aNYJ4OSj6up7iAjxIVs=;
- b=NXQhs0y71O3sokmlzTOszWWP4YRraQjsFDx1xtt7UwxrYecBP0wZ/rXJuFCwj0/0I8CHEPePoT3WZnIrPOuFRa/mpJ/MBbKPdyqq5TWWavgtV4UKZ+JeY4xHXr9UufioXKQU5z+9cywYl6xplheJrF79EEMyZDqNzQFl29CMPG8O/DDK6fnuEjfjXFeLDnZDQ3aDj31874J9XkyNhYgEvw1A8q1s6aZmO3XbmziV9FkuoSZToj5WzyAC4YWq3YPzJAJ/om7egVXhfzWrjQ8pzApI9H6oLRQ7PaoO75LxWpUlNBp0zhEeXogXXBy49SESoA6v96WrVwEV2cchK992yg==
+ bh=E3bJGeQKln48IFExtsMGZIk/b29oSPW+77MOi4plc1s=;
+ b=Jlozw9JuEjlFlnX7wIvURfnoDY1bq5D5Tv+Rvqri0+cuyFrkiINCU5h+QnElLKHvl4AVlqttA++8d8NZfjT2gMXCp2aMCif/FLX+nmc3LyxhFMNEMaVE4eWwvDFX1IyR9pCNoIUbqGa22IogCtGij7TnANAblvDn2guwal+UsliNWiVjV9UuuoUIpyZKDCt2UzxFiEAtGB2O7ty2880zt0kdf3SGMnAdm+RrUNxpfUsafrrnQHlWfdWwYTcscEx10m7FCIbPH/WArc8go/kJ1KerMosdlSfiPTD9+diDf098DqwVYzumBxhbrJxAVn2auiDDRrMQR5nobp67KPkJgg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=onfKBEgc5HcSDape2rIASXX1aNYJ4OSj6up7iAjxIVs=;
- b=AQylj1WN//xzaQvM9PCeYGDdCTc2VublrI6LN4yDembi6WO7qarF+R14f1IT1ftVWj+Duq8WpHLJn/+ZJ7kb65riTdKRP9k1HOQV2xpk1cCMRRJSQLsLxrEGHHSLtyi6xbD1gLWZJ1rxX5JLijxEBterXfSGY9AVz3kwF0+e9hA3NCiX1lbX1UbrlR8AQ2F2mfyFTmK8U5w3J7bBkif465z5ChJaNKS0WFEvZOr8yYtFKgNiuuIP0H25C+xmGw9CKrC+MNiZzc8PXH4MtDhV+fM8fPClKi7ZqDow8JymTNJeE3xqczUgv322BtWO+QGM8RZZ6JRfBpHXlwul4P+5Uw==
+ bh=E3bJGeQKln48IFExtsMGZIk/b29oSPW+77MOi4plc1s=;
+ b=LeYsRyz6wza/EG8UPajcGhKgTWMAuXGduTjj5mdcforUOJBx4/kdd2O6nnfdHmAQ2sNXte383HS+sCQnkSB20pl5MqBMcaBjGYxgpLCtzEJVaa/EtHzUpqicYR7U8M31yaxraioQjbQE4otM9lc7dVv6tTNxBoYEr5ONbcQ4zph/Htq4wF7lnwRDuUAT9gpqGIqIy9R+74xh5PX3JJKNJYNU6gO74MzXAevVkfgzA8Pj9tnAUGkMIO4zQJ6qp43+MqAs2fyS1mEfhoqZ81icibM0EVQxq376vt8YAlMvBMEjrs5zvaBas5tmjpRwVnoKOUp/rYS7VG5he/KOcxd+eA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by DS6PR12MB777192.namprd12.prod.outlook.com (2603:10b6:8:411::5) with
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22)
+ by LV9PR12MB9829.namprd12.prod.outlook.com (2603:10b6:408:2eb::9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 04:51:44 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Wed, 2 Dec 2026
- 04:51:44 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 13:51:41 +0900
-Message-Id: <DN9Z6QW7IHCE.1YL6CJGPYF3P@nvidia.com>
-Cc: "Alice Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>,
- "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4 3/6] gpu: nova-core: gsp: logbuffer: add
- LogBuffers::init_arguments()
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Danilo Krummrich" <dakr@kernel.org>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 05:30:27 +0000
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11]) by SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 05:30:27 +0000
+From: Alexandre Courbot <acourbot@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alexandre Courbot <acourbot@nvidia.com>
+Cc: John Hubbard <jhubbard@nvidia.com>, Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
 References: <20261201-nova-r000-staging-v4-0-de45770a47a1@nvidia.com>
- <20261201-nova-r000-staging-v4-3-de45770a47a1@nvidia.com>
- <DN9GP2K1ETF3.1M0LPHV0Q5LXV@kernel.org>
-In-Reply-To: <DN9GP2K1ETF3.1M0LPHV0Q5LXV@kernel.org>
-X-ClientProxiedBy: TY4P301CA0077.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:36f::9) To MW4PR12MB6873.namprd12.prod.outlook.com
+Subject: Re: [PATCH v4 0/6] gpu: nova-core: gsp: preparatory patches for the r000 firmware
+Message-Id: <179618936548.2400334.8312107515579178185.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:29:25 +0900
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TY4P301CA0074.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:36f::17) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
@@ -104,112 +96,95 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS6PR12MB777192:EE_
-X-MS-Office365-Filtering-Correlation-Id: 312db49b-67e5-4768-9740-08df502ff664
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6862:EE_|LV9PR12MB9829:EE_
+X-MS-Office365-Filtering-Correlation-Id: 80b5cf7a-c575-48e9-ddd8-08df50355efb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10070799003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|4143699003|11063799006|18002099003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|10070799003|23010399003|10067099003|11063799006|56012099006|261028144727099003|261009223027099003|261022105027099003|261026121527099003|261026140227099003|22082099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	lLuYiu1wogQ3wcWIK6HonfoQ1hfnlk0OVu0McJPBv+IP4iXIGkr4QgjTDartSJIwb6B+fM+5jvUpSx8h4fjxlbrvE6MDijhZHMlFWSTouvrkG5jJbayD/GFAF9H9pJnknKNVAHycUINfl42SEXzTdfZF3HRGVCWSEXwHmRvISrdcx3VRTzC5mfii0PL1XYw+ivc1xieZMjnOAdMfWeZ3mmI6KC9F0g7qWd5wMaYJckyw9ykoYb0+1PL3oZPRt2H5wsC7/m7dqnveDaVQOHVk4BUYPbl4XojNSG53oSpP5fI59dbrICPyF1eETXWoAZwUYDQSVWKbmufNi36jwIg+AVjFS+CWMvZBCYhM1q/HOF9ZQRbknm3AHISIH/RUw2cKdpgbncCJrrs1GYxOs4Fy01GjsxlL6Kd2+CFaUbfj44ZZofwYSyHwS4O4dok4OG59kL4PQcYcI+9Fjf4EWED6g9Ji3Q+jcLnYRjkEO5sLt9AQaL9H9Yhxjq95ExDU5VLqQuc9XyEVmsU3k3nn+iFjyh001SfQJ8LyH8RUA0rjwupTh09uB0FD4wuLwdnMuz26XvUBYg2nuo5y73N4iVji196dHB3Tl+8rRd7fIfeYE+pfxlOjKre+xMaz/2B18NHnl/hmwX/N0RXMcFjQhGbHKrCICgW6oA9WHiCu5B7kErc=
+	9dfMICCO6qDYpCwOu+0hrgY5VAh/LmfpdyD7JWpPXXJ+d89JLanGU1I2CnpBYVZfFUx47BbcOOI54C/IptR/pTFokRKxefikLqiNA62OISnja871qdD9hE9100pHFfWIBZ8n8JlBgwa4UNRU60+EN35RYOg5GO00DZggS69q7GtFUvu+eNi8h6s4L+IylReuVPf1Pe3Uv2I3SRuPirDVPFjjmNsTAwloCJTNLZZ6SnY12yAA7wJTjNiVG2UdkpJ4f23raM/2GQJFgsyh+wtZnPy2ySqkvLvmXp/2fGw9Y9fCFM2Un00nUtGi27JJCFUTUXq3p8MiPBhRSXE65uoFSAciIw3lKWd5TDywvFoB6Yl7VMPdwoTLK0VIiikOtJ7hydV4sbNVwgtp3dR83qlHrx2j1LNYFpR8V6u71H+frldNxq601QyrwUtinpqGGZ9N8UovrqV7l5xJlcaYBBwCcUc0dFPDhtuKwX7mIv98i1Zv/4k0ufACpX0WM9ewyKyMmN39MSVnBN3tz2uM9INnzpKePv3xlbvWM6k4FQOF32ANdM2S7ry+0eWMdnXIJvwXZQXwSAw7GckxHiP0XThDlRtePss9ZIiAZC9pmh38VFQk4NLyAM69mjTgUVMYuF/DT5FZxTWLnEWL++a3ua+3hxSOVBGzAEVqEPqRNkBUxio=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10070799003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(18002099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6862.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(10067099003)(11063799006)(56012099006)(261028144727099003)(261009223027099003)(261022105027099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?V1JxeVdMNnVRb2oyTTAwd1Y2cVpDM3VucXloMGdrUUk1R3VVR1J5TGxBOWls?=
- =?utf-8?B?UWFxbHhwRE5Ed1I4SzVodGdXZzJ0Ti9HemxqRmdFdElOQi8vQ0pzNkNvRnRh?=
- =?utf-8?B?YmlYNnY1TXJPcFBnZnFhQmFuZGR6ZU1VRHFHZTlyeUFrN0kyeUQrQkhhSS9X?=
- =?utf-8?B?b1BNT3BFMEQwRXZZZjVoaFVUbFUrS1NUQWlNK0hIWlB2bEtPeXE4aTNpM1Ur?=
- =?utf-8?B?UDJ5Tng5MGpoSVhxYVUwNmQ0WGZQL1dFT0szSUxZb2Q1ZTVaLzJrWmJnUWd6?=
- =?utf-8?B?WENKTVJTZ0poRzRWV0p5TUN3SGJaR3lqM1RBSmRsNGthUEhqRFBtbE9Jc3dv?=
- =?utf-8?B?bUJqOFhvNVdnRkhvSVFnUENIM1o3QXBpcG01aXJxOFBHbWoxL1RRYnJENy9P?=
- =?utf-8?B?cEhYbU9rRjdEYVg0TmNhcWJYa3NiTEttM3FtT3ByOEE2bkp6Y1NIMVN5Mngw?=
- =?utf-8?B?M2RMVlVZSlRuVUVraG8yWTEvNUxidlZzY0UyTmUramdtdnZzZVBMTUIxWlNu?=
- =?utf-8?B?a2FNU0tiQWtrL1ZUSUJQQWxkY09BbVdyU0E0dVJOMWxaQkZSQVZjVUJnVmxv?=
- =?utf-8?B?WEJvcHNVekVJaHNISHpKSkE1RXQ2SUVLUmNHVTNuM0pnaWlPZmNLWWRYSGpD?=
- =?utf-8?B?ZWh4R3lCc0hFR2VydTEzVTZUNDk3Mk9takl5ZFVpb2VvenQxQVQvMjY3MkFR?=
- =?utf-8?B?Zi9EOTR5RXE2cDhOb0tDQ3Y5c2NoakNaWk95TC9jWlJMVFcyRDlDMTdtbVRV?=
- =?utf-8?B?bFN1WllKWDd3TXRZSkNLNm0zbkZxb0ZFUXFWY3lraTIvRERGamdqUmtIMnA2?=
- =?utf-8?B?ZU1NaUNhU1JmalM5bUdZRWFXRTFPZVlPdUQrQndqRHFsa2gzdWJWVVJqVmI0?=
- =?utf-8?B?bk5IRzBMZVNtM3l2ZkdPUHdpdjEzaXR0a3hIWUVZdTI1bWhza1l6Q0RDZkFZ?=
- =?utf-8?B?MVI3czZLTkQ4cjRzY2ZyUkdlWHpMQ01HTVAvc1NMZGkxTWszN1d6VEY2V0lP?=
- =?utf-8?B?bVVERWlsU3FjR2NPTTJiVExOcVRzZTYvdEwxeDBKUTlCaDhodkhxNUYrdDZl?=
- =?utf-8?B?NXBDNVRpM0x1Tnk4ZlAxeFRoVG1RUXdqQThFQXhpNzBtaElMekVuWVdPUmxO?=
- =?utf-8?B?OUg2VnUvMFlPZENwbUpBcmVBaXBwM0s4bzBKVk1kRGVacklaeTh1b3Y0c0s2?=
- =?utf-8?B?bzVZVE91Wm8wQ0JybS9SeEpQUDFLc2dRZzVYSVMwWk9NVjVMZHFSYXlVeEdG?=
- =?utf-8?B?UjU1NlFxSFBUWG1vSk1vQW0veTBSb0pFcHdLOEFzdS8vd2pHd3l3RWlpb09P?=
- =?utf-8?B?bGMyenYxSW1kOFZTeCtocDZtbGt6Rko1dVh5SGRTaW93V2hLQVlzTUJIVmhV?=
- =?utf-8?B?dHNWNUtkSXR6d3R1VGhDdTJrenVWMS9UbWExS29jWnBpWGwveG1Jak9ndUZ1?=
- =?utf-8?B?WFhiVVFCV2xDaG5JMEpPS3dDTUZ1RDdkeXc0QUs3M0lUWDFOeFdsTTloeHhB?=
- =?utf-8?B?T243bDF2cG5DUFE4YzJZK0xQVmRlOERpYW5vNC9YNW9lOXFVQ3RhMDJ6YTM0?=
- =?utf-8?B?RU8wMXZ1Yld1T3BYMS9JZjJpQStwSWJNcldTMmxTZnVEc0pLS1liVTRPNGFt?=
- =?utf-8?B?QytOakYzdENhNi9mdmVMSU16L2dDcjNHNjcxZXlFRjdTMXJqYmFzZkhwYVU1?=
- =?utf-8?B?aHZIcndnVk5uMEdZTUFINkNWQ3NZUlhWTzNXampOSlJRRlE5ZFA5Qlk4am1p?=
- =?utf-8?B?TTJYbTlxUXZ4amlzVm1ESThZS1FaN2ZRSzdmZjVCYTdUN2hVV1k5Y05PWTMv?=
- =?utf-8?B?Ym1ObWNhdE9IVlBqYU1Vanp1VkdTaUdmSHB1TUFSM0RjWjhZQjJhZUdDZlYr?=
- =?utf-8?B?RkhMOThGQ3ZYWHM0c1p3alpsU1lHR1lrTngzT2IyQWRwRWNOdjg3Q0dPb3hM?=
- =?utf-8?B?YklYM1F3NVUrZ1lPQXQzTU4wQjF2b2xuTy9zR2RXNlJxTytQNlV3VmQxSXRG?=
- =?utf-8?B?QWlyajI0Mkg0WFE1QVB6cXBJeGtmVUZld25XSU1yVEVGOFRuMU9YV09kaktw?=
- =?utf-8?B?Z2lZM2g1Qzd6SEVPWlZtc0I2eGk5UXZ5RFh3MVpjZWpjQzRjdzhWa2N0STlY?=
- =?utf-8?B?RnJqbS94ZDRFMkdMS1RZWmpHZnlGblJMNXZXbm5qRVExeU1kdDY5ZklYd0xY?=
- =?utf-8?B?OE13UWdpeitwSUFvdHJHRk1GcmtaRzZ6SncxYXloVXQ5S1RpYjFnYk1tWU9Y?=
- =?utf-8?B?TjRTYUtzcTYxa0tKeEZBR0RES3R3YmVVTmhueWZxUEswRTNpTWladk52SWQ4?=
- =?utf-8?B?bEtRVXdSTVNjZXd3QkhRQ3BVczlwSWtqYS9wS0dmbXE1MTFZQ1VYQmxkRTBM?=
- =?utf-8?Q?4ejqI+ENw7fheiYn9vCJUtmSHXLwTsrG+bWOTJvF3zKlK?=
-X-MS-Exchange-AntiSpam-MessageData-1: 9hoqaCqOOhpb7A==
+	=?utf-8?B?dEFmWWNSV0xjWm41WDBONC9pNU8xbEVNbmZwWDA5UXpLNUlKSGt6dGhtaDR1?=
+ =?utf-8?B?YWpVcEtOWEQzenhHdnFTWkV1aUp3ZkxMTTgzMzlRZFREWVdpODRhdGVhUWw5?=
+ =?utf-8?B?VThPUW5vVzdGQ1NJbjh3N2pKWHFjdXU0TmsrMGdQZ2ErSkdPTFlBMGdQaHh5?=
+ =?utf-8?B?U3JGTXJvcVY3N1lqNUhUSTdWTW1xK25zekNFYVNBbFMvNnpQRDZYZzRCT2tR?=
+ =?utf-8?B?VzhMVngyRlA2alVmUi82L0ZxWHhiVHNDcDQ1bVBDTzl1OG5lb3BwWkdLZFlv?=
+ =?utf-8?B?a1hNbHJ1eXkwUkNNQURjdU5aRzhtUXVBUG9kSHBpQmRjRE1IZGczMjl2Z3lv?=
+ =?utf-8?B?MSt6RWRmUVlTQ3ZkYjZ3Y1djY3JNZVlZb2w5VkdsdlNoRWlMTnlTWWJDTUNo?=
+ =?utf-8?B?MnU5OGpwbjgvYWpxa1ZCakx6K3QrbUZQcTRiN3hrT3hBVGhlZzFOOVpoSW50?=
+ =?utf-8?B?elZjZ1VlcGt0ZTZ4MzVnTTBGeDhuYXExeTByQ2lYMFVpNUFEeGQwdGF0OHNS?=
+ =?utf-8?B?cjk5U0w4SnVwcEd0Zm5Ba3RLVWNWTGpvVXhJQk1pTUhEWGxmNmtwdnZFejgv?=
+ =?utf-8?B?QlFrUUVvQllHYW04OWIxZTZzTG5iODBSTVVWUk8xdmZiMTBvd09sZHNCY1Nh?=
+ =?utf-8?B?WnJVUVRKaEt1aDZoMGxzSGhGd2pRZ0hKd0VHK3pLOFU2dDl1cHg2RFlMMEhL?=
+ =?utf-8?B?dkJ1Q1ROQk5ZQm4zREllYndNbmQ3VWZWS2h1VGo4b3F0RDh3Mkl0WGd2aDNy?=
+ =?utf-8?B?Rk90dUZ6MTB2OThwb1I5V1B6RE1LcUNSemdsZmJMbkEvY2g0bEU1MGEwLzVj?=
+ =?utf-8?B?WGtEdjljeFVXUnVVNWlWSXpvb20xMktRZnVHaTNSazE0TUdaQjJBZFN6RDI4?=
+ =?utf-8?B?enFac3pPNmJmcUUwc1A2ak5rbjQ0WXNvTElmVVpMS2FjY1cyVExhbU1Wb0V5?=
+ =?utf-8?B?OXh2N1I0SEtVc1dKYzlaTW9ma3YxaWpXRzk4M3VPZERqT0w2VlY0aGNVTlBj?=
+ =?utf-8?B?elQyYTd0b21OV2pyUUpQVXVBMVRzL2pqSTFKRE9hVFo0eTZaWVVXbmNNZFoz?=
+ =?utf-8?B?NmFielVkZ1E2K0ozRWV5K0dLWGREVklxRzArV1FKZnNRbkgySUM2bk5nMTMr?=
+ =?utf-8?B?dXk4emJFMGJHQnRLd1F2emFpNy93ZitzdStjemFRNFFMVUM5d0FEZitkemVa?=
+ =?utf-8?B?aVduSUF2Sk1JNzhPakZQWVkvcExzanpDQ0RsaXNYdmlQejhvTkJhNVpGMkc3?=
+ =?utf-8?B?V1ZpRmVwSTUvSk02L0d4S3FlRlg4V0YxTUpJbXUxZlkwa2NtUnQwMEhKdmJR?=
+ =?utf-8?B?WW15bC9IWW1qcWgxSjk0clVYZUFhWkFjNmw5enBSUlBqcmJDM2JpbUdmYVN0?=
+ =?utf-8?B?ZGkxSk8vNFpZWnQwakJiVUtoRS8waHdSK0FEZlBvWHR1cG9sYXc4OFc2eFJl?=
+ =?utf-8?B?WTdiV3pHbE12WFlvUXRXRERicnJhQnZmWDVEbWJUSE5NUlA5QWtsVHJ1VU1J?=
+ =?utf-8?B?VjhJOW5oYWlXL0xBc2dxTCt2aEN2Vy9oNXpFNlF4SlRubzNDNnBKcXNEK1A3?=
+ =?utf-8?B?c0Z4a3BoUUxCcHZzbVZBc2NoRGxrK0RsY2tETk9YMkhVZTY2ZCswWnlxTDlC?=
+ =?utf-8?B?eFF3YlhhYkQyc0RERDVpMkpxeEhaVG11WTNrcDJzWFBIMTQrK01lM0hDMDVY?=
+ =?utf-8?B?Y1BKOEtvdWEvbkpLLzUrTmRwOFU0a0g3aWFhRVFuQ0NIcVZNQVJsVGRGdjRr?=
+ =?utf-8?B?eHJ1bVF2UnQ2OXluR0VyNzJlKzhvaG4yR1VGalJkU0NNSU4vcDczcVIyTTRW?=
+ =?utf-8?B?REx1ZW1GakhsWnJnYnUrSzZwNVYxK1VwSkVKSVU1ZFgzRVgxcWtOMDdXVzl4?=
+ =?utf-8?B?TG9iWFZLTHl3Z2ZKdC9haEI2UjU0aG9iWnFOU1lYTXNra2kwVG5XUXhtN3Ju?=
+ =?utf-8?B?RHR4L0pLSGQzRnAxSlpQWXpkbnJGU202MmxIVXRZV2dxWWVGcDFoWXluek9Y?=
+ =?utf-8?B?OTFoWlI3VEZUdy8remJZcHYxQjAxZllRVXhBeThzOUtTRE5iSmU5VmxKcmJ4?=
+ =?utf-8?B?MzNIaVVyWFA4YzY3Uk5FalJ1Vk5tNXJkaFkvRGdPWm1Dc1NVSkk3S0RBVExt?=
+ =?utf-8?B?bklZRVV3dWkzN2dxaVB2VXQrVmhQbE9nem1qYzQ3aG5wQXV3cjJvcGZoV1B5?=
+ =?utf-8?B?NDMxMEMxSFNhVkhKNklOdm9rNTBMVzFQVUpCbks2Q2QvVXlTK0U5ajhVYmRH?=
+ =?utf-8?B?Yk9FQVRwMjgrVDVjbHdjdnRIVGRFcWh6T1hjcThJNlhkVlp6YkE2bXBwYk1F?=
+ =?utf-8?B?bWNWQWFLYmdvWFl6cnlwOU1RdHNWa3ZOUTFMcGVMTm80My8xem4rcUpOY1li?=
+ =?utf-8?Q?KfnyVNDq4rkh/30cBle7x/rnCYD4SVh2vTXYdjLas+WGW?=
+X-MS-Exchange-AntiSpam-MessageData-1: TcSLPNQY+x3FPg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 312db49b-67e5-4768-9740-08df502ff664
+X-MS-Exchange-CrossTenant-Network-Message-Id: 80b5cf7a-c575-48e9-ddd8-08df50355efb
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 04:51:43.9100
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:30:27.6028
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lcIBtp7flhrDXyOjey2cHk5eKkc/6/Qi5IbX8aYICdnbhBQSGBSnso3Xp7VR+tOtqiA1WSe3z4yVEytgJx/7Uw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB777192
+X-MS-Exchange-CrossTenant-UserPrincipalName: S+7jkynrixu0zZE6T2KJathUvpCKfHNHeveWI5x1zzB/SVRcI1gdkbdrUojzvEOSRVZ2SWaDeUmvUA2ocvjxNg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV9PR12MB9829
 
-On Tue Dec 1, 2026 at 11:22 PM JST, Danilo Krummrich wrote:
-> On Tue Dec 1, 2026 at 9:15 AM CET, Alexandre Courbot wrote:
->> +/// Writer for the `LibosMemoryRegionInitArgument` array passed to the =
-GSP bootloader.
->> +struct LibosInitArgs<'a> {
->> +    buf: CoherentBox<'a, [LibosMemoryRegionInitArgument]>,
->> +    len: usize,
->> +}
->> +
->> +impl<'a> LibosInitArgs<'a> {
->> +    /// Allocates a zeroed `LibosMemoryRegionInitArgument` array for `d=
-ev`.
->> +    fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
->> +        Ok(Self {
->> +            buf: CoherentBox::zeroed_slice(
->> +                dev,
->> +                GSP_PAGE_SIZE / size_of::<LibosMemoryRegionInitArgument=
->(),
->> +                GFP_KERNEL,
->> +            )?,
->> +            len: 0,
->> +        })
->> +    }
->> +
->> +    /// Appends an entry to the array.
->> +    fn push(&mut self, arg: impl Init<LibosMemoryRegionInitArgument>) -=
-> Result {
->> +        self.buf.init_at(self.len, arg)?;
->> +        self.len +=3D 1;
->> +        Ok(())
->> +    }
->> +
->> +    /// Consumes the writer and returns the underlying coherent DMA all=
-ocation.
->> +    fn finish(self) -> Coherent<'a, [LibosMemoryRegionInitArgument]> {
->> +        self.buf.into()
->> +    }
->> +}
->
-> NIT: Should this be named LibosBuilder instead? Or since it's not exactly=
- the
-> builder pattern maybe just LibosWriter?
+On Tue, 01 Dec 2026 17:15:46 +0900, Alexandre Courbot wrote:
+> These patches come from John's series switching nova-core to the r000
+> GSP firmware [1]. They do not depend on the switch itself, and both the
+> rest of the r000 work and the vGPU series build on them, so I would
+> like to get them in soon.
+> 
+> Patch 1 adds the r000 queue element header. It has no user yet and was
+> previously posted on its own [2].
+> 
+> [...]
 
-Let's go with `LibosWriter`, that's the most descriptive name imho.
+Applied to drm-rust-next, thanks!
+
+[1/6] gpu: nova-core: gsp: add the r000 queue element header
+      [acourbot: rename `has_nvidia_vendor` to `has_expected_vendor`.]
+      commit: 87ab65b920f1fdc98d81f358c201d8bc9a61f413
+[2/6] gpu: nova-core: firmware: tlv: add method to load the file referenced by a TLV
+      commit: f537b3f2f3a189ed20461b18fa456349fbd0249c
+[3/6] gpu: nova-core: gsp: logbuffer: add LogBuffers::init_arguments()
+      [acourbot: rename `LibosInitArgs` to `LibosWriter`.]
+      commit: 4131aba72ddafc5227b6397c2f9e6f0ef2b1eb2c
+[4/6] gpu: nova-core: gsp: logbuffer: make LogBuffer generic over its size
+      commit: b09a87b5d838473a7d3430ea83dd0ffd4aaaae87
+[5/6] gpu: nova-core: gsp: logbuffer: add RetainedLogBuffers::is_empty()
+      commit: db2ce8c19c9e1ca5b347be055e03ac33bd3ef35c
+[6/6] gpu: nova-core: gsp: logbuffer: add LIBOS3 log buffers and state monitor buffer
+      commit: bf3cac4a67a95ccd99763cf6e367fcbff93e0142
