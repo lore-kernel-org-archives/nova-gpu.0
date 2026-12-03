@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334629;
-	b=XKA9HmH7iixjZRfigKP3xCiwYRpuyCMLHFQR6iJC+LxMxYvqGh7ONyXTLcOCGYJxqBUh
-	 HTr1GmOwjolFWVLkGYoLG9gOiJrMU4/uwZqjaA7zlpBIdHUmjR45ZM55PjZ1gzRKwyWod
-	 pY7zNSPmsq9Zq+yz5s5wCVRyrPBfdtyvJN0gzMUmZ3jfjlnv5mkMzWGIqcVH8YslzXcZv
-	 e4DOe5nbVOC6uGMC0rpwA41m61SctLqESwwSxs+eZ5lsn6QEenQz5Ft+Jo2l+IUn/mSvY
-	 jCf7IKrEj2MGfquhFP5xpPRf7YBZrZJOvTUZLiHNhbM/a0X3ZGcHPotdiT+nCubVO5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334629;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3VLxGoXWX4ONQ8qUMEx+jnd66NcrDQQ7Q1PFgfqaUtY=;
-	b=BtxBsbIfgznkSFDKiQsHxFhKzXI1NsoLeZW9GER52zrFuYXebrd2ROKMf6jTTpT/1zZG
-	 T2ubVBL9bS9O18sRjPQMGYB4yPoJcT1ls3dIAtQpqJw6HB36gI3lXykJErX6necVPi+nT
-	 B9DcmszAIFI70vC4kG5uwmqh6KUi3x59BzBrF9USCcF/qBA35ZOey0VC/PkaSBH22QWu6
-	 TzqOt4s5kqpu6Dcy/9UgMa7pC724DlcLt9PU47Tu+IFZD88LGaXU9eu6xUj6FGDNaz7lp
-	 e6MkrelIHx764kTrBrIE0PGtFZTodru0K7o/GOLT9Ns4blf2PjoJx6pJYqC2WSL0Few==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9U1E++j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796336000;
+	b=wgUqiOmTeI3VmprgjQS+hz9dskHmVIFwmxe7DZOLMN7YZ/OqXb4xzwRhDPTtlPsuXNDr
+	 sVfkM3HxYQNLWGVPXRd+1wh1nzu5Mv+CEYJw//dOB9oiay7qm13IAafE49RVt7AuArXyY
+	 iPKAKAgBXqRyaBZ8XfpXRsm/PLte7SGC6Xm30LqTQiQkC8vuZt0Xxpp5Sxrmebk/MwL+b
+	 R4GuoFeESLC7oGH32Oef8Ekb7CEUVXIIftYOg08CsgROiJUIszlHziibpIb14sv7D1WGJ
+	 Uy3rybJ210VlWKDx7MzVTOElDBrhJ4ULryigEzpSN3vJiQLDNKULWYy4/U1mhAWKpwg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336000;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+	b=lpGmQRKtEjUhqHfb+8AAA+nzaU6MC3q6CrNMVo4c4p9dJ4DjTX8ZQPMibHAPmVlgBrgw
+	 VRsQj4PkvKncpZx+wASZ/fKtX8jfGM5flQA4Y4dyb2xMS/FJWSGZSal3CgWsGs2l7sVRz
+	 9HwYw3fNV1tUOOIPXAA3qNIxzfCMBGohu1Bw53R6szB71vGJ4LElja7+JM6xEL7uIuw3d
+	 klYDvJBfjc7h6f6Cs54GI8bmCFLYXAnrWV508AFyLu0ZcSE3QzX3et3Vmd8t03dN4UF8B
+	 tjwf95cMgUQPVKXtFioSsMTiFID5FPPhpRDK6t5GHBB5tmx41MrppDmYuyBzllDjODw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Mz6F04o9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.135
+Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020135.outbound.protection.outlook.com [52.101.195.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C67A606A33A;
-	Thu,  3 Dec 2026 21:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB4D606A337
+	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 22:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB4D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9U1E++j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBBF1F0092C;
-	Thu,  3 Dec 2026 21:50:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334628;
-	bh=3VLxGoXWX4ONQ8qUMEx+jnd66NcrDQQ7Q1PFgfqaUtY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A9U1E++joe7/12a8fN9pezLhUAnWmaGBvJOYjlHyvfpmkUpBOewYk1bjCiDPOZCr1
-	 mgNV6PbFhdzAoAVjwd/Mna0Uf2a+7O5XZs7LVujAbys2T5g7zTcgHmSu1No9gBbFyw
-	 MJPgJD3JSRlmjUJeuLg4W7y62ru2vC7aHq6pDdxC92V+IzlbTZb3uR7kroCuglY/Ok
-	 dKZEnQMzdxe1GHyM0ECrsfyR7ktxnKypq7JI8r4x2wHXrWduBCjyjoZHv2W0wBnspQ
-	 iX6GEizsOtT4SvaVm5tIcTG/NQKH/u2wLxbW0i95OZTI5cRPw9eWyXQgbPTFmaUxX1
-	 pAGR15Y9cPbEQ==
-From: Danilo Krummrich <dakr@kernel.org>
-To: dakr@kernel.org,
-	acourbot@nvidia.com
-Cc: nova-gpu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] gpu: nova-core: mm: move TLB register access behind the mutex
-Date: Thu,  3 Dec 2026 22:50:03 +0100
-Message-ID: <20261203215019.2870117-2-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203215019.2870117-1-dakr@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=Mz6F04o9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cCi+H9lpPviFR+mNtIh+nULOM9td2IiZy7s83UkKVvyWtb3P2s61fzMNXEQs9LgZHeRIyTLIoT2eH3A5uQZcCBlMHmvp13WPwFWH1SnHji1o2DRFWyqStBbkq0w9i9lZVjIz5WrDE44OjsFp2UxR50xR2EExDfoviUBaRodXCYLiG72p+A2GraYnN968hb1Dr83a2XnrQEBtzCVMRNX5F27PHNmX8PPZH6BCGP9+DUWc+YzHYwfxUh7KwtpvnbgiEcmgjDTW/DL+HQPgaOp8WVfT2hY5NRt/e8obnUu3b6wWqv1JaivsBggztINSrqmI2CDLRg4U2OymzkKPKifo0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+ b=emZa3GBHygNvDVqNL5xvSA2OEfT/MtS229KECfN1itE4uf8Bu+JiRlA8YFOziCu/4rsNy4GeWp0xp9czkV+yrltrZjIArIY5RCZfvYHaTOh7Ii/syx9IWxkY29VXREjXEfFAQE0myKV+vJKVgxuxc7upQ1cRZo/UzF/OOQzajljoBezSY7TGsbf/wXLoM5spshCPeToOSWWEtcFHbx5FzY4UQH1DS/YF2a3/zkgNr+S2+9gH/e4bpZC9MN+LXlHE7r7vZDxtOK+C0P0PyBbwFBS+b0SsmNlatVAdLAQZfjq4y+aV8nhl2YAFYqG2xCfNn9c7C/mhvhuvkvPYO1+nQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y6FAO2YqdPEqGrzguxVIs//eif8nRub4gRxjPuylW2c=;
+ b=Mz6F04o9qCXZfPjFMu2XOhnRdyndYt36ucRlyW+RUlsEZUezsEGEqr6SgNKwcGuGFMhr4tyQCiOEt8zpyu/PT6G4rofcH18/eCnx5Z8fyuqG4fB4qJiQcbr3mIxv+WtvpLhTEcqn+qx/3dhbOBncjdJYU2GCGZvV3QjYfMa5Rak=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOYP265MB2048.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:110::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 22:13:18 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 22:13:18 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 22:13:17 +0000
+Message-Id: <DNBFYSV4GLT2.1FCAE4NGEB1UF@garyguo.net>
+Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] gpu: nova-core: mm: move TLB register access behind
+ the mutex
+From: "Gary Guo" <gary@garyguo.net>
+To: "Danilo Krummrich" <dakr@kernel.org>, <acourbot@nvidia.com>
+X-Mailer: aerc 0.22.0
 References: <20261203215019.2870117-1-dakr@kernel.org>
+ <20261203215019.2870117-2-dakr@kernel.org>
+In-Reply-To: <20261203215019.2870117-2-dakr@kernel.org>
+X-ClientProxiedBy: LO4P123CA0480.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:1a8::17) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -60,119 +98,94 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOYP265MB2048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 85411e88-70cb-4d9b-3bf2-08df518aa239
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|261102123227099003|261021123027099003|10067099003|261021121427099003|261009223027099003|56012099006|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	oICVQBqTGA+tDXE73jVTDpWdSQDnT052+CBojqK472pQsE8H5dfmwsrr7XhEJZOP5hbAhAFy9wkeKqNOFZS5pSFjo6uCHjz1Gc0g6MQd0YQf4hX7XaCLdfwjvgL5lIrPTNlXnzaTB26NAwjKlKD9A8kY8JktnZSN/HF0H8nLM0H7DLnB21slkzgboDjzipVZXR5RNH7AQo5k6tt64lKrN+twxU+66ZdlJ6ffYKi6tn7dMLAHmoyZUb4JKTwMIGCWVSIxGe9jdHycgBUmpHC4H/y+4nTlxv6bCADk5kN4HdubBlWJ2ZorcG+1eP1F49/MrKU6OTSMiOzUFlu1b6cpRZrfjE5KARJIgcuOisLaKP9Jlmj1hlENY4mTAJSzhF1SlB/zyAZDeAeenoUPOoVJpM5qNdRMjqCMKZ1VEUZH29n1FfK88nYUpUQsugJUs1T8zkcKsU9OoJ3TuEwMotDvUHyy3QyOfRfq/Hk86EabIq08OnuL8nF7JU7wLAckSCojw7yuA4ZaQtoDgtNXQaaSX+vVhKnQGXV3zihtxdHI1hbvo7vdPLf6sM4Rt3En2Hk3g4hWOSj6QVTQWThMXhLYHE3/1dgvC/08tC+akV3mWl3o36jrYB1IGg1Uxb0jhkDj
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(261102123227099003)(261021123027099003)(10067099003)(261021121427099003)(261009223027099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Q1I0aWkxM2JJS1dPTktxR25pRmpBVWNJd3FKVFNyaSttM3FPWnBFVTlvZjc5?=
+ =?utf-8?B?dFl5MjhEdXpkWW9BL0duSUhkVW9GRjA2d0MyeVd2aDFPa0syaEZRTXBCMkN0?=
+ =?utf-8?B?WStkQkJGRFIwNzR4SXA5YUlQUUxBRjBaRjVkUjZjRUR0TFpzbnJ4QVhEODAy?=
+ =?utf-8?B?WEdrVEN3RFlnYSttbEdNTTBlTy91YkU1ZTdZWjBtZFhQTk5wSG9JSGRFWlli?=
+ =?utf-8?B?UUltZ2YwcnhnRWxwSEpiRWRYZ25sOGpCdHYxMzdzK3JpMEhlZVFsakNHbDFt?=
+ =?utf-8?B?OGdhUnRtWmNCOFdiWHZnUkZIRkZ6U1hqdGVlMjNzOFVacHNUcXFjUFdyNm54?=
+ =?utf-8?B?dlpPL1J6K2JQZEJ6TFptcjZKNEw2dlhYeWwvR1IxcGl2WTVKSTN4SnhjK3B1?=
+ =?utf-8?B?OE9HQkc3VDN3Z0J6aW56TEpYbDFiRVVESTgxdWNpZnVvc0dxcVZaREVIbmEz?=
+ =?utf-8?B?VW5BcDN2cm56TFJzZkF4TUtXTE5oSEpBM253cWdJa2lGaFlWcFhhZ0cwTlZS?=
+ =?utf-8?B?U0pBS1R4OGw1TjZtcHhmaE5LQXU5c2xEd0M3UkFJU2JPNzdPUFN1UFJOb29j?=
+ =?utf-8?B?Tzd6MzVzMi9jNUFISGkrQ0hrZlV2QWRRdXNwZjdLVEIxM1IrOFNWVjRlOXFK?=
+ =?utf-8?B?YUhzL2ZTdXRxSjRaMmVtY05sVUNyWjB4dldyUjl5YWhBMXVYWmhsb0NQaFR5?=
+ =?utf-8?B?a0RQQUs0ZC9WYjJDSEVXUlB6QnlSdnhLNUNtUkFtamNmNTRSK21aS1BhbWpn?=
+ =?utf-8?B?QXlyVFhtZXpPYk9uS3ZCeTM0U2lEYll1bEs0b0FoajNudGZWdGZUdzF4bFYw?=
+ =?utf-8?B?dk9rRHFiQlNWVFBpbEVKdzJ2Y3hXeDFTODdoaGRCcjc4azhGREkzWktnaGpz?=
+ =?utf-8?B?WUZUZlI3aGZpVkxBU3NPNmVNUFNSbDJGU3JHWGk0ZzhQNW42Wkl5T21KaU5J?=
+ =?utf-8?B?QnlkeEZqWlNOMG1ZSmZGOXhMMjBrRUd1L1haT1NpSVdWTlk5bGx6V2NhUVlz?=
+ =?utf-8?B?MXVxZHFleGJMS3pmSktlN3RJanNDazVWQk11NGdLc2hWS1diOVB2UFhhNlA1?=
+ =?utf-8?B?RTBzUmplUGFST1NHSkxuTUdNK0NTUkJHYXF1Z1gyNTVDQzJvQko5aFV1VUZv?=
+ =?utf-8?B?QWNQaDJ2aVlJczZrOStwRlRHeU1qUXVseEVZeG9VdXIzK0dMVW5qZjM4Z2d4?=
+ =?utf-8?B?VEkvTVB0TTR0b1dEZUxyK2RIYlNxVkRHbys0VVhRaVp0TkV5Z01aa1dYRDdo?=
+ =?utf-8?B?VjlqSDJVRVVTaVBid2V0Q0lrMW5oVnpHWWwrM3MxOVJwTkh0L21JTkxySTZy?=
+ =?utf-8?B?UnhCM2pBVS9lWFlGK3plZk9yT0JrN24zRFNURVhvZmZaYmdDcTFISHpNeEhh?=
+ =?utf-8?B?KzlHK2hCcDA4dWhUZFkzbk9uWkZwZHFWN0RIRVRkdlpYeitxdCtYTFlqb3dn?=
+ =?utf-8?B?MGxUaFZqUjYvSFJJYmMxVWVmeUpodWJZUW12ck4yTU4yZFFzcEFCVVhKT1hO?=
+ =?utf-8?B?Y01HWVgzNGMxOXlyVWdkSWdNYnVIZVNyVENoYmFSTEM1YmdsU09HZWRmKzlF?=
+ =?utf-8?B?V1pKWW9aWCtaZTNQd1JoZUNqMkljNk1ZVFROTE9mZnVjVUZ1dWRsbHFGMU83?=
+ =?utf-8?B?enRaY0doNDJjWnZSZU1JV2lrMzNNZzJLTzJXaW1KUnVxWGFtSVlMbmJOMUht?=
+ =?utf-8?B?b2Nya0V5SDFja3pPZkRuRllLQUc5MGxpTjVuTk9ZdGVRbFhDQ3duK0FiNkRW?=
+ =?utf-8?B?Z3N2Zm5CZm9GNkhTY0ZIYTlZb1JIU2xqTXIxYmFld0l4ck5KSzVGaHRrWFVZ?=
+ =?utf-8?B?R0JSQ2hEdW94SmZnbzhaQUEzanVBK0paaURENTVkTktkYlRyY3laUVVXZ2Ev?=
+ =?utf-8?B?WnJsN1QrbGs5by9OWWNQZ1V4VTNEZW1kaHRUR0xWcisyS1BrSU9tQ3ZheXhT?=
+ =?utf-8?B?cmRZWVdUcTF1Slh6RWNJWWVkUEhyMGg1aDhSSS9qZWUrSzBEUXRmWHgzVlFp?=
+ =?utf-8?B?dmZRSGZBOTgrK2RuZDZaNEdKOGovQ0tWaVl0N25oUmxXdWVqRjc4U3BkMnlx?=
+ =?utf-8?B?T0FHVUJZeis0RkZzdmNNZkJFcFYvMHpRaysxaFZ5Q1Y0Mk1tUE1TOGJYNkFm?=
+ =?utf-8?B?Yy9lVnpSZ0Q5U3REcFRkMmJNZjBIeXJIMDlveUg5bnhPVTYwZTlxUnM4dWtK?=
+ =?utf-8?B?MWlPd2xYQXhpeW03ZEZVT2IzK1ZLWmpEMHZEMENZZ0NJblp0R3lHU1pjN2VY?=
+ =?utf-8?B?SE5qekg4aFEyL0ZmUzFhV0N1MXpXZFlMRjJuRjR0NVhxK3JkM3l5US8vV1Fu?=
+ =?utf-8?B?THhMb0kwKyt0TkNRdXlzUmMwNnMzNmR6Ti8xN3owSzRBWW5FRmtXUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 85411e88-70cb-4d9b-3bf2-08df518aa239
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:13:18.1048
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HJFOE/W6FkY2HGDVuL4daCcU+JMbD1xUBH2M5aZ0dYd0tIPilI24jPFNa2PBYjEloEcbVoTsyytw4e4o8uxs2w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOYP265MB2048
 
-Store the BAR reference in the TLB mutex and use a with_bar_locked()
-helper to serialize register access. This makes the locking requirement
-more explicit (e.g. when adding operations such as fault replay and
-cancellation).
+On Thu Dec 3, 2026 at 9:50 PM GMT, Danilo Krummrich wrote:
+> Store the BAR reference in the TLB mutex and use a with_bar_locked()
+> helper to serialize register access. This makes the locking requirement
+> more explicit (e.g. when adding operations such as fault replay and
+> cancellation).
+>=20
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
----
- drivers/gpu/nova-core/mm/tlb.rs | 70 ++++++++++++++++++---------------
- 1 file changed, 39 insertions(+), 31 deletions(-)
+The use of existential lifetime here looks okay to me.
 
-diff --git a/drivers/gpu/nova-core/mm/tlb.rs b/drivers/gpu/nova-core/mm/tlb.rs
-index fff66dc03549..eb32b95623be 100644
---- a/drivers/gpu/nova-core/mm/tlb.rs
-+++ b/drivers/gpu/nova-core/mm/tlb.rs
-@@ -64,57 +64,65 @@ pub(crate) enum TlbAckMode with TryFrom<Bounded<u32, 2>> {
- 
- /// TLB manager for GPU translation buffer operations.
- #[pin_data]
--pub(crate) struct Tlb<'gpu> {
--    bar: Bar0<'gpu>,
-+pub(crate) struct Tlb<'tlb>
-+where
-+    // Hide the mutex's invariant resource lifetime so `Tlb` remains covariant.
-+    exists<'res>: 'tlb,
-+{
-     /// TLB flush serialization lock.
-     ///
-     /// Do not hold this lock across reclaimable memory allocations; see the
-     /// [MM locking rules](crate::mm#locking).
-     #[pin]
--    lock: Mutex<()>,
-+    #[uses('res: invariant)]
-+    bar: Mutex<Bar0<'res>>,
- }
- 
--impl<'gpu> Tlb<'gpu> {
-+impl<'tlb> Tlb<'tlb> {
-     /// Create a new TLB manager.
--    pub(super) fn new(bar: Bar0<'gpu>) -> impl PinInit<Self> {
-+    pub(super) fn new(bar: Bar0<'tlb>) -> impl PinInit<Self> {
-         pin_init!(Self {
--            bar,
--            lock <- new_mutex!((), "tlb_flush"),
-+            bar <- new_mutex!(bar, "tlb_flush"),
-         })
-     }
- 
-+    /// Runs `f` with the TLB locked.
-+    fn with_bar_locked<R>(&self, f: impl FnOnce(Bar0<'_>) -> R) -> R {
-+        self.with_bar(|bar| f(*bar.lock()))
-+    }
-+
-     /// Flush the GPU TLB for a specific page directory base.
-     ///
-     /// This invalidates all TLB entries associated with the given PDB address.
-     /// Must be called after modifying page table entries to ensure the GPU sees
-     /// the updated mappings.
-     pub(super) fn flush(&self, pdb_addr: VramAddress) -> Result {
--        let _guard = self.lock.lock();
-+        self.with_bar_locked(|bar| {
-+            // Write PDB address.
-+            bar.write_reg(regs::NV_TLB_FLUSH_PDB_LO::from_pdb_addr(
-+                pdb_addr.into_raw(),
-+            ));
-+            bar.write_reg(regs::NV_TLB_FLUSH_PDB_HI::from_pdb_addr(
-+                pdb_addr.into_raw(),
-+            ));
- 
--        // Write PDB address.
--        self.bar.write_reg(regs::NV_TLB_FLUSH_PDB_LO::from_pdb_addr(
--            pdb_addr.into_raw(),
--        ));
--        self.bar.write_reg(regs::NV_TLB_FLUSH_PDB_HI::from_pdb_addr(
--            pdb_addr.into_raw(),
--        ));
-+            // Trigger flush.
-+            bar.write_reg(
-+                regs::NV_TLB_FLUSH_CTRL::zeroed()
-+                    .with_all_va(true)
-+                    .with_ack(TlbAckMode::None)
-+                    .with_trigger(true),
-+            );
- 
--        // Trigger flush.
--        self.bar.write_reg(
--            regs::NV_TLB_FLUSH_CTRL::zeroed()
--                .with_all_va(true)
--                .with_ack(TlbAckMode::None)
--                .with_trigger(true),
--        );
-+            // Poll for completion.
-+            read_poll_timeout(
-+                || Ok(bar.read(regs::NV_TLB_FLUSH_CTRL)),
-+                |ctrl: &regs::NV_TLB_FLUSH_CTRL| !ctrl.trigger(),
-+                Delta::ZERO,
-+                Delta::from_secs(2),
-+            )?;
- 
--        // Poll for completion.
--        read_poll_timeout(
--            || Ok(self.bar.read(regs::NV_TLB_FLUSH_CTRL)),
--            |ctrl: &regs::NV_TLB_FLUSH_CTRL| !ctrl.trigger(),
--            Delta::ZERO,
--            Delta::from_secs(2),
--        )?;
--
--        Ok(())
-+            Ok(())
-+        })
-     }
- }
--- 
-2.56.1
+Acked-by: Gary Guo <gary@garyguo.net>
+
+Please have Benno and me is the cc for use of "advanced feature of pin-init=
+"
+because we're keeping an eye on it's been used in the kernel. (As mentioned=
+ in
+my PR to Miguel
+https://lore.kernel.org/rust-for-linux/20261012184429.1613374-1-gary@kernel=
+.org/)
+
+Best,
+Gary
+
+> ---
+>  drivers/gpu/nova-core/mm/tlb.rs | 70 ++++++++++++++++++---------------
+>  1 file changed, 39 insertions(+), 31 deletions(-)
 
