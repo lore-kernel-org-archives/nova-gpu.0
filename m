@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272636;
-	b=pYbPwor0jG9By0QYsoAJp7SWTwBWRftMgaPp2tyV3zhuXxA2NfAvaQMGROSeJb9hxgHM
-	 CsBBEes/+xleeacNA0cCuITkQSUkTkTWcb/eA3Txryld04g4G1f953U1UCAOl8YccmPar
-	 6YBQHp+VWfGE0gaYx9il5IjwvKH+R6GzqHm4ZuDtEU1q/YXJS8LegdDwOdAfb5eISpdmX
-	 OAPIjv8/ge5Shf9x0H5v/6s5cgT9JNznr1nzgoRe0gmul1e1jK9kYswLd57Abs0UXG/RA
-	 vMqbeiQPwtvwf8VG6Z5k8nqZs7RzEFnJ7ZXkSiWCgaIP7G58ZZrrDIVH20Xvk/BMYaQ==
+	t=1796272919;
+	b=jj1qUdw9AdP2C5MWs3MHnYD/N1w5DVOozq2PppOhucWxm/w7kXjVbxL4dvKSvgLNN8Ts
+	 wmBEE7KQ+uHt/tCFKS/xZfMN7HjOxBAH653wsK5NCcDXDZMYX7YcNSeqB2fV39eptdKx1
+	 9xhJyuBj6yzqLG40j11zTTJXyROL/v8aXRk48VxBgY7b6co/LpMws+xfUi35FUEqBO4h4
+	 aOXQIgv/B+zgZPoDKzQTqLzym+59IF3c+x254UT6Uw7GPtg3V5h+TPFkvBys2QyLiqJTo
+	 JHv14YmL+rbkTRxCIsMbwFunZBWPLLryO7EF/Iy+xg2PTg2TkZCigVR97sRkaFYRkLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272919;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CM3nOdEhA4RNVn05LqQHFzMbHRkjWCazM8Dg5kPx6rg=;
-	b=hDIA+8jB5El63ngDdVv5a1Pqub764jq84DBU/A6GRzHe1usR63Eo/9iWg7jbycjjfGgQ
-	 vJAKqR1ExrsTjivJaZpd4tsZ5zw0z1KP6wmGmLeMfmluIo0Mwm/z9LJ3ghEznw5I8j5QU
-	 FYskNfeUnw3rTmAghHmyKdfMBX5CwJju55jq5Wi+sPekeSAg8qZVIiuH0Vj5J+DpoOVSv
-	 T/asrbw4dILN02Y80cen8xaXIQj24OIYdrLUYJhMLBi24A0LpvN6OI5XrA1AkLay64Ljs
-	 NZAA2fKg16ADNEKssgtmsvh/XwA9EdUHOp2VpnHz2pMLSznrRdfYp029C2sfliYLtjQ==
+	bh=Dj8w2T0hCC9Xp3p0gnZJg4wmWAHhrogQFL1Zo9KhWZs=;
+	b=EqkA3yKXYT9DNjAS7IEAV9KdSBM+A7FNFLd/ChXurE6OPwHp8nLed9Alj9n52KmLTt3K
+	 n9qTYyMk+ok1CWlEPWNy3NwTP+jj9VzZFlHC1sG7FIac6Vi4ipKpSRE6KmOLsSR0ORJ7P
+	 qe0ae/OKuUMk31AGbMsthKFIL7dGvgQhMdy7NK52d4BPAychPO1eBbxiJJisRMNCO+EZ9
+	 SU0N0BuHXreGzfjY5+/9mAwpef8jQeY/M6Gj3GztF9CCnoZJ+Ye+bfOmyL4fW0xpqaaxg
+	 gi+6iAAwnCzw9GE1V2omAjSM/TPPcQr2J4aYLoyAgD00m0YjQrZJqwlbUezvC+7C4Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU+0lNhs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZSsnACJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95324606A32D
-	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 04:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BF1606A322
+	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 04:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jU+0lNhs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59F91F000C1;
-	Thu,  3 Dec 2026 04:37:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZSsnACJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0C71F000C1;
+	Thu,  3 Dec 2026 04:41:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272636;
-	bh=CM3nOdEhA4RNVn05LqQHFzMbHRkjWCazM8Dg5kPx6rg=;
+	s=k20260515; t=1796272919;
+	bh=Dj8w2T0hCC9Xp3p0gnZJg4wmWAHhrogQFL1Zo9KhWZs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jU+0lNhsKspUwDXIxXQohs8EcInXmB0DcoERvVXa/4o//o+gXmzcDYYqC3WaPSxdu
-	 yZZ+gvq94psqpcbxCef44w0T0QObQ0z1gByvkFwnprT5JrozZsvoqVqda2F2FLr18m
-	 R8sld5YSBgoDM8qiihaY++9xxE2x+D8Cf3QN3bn7+4xOvh/IuDCEqmNG5/2oZNmFrz
-	 58liCI6fkDHPuFN+4pB2jl0BhjsdUi11wEOd2dj1jvg1bPBaW3XMwH4canBzUCXRAM
-	 0FPUbGLFqsqVQnM3NQmb8nCx0K1LW5TBF60smeyqR+NFgDf41KFEt+GCCey78wIpUT
-	 xVygswjYRUlUA==
-Message-ID: <sashiko-outbox-247156@kernel.org>
+	b=FZSsnACJ8WyY2oF3Zh5eBjNJ2Jd5RLA1tXCb5olKO6GN2GVxovCqb1JM5HnkRSa5r
+	 Ff/hsltokcVG0TdlHSVPyF2TRvb4f4RZaby5IfrL9MvYBcRhw7TaPN1SEn76iAzyln
+	 STG0r9CODQ+LBMQpWza50dq5rtr8X0jsz2xbNjWtmzU39jQx11duJfH3RyBApmi9Xc
+	 uXC6YkLVGsSUgSmofRUPviQV4cMWZDHBHE3XzHzGJHzCldT7+wGaqWBMqUxf8JwhJY
+	 Mor0EI7k2u3b7KuIZ4CSRtvb0JZqa37UZ+TN2zeLFfUwNdJDPGKkrESEiAApOTjFaV
+	 mhE/4C3mbLPbQ==
+Message-ID: <sashiko-outbox-247159@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] nova-core: only bind to GPUs when explicitly
- requested
+Subject: Re: [PATCH v4 1/2] drm/nouveau: leave GSP-capable GPUs to nova-core
+ when requested
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dave Airlie" <airlied@redhat.com>, "Lyude Paul" <lyude@redhat.com>, "Danilo
  Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev
-In-Reply-To: <20261203-nova-nouveau-gsp-v4-2-eb3e5e111968@redhat.com>
+In-Reply-To: <20261203-nova-nouveau-gsp-v4-1-eb3e5e111968@redhat.com>
 References: <20261203-nova-nouveau-gsp-v4-0-eb3e5e111968@redhat.com>
- <20261203-nova-nouveau-gsp-v4-2-eb3e5e111968@redhat.com>
+ <20261203-nova-nouveau-gsp-v4-1-eb3e5e111968@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 04:37:15 +0000
+Date: Thu, 03 Dec 2026 04:41:58 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -62,126 +62,61 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] nova-core: single-parameter bind_gsp override leaves drivers
-  competing
-- [Medium] nova-core: NOVA_CORE_BIND_GSP omits DRM_NOUVEAU dependency
-- [Medium] nova-core: bool NOVA_CORE_BIND_GSP auto-enabled by
-  allmodconfig/allyesconfig
-- [Low] nova-core: check_bind_allowed() logs wrong advice on pre-Turing
-  GPUs
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/nouveau: nouveau_register_dsm_handler() mutates rejected
+  GSP GPUs
 --
 
-commit f2eb3485ce9fa1c56177d400d79136d6dcbb2d41
+commit 9ca41183c261ddad149f42829e0a7497b70fd715
 Author: Dave Airlie <airlied@redhat.com>
 
-nova-core: only bind to GPUs when explicitly requested
+drm/nouveau: leave GSP-capable GPUs to nova-core when requested
 
-This commit adds the NOVA_CORE_BIND_GSP Kconfig option and bind_gsp module
-parameter so nova-core only binds to NVIDIA GPUs when explicitly requested,
-returning -ENODEV from probe() otherwise.
+This commit adds a bind_gsp module parameter (defaulting to the inverse of
+CONFIG_NOVA_CORE_BIND_GSP) so nouveau rejects Turing and later PCI GPUs in
+nvkm_device_ctor() before subdev construction, and adds nvkm_device_dtor()
+to unwind partially constructed devices on failure.
 
-> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
-> index 2e11e46c99c76..a6d8797d245ce 100644
-> --- a/drivers/gpu/nova-core/Kconfig
-> +++ b/drivers/gpu/nova-core/Kconfig
-> @@ -30,3 +30,24 @@ config NOVA_CORE_SELFTESTS
->  	  logs its failure and lets the probe continue.
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouv=
+eau/nouveau_drm.c
+> index 5e1336615cf6d..6f279d78066c2 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+
+[ ... ]
+
+> @@ -881,7 +887,8 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
+>  	/* We need to check that the chipset is supported before booting
+>  	 * fbdev off the hardware, as there's no way to put it back.
+>  	 */
+> -	ret =3D nvkm_device_pci_new(pdev, nouveau_config, nouveau_debug, &devic=
+e);
+> +	ret =3D nvkm_device_pci_new(pdev, nouveau_config, nouveau_debug,
+> +				  nouveau_bind_gsp, &device);
+>  	if (ret)
+>  		return ret;
 > =20
->  	  If unsure, say N.
-> +
-> +config NOVA_CORE_BIND_GSP
-> +	bool "Make nova-core the default driver for GSP-capable GPUs"
-> +	depends on NOVA_CORE
-> +	default n
 
 [Severity: Medium]
-As reported by Danilo Krummrich on v2 [1], should NOVA_CORE_BIND_GSP depend
-on DRM_NOUVEAU !=3D n && NOVA_CORE !=3D n instead of only NOVA_CORE?
+Does nouveau_register_dsm_handler() still mutate PCI PM state and claim the
+global vga_switcheroo handler slot for GSP-capable GPUs rejected here?
 
-When CONFIG_DRM_NOUVEAU=3Dn, Kconfig still exposes this nouveau-vs-nova-core
-switch, and bind_gsp defaults to cfg!(CONFIG_NOVA_CORE_BIND_GSP) in
-nova_core.rs.  A standalone nova-core build therefore rejects every GPU
-probe with -ENODEV by default even though it is the only NVIDIA driver.
+nouveau_drm_init() calls nouveau_register_dsm_handler() before
+pci_register_driver(), so it runs before nouveau_drm_probe() rejects a GPU
+under bind_gsp=3D0.
 
-Gating NOVA_CORE_BIND_GSP on both drivers and defaulting bind_gsp to
-!cfg!(CONFIG_DRM_NOUVEAU) || cfg!(CONFIG_NOVA_CORE_BIND_GSP) avoids both
-problems.
+In nouveau_dsm_detect() -> nouveau_dsm_pci_probe(), any NVIDIA display
+device whose upstream bridge has !bridge_d3 gets pci_d3cold_disable(pdev).
+Since nouveau never calls pci_d3cold_enable() and pdev->no_d3cold cannot be
+cleared from sysfs, the handed-off GPU stays capped at D3hot.
 
-[Severity: Medium]
-As reported by Gary Guo on v3 [2], won't allmodconfig, allyesconfig, and
-automated distro config scripts that select y on new booleans force
-NOVA_CORE_BIND_GSP=3Dy despite default n?
-
-Because this option only flips the runtime binding defaults, enabling it
-automatically makes work-in-progress nova-core claim Turing and later GPUs
-while nouveau rejects them with -ENODEV.  Using a Kconfig choice block
-(whose default allmodconfig and allyesconfig preserve) or inverting the
-boolean polarity to default y for nouveau avoids this.
-
-[ ... ]
-
-> +	  By default nova-core does not bind to any GPU and leaves NVIDIA
-> +	  GPUs to other drivers, such as nouveau. Say Y here, or boot with
-> +	  nova-core.bind_gsp=3D1, to make nova-core claim GSP-capable GPUs
-> +	  instead. For a single boot, nouveau.bind_gsp=3D1 makes nouveau
-> +	  claim them again.
-
-[Severity: Medium]
-Does booting with only nova-core.bind_gsp=3D1 or only nouveau.bind_gsp=3D1
-actually switch drivers when both nouveau and nova-core are enabled?
-
-Neither driver checks the other's runtime bind_gsp parameter.  With both
-built-in and CONFIG_NOVA_CORE_BIND_GSP=3Dn, passing only nova-core.bind_gsp=
-=3D1
-leaves nouveau_bind_gsp enabled, and drm/ links before nova-core.o so nouve=
-au
-still probes first and claims the GPU (when both are modules, they race).
-
-Switching drivers for a single boot requires setting both parameters, e.g.
-nova-core.bind_gsp=3D1 nouveau.bind_gsp=3D0.  The dev_info!() message in
-check_bind_allowed() has the same omission, and the bind_gsp parameter
-description inaccurately says it makes nova-core the default NVIDIA driver.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/n=
-ova_core.rs
-> index 84f7778445926..0aaf4f6c07f83 100644
-> --- a/drivers/gpu/nova-core/nova_core.rs
-> +++ b/drivers/gpu/nova-core/nova_core.rs
-
-[ ... ]
-
-> +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<Core<'_>>) -> Re=
-sult {
-> +        if crate::module_parameters::bind_gsp.value() {
-> +            return Ok(());
-> +        }
-> +
-> +        dev_info!(
-> +            pdev,
-> +            "Not binding to GPU; enable with CONFIG_NOVA_CORE_BIND_GSP=
-=3Dy or nova-core.bind_gsp=3D1\n"
-> +        );
-> +        Err(ENODEV)
-> +    }
-
-[Severity: Low]
-As reported by John Hubbard on v3 [3], isn't this advice misleading on
-pre-Turing GPUs?
-
-PCI_TABLE matches all NVIDIA VGA and 3D devices, and NovaCoreDriver::probe()
-calls check_bind_allowed() before identifying the chipset.  On pre-Turing
-GPUs, enabling bind_gsp still fails later with -ENODEV; a shorter message
-like "Not binding to GPU (bind_gsp=3D0)" avoids misleading users.
-
-[1] https://lore.kernel.org/r/DN2OVF03FAL6.2EKLEYINW79YO@kernel.org
-[2] https://lore.kernel.org/r/DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net
-[3] https://lore.kernel.org/r/95e63e66-1143-4c81-9206-68149ce00071@nvidia.c=
-om
+On Optimus laptops, nouveau_register_dsm_handler() also claims the exclusive
+vgasr_priv.handler slot via vga_switcheroo_register_handler().  After
+nouveau_drm_probe() returns -ENODEV, nouveau remains loaded with zero bound
+devices while occupying that slot, making later registrations return -EINVA=
+L.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-nova-nouve=
-au-gsp-v4-0-eb3e5e111968@redhat.com?part=3D2
+au-gsp-v4-0-eb3e5e111968@redhat.com?part=3D1
