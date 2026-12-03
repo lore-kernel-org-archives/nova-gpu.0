@@ -1,112 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.62
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796269632;
-	b=j7BxBhigO8Xsl4G+odHcv8UFZoBb9XnkVa+nfYlS56A24bpZm7/GGXtMTy2mgUFC5kJN
-	 6wUx05sOr6ONdZVMs9Fkv5IPYb4Q6zYIIJ8+o4jBnPzhLcb93apdKOuOeX5ZJ3dW7+uus
-	 Vq2GaT2MQajc7dMJFzcHt2OQOSiyzm/nPrDwJusjQ/b2CdJtL7X+U95U4GbrxwtZg/GeC
-	 GGUK0seF3YsgyQz0NhSXULoe+ACfUxOw0frFsttsZd757JIaLePopBXEfFY6wn8Md0Trk
-	 9s7oHFzel5ykkhHT6uw8+3cdaXtC5aPeH+lschW3Wp8WqooaJSjdMk6MiEhC6FfyEjg==
+	t=1796269880;
+	b=yo76+x52rFdDtvKHsomWYstSFQC3leViqz1i8aG53KUYtPFg4vh9YwYffRqCH0H/481v
+	 UY69itg/bKXRMgoznpi589CiLOURsJKZXRS+VfAZtN4urheHRdVQmacfzouTA21dN4PcP
+	 MZOVcUZn91wg8mY26EkEvNJ3q6DzkLVEx4rHyZnKsxGt0DVncT7JctsQp4NbMRu9myYAy
+	 xuV7wIhlTnlBegDy/oAjdPxazFld9ha+kwnCJM+dhU1j8yXkU2nPhx9aNR7yhmc+t8KTp
+	 axW/ruX+DA+MIRDeabmCbATibi3VwLSQrREAyn3xLcjIdEq3lI0x0ua0oZ8NmbxI3Zw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269632;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6OWufHC8U1C0TKnrRqqKZBP0quHEbIc+O29kWG/A2dY=;
-	b=DKxaJTJBq2GppKvvJpi0Q/DQTcH7xT/ISdyjrC5GQMTVXkCdbss+1bKKpC/+C6LcIci4
-	 8A02+yZlG810MSRqmk7zPzKRpc7WiIhQSej4BKK0/S8YsD58V79gQzpeqTwSugx4c2tUk
-	 ky8/TaNV5LtJlDskxIxlGwStR5lDw1d2mvBGyMnuYEK99jaX5623HddqIybIIFOnVYrci
-	 YsC0v4Pbsw3TVjrLHuqgNydBkp9XJ8FCZHHLPUavcakk9FtxvRcxFibULf6M5I7jQQdSj
-	 nohfniUmUE08AdFhM7kTmVHGiEY5uipuIRweKu+iDHEmkLdQeedjyHTE5F9GbaBuMMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
+	b=wKzN84toqfQj84jDXiKEPN/d9t/C3+9oYuNCaYToKx1vOcNQcE88D48g++TpJSFfNPwP
+	 mrit0edeXxjdjP+N5MXJkWAAKJEqglM8xDjZ0xMkRXmPzU2oHnpV8HVE2xrBYkb4qbNnl
+	 Frd+CN9/UmTsD7uR12Qahw3t5syUAY4pqdFx9ZUAugeXuzSyJN041ov3X3rIV6h6kat9K
+	 OrPjj7M6AU/F3BiZYceBjxngSPg7GUFT/96BNQhL4c0uMWF3sJPDF6KcgcvKPkSOPB7rz
+	 U5YByBJ4/nuGpjF+PeE0HGPktMcRa52YwJzgT2s+9AiSSkcsNWnP8TwvO6Wa674GvgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YYOCks7n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.62
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013062.outbound.protection.outlook.com [40.93.201.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unQBaNMu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B41606A332
-	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 03:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B41606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5877E606A322
+	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 03:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5877E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YYOCks7n
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LLfXiYO7Jsn5QgOIebvxOMokpQ956klapnXZXKnt7mBFw04SvEcInIGWlGt/ZY3GlAbUukg2mLiYs2iGG+clDPAvpXokS+57LJgVE44YtCxuvoZd0Lq6rckyqMZxrEGbT6hAAcMDLwPhF/y/3NqBegdUPRCBgspUemLQ+rS4vfZ21jzzLKcMYRemBDXi1/91SP0Wy/BuvEwJM/3CQNx3z+2WQwmlSzQUcSDPaHTR/s4YqbTyUiMAhBo8yxtEjTFVMrL+2T78haVaHUiP0I1HdQC4AlWOy/ZQTckuDSksuBa9UYvm2HKdQ0diZg4/lO1Q8oaoqtr3pYLKxAyuyYR2fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6OWufHC8U1C0TKnrRqqKZBP0quHEbIc+O29kWG/A2dY=;
- b=JRZ2uVIcb8jDP4G/gpwLs7Q97yMeiGRJug/R2Je/w9aFJvQGwdMo0pAI4mPqNz51PLZoju8BXk7nZd+DA7okG6/n1HJrPGI45pRN8AqmJbkDT4kfzQjFAa94EMdfWfU6mHcXKWzuk47SvV/QPhKPbZx0aC+2ule7fgf36abieVMctaeSzLDaTNDZJCRKkn/o73txAcj/zKzMxr6pqA8n7v/x0ZAbkTJhLVYvjqzBd0hPHNiAcelDKQbDJwYCo8V/kmf53s6kvdNxgfwCSFLOiHjPtYDUBsiS0YtffTGDNMPM74tsaTkW6hHhL4ojG3q4CCwIjRe79mt8xBROeT/vWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6OWufHC8U1C0TKnrRqqKZBP0quHEbIc+O29kWG/A2dY=;
- b=YYOCks7nmebNQyOHVmRGgD0uYxFcVayAkpky6OYku/GtWIYi/dY4QHt3X1buvEB63XKvFm0qrYFzk2f2YUbqxjsmDeHewo1R8pRyJ1YY+qmxYBdwXIUByrtf5eXeDO3kxOb5dUyjoDkHsIs0GmFccnAu4FMyfQIVjrz9ywKlZ0dD63uhkP0KFSrzwiFWk8+9PBnuwHqWfcYL9DPMD8CSsPkw3JEJqtNCtSF6L1ye/5KmzI7gIbMy/cI+5JfpYSibhef0U9LFnRScR/9RaPGtqWJl/Yee/bbH2tYpd9+0gKA1vgqqdJMKHukj7Gtpkkxhv8/HY0c/1TlS1O8Xl79jvg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- PH7PR12MB6561.namprd12.prod.outlook.com (2603:10b6:510:213::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 03:47:05 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 03:47:05 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 12:47:01 +0900
-Message-Id: <DNASFSDJTCMH.18Z8X4YTRHURE@nvidia.com>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
- <apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
- <xinmengs@nvidia.com>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v6 04/34] gpu: nova-core: gpu: add a channel ID pool for
- vGPU
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <6f642af8aae42d3b5aeb0d71d1bac64609d77a03.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <6f642af8aae42d3b5aeb0d71d1bac64609d77a03.1796191007.git.alkumar@nvidia.com>
-X-ClientProxiedBy: TYCP301CA0078.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:7b::14) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unQBaNMu
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92134c4592dso118211446d6.0
+        for <nova-gpu@lists.linux.dev>; Wed, 02 Dec 2026 19:51:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796269879; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AePfbXVnqNHchnm59L1LxhCWVUzg6kiAgh+Yt4fLZUHagw8cfv291AF6t2M9WYuJTL
+         g8NtmHPk96NmiJJBJsrCbeJ7IMpEMxg8cyAQaiISLg1x2M9Q0/+PWFz1TOsUKHlO5GVh
+         abVNhUohQYEDp4RSbd+nKUJgXxbk3tRXbKMSxU2zHH7WKkz+8m4RDFWpBUGfEzNOaX1f
+         rt57dx8l54Dfjf/v+bDJ99n8Ja2dWa2z9efVoAT1YKwurMMYoEO6tfknpDG/K8fgLtmq
+         Sw7aUkWsErSf6QJKrj7rt9xOwv2kkUgng/upOhee6VO9s5HD+FWVWHRH4fXIN+JOg+16
+         ZLtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
+        fh=z/NAZheY7VyV5+0/5moJZusHFVOFo27zkIdJTnnru/c=;
+        b=fZdbSY3lFdhmB9/pceojI1YoUKMv/FhlmMBg9VfRmo+5GxxSY1he/s4dJRP2d8m1sS
+         1+w7+pYWl1ybWIQqFuZw6zdXIG+AaknSNV2rDLJMEfhDIUK+32QvvB5q58csed2oVMvy
+         FVvNNpKiTlVGSvgq2ua1hI1cVAKUo/Ie53kssR2Sud6nNR6mN2vDZgnRPJsnFLqtcwSm
+         VPfeVLUbHbR1an8TFp11OldvpdU/wXip/HwuuvPJy5+683sXCFSIC28thbClKWJ1V9JM
+         GRgP6f1/QtRLH70f+Cq7Va/NmDUIRM2UXgkb2WsHHlsFm1zKFvUmdPE6sM2L4Qb7dojO
+         u/Pw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796269879; x=1796874679; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
+        b=unQBaNMusZjDNN7goqtgtz9A9qjRvDZu7K3v7p2bkxxvyMe29hopi2rDrk6c4zu3QE
+         Qz2ewpAgj3phfFOMmjEFRMrUmU7Xb9Ku2hzIAm1kYE470xcu4aP9LinQ/UnMCIE/8lZV
+         eNdblQh5M0E/oiNFl9Kn41XRLLgJI/YQB3iDIxGcWI0gXc8s0npY9uieO1NiOsyjGGNW
+         FS1fRZg0LxGKZFcHAcz6kk9kTMWD4OMpsrD3Z8JQyGO/4DgfNOYZNk/5q31o4Bn5ke/x
+         GfJLjEeIEuhJ8NuOiCLZeD3Jxe0uDKPy113JsS1YGJs3PVKNbvNR9DqaLl96GlL89mvO
+         tMLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796269879; x=1796874679;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gYXJ4lwbEzdhLF7lUBUkXJyBgpkbLDHcaSknjEIYFoE=;
+        b=JlYDborUQE8mYdx8jCMhV7EZVEy9OHohMP4Ed5XKKHBu7C+8d8ahbvokkSnI825R6V
+         g8au8jGKp37rBLc1Q+UIIhELNfMrTtleHpS0JF6OUK2wAuDZqOZso2XCyCtMFB5LX9mW
+         x6OeZiQ2wzfLuZBX7IBlo4hrT8xX8sWQs+/XkKBHlVnLIRwcIxchhlCXtSMIIAR0EoZ2
+         dTwxII2VCwQ6e96FK5Mth68VVDLZJ/ksm7aoi0V7jy33bRFcY9YfdYyi9L5kuIcduNPr
+         g9geHC//DB86ZhUW+kDDwGJsLsPqWiIMZL3q+CAvkwiJSoGpO52aL3yYy/RDrfW6IYmS
+         S/6g==
+X-Forwarded-Encrypted: i=1; AL+hErFQ3qs3PDIIV2YLSF/c+N41vBbDTFIbSbwBr0jbg3h/xOe1K5ILBCisCPTrhl1g1X3uhxo45N9nzQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/04EQpg/uHx5AM5VCcasIyZgRxnTcmk2Saw9EuyNkIbBAt58Cr
+	BTRdM8SvH7PDrXnbKp+HWtwRsg7tB4ZMa9m4p91pZl0pVSe3SR00kCCrONUP8rlO/1eQMp+MYOx
+	b0849EIeRACR6QskapkRmsHFXGfcRktk=
+X-Gm-Gg: AZFdTZfNZAHVzuYItwW++7qdtGujUDwsFaxHEc+90iIiOoOeCBsZo1p0ApoiiCuNCCV
+	NoI9ZmnFA1pkg60Vd1J4d39zJU0g2jzECgcxKzLD9+37zoFO9jhHfG+2Rdz6g4Vpak/gWgEPeab
+	aWmOUiDDgRKk56Qi2DT9RvGTU4PxJ41ZhIjolPtbs7AkQTSLPSMttPXaoppLRckuNI0730SA6cA
+	fnyj7LhUsMInXeUpKov7JbIZdjliruGlXFLTRxRO6PykTOrMAEAyBEJS+BolG3650P9KWOS0ag0
+	PpOKnkPmRXUIecF9gepj5ou3d7MtdPlMHzTd1l0Gz3RscHsAs0XE8rV5JNsUHo20vw/zn2hg5LX
+	33TZhGdXVu0i6Pl/0qn55xg3OhUJ4AtLEAkNVNJkPMwMuWNOAIDg7LAM6Bhigwtjz75DYLakTBz
+	fpcJGQdSnl59h49TnPnfa/aQ==
+X-Received: by 2002:a05:6214:f09:b0:921:167f:740 with SMTP id
+ 6a1803df08f44-92134988d40mr818989006d6.2.1796269879273; Wed, 02 Dec 2026
+ 19:51:19 -0800 (PST)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -116,147 +104,124 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH7PR12MB6561:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ff6c82f-efe8-454a-4888-08df50f018b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|366016|10070799003|376014|1800799024|23010399003|10067099003|56012099006|261022105027099003|261026121527099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	vku3/QWI5leuI9jnJLa7D9A2dL5v/BStgDeCWvq/URlNkbXGXrRxwpM54fixMLrbz4KDWefCaqq0i1uDbI0hJUrQxsjA0ylPj9fe7sColk0iZGY3ASKlsbaw8J1sooEYlH0oZjMUJ9+RPPZhIROpd9NUvShbpyMm3nJ/JB5V16jo3XQz/jaxbro3DknD7PJSnoWWo0hmr3277EePImlPVrflIRY0XOaBYcqQiQY9Ug/1+8WOjpTS5u1KFVQf0BnUUG4uQHthQ8xu2XWmmilX00arTo0TecMqKKL3ZMWm074D1Mjysgkmr/NLDeAuyp0i7HW8QyxVrmcs+89vBtARSAFxZLZ39x8Gh9MUr8nvyiz6yVzRqz4RLWBMlmXPPh6K0P2zQApPLa0ZEVIWfjjgVwPpEuc3MNFWP9wwxrZS5d0HSsm1scdEvGnxOj5VV5TozT9WaGKjbBdVkxFcVPl3hv01YSmwjZVl3VGMdAN05ibxvPh3bU6dSmi/lDJDN92c4J20NdE9gAs5uvi4QpdZ3PakchEnYrdEgcprS0/fBpyOu9BvH3rg+6HNAkZV0T5lB+VUvwGuylIFLKmhGgpciS5LJ3BWsU1QOdkUji7FhKiXiYOwb38GVkFyeBn0zJz2trIWqGTmxBUMka67NnbXIyE10G/s3jA1ijmVCobUCks=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(10070799003)(376014)(1800799024)(23010399003)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aGg5SkF6QTZZYkRhakt1c3BOVGhHMGVSUm9KdkVWQ0QzNkc3dStQZnpvTnNx?=
- =?utf-8?B?ai9aaGlHRktSMGJBb2wwZFlZUnV0MmtyMUpnTGtnMzVOSUZ6QUtFSE5JYldH?=
- =?utf-8?B?UzcrekEyTTF5enQxV2t2aXU1QWtHb0VPUnZ1a05wT0U1UlR5UThMcHg1c1kx?=
- =?utf-8?B?U1JEVlRHOExLWFllekFHUm1GZDNWVlYvaE5yRnZUMlVkbytOVkpsWjFCWDZv?=
- =?utf-8?B?cXl5ajJCOXk5d0lGN3gyaDFZMW1JYzI3alF4dnNMdlJQa1hTa2RXOEVTeWdJ?=
- =?utf-8?B?MmQ3WlF0NjQvMHZSTG8xL1BldUZQS0k5ZmJnQmI5NTNDdk1MYTdOYVRHdXRt?=
- =?utf-8?B?d0xIcTRTZ1Q0ckdZTVp6UTN3NEk1QzVCZStEOSttRkxiZHhlSUpnN1RKU3lZ?=
- =?utf-8?B?SmdCd3NGSG93blc2S1o1bFNKaU1SUVR6L2JMbjE3TVJjczlsOWFFUjg4cW1R?=
- =?utf-8?B?Y05tdGJxb2xZRFBDZ2R3RU9VVE9NZDZkQStsS1Q5UnZMQzFlL1Z1cWV6RUtp?=
- =?utf-8?B?MER2bXZDYW5GZ0JPSXAwdVF2dzBNTzR1dG1HNUsyQXZVWkVucGZ2Sjh5bnpZ?=
- =?utf-8?B?YnRMMEozVGhmS0dsWm9FelhBek1hZEFtbGtHK3VwcTdEQjMxaHJYeC80V2Zx?=
- =?utf-8?B?REVEQ3M4NkN3SFVkU1NaYVRBR3ZGOUJpYzlPWVp6dW45ZWtOSVo0WWtoank5?=
- =?utf-8?B?cjRRc2E4dzkvcjlwWHNsby9CZzVoTnk1RDlyL0RGeGVaUTZPR2VSY0p4bnZ4?=
- =?utf-8?B?K0JTNmloeUpsaGI4WTZhaW1KR1owcENyd0orb2h2ZGhVd1ZsdklnaU1aS2RI?=
- =?utf-8?B?eDVDWmQzZm5sTk0zTnRCQzIwYXZseFBjM1A0aEQ4WklIYWErdUZCeE9BY1g3?=
- =?utf-8?B?Y1VqVHcxdWs5SjV4b0hCRW8zd016Uld0anVuV1VZRlZUWEJBRkVReWJ2bEVn?=
- =?utf-8?B?amF2RUw5NVVtZFQ5MElPdHIwd2JMdGhKQThLTTJRK21uKzFIay9rVWx5bzlr?=
- =?utf-8?B?WHc3ZkJqMGdMRFdiSUlUU1c0TTZRNFJTWW04NGlUQm9oM3Nid2R2alFnWGJP?=
- =?utf-8?B?c21Yc1NZZ1lRdVNvQ3k0UlZ6NGlHK0tLdVEvdDVUZzI0cUc3MGJsVU9oemxh?=
- =?utf-8?B?aDdOQ2JqeTJUaTBRbm5DMWFFY3NlVFNPRUhUZ1hLRTI3dzZFOVpQUkpmNlg3?=
- =?utf-8?B?bmx3d0VhbWdpUVRqN0d4MU9rbUxON2k0YjdiQnN2YXQ3NVJMUGNCdklNNXYv?=
- =?utf-8?B?Um1mMGZFOW13SjByZUQ3dFRGRHZDUk5qREFrdC90WFhHYjNQazhidkF4ZWFx?=
- =?utf-8?B?NTlxRVBDcFcvM1ZKeU5XRnlXdDdDUDdYVFpsWlhtL0w1QXJkSWVlZ1FFemZR?=
- =?utf-8?B?Y0JLREtYZ3htMVRab0tncmNpMUNoM2ljbjF4dVdpMjlXbnFjdktHU3VGdmd6?=
- =?utf-8?B?VHBDUU42aFFWTDdxbmI5Qk9IcmxDaEpONmMva1ZnN1VGMmJxK3YyTmoyZlZU?=
- =?utf-8?B?dkJZMldSY1p1b2VVSXphY0c2TTNZUGNTZWN4QkRJRXkydkg2WUVlZGxJcXpj?=
- =?utf-8?B?ZG92TXNvZHpWSVVpK0ZKZzFxVUhqOTRyWFhqQlhZc1pDTGo5eHQxOVpoR2s4?=
- =?utf-8?B?VnlnTHVyN2J6ZXU1NGVBSnVEc1NCOTJjSnI0SkhZdTJoUHAvK2Y0UmpGYnFH?=
- =?utf-8?B?UHhwT053VEVOSmFROVJKVjRlUkR5RjJ5MjR6Z28xRHdkdldKaG5jTkwwM2VJ?=
- =?utf-8?B?OVRmeHBVZkhka3JvemNpb3hOVTJWeEtuRXVRUHloZjcvdHlxQlp4T2YzbzFp?=
- =?utf-8?B?Ry9vYmNWclpNeDYzRm8vV0tIZGYyeWZkTmVQbGh3VlFZMEZwK2l2RXhySGlq?=
- =?utf-8?B?T3dpNEtrRlA0T1NQYWVENHRuNUhHKzNJL3NuU1ZldC9maWZHTXYzaE9ZOXhY?=
- =?utf-8?B?aGZVQTlWbmc3TnhIWW5ETjlwbkw3T0o3Zm8xYjhrUzRLL2dSU3lwaWFON25G?=
- =?utf-8?B?Sk8wRUV6ODFrMFJFTTRCMm5QOFhGZHMvSiszSjhtUEszMjhUcTFPRXFON2tn?=
- =?utf-8?B?L3dTOHRVOFV0TG5jd1B0Q2xYbE83WFhFTE04Sm9DWTQ4Z3oxdDJ0eHoyUEdS?=
- =?utf-8?B?QUFQUm5XSlF2K1BHOTZOV0RBRnhKeEZVbFZQMVFFaTRjWWl2NUNXS25WMHVW?=
- =?utf-8?B?ZTJtKzFocWhpMlVVa2ZtckZVd3JNaVhZYzMxZW9Nd3djK0hGZGVsOHFTTnpW?=
- =?utf-8?B?UTF6emQrMVNCclU5bnpqVkJxOVRXZUFzOUZOdTFQQjhQMjVDdWcxZitNbkRI?=
- =?utf-8?B?TUtDcEZ0SzFOMzJWcyt3T0xEQUh3SXFMZHdrSWNhN1J0Qk13dTlUcUxCMzAz?=
- =?utf-8?Q?Lq3vPWygliRsybcTtMM5bkEi9qTK93DvQOhX/SBdDrUdP?=
-X-MS-Exchange-AntiSpam-MessageData-1: dfMssvnz/S+NrA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ff6c82f-efe8-454a-4888-08df50f018b8
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:47:05.3563
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZT98KUzGtfGU0QTJEmnYapJeDsG7UacdN0VXwjcxSs8wdfor7zMM0PJQjRwLIVjuYSo2JWpBH3wC09bhWpycbQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6561
+References: <20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com>
+ <20261124-nova-nouveau-gsp-v3-2-e1440479ded6@redhat.com> <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
+In-Reply-To: <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
+From: Dave Airlie <airlied@gmail.com>
+Date: Thu, 3 Dec 2026 13:51:07 +1000
+X-Gm-Features: Aa3M54r3ocOznxEaGi59s1nEsP2qp8V3bcSuDoPzJ7li1ecScFdceZUZgXMiLa4
+Message-ID: <CAPM=9ty4D=Puo4C5-B9fDtGNSu52h-ZUQgaiNBcw0LeXxfh6Dg@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] nova-core: only bind to GPUs when explicitly requested
+To: Gary Guo <gary@garyguo.net>
+Cc: airlied@redhat.com, Lyude Paul <lyude@redhat.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, dri-devel@lists.freedesktop.org, 
+	nouveau@lists.freedesktop.org, nova-gpu@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed Dec 2, 2026 at 5:28 PM JST, Alok Kumar wrote:
-> From: Zhi Wang <zhiw@nvidia.com>
+On Wed, 25 Nov 2026 at 00:26, Gary Guo <gary@garyguo.net> wrote:
 >
-> Channel ID reservations need a GPU-owned pool shared by vGPU instances.
+> On Tue Nov 24, 2026 at 5:50 AM GMT, Dave Airlie via B4 Relay wrote:
+> > From: Dave Airlie <airlied@redhat.com>
+> >
+> > nova-core currently binds to every NVIDIA GPU it supports
+> > (GSP-capable, Turing and later GPUs), competing with nouveau for the
+> > same devices.
+> >
+> > Add the NOVA_CORE_BIND_GSP Kconfig option (default n) and a bind_gsp
+> > module parameter, defaulting to the Kconfig value and able to override
+> > it in both directions. Unless one of them requests binding, probe()
+> > rejects the GPU with -ENODEV and leaves the device to other drivers,
+> > such as nouveau. The PCI driver still registers, so module autoloading
+> > via modalias keeps working when binding is disabled.
+> >
+> > Signed-off-by: Dave Airlie <airlied@redhat.com>
+> > ---
+> >  drivers/gpu/nova-core/Kconfig      | 21 +++++++++++++++++++++
+> >  drivers/gpu/nova-core/driver.rs    |  4 ++++
+> >  drivers/gpu/nova-core/nova_core.rs | 23 +++++++++++++++++++++++
+> >  3 files changed, 48 insertions(+)
+> >
+> > diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfig
+> > index 2e11e46c99c7..058742d50692 100644
+> > --- a/drivers/gpu/nova-core/Kconfig
+> > +++ b/drivers/gpu/nova-core/Kconfig
+> > @@ -30,3 +30,24 @@ config NOVA_CORE_SELFTESTS
+> >         logs its failure and lets the probe continue.
+> >
+> >         If unsure, say N.
+> > +
+> > +config NOVA_CORE_BIND_GSP
+> > +     bool "Make nova-core the default driver for GSP-capable GPUs"
+> > +     depends on NOVA_CORE
+> > +     default n
 >
-> The pool must remain at a stable address while its reservations exist.
-> Its storage also needs to remain available throughout GPU cleanup.
+> Quite a few distros have script that automatically select Y regardless defaults.
+> What about just using !NOUVEAU_CORE_BIND_GSP?
 >
-> Create a private pinned ChannelIdPool with a single 2048-channel
-> capacity constant.
+> > +     help
+> > +       Make nova-core bind to all NVIDIA GPUs it supports by default.
+> > +
+> > +       By default nova-core does not bind to any GPU and leaves NVIDIA
+> > +       GPUs to other drivers, such as nouveau. Say Y here, or boot with
+> > +       nova-core.bind_gsp=1, to make nova-core claim NVIDIA GPUs
+> > +       instead.
+> > +
+> > +       nova-core is work in progress and may not be functional, so this
+> > +       is intended for nova developers and testers only. When enabled,
+> > +       nouveau must not bind to the same (GSP-capable) GPUs, i.e.
+> > +       CONFIG_DRM_NOUVEAU_BIND_GSP=N or nouveau.bind_gsp=0 is required.
+> > +       Otherwise both drivers compete for the same devices and
+> > +       whichever is loaded first wins.
+> > +
+> > +       If unsure, say N.
+> > diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+> > index d6bc972d47c7..e89967ef0cd5 100644
+> > --- a/drivers/gpu/nova-core/driver.rs
+> > +++ b/drivers/gpu/nova-core/driver.rs
+> > @@ -105,6 +105,10 @@ fn probe<'bound>(
+> >          dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
+> >
+> >          try_pin_init!(NovaCore {
+> > +            _: {
+> > +                crate::NovaCoreModule::check_bind_allowed(pdev)?;
+> > +            },
+> > +
+> >              _: {
+> >                  pdev.enable_device_mem()?;
+> >                  pdev.set_master();
+> > diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+> > index 84f777844592..483e5c1d427b 100644
+> > --- a/drivers/gpu/nova-core/nova_core.rs
+> > +++ b/drivers/gpu/nova-core/nova_core.rs
+> > @@ -68,6 +68,25 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
+> >      }
+> >  }
+> >
+> > +impl NovaCoreModule {
+> > +    /// Check whether nova-core is allowed to bind to GPUs.
+> > +    ///
+> > +    /// Binding needs to be requested explicitly, either through the
+> > +    /// NOVA_CORE_BIND_GSP Kconfig option or the `bind_gsp` module parameter.
+> > +    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
+> > +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<device::Core<'_>>) -> Result {
+> > +        if crate::module_parameters::bind_gsp.value() {
+> > +            return Ok(());
+> > +        }
 >
-> Cc: Alexandre Courbot <acourbot@nvidia.com>
-> Suggested-by: Eliot Courtney <ecourtney@nvidia.com>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gpu.rs         | 8 ++++++++
->  drivers/gpu/nova-core/gpu/channel.rs | 4 ++++
->  2 files changed, 12 insertions(+)
+> This will reject binding via sysfs, which I think should still be allowed
+> despite CONFIG_NOVA_CORE_BIND_GSP. I wonder if we can support such cases just by
+> setting ID table to override_only if the config option is set?
 >
-> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-> index debfc8089b2e..829ef9cea00b 100644
-> --- a/drivers/gpu/nova-core/gpu.rs
-> +++ b/drivers/gpu/nova-core/gpu.rs
-> @@ -29,6 +29,10 @@
->      },
->      fb::SysmemFlush,
->      fsp::Fsp,
-> +    gpu::channel::{
-> +        ChannelIdPool,
-> +        TOTAL_CHANNELS, //
-> +    },
->      gsp::{
->          self,
->          cmdq::Cmdq,
-> @@ -402,6 +406,8 @@ pub(crate) struct Gpu<'gpu> {
->      /// GSP and its resources.
->      #[pin]
->      gsp_resources: GspResources<'gpu>,
-> +    #[pin]
-> +    chid_pool: ChannelIdPool,
->      /// System memory page required for flushing all pending GPU-side me=
-mory writes done through
->      /// PCIE into system memory, via sysmembar (A GPU-initiated HW memor=
-y-barrier operation).
->      ///
-> @@ -479,6 +485,8 @@ pub(crate) fn new<'a>(
->              // Initialize this early because `gsp_resources` depends on =
-it.
->              sysmem_flush: SysmemFlush::register(dev, bar, spec.chipset)?=
-,
-> =20
-> +            chid_pool <- ChannelIdPool::new(cv!(TOTAL_CHANNELS)),
-> +
->              gsp_resources <- try_pin_init!(GspResources {
->                  device: pdev,
-> =20
-> diff --git a/drivers/gpu/nova-core/gpu/channel.rs b/drivers/gpu/nova-core=
-/gpu/channel.rs
-> index 7263bb4227d8..790d9be7c26c 100644
-> --- a/drivers/gpu/nova-core/gpu/channel.rs
-> +++ b/drivers/gpu/nova-core/gpu/channel.rs
-> @@ -21,6 +21,10 @@
->      }, //
->  };
-> =20
-> +// TODO: Query the channel capacity through GMCAPI once an equivalent of
-> +// NV2080_CTRL_CMD_INTERNAL_FIFO_GET_NUM_CHANNELS is available.
-> +pub(super) const TOTAL_CHANNELS: u32 =3D 2048;
+> If module parameter is set, then we can pci_add_dynid to add a match without
+> override_only being set.
+>
 
-Think we can just do:
-```
-pub(super) const TOTAL_CHANNELS: NonZero<usize> =3D cv!(2048);
-```
+While I think it "should" be allowed, it's not a simple case to just make work,
 
-This should also simplify some code later I think.
+the current override stuff is vfio only so we'd need to extend the PCI
+override, which I think if this is something we want people can do it
+later, it's over complicating this series, whose main goal is stop
+distros doing stupid things, not enable users to do more stupid
+things.
 
-
+Dave.
