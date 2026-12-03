@@ -1,75 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301539;
-	b=KYjM+mi6uMTKcrlFaoEoM8lr0Uh9dESPUn8BZ/+YUTSG+I3IsvPJi2Rj7NmuBOzAYcJn
-	 XqWmK0oXhrRI+AaBxG1Bve3BvLFyzHh3s0H4wiv74JLDcjGoTX4o2erGCJMm1qFn9D6Vy
-	 gugqeQ8ET+iOjZ5g5qChs/97bIZE/gblhHxwKLrCh8AyTFzP+Cqqm4vetaD5619RxTfce
-	 ZdzXYLGIkc20+jaxfazeQM9yKuW1mShyuvrtiiq0S5aYacwgvgwrZBWV7lcNeyxMBokZ2
-	 nLTM4RUDpfz/4m1mBiqow0GoVFBOW14cfMqMid5mcBJ4HtP+39vE9DJySOqr77blxBg==
+	t=1796302563;
+	b=C9G1zmGnqL7qneCYN9wRjGJ3v0TR69w9VRhqZ5I6iVFzhMMUo7sEO74cgaqiw77JmGoC
+	 hhz/J7vEYxWFDaxQGZTlYYvVCKT7tIhR7doWTilwhKjjDXsxVNt5hJp4E5lBO/Yz+Ld0q
+	 uVPiWkoKMqi15c4iKVIMVHYlmWqmc9+tVGvSqQI1HTQYss4gbW1aiGU5c40VcoFycx0K7
+	 +/uRdHeniEwh17cLjAgyujqCyR3qI4x+H4zHgVMIp2QUpnWYCh5Yceem1Kj2nwYCLkrbj
+	 idmNs5lUXpCbf0j4+9zpZtqjLwKJy3QqefmY88E8HGO6f96Yaee8PAU6CTve8Y2oYNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301539;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hvLjUIQ88BakjHy37oqah6+M5dRrIceLBExbv7pXeuM=;
-	b=ucVBUsaA+nTsD6bmbMU7Olg7nmYLZMqGxGg7GveziUzmwAlloSk2V0OuziBUNwfneO9D
-	 qITIjp5btI9+zmgNc6v2psoxXM9XeiqcKRxObQS1CrZm3nzcXx56bGeRkLLclTcTfQ2n1
-	 +lyH7KV47pKb8uj0lQ+voJJrSYnJHVEILxogLjjJGKo4Sf1SdEGltMCCZ2xTrM4j/aZsN
-	 EYKKyfNi5qHARWE/IoALfT5s4FyaqoOiMMWL8hdnz3JyW4/vsFZDPVaOmUxIl6vChfi0e
-	 Gb0okrINvHV7wMWG7ov8VV6Mm/UC4FM/8fmOsuBuSDlg64rT0PSZqa61a9ckP7ujorg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302563;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0UEX8lLlJNpYahbZ6rhz1tuVbA1Y71W1XLSxL6a2M7o=;
+	b=oFrFP4bRCkC2Qzt36vvM92AVKKOoyHvMa9XKQDoRnFYlLRMTEndWOy3Pb+iTksR441YX
+	 DtigHx6aHBAxFsXnWLv1+bv8aLkMkmomXmFGemrPj7ih9X/G0L3s19M6pmT01yWyDfFis
+	 u3vSPUNz23ifJVG9b34Tpikec3gsZfY5FyH5UZxTtFjq5pSBFWSeb2Pj/lKEJAJ5uA3YA
+	 6BEOnaWAvs+WDdBwlPREL/py8JOoxzepAXtoo/p1UteWPXWtSOV1gQTFJ3R+D7HZ2DoAT
+	 Or5kR3r5m4OiInmBbJ4nHkPbXmYJyKHLPYK7LyXmYV1sM3mxRLSJtsIAhIhDca8dSIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1+9j2RY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsJ2aaQd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE6F606A339
-	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 12:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB7E606A332
+	for <nova-gpu@lists.linux.dev>; Thu,  3 Dec 2026 12:56:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1+9j2RY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C1D1F00896;
-	Thu,  3 Dec 2026 12:38:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsJ2aaQd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89EB21F000C1;
+	Thu,  3 Dec 2026 12:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301539;
-	bh=hvLjUIQ88BakjHy37oqah6+M5dRrIceLBExbv7pXeuM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=G1+9j2RYepBzFDPQUO1DmzAYjpJtbiwGjg0UmKFKCqNuaJO0lX2CwiEL5V759zuau
-	 Dl3mJZOn3UPOYKTMvfhWKCrHMEmvwIhzy0/+FqQCTQrrD12ZoyJWF340Y0L5mUFxnZ
-	 dpbzcBaQpZ3it5DvNAryPUCZjw1tRa9Ua4orNCiKdh3ftPeqoyVBIqUSp0fg8ZMS3d
-	 LRBjGPsE6otZj47PXO9TLA3kHgq/c928g+AYR6aUUVfiCn6vcrIqOA65GYVI/VCnF3
-	 GQJ5WIJZM5V6ht1LOU+jmE/Mn3sQ+LwPfIH3/1aeXqsdZ/m5bAY7PAzwWKywDTO5qa
-	 JU9FP+RiAxOuQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 124041980052;
-	Thu,  3 Dec 2026 07:38:57 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 07:38:57 -0500
-X-ME-Sender: <xms:4GIRa8ushBmNg2Z8blW8HZKT_1RmXb0Qv5uO6XkHJAYXQGOgFoTAbg>
-    <xme:4GIRa1fyl0YIwjG8Uyg--p98XCZr4IgzBoj9eOPXu6eXLXPdHp0_fYOIc-UvTd8Dc
-    r6RCz6yEPtN_fr3NEEUfAuWbqsPZsBNelKoMqc9iH15hyKp4RN0S1wcCQ>
-X-ME-Received: <xmr:4GIRa5-pY-8a_SlEgdFQCYN6nIgrT2RhFxZrlZPxxEbQgteEgEDpTV2txZnn7LMXsyPMfg>
-X-ME-Proxy-Cause: dmFkZTEzUP7oUndvTVMuvLhEgdiLNlNQW/qlIlruNAdXbOBZp356j+WG09uPcVzVAaOgUR
-    6CfP6TqqJO1hw7KTbNG96+u+i5WbuT8fQRcPPehXuftxUKj88G1XB+QgM6eYf05hSNkPSB
-    bHb/9sC3kfvyFd9yD7LuxLjD2QTzoldv9eKgbMrlZGyxK/AlR5emntRwrxJkLB3OifhfE3
-    wVl2NunSqqQzLmY16kycqLHaw3UDFFfG1xd4EvFzUU+CutO/4Z5RHarVGfGLZvVpWr1fnJ
-    IY0R6UZhDvon1o4JbHZPn0O/spnNhCEXxnWXqLnbMVoKUKV9WXyiNqJ9AHbuSUhKjkxoV1
-    NM67Pzh7+NIepve3KeJpDpmSTjRBmaWs3rvdYwi3WLC1HG4yLe+cb0q7cOhmE5ZE1sDZ1b
-    ZfkPCFScp95hvI0FiZUmKUKiDUHgu1kWs+bDwVU2mgxi9UeE62HOY4Agb4knCPYE4bdOxc
-    zQrsYWqJ9QyDB0O9exJzZsEtlb5YNNRNFRDzjucj+g44odxGXei45MnwMlSS2AH8f+21BA
-    +yy6Bgxjpf51CKfDpUfXjBPb7THL57G95Y/JD2MHOBmpmhgWI/Q7zgTBGGRJbe6/qhzjBQ
-    i3hgEJ3O13/LHoynFMUkJxK3WHy0G0bNoEEltQbbB9p5NW4pkU64QrOCsrYQ
-X-ME-Proxy: <xmx:4WIRawTzG-vkBCPr0M4sT9HispsJc2v5WUGJCClodMlZPmGUV9RR6Q>
-    <xmx:4WIRa6rlCT6wf7gz8bgrvuuBevlp5hcODjWPemPBXD5oaOdyqoL1gA>
-    <xmx:4WIRa9k60oAtnDPAf_Uh6hjApUL9swzn7cl8TxuXQApn_0zXnX7fHg>
-    <xmx:4WIRazc07qkHfx4oZSnx8KfJGJbNTdecJH6yxIecb8poeQaKX-xAVA>
-    <xmx:4WIRa5pbq0MO9NrPWo1kGBhVpyc5cwReCVlHM5Jk5nRPeLQrA5crhHaf>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 07:38:54 -0500 (EST)
-Message-ID: <0bccb0cd-891a-4667-a509-5536cf789242@kernel.org>
-Date: Thu, 3 Dec 2026 13:38:53 +0100
+	s=k20260515; t=1796302562;
+	bh=0UEX8lLlJNpYahbZ6rhz1tuVbA1Y71W1XLSxL6a2M7o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NsJ2aaQd4Tc9uZNVWOeYUMeDXDjPpHeWuRP/vM/r2NJjaXzHoPypcodv4UuwNhW8+
+	 JeWv5zeVXv4Nw5oPPHjDIpM6sjH9rNJ8JrphMC6XVXMoxJ5wb/Cw3oGuoIP52EVv8H
+	 UGz1vndcBgse5XF1MsUoTLllHcZBs+aWabd7G57IfYWxsq/Mtfeft5cTtzxvb4V9zP
+	 CbZXlbY9fGO0ckEP5N1ho9sfPm6jVFSOLR7Ops3D01rPyGZVpAqxrBKlrxfpPOKFLe
+	 ASs0JHAyz0DL4Kb46J3jRo6IZiLql3zfs99pTmYs04jvS05blSRDvjul84vZ7KgJ8Z
+	 dV4Ww73S1dQnw==
+Message-ID: <sashiko-outbox-247803@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/15] gpu: nova-core: gsp: drain the message queue
+ while waiting for GSP suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
+ Guo" <gary@garyguo.net>, =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
+ Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
+ Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261203-b4-r000-switch-v1-9-b1463ec6dae2@nvidia.com>
+References: <20261203-b4-r000-switch-v1-0-b1463ec6dae2@nvidia.com>
+ <20261203-b4-r000-switch-v1-9-b1463ec6dae2@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 12:56:01 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -78,97 +71,100 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] nova-core: only bind to GPUs when explicitly
- requested
-To: Gary Guo <gary@garyguo.net>
-Cc: Dave Airlie <airlied@gmail.com>, airlied@redhat.com,
- Lyude Paul <lyude@redhat.com>, Alexandre Courbot <acourbot@nvidia.com>,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- nova-gpu@lists.linux.dev
-References: <20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com>
- <20261124-nova-nouveau-gsp-v3-2-e1440479ded6@redhat.com>
- <DN3IDZ94G4NN.1FUTSE7B4G1ZK@garyguo.net>
- <CAPM=9ty4D=Puo4C5-B9fDtGNSu52h-ZUQgaiNBcw0LeXxfh6Dg@mail.gmail.com>
- <DNB3LISLMKHJ.1ZTBLQHMGS28O@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <DNB3LISLMKHJ.1ZTBLQHMGS28O@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpu: nova-core: cmdq.drain() error aborts GSP suspend wait in
+  shutdown_gsp()
+- [Medium] gpu: nova-core: unbounded cmdq.drain() bypasses
+  shutdown_gsp() timeout
+- [Low] gpu: nova-core: drain before suspend check in shutdown_gsp()
+  misses events
+--
 
+commit 5a7f5b0b34f6ff35ede1c640685237ffd7e41f84
+Author: John Hubbard <jhubbard@nvidia.com>
 
-On 12/3/26 1:31 PM, Gary Guo wrote:
-> On Thu Dec 3, 2026 at 3:51 AM GMT, Dave Airlie wrote:
->> On Wed, 25 Nov 2026 at 00:26, Gary Guo <gary@garyguo.net> wrote:
->>>
->>> On Tue Nov 24, 2026 at 5:50 AM GMT, Dave Airlie via B4 Relay wrote:
->>>> From: Dave Airlie <airlied@redhat.com>
->>>>
->>>> nova-core currently binds to every NVIDIA GPU it supports
->>>> (GSP-capable, Turing and later GPUs), competing with nouveau for the
->>>> same devices.
->>>>
->>>> Add the NOVA_CORE_BIND_GSP Kconfig option (default n) and a bind_gsp
->>>> module parameter, defaulting to the Kconfig value and able to override
->>>> it in both directions. Unless one of them requests binding, probe()
->>>> rejects the GPU with -ENODEV and leaves the device to other drivers,
->>>> such as nouveau. The PCI driver still registers, so module autoloading
->>>> via modalias keeps working when binding is disabled.
->>>>
->>>> Signed-off-by: Dave Airlie <airlied@redhat.com>
->>>> ---
->>>>  drivers/gpu/nova-core/Kconfig      | 21 +++++++++++++++++++++
->>>>  drivers/gpu/nova-core/driver.rs    |  4 ++++
->>>>  drivers/gpu/nova-core/nova_core.rs | 23 +++++++++++++++++++++++
->>>>  3 files changed, 48 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
->>>> index 84f777844592..483e5c1d427b 100644
->>>> --- a/drivers/gpu/nova-core/nova_core.rs
->>>> +++ b/drivers/gpu/nova-core/nova_core.rs
->>>> @@ -68,6 +68,25 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
->>>>      }
->>>>  }
->>>>
->>>> +impl NovaCoreModule {
->>>> +    /// Check whether nova-core is allowed to bind to GPUs.
->>>> +    ///
->>>> +    /// Binding needs to be requested explicitly, either through the
->>>> +    /// NOVA_CORE_BIND_GSP Kconfig option or the `bind_gsp` module parameter.
->>>> +    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
->>>> +    pub(crate) fn check_bind_allowed(pdev: &pci::Device<device::Core<'_>>) -> Result {
->>>> +        if crate::module_parameters::bind_gsp.value() {
->>>> +            return Ok(());
->>>> +        }
->>>
->>> This will reject binding via sysfs, which I think should still be allowed
->>> despite CONFIG_NOVA_CORE_BIND_GSP. I wonder if we can support such cases just by
->>> setting ID table to override_only if the config option is set?
->>>
->>> If module parameter is set, then we can pci_add_dynid to add a match without
->>> override_only being set.
->>>
->>
->> While I think it "should" be allowed, it's not a simple case to just make work,
->>
->> the current override stuff is vfio only so we'd need to extend the PCI
->> override, which I think if this is something we want people can do it
->> later, it's over complicating this series, whose main goal is stop
->> distros doing stupid things, not enable users to do more stupid
->> things.
->>
-> 
-> Fair. I mostly think this as a useful thing for testing. Danilo suggested to me
-> in testing environment it could simply be achieved by rmmod + modprobe again but
-> with bind_gsp set, so no objection from me.
+gpu: nova-core: gsp: drain the message queue while waiting for GSP suspend
 
-Of course that still has limitations if you have multiple cards, but it should be
-good enough for our needs.
+This patch replaces wait_for_processor_suspend() in Gsp::shutdown_gsp() with
+a read_poll_timeout() loop that calls cmdq.drain() on each poll iteration
+while waiting for the GSP RISC-V core to suspend.
 
-Having "competing" in-tree drivers is rare enough to not consider it in (driver)
-core infrastructure.
+> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
+p/boot.rs
+> index 2904f1ac74593..fb474e5984a80 100644
+> --- a/drivers/gpu/nova-core/gsp/boot.rs
+> +++ b/drivers/gpu/nova-core/gsp/boot.rs
+> @@ -106,8 +106,19 @@ fn shutdown_gsp(
+>          // Command to shut the GSP down.
+>          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
+ode))?;
+> =20
+> -        // Wait until GSP signals it is suspended.
+> -        gsp_falcon.wait_for_processor_suspend()
+> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
+ while it suspends, and the
+> +        // GSP event interrupt is already freed, so this poll drains the=
+m.
+> +        read_poll_timeout(
+> +            || {
+> +                cmdq.drain()?;
 
+[Severity: Medium]
+Can an error from cmdq.drain() abort the suspend wait before the GSP stops?
 
+read_poll_timeout() exits immediately when the closure returns Err.  If a
+malformed message is stuck at the queue head (as left by
+GspInterrupt::handle_threaded() after disabling the event IRQ), cmdq.drain()
+returns Err(EIO) and skips waiting for is_processor_suspended().
+
+Gsp::unload() then immediately runs unload_bundle to reset the falcon while
+GSP-RM is still tearing down.  If unload_bundle is None, GspResources::drop=
+()
+frees the coherent DMA buffers while the GSP may still be performing DMA.
+
+Logging the first drain error, skipping further drains, and continuing to
+poll is_processor_suspended() until suspend or timeout would avoid this.
+
+> +
+> +                Ok(gsp_falcon.is_processor_suspended())
+
+[Severity: Low]
+Does draining before checking is_processor_suspended() miss trailing events
+posted just before the GSP suspends?
+
+CPU                               GSP-RM
+cmdq.drain()  (queue empty)
+                                  post final teardown message
+                                  set processor_suspended
+is_processor_suspended() =3D=3D true
+read_poll_timeout() returns       <-- final message never drained
+
+Because Gsp::unload() resets the falcon right after without another drain,
+final diagnostic messages logged by RpcMessage::log() can be lost.  Checking
+is_processor_suspended() before cmdq.drain() (or draining once more after
+read_poll_timeout() returns) closes this window.
+
+> +            },
+> +            |suspended| *suspended,
+> +            Delta::from_millis(10),
+> +            Delta::from_secs(5),
+> +        )
+> +        .map(|_| ())
+
+[Severity: Medium]
+Can cmdq.drain() spin indefinitely here and bypass the 5-second timeout?
+
+CmdqInner::drain() loops with Delta::ZERO until the queue is empty,
+advancing cpu_read_ptr on each message with no deadline, message cap, or
+reschedule point.  read_poll_timeout() only checks the timeout after the
+closure returns.
+
+If malfunctioning GSP firmware keeps posting messages during suspend,
+shutdown_gsp() hangs forever, preventing Gsp::unload() from running
+unload_bundle and risking a CPU soft lockup on non-preemptible kernels.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-b4-r000-sw=
+itch-v1-0-b1463ec6dae2@nvidia.com?part=3D9
