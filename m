@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796412916;
-	b=ywGNjHLj73m1Bzhlog3ErCa+0oumVuvilEcyi/jRjaC8FBE5tobP5byGWL+U6K/dD9N1
-	 KBACG95UyQf75MyHnJX88V7m5ihxna7Tb4po+TDEkzOp7HKOikq9VdHKoMuWu+gANoljI
-	 iP29OiPZ4/SAtHj8ti+VfajiUe+hdhUL4RHxxl4XCXck73ZTHcFYOtYf9t3de6ytCi1FL
-	 2vODY92bdxNHM2lFP/Vk8bZXGMJgm2DllJDh4bWiEcF04ngmEfLPvKKuxuv1cRnni4DW/
-	 ZuSLA70c6Odzoi1y3kzvgKXAXvnDRFr+uJWpy0ad22rtoQAl9geXd1uyBJ1PvLrzTZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796412916;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
-	b=z3ptKtMWmUNJoR5zD1MFyVahQjgIpQ/s30QQ8+j8J3q0bPF2G7MJ/OiAWepyfhckrNu9
-	 1fFiVQJ7j3QlxERbAo2lsIBrzbZgQH/cDnG0Fmqdp2Z6xxwtcZGpdydo28fvIxu7msISc
-	 kub3k536pCgIfISQJB9qU2LOSrhMQvXvObxibfGXXarB4Cwtmsrx8Xm/7xqE1Nn2InOym
-	 nIRMdzOAR2gThwZhL+CiyLttdErXe/ojttIRl2B31nwe+iP/JjyiWDNsaPPaY9QtAG+WU
-	 gXmvONC57KTTPtpViD96q0RWMyxfxOJt1JiJyQ+jzMCHm88zIsY7IGeQEB4oWxlCuYA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796416312;
+	b=bl/A5nGdDTrdxKqrBydOjE5PGSm5b13lEpkTK5GAgaB6W7HQ+ASAta65gQB/+D33uw8j
+	 ex/tLxfJUOS4ORRPPvmx9Viz9noU/waOpdVpG2Udygu1Bh9/i7SpPDWVrcXV3O5Kc7BEA
+	 p0fEt37QKLBg3VcBylLaYJ9Y926AV9Vv+5ihm7HkkoQQFpsr/nEbJVE1klMXMNHxDIzAI
+	 NeR10qL7ktXWWf8zbnqoTVsx0rf6oweU88DPY64sGXV1uxvBjXRWiQkqrvgwV/nKrJUqB
+	 DCIzEaEFqDTWtW5hK39FXAhwVVEyRMbuNbQLYyqibGND0cpR8gy9qJtlQ+5OY4Z1vYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416312;
+	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
+	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-ZohoMailClient;
+	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=;
+	b=a3BIS8m7cISJPM0f6OdcV1aDqrJurmfok4YRZqo4ov3SEnPawX7k52lw41i7/NZQH8+5
+	 eVcJzCygCxPrhf8Myfy+Ph0iQp6V+qhNUelr61tsjeVKpaqhvHT1dm3f5333V3Yj/VjIP
+	 reKQCyPvyA4HjqQzoDbrf1cMnE64q6w2gWd3HMbdiOsXeI3wzelBjWDokF8gkKff9spQU
+	 oPYy9Suoi4vjn0VapTvtHSy/jWrQwgkYS9invb74uy8PJyBIrcDsUw1jyi0B7ip+ukjO8
+	 n/c9dVbnfwerAuTrAR87vGF8h5Wj00DIpoiYFKQzN0L+FdGxU1jszHVyFNNHn/MjE6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785A606A322;
-	Fri,  4 Dec 2026 19:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BA9606A322
+	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 20:31:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49BA9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPufYS10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9981F0093B;
-	Fri,  4 Dec 2026 19:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796412916;
-	bh=E5PfgxyBCrq4v7AbUuC+ez+H3iqnyEcYjKAc+I1uMKU=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=UPufYS10Tq0X5R5y4Fc60bjjF0ZCytg5QIMUb5qw4HARtHWMQkeaV9lg7BVmgBs8H
-	 /zeIds0zdCwIYvdAQnM/UYebRn2t7N6avqrEjWXFJXUXZpzYaI52qx8/O4PaAj/XlK
-	 KSlTK9+KkxiavOOYjvMHfIK7CFWrsBFHcaCEmcZuDHm2aK/ElWS3Eklkl0AE+2waxV
-	 okMD98U2mgf/zW3ipUYIBP2SBRPEbn6VxhOsuiNLdnpRAt2E+VPpDTGYYPRtnAa57H
-	 +NXHbh3YeTB7+f6GCeOTyxXuMMgh1qXnScGY7UZanadCibONrhgxOh1oQpMMFm6cWm
-	 EoVkpFif4w2ag==
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=IsSnjsqH
+ARC-Seal: i=1; a=rsa-sha256; t=1796416282; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Klk963mcmsrP5ejmCrYIQuZwLiKJCqZARiiky8Zo/vLmKVcuyVQ3wINOArKS6Hs9vCKQ7raqMIvpzDMMO3mP6erOhbYOMUBCkBjvjLFUYBOZZDQHM0mBLlwGnlPfeMNj4dpcYefdE+o607zGgebcB9pNbimHkO58/R7Sxd+pQzg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796416282; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; 
+	b=VngVwNTC4K79puK7YvR43HDg7YHwDB3OXMJ82kPJjcyCPbTfASagUQV5SPBeTcCKXLM3/lvOMjfHup0NDeK1vUHCQnBepKLDelj0nFxxBCaBdSsc0hFeMtRlLgF/kUyzEDB0lO/oZuCwh9Tj0eF3tOBB+CIRJ+4tbCDctVi+kqU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
+	dmarc=pass header.from=<daniel.almeida@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=IsSnjsqHO0z0Il/crEqkJ/6dgqDsMuaqk8szMOvVcDpenBDEyI4ZiRv/2DgSbNq6a7nsv3EGV4jaXLk/SdowPem1jQQ9kbadEg+YVbXXYkvhTKeflDP0mORDbsjPBai/kaflnc9TC2L26q9atM1wK8ncCFCcqHbfQjU6tALbvCY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=aTrG2U3nnsahZNHEmxNMi33V9p9IP53O5HAC6ElbmRA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796416279434691.1063522669851;
+	Fri, 4 Dec 2026 12:31:19 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -48,176 +57,43 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 20:35:06 +0100
-Message-Id: <DNC788CJTLSQ.1TK0KU1FNOOFW@kernel.org>
-Subject: Re: [PATCH v6 13/34] gpu: nova-core: mm: add BarMapping
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <d01864cd0dfa8d0bc5e8539f588b76a358024bf2.1796191007.git.alkumar@nvidia.com>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3 1/5] rust: drm: gem: shmem: Do not use
+ drm_gem_shmem_dumb_create()
+From: Daniel Almeida <daniel.almeida@collabora.com>
+In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
+Date: Fri, 4 Dec 2026 17:30:59 -0300
+Cc: Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>,
+ Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>,
+ Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>,
+ Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>,
+ =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Sami Tolvanen <samitolvanen@google.com>,
+ Lyude Paul <lyude@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org,
+ nova-gpu@lists.linux.dev,
+ stable@vger.kernel.org,
+ Deborah Brouwer <deborah.brouwer@collabora.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <47BD4EF7-8156-41F8-B86F-AE932C09630E@collabora.com>
+References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
+ <20261203-rust-drm-gem-shmem-imported-sgt-v3-1-8ca393e83e20@jannau.net>
+To: Janne Grunau <j@jannau.net>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-ZohoMailClient: External
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> +/// A BAR mapping that borrows its backing VRAM allocation.
-> +#[must_use]
-> +pub(crate) struct BarMapping<'pool, 'map, 'gpu> {
-
-This can be reduced to only two lifetimes, without Mutex<GpuMm<'gpu>> makei=
-ng
-'gpu invariant (which goes away on latest drm-rust-next) it can even be uni=
-fied
-to a single lifetime.
-
-However, a single lifetime may be inconvinient for the region() accessor, a=
-s it
-would only expose a common lifetime. So I think it makes more sense to keep=
- two
-lifetimes.
-
-I think 'res or 'env for the shared lifetime of BarUserAccess and GpuMm, an=
-d
-'reg for the region lifetime is reasonable. A generic lifetime ('a, 'b) sho=
-uld
-be fine too.
-
-> +    /// Mapping of `region`.
-> +    access: BarUserAccess<'map, 'gpu>,
-> +    mm: &'map Mutex<GpuMm<'gpu>>,
-> +    /// The VRAM region that is mapped.
-> +    region: VramRegion<'pool>,
-> +    unmap_error: Option<Error>,
-
-Ugh, I don't like that, some more on this below.
-
-> +}
-> +
-> +#[expect(dead_code)]
-> +impl<'pool, 'map, 'gpu> BarMapping<'pool, 'map, 'gpu> {
-> +    /// Maps `region`, which must start and end on a page boundary.
-> +    pub(crate) fn new(
-> +        bar_user: &'map BarUser<'gpu>,
-> +        mm: &'map Mutex<GpuMm<'gpu>>,
-> +        region: VramRegion<'pool>,
-> +        writable: bool,
-> +    ) -> Result<Self> {
-> +        const U64_PAGE_SIZE: u64 =3D cv!(PAGE_SIZE);
-> +
-> +        let range =3D region.range();
-> +        if !range.start.is_multiple_of(U64_PAGE_SIZE) || !range.end.is_m=
-ultiple_of(U64_PAGE_SIZE) {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let num_pages =3D usize::try_from(region.len() / U64_PAGE_SIZE).=
-map_err(|_| EOVERFLOW)?;
-> +        let mut pfns =3D KVec::with_capacity(num_pages, GFP_KERNEL)?;
-> +        for page in 0..num_pages {
-> +            let address =3D u64::from_safe_cast(page)
-> +                .checked_mul(U64_PAGE_SIZE)
-> +                .and_then(|byte_offset| byte_offset.checked_add(range.st=
-art))
-> +                .ok_or(EOVERFLOW)?;
-> +            pfns.push(Pfn::from(VramAddress::from_raw(address)), GFP_KER=
-NEL)?;
-> +        }
-> +
-> +        let access =3D bar_user.map(&mut mm.lock(), &pfns, writable)?;
-> +
-> +        Ok(Self {
-> +            access,
-> +            mm,
-> +            region,
-> +            unmap_error: None,
-> +        })
-> +    }
-> +
-> +    pub(crate) fn region(&self) -> &VramRegion<'pool> {
-> +        &self.region
-> +    }
-> +
-> +    fn access(&self) -> Result<&BarUserAccess<'map, 'gpu>> {
-> +        if self.access.mapped.is_none() {
-> +            return Err(ENODEV);
-> +        }
-> +        if let Some(error) =3D self.unmap_error {
-> +            return Err(error);
-> +        }
-> +        Ok(&self.access)
-> +    }
-> +
-> +    /// Returns a typed MMIO view of a `T` located at the start of the m=
-apped region.
-> +    ///
-> +    /// Returns an error if the mapping is not live anymore, if a `T` do=
-es not fit within the
-> +    /// region, or if the region is not properly aligned for `T`.
-> +    pub(crate) fn view<T>(&self) -> Result<Mmio<'_, T>> {
-> +        // The mapping covers exactly the region, so this also checks th=
-at the `T` fits within it.
-> +        self.access()?.view(0)
-> +    }
-> +
-> +    /// Unmap while retaining the mapping and its backing storage on fai=
-lure.
-> +    ///
-> +    /// The first error is retained; later calls do not retry the operat=
-ion.
-> +    pub(crate) fn unmap(&mut self) -> Result {
-> +        if let Some(error) =3D self.unmap_error {
-> +            return Err(error);
-> +        }
-
-So, this checks whether unmap() is called although it has been unmapped
-already...
-
-> +        let result =3D self.access.unmap(&mut self.mm.lock());
-> +        if let Err(error) =3D result {
-> +            self.unmap_error =3D Some(error);
-> +        }
-
-...and here the internal option is set, which also the below destructor nee=
-ds to
-distinguish between the two states 'mapped' and 'unmapped'.
-
-This is much better reflected by having separate types.
-
-> +        result
-> +    }
-> +}
-> +
-> +impl Drop for BarMapping<'_, '_, '_> {
-> +    /// Drop unmaps the region and may sleep. Call [`Self::unmap`] to ob=
-serve errors;
-> +    /// on failure the owner must retain this object until device teardo=
-wn.
-> +    fn drop(&mut self) {
-> +        if self.unmap_error.is_some() {
-> +            return;
-> +        }
-> +        if let Err(error) =3D self.unmap() {
-> +            kernel::pr_err!("failed to unmap BAR1 region: {:?}\n", error=
-);
-> +        }
-> +    }
-> +}
-> +
+Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
