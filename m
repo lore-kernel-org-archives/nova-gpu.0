@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796406315;
-	b=nknrv0Q+/2rQxj9PwonPIbLbc8JP4tEHh8F2CsD9b4XSqZh7r2P1mRXcZHVQcWKvW21P
-	 O9mQ2Vv0iuBYoJZMMz1iuA0H5NDskTD2l1MlENPA3KJwxhnix3+dH5lU7W3idtBwfC7oZ
-	 95VmapHgwcs1bEUcGbfP8U/hdCiz6lz9ftRa8iLOoRpmZ61DJsj4DGpq/luQ2rKQHcfxY
-	 byR6krzp/8NV0WWqQ5DHWENUkCHOwWIP7EnLD0hwSVPHvRstIy9HP/MZtcXUcy07EDCZv
-	 ou38QCAG9hFTevQBb+Na/Ll0rccm2bbrfaN8RAXqEpQFwubNJ+uNvMa0fegmEYactrA==
+	t=1796406340;
+	b=TzWQA0ItzqiNF8+FeMcxAnNtIDkckHGgRMGnvXAZZLQrrig3vDsnjb0pIuKhAYkXPFrN
+	 IxjGhWPUphTU4Vyo38tqjiM93qN90bzQuennQ4mWf0Gwy7k8tViDY+r7y3tzbasxccRP8
+	 N4wYKRpuLyOvjZBkDYeIoDaB8NWTvt7oyP+8zDprKd7Zsyp6EmMCmAPyOMmhWJKA7i6AD
+	 cDjAxwBJbygazzqceavSxA5+zynFjSumIUzbFM51IZpmDISE+Cakkfyjfx/j7aNxu1/su
+	 42HQ+5NUoB5bv6tWBp49/cOFOMNgYnRePmLgLjc/M0itNwqqAU3wDhlhQNbFJRykwog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406315;
-	h=Received:DKIM-Signature:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:Mime-Version:Content-Transfer-Encoding:References:In-Reply-To;
-	bh=gE+eiW7miPUaE/VN672cVOznyDXp1y0HkR4/quM21yg=;
-	b=KZoXrOFMYn/jSPwrBAFYEhM/lK93xyb336Buzdkj6kDtKttrOWgEji/HBypfzYHGI/6z
-	 qo/SqWTZBnSQCo5I70HCO5XS5TsqlMWZiR8y40MxcriN3RZvnYdcn0kOyQq0VblF0Gj0B
-	 bjAIJSo+Y1D6LNCLXGi9ym9EXkyHTqxXiG1eVQ3LcorL42h8stnz0DI4eb8oKRsOU1hcJ
-	 ByjmeHWs/sH2skWy3dhJ1zZnj0+CKhu1c7xNeSV0sqa66DHW7LjLktIHAtcQGzDHBBMmJ
-	 muLjFSAgu7ar4lE9I0FEpMBwym7GrWbB7yQlI8xGnn4JPffBVB2ThYO7kKwwZXVYbRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406340;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=aQt5abgyH8WNnDVUlusZCDqKTF9fIIRMqDOH5nNhUV8=;
+	b=XaTlaE/GSJA5Fny92h8LwqJgCUPXsxozbWpIAa4+Lmxwu/Y+0wDNfRTSRXgroUXiWI6C
+	 evkJmDwVOt3Xmr3V8SSuSBW67Ha3ZE001U8nSLN1M07942r00XRvh9UzPPMMwqhkD8eEB
+	 wsGvTk72IbQ68ozl6xIou+rSEHdpKTis6YHkmVcfMEimsP3CM/qNR8FcqprjuEyC07UUY
+	 T4D4tXvdtd3K1cz1L/niCF3RPyI6vEF7HGgb1ehPYUG5OKsuTk+r9o0pQFRZWnSVBXbpf
+	 /LEk5zmcRqcuxGSxngCgYRRADHvNHWDc+q8p2gbSkZHoyHSetfR/5K2/EREY9S2IJMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRGpsVV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am6OQl0j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA649606A330;
-	Fri,  4 Dec 2026 17:45:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA66606A338;
+	Fri,  4 Dec 2026 17:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzRGpsVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47231F0093B;
-	Fri,  4 Dec 2026 17:45:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am6OQl0j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71DDF1F00936;
+	Fri,  4 Dec 2026 17:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796406315;
-	bh=gE+eiW7miPUaE/VN672cVOznyDXp1y0HkR4/quM21yg=;
+	s=k20260515; t=1796406340;
+	bh=aQt5abgyH8WNnDVUlusZCDqKTF9fIIRMqDOH5nNhUV8=;
 	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=NzRGpsVV1w9Oj1myHOh+xxQzLD99nWTKo1myoHh2DPUFRWpjX5Zg6Tqy1hR446pHt
-	 BvmofMSDkpmuu24yrAq6NCtIWeMLdeXvd2l2+E4DdQvCg9FqvaHB7zNgql07Mgvxrw
-	 JjLurBuAwOMZEew4699pNS2uC50Fh3ScnNpuQcwx7YWrZFudJDQKXVXppWBM7cNvwT
-	 7zjllqlpxcQ5/dyXNcGODGyU9E8LPLwFADMGyV748GAHGTyYhUOgHLp4q6FdxuLHUe
-	 hoYItl3YJ92kM6MXpv5hOOmZwd+xcvIaG40K9z70froYKc5s/S2n8Et86C0TEOtkZf
-	 YVdxczwt27vcg==
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:45:11 +0100
-Message-Id: <DNC4W2KYFG3Z.88YJ1SFR43S2@kernel.org>
-Subject: Re: [PATCH] rust: gpu: buddy: tie allocations to the allocator
- lifetime
-Cc: <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-To: <acourbot@nvidia.com>, <aliceryhl@google.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <lossin@kernel.org>, <gary@garyguo.net>,
- <ecourtney@nvidia.com>, <jhubbard@nvidia.com>, <matthew.auld@intel.com>,
- <arunpravin.paneerselvam@amd.com>, <joelagnelf@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
+	b=Am6OQl0jcH8AXDE0g9PM4SwBppPspKh9FaRGmcqtZL0O1z96LZd6zlG5i7MzZ8kDK
+	 ReCc2iVj33KHSo+KGNkWk3ZAcBLrL2C7C7475G/rtbVhDJOVk9WA6q+X1NK1sTXfND
+	 9UXElm3AP52fXwZR1Fn185GwJmYeP5vdS1XzuLqEG6VchkqW/VJc+Rmu3M2Ki/+m71
+	 iPl7uOG0lfCDveUt7sFMw/AXnqLBlBvtiDkvZzMFLPiIkCjQdRsF5UjsYDZqPMEJqN
+	 ER5cN8NiQVyIOPXBCUje4o6DZsWkQCDgzVM1StPUqE1p1/qGC7XP4YbDWAb71V4vwx
+	 xKMxXcJTJYYlw==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -61,18 +50,49 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-References: <20261126221108.3768637-1-dakr@kernel.org>
-In-Reply-To: <20261126221108.3768637-1-dakr@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:45:30 +0100
+Message-Id: <DNC4WB7EUNA0.NHDQS5U5LL9N@kernel.org>
+Subject: Re: [PATCH v6 14/34] gpu: nova-core: mm: add SharedGpuMm
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <d0fb0f3963b9987c8634b2ada210a8413ff1d824.1796191007.git.alkumar@nvidia.com>
 
-On Thu Nov 26, 2026 at 11:11 PM CET, Danilo Krummrich wrote:
-> Let the allocator's lifetime constrain the lifetime of its allocations,
-> rather than having allocations keep the allocator alive through
-> reference counting.
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
+> +#[pin_data]
+> +pub(crate) struct SharedGpuMm<'gpu>
+> +where
+> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
+ains covariant.
+> +    exists<'res>: 'gpu,
+> +{
+> +    #[pin]
+> +    #[uses('res: invariant)]
+> +    inner: Mutex<GpuMm<'res>>,
+> +}
 
-While this is accurate (and I hate to have it backwards), after doing some
-investigation, there can be a real implementation cost of adding this lifet=
-ime.
+As mentioned previously this will eventually violated DMA fence rules.
 
-Given that this is self-contained though, I think it is better to keep it a=
-s-is;
-the practical benefits are minor.
+Rebasing on latest drm-rust-next, this shouldn't be needed anymore, as I ad=
+ded
+more granular locking to the inner fields of GpuMm.
