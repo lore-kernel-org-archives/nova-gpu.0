@@ -1,113 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356122;
-	b=X9/AbDSQBYm/hqNR/up9ilOvLeQcRzt1aO2Ob8coFrxts7f8UVNRRBHn+EFNvyrJ3JD/
-	 v0c86MuuqMhapUWWhpev18FX6uDmR5TSzhpX78kOBkM7zaOxXFkWGUcM71Ylvno1/8G/r
-	 8V9qJPE0NywBfecYeT7XrtjRSbEtpfxH6OQkcPFMXOmmMbrRjLt6eK13bRmtn99PnRW50
-	 rOCGE8tUImJcZspEwYiEgnv3RO4acHdobnX7cR5czfaESJ5RtS0Ey3rGxtT/IHCejv/1e
-	 jecRNTte5Lpt8ARZQsbqrPbbh45FInPmxDW9giLwVDt/C81sfN55DQmVBEvSsFXzmyw==
+	t=1796357054;
+	b=njBO17A5zRrRgPCMJPgW8NUwlBXYj0F+I30REo7ee/FJIjE7GKvnDYp35ocE+hj+N/b6
+	 MGn5sPCI/fbygYPisNarv2Asc4ZFpZk30Pl2CLX396mTa63W7dnrKtMXzTDEeyf5a/h9e
+	 oT+EeAj5KhOCyJR7o5ST3srPLCWeVcutDMm69LNSoCKx3dV9irTxQK5rAyYS/BpLA5aUR
+	 /pqBwhSGxoa29oY6YjO3+MHfxyro/S/0kZicguiBHCby1xRHhHK4oZ6k0HYtbd93ZYZ+R
+	 m365iqo9BcbQvW+m5HzSrizaCRw+GLA34NQzHt/N32KirvdFe3XSpYrOyBGgRx+Clqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DIimMg0D4x49oVslfs0fxTX6L2UwEJWWVYdGF90ZKRE=;
-	b=2LX6FKN3b2qT9Jje89O5ikMNbRWoIHfvCLh7hr6Y66mIx9jbarlfTxEAVY3Kh4MODYAG
-	 iN6kODTsjORhMEY3K1uXXv+YCSt+J/vLpiCvaoJHHK3NaqXDzV9FZNv8tOSrhqzXRx1xj
-	 ZaCwSSd/lCfTsIevX0cQVXE6JXiv/cQHj666lo4lO16VSPUogMTje+vJCFLt7qZZso4Nq
-	 gkWHpChBbMtAeAzxn5L7jrfhEhaHXTQUAFEucBNmfrhQ+u7RRskmayQI51zqPPBARn8AX
-	 C6I9gmYJ66IQ4Jg2kAiBL77W247lOAzTlSoB11uRirScoxoNXvKnqGlEj2tpmoOXZWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796357054;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=M9AJ4g5Sa7W7ZtSYGovHgnAjMQ3uFZJF4E6B49qNndY=;
+	b=XX5crf0+twU2+Um7y/bL9cd0P4zdPxl8L5166Q28s+sIF/O5N6icKwvdHWLGo4BBYIau
+	 CI6lBHSkQ080sagpFK3LwvkOaS+ctD1UbB42myaZZiIO1OcLXDImK6BZumKd4lhquWous
+	 vLk6Q46sgwLIUg22E6bwIed1n8CJFjYB1aCNr4mW6P4HjI2DoL1hDSGdxxoWpZsrLPDWZ
+	 +ovLqzlMbe2UdoDh1Uy9uF7LFjaiqwIOrlOCPvxi7cYmQi+dfs1b9sOFLhyCK/EEKJOYP
+	 Hm1Tlj5XWJgbitx3rFlUUVb5Y13qaevaeVbQ3nxfFnCZUluzTF8B0C4cTqH8JUxm94Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X/GWbFe1";
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT9Obv23;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A5D606A334
-	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 03:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A5D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1445606A322
+	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 04:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/GWbFe1
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921df18a675so2877996d6.1
-        for <nova-gpu@lists.linux.dev>; Thu, 03 Dec 2026 19:48:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796356121; x=1796960921; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DIimMg0D4x49oVslfs0fxTX6L2UwEJWWVYdGF90ZKRE=;
-        b=X/GWbFe1ccffgxiQvv0Ksn6pZpAK7amD4K+w/l1gbDIfObgvV/uvVVBki4kDUrOE1H
-         54nl2EYJDdjaKG8x1JIwYO7hJn+pwHFbtEsRQYooLPHkxvWyIeyZhBbSA9v6Rc1D2TDG
-         weudZMIfdc/OgCb5ixl+IuKIg6dZZ970eiCKgtet/VCgi3q8/GjHF1axwA+QbWHKvyz8
-         TntMibf1UuxEGdmWxnp9o+H7nFr991A482WFA5bZDKMiZx7xBtKIF969HOMjXQhFqml+
-         oWMKHYuBS6kp/Ql/W781EOechQ91LDS5wLR8/RX+Kw0y6GcCPTYjmgSo2jntEyGcoX55
-         6Nog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796356121; x=1796960921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DIimMg0D4x49oVslfs0fxTX6L2UwEJWWVYdGF90ZKRE=;
-        b=HrwBa1VmtFx8rHY9PEFk19TUGX6npXFE5d3T8c5Ps6fF2aLCPhq24NDO2nT3/BokaR
-         oQmmFIrUNRcoXflCypzNN0QVxBwqA/d7DMtQs1L5uVNJvGc10Haa1XiCIskxFEm5n0TT
-         q5gPOcF85YIw7uMxrqh5Yj6/2Uvnn+s9czMr8CnNd0XBlBHoVYiO5a8dFnPidtgjRb5Q
-         20nFdPQ88mFzh6G5/7edXocHPKcn6Szh9hThCdq2Tidij5RT+GN3ojpB7IamAQ48eCA6
-         L6VjqK1m2KtvNAtxmHZQwQk3nO1z2ctWVlak3NDCxgGo8xjdqDLjL14Jj3Mdwtlbn/xg
-         ZHUA==
-X-Forwarded-Encrypted: i=1; AL+hErHCqu9yQCMSf1LLkCNKEFQFDJ+JUEjgNWSRDg5hQq+qdZC9qiQLO+MA/opYkftBghBP0gporcA/0g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+u87OUSM+E/gZk0gvtk398rEg7ee6nLUSaxsBThuC9OLjN+rdT
-	+Ny8urlcERyXJTp7NKkkhGLxYVNYP55GCjnOb2f7YgC+vPeXVsOzTjgZ
-X-Gm-Gg: AZFdTZc6Lyxdnpt47pWj4v20P1NE8pOlVtemNFa8Y4eFDIxBpJkAdx+HcR39vQJtVHO
-	veN2fwyd4OedP/ATF2pWtvawD/XCmMoi2Y6oWhA9zSC+pzVAY/q/hYqOC3GyKMHEq0MsauqDuAN
-	YCSFRPgwZuwU7YdizYcK1Pu3z3jSxgL9r11fIfG+0GFIlhJ8RvO1abUYfPzKXx2gdPDYCfsm30e
-	sHmT1cqAEqv8qhuoYWS5n8UGMRgPu99iG8/06K71SM1SgiK9gfM/EdSr+OcMQBVDIxMIf+S5sF+
-	GoYo+noPvLRnBDwBkBk/eUozNeHjX8o7SeEzpslGuCdFtihz8QUqu6ATd9EA2tiK2SEtOaNHOz4
-	NeXTmDJ+MNlRhpFfNV85RbC4aNe81qnuL1Q61lXXeGnA2l/UCUMRk/OxLBxQ7GWKSlCLMVckZhe
-	frpMGRSXECx033gi9PXz6ahsu0YoObWmKTA1JDlZTr7V3fS05ne6vQabOhcd50J1xHribmdRAjm
-	ALRcgnzJIYmNM2MLVgAQe1aX4K/vk0qC0zIF/nbujx2Xd6RLqs1LNH0TABeY6cE6IEmlVgRfUcH
-	tD/DfwPbXVsqRnDLnrL9+66ncY1AF6GJ/wkHecRimzG92B4ccWjPRxiH6F8P0CAZQR9LwWKE/Y/
-	7mbm8v4VgLXVzoWus308/pxxT5mP7Nhc2Pk9zpHsKJJLNJw==
-X-Received: by 2002:a05:6214:3d9b:b0:921:3a0b:673f with SMTP id 6a1803df08f44-921e23b0874mr11363916d6.7.1796356120719;
-        Thu, 03 Dec 2026 19:48:40 -0800 (PST)
-Received: from ArchDesktop.local (w-md-584f3aa9d2-143172-1.tingfiber.com. [64.98.249.166])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627a5sm12766766d6.10.2026.12.03.19.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 19:48:40 -0800 (PST)
-From: Boming Kong <michaelkongboming@gmail.com>
-To: rust-for-linux@vger.kernel.org
-Cc: ojeda@kernel.org,
-	acourbot@nvidia.com,
-	gary@garyguo.net,
-	Boming Kong <michaelkongboming@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Yury Norov <yury.norov@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	nova-gpu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH v2] rust: bitfield: implement compile-time bitfield! overlap check
-Date: Thu,  3 Dec 2026 22:48:27 -0500
-Message-ID: <20261204034830.117532-1-michaelkongboming@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eT9Obv23
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351EB1F000C2;
+	Fri,  4 Dec 2026 04:04:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796357054;
+	bh=M9AJ4g5Sa7W7ZtSYGovHgnAjMQ3uFZJF4E6B49qNndY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eT9Obv234R2FD9Lzsk61KxzqPcEWsiUYeKg0DVt/tSEbR5l+17wS6NVXz/LK73l0m
+	 YknIUc1usjUwBe3rn2smxW/3HQnR4m0jt38KBnB2WJnnaWGJJIGq9uZR1G2F16y7gP
+	 TNtublikOX0hjufG41CisaM522vXGtp/xunj734P8Y8N4kuZqrDjInvwh+UhFNKikw
+	 CZkV+GuvMSJxkxQfNAqJDce+Q/DS/o2JKJw3bQruD44OxQyd03Tj89+9QUdQLJkaJ4
+	 MmBY4HxdYzeCaS9P6+V3ZcNtwNU6YnOHzXoRhmUpimrlk/jDIFbCkeRuC3GpRMcKv/
+	 JzHLq14ggclpQ==
+Message-ID: <sashiko-outbox-249075@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
+ overlap check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Boming Kong" <michaelkongboming@gmail.com>
+Cc: ojeda@kernel.org, "Alexandre Courbot" <acourbot@nvidia.com>, gary@garyguo.net, "Danilo
+ Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David
+ Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yury Norov" <yury.norov@gmail.com>, "Boqun
+ Feng" <boqun@kernel.org>, =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
+ Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
+ Duberstein" <tamird@kernel.org>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jakub Kicinski" <kuba@kernel.org>, "Alex
+ Deucher" <alexander.deucher@amd.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Jens
+ Axboe" <axboe@kernel.dk>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261204034830.117532-1-michaelkongboming@gmail.com>
+References: <20261204034830.117532-1-michaelkongboming@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 04:04:12 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -116,147 +68,129 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-This commit implemented compile-time bitfield! overlapping check to avoid
-unintended overlaps between fields within a bitfield! and cause subtle
-driver bug.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] rust: bitfield: allow_overlap zeroes mask and hides unrelated
+  overlaps
+- [Low] rust: bitfield: missing docs for overlap check and allow_overlap
+- [Low] rust: bitfield: unchecked field attr doc forwarding and misnamed
+  @lohi_chk
+--
 
-This commit also introduce per-field #[allow_overlap] for user to
-opt-out overlap checks.
+commit 4bf24af3cd86e778bdc829070073575d0ee69450
+Author: Boming Kong <michaelkongboming@gmail.com>
 
-Updated nova-core's MMU ver2.rs PDE and PTE definition to adapt this new
-function.
+rust: bitfield: implement compile-time bitfield! overlap check
 
-As register! builds upon bitfield!, it inherits overlap checking without
-requiring changes to it's own implementation
+This commit adds compile-time overlap checking to bitfield! (and register!
+by inheritance), introduces a per-field #[allow_overlap] opt-out, and
+updates nova-core MMU v2 page table definitions and bitfield tests.
 
-Previous discussion: https://lore.kernel.org/rust-for-linux/20261130081359.158313-1-michaelkongboming@gmail.com/
+> diff --git a/rust/kernel/bitfield.rs b/rust/kernel/bitfield.rs
+> index 8d7d781753363..fe67cfe9a44ad 100644
+> --- a/rust/kernel/bitfield.rs
+> +++ b/rust/kernel/bitfield.rs
+> @@ -359,7 +359,7 @@ unsafe impl $crate::mem::AsReprMut for $name {}
+>      // Definitions requiring knowledge of individual fields: private and=
+ public field accessors,
+>      // and `Debug` implementation.
+>      (@fields $vis:vis $name:ident $storage:ty {
+> -        $($(#[doc =3D $doc:expr])* $hi:literal:$lo:literal $field:ident
+> +        $($(#[$attr:ident $(=3D $doc:expr)?])* $hi:literal:$lo:literal $=
+field:ident
+>              $(?=3D> $try_into_type:ty)?
+>              $(=3D> $into_type:ty)?
+>          ;
+> @@ -371,7 +371,7 @@ impl $name {
+>          $(
+>          $crate::bitfield!(@private_field_accessors $vis $name $storage :=
+ $hi:$lo $field);
+>          $crate::bitfield!(
+> -            @public_field_accessors $(#[doc =3D $doc])* $vis $name $stor=
+age : $hi:$lo $field
+> +            @public_field_accessors $($(#[doc =3D $doc])?)* $vis $name $=
+storage : $hi:$lo $field
+>              $(?=3D> $try_into_type)?
+>              $(=3D> $into_type)?
+>          );
+> @@ -379,6 +379,9 @@ impl $name {
+>          }
+> =20
+>          $crate::bitfield!(@debug $name { $($field;)* });
+> +        $crate::bitfield!(@lohi_chk $name $storage {
+> +            $($(#[$attr $(=3D $doc)?])* $field;)*
+> +        });
+>      };
 
-Signed-off-by: Boming Kong <michaelkongboming@gmail.com>
----
+[Severity: Low]
+Should @fields match doc =3D $doc:expr and allow_overlap explicitly instead
+of rewriting any key-value attribute into #[doc =3D $doc]?  A malformed
+#[allow_overlap =3D true] gets expanded as #[doc =3D true] on every public
+accessor, causing spurious doc errors alongside the @allow_overlap error.
 
-Changes in v2:
-- Enable overlap checking by default.
-- Introduce per-field #[allow_overlap]
-- Update affected nova-core mmu v2 definitions and existing tests.
-- Drop the separate register! patch, as register! now inherits
-  overlap checking from bitfield!.
+Also, @lohi_chk is a misleading name since it checks mask overlap rather
+than lo/hi ordering, and both @allow_overlap and @lohi_chk omit the
+descriptive comments present on the other helper arms in bitfield!.
 
-Note: overlapping fields without #[allow_overlap] would fail to compile
-as intended, but KUnit cannot reveal this case so I verified it
-manually. Is this acceptable or are there any preferred ways to test
-this scenario?
+[ ... ]
 
- drivers/gpu/nova-core/mm/pagetable/ver2.rs |  2 ++
- rust/kernel/bitfield.rs                    | 38 ++++++++++++++++++++--
- 2 files changed, 38 insertions(+), 2 deletions(-)
+> @@ -540,6 +543,35 @@ const fn [<__with_ $field>](
+>          );
+>      };
+> =20
+> +    (@allow_overlap doc =3D $doc:expr) =3D> { false };
+> +    (@allow_overlap allow_overlap) =3D> { true };
 
-diff --git a/drivers/gpu/nova-core/mm/pagetable/ver2.rs b/drivers/gpu/nova-core/mm/pagetable/ver2.rs
-index d7169a0fcf..59f6f40c88 100644
---- a/drivers/gpu/nova-core/mm/pagetable/ver2.rs
-+++ b/drivers/gpu/nova-core/mm/pagetable/ver2.rs
-@@ -109,6 +109,7 @@ pub(in crate::mm) struct Pte(u64) {
-         /// Atomic operations disabled.
-         7:7     atomic_disable;
-         /// Frame number for system memory.
-+        #[allow_overlap]
-         53:8    frame_number_sys => Pfn;
-         /// Frame number for video memory.
-         32:8    frame_number_vid => Pfn;
-@@ -171,6 +172,7 @@ pub(in crate::mm) struct Pde(u64) {
-         /// Disable Address Translation Services.
-         5:5     no_ats;
-         /// Table frame number for system memory.
-+        #[allow_overlap]
-         53:8    table_frame_sys => Pfn;
-         /// Table frame number for video memory.
-         32:8    table_frame_vid => Pfn;
-diff --git a/rust/kernel/bitfield.rs b/rust/kernel/bitfield.rs
-index 8d7d781753..fe67cfe9a4 100644
---- a/rust/kernel/bitfield.rs
-+++ b/rust/kernel/bitfield.rs
-@@ -359,7 +359,7 @@ unsafe impl $crate::mem::AsReprMut for $name {}
-     // Definitions requiring knowledge of individual fields: private and public field accessors,
-     // and `Debug` implementation.
-     (@fields $vis:vis $name:ident $storage:ty {
--        $($(#[doc = $doc:expr])* $hi:literal:$lo:literal $field:ident
-+        $($(#[$attr:ident $(= $doc:expr)?])* $hi:literal:$lo:literal $field:ident
-             $(?=> $try_into_type:ty)?
-             $(=> $into_type:ty)?
-         ;
-@@ -371,7 +371,7 @@ impl $name {
-         $(
-         $crate::bitfield!(@private_field_accessors $vis $name $storage : $hi:$lo $field);
-         $crate::bitfield!(
--            @public_field_accessors $(#[doc = $doc])* $vis $name $storage : $hi:$lo $field
-+            @public_field_accessors $($(#[doc = $doc])?)* $vis $name $storage : $hi:$lo $field
-             $(?=> $try_into_type)?
-             $(=> $into_type)?
-         );
-@@ -379,6 +379,9 @@ impl $name {
-         }
- 
-         $crate::bitfield!(@debug $name { $($field;)* });
-+        $crate::bitfield!(@lohi_chk $name $storage {
-+            $($(#[$attr $(= $doc)?])* $field;)*
-+        });
-     };
- 
-     // Private field accessors working with the exact `Bounded` type for the field.
-@@ -540,6 +543,35 @@ const fn [<__with_ $field>](
-         );
-     };
- 
-+    (@allow_overlap doc = $doc:expr) => { false };
-+    (@allow_overlap allow_overlap) => { true };
-+
-+    (@lohi_chk $name:ident $storage:ty {
-+        $($(#[$attr:ident $(= $doc:expr)?])* $field:ident;)*
-+    }) => {
-+        ::kernel::macros::paste!(
-+        const _: () = {
-+            let masks: &[$storage] = &[
-+                $(if false $(|| $crate::bitfield!(@allow_overlap $attr $(= $doc)?))* {
-+                    0
-+                } else {
-+                    $name::[<$field:upper _MASK>]
-+                }),*
-+            ];
-+            let err_msg: &[&str] = &[
-+                $(concat!(stringify!($field), " overlaps a previous field")),*
-+            ];
-+            let mut used: $storage = 0;
-+            let mut i = 0;
-+            while i < masks.len() {
-+                ::core::assert!(used & masks[i] == 0, "{}", err_msg[i]);
-+                used |= masks[i];
-+                i += 1;
-+            }
-+        };
-+        );
-+    };
-+
-     // `Debug` implementation.
-     (@debug $name:ident { $($field:ident;)* }) => {
-         impl ::kernel::fmt::Debug for $name {
-@@ -637,6 +669,7 @@ struct TestU64(u64) {
-         struct TestU16(u16) {
-             15:8      field_15_8;
-             7:4       field_7_4; // Partial overlap with `field_5_4`.
-+            #[allow_overlap]
-             5:4       field_5_4 => Priority;
-             3:1       field_3_1;
-             0:0       field_0;
-@@ -645,6 +678,7 @@ struct TestU16(u16) {
- 
-     bitfield! {
-         struct TestU8(u8) {
-+            #[allow_overlap]
-             7:0       field_7_0; // Full byte overlap.
-             7:4       field_7_4;
-             3:2       field_3_2;
--- 
-2.56.1
+[Severity: Low]
+Should the bitfield! syntax documentation in rust/kernel/bitfield.rs (and
+rust/kernel/io/register.rs, which inherits this behavior) be updated to
+describe the default compile-time overlap check and the #[allow_overlap]
+field attribute?
 
+> +    (@lohi_chk $name:ident $storage:ty {
+> +        $($(#[$attr:ident $(=3D $doc:expr)?])* $field:ident;)*
+> +    }) =3D> {
+> +        ::kernel::macros::paste!(
+> +        const _: () =3D {
+> +            let masks: &[$storage] =3D &[
+> +                $(if false $(|| $crate::bitfield!(@allow_overlap $attr $=
+(=3D $doc)?))* {
+> +                    0
+> +                } else {
+> +                    $name::[<$field:upper _MASK>]
+> +                }),*
+> +            ];
+> +            let err_msg: &[&str] =3D &[
+> +                $(concat!(stringify!($field), " overlaps a previous fiel=
+d")),*
+> +            ];
+> +            let mut used: $storage =3D 0;
+> +            let mut i =3D 0;
+> +            while i < masks.len() {
+> +                ::core::assert!(used & masks[i] =3D=3D 0, "{}", err_msg[=
+i]);
+> +                used |=3D masks[i];
+> +                i +=3D 1;
+> +            }
+> +        };
+> +        );
+> +    };
+
+[Severity: Medium]
+Does zeroing the mask for #[allow_overlap] fields disable overlap checks
+for unrelated fields in both directions?
+
+Because the mask becomes 0, the annotated field is never checked against
+earlier fields, and none of its bits are recorded in used for later
+unannotated fields.  In nova-core's Pde, table_frame_sys (53:8) carries
+#[allow_overlap], so a typo colliding with no_ats (5:5) would compile.
+
+In the same Pde, table_frame_vid (32:8) and peer_id (35:33) leave bits
+53:36 unset in used, so a new unannotated field there would silently
+overlap table_frame_sys.  Scoping the opt-out to intended overlapping
+partners or a mutually exclusive group would keep checking the other bits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204034830.1175=
+32-1-michaelkongboming@gmail.com?part=3D1
