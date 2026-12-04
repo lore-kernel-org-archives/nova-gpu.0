@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796416863;
-	b=vTKd70zxCoLMrO1uOkrvoAYAR9mRh7ZmXixGaTKFAOKa2useV1HiUIJTYO3F3rVoHcoU
-	 GqPf8DaOnGjcRbCi3ng36gp0AUAr0HMkmLwGN9KEt+MpXBVwR0FAreUgzhpaMNJ8tVLGV
-	 1yYx3V7no8wdLBRosjGoDq8wttL6erZAn7Hw1cPia5XcvjObjUqLaNIIOXFr364tYJ7Kb
-	 F85rSXzoD3i7vBa/HMgsJxC3GNHr2bSVzVDy0/uANbiD1FCs1lGOL74kGB1S5lGasJMyd
-	 gciXPVyqBDtyexJolflrtZ4ruoA8Cc9JCftWj46Hf7my/mNGf36ugqhcIB0Orwe5lMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416863;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=AkutBrBcKwWgAEFE7pZvNr8t3b6GHgdzL38AMaNQe1g=;
-	b=NXp1RYo+zC6I6YHQ86+lXRzjvNnHX6KLgU6wDpZxl7QoPLTX7p8su9Cy+A8PrRuehNsJ
-	 bHAoXuV5HibCb+yqWeWPsQ4/T4LAs2WCtDChCrTz4Cb8+x6cY2T8JqHOPayW9OVgTx1a6
-	 2t09C4YcaRwDkJpvVIrtRK7uhTfA/qAfnGF3R0gfnydZVkLEyPs81J1XS3ijJTSKQSC29
-	 mqhi7s64p/QDTfjKxEb3ZQZP2g0xh81dpaKorOdBjupFXpZGNfudxf5UMFih7NdqOyIak
-	 Ot++0PGjLfqY6+Gi21W5PlKHWmuuQ660J48Zqa0Bs9E4o8+TArlVW9HpakXmaH11PRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=lWcvmUZz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796418202;
+	b=oV1B59eqBliznzDY8ITutrsE/L/Z18+cS0tY5JyfatEAtGL1Cj0AsILCkPtdMfXLNNNP
+	 NsT2wcK+swLpvjJBqZ2o+mdzhJBjworOU0ttBYTCo9JIHY4P0f4ntcmnexX5qcFs/XR8B
+	 FgcHaK6JBi/Re95UcXI6ntTYtvEZ1Q7KPtSD0pD5l+fbZVxgMVdTQEeUPsIKzB9W60SF5
+	 cE9eS1EPsh5jcKe/myvS2sQur8e7nLpcVMCTCikUW8PGgHX+gyDEl7JPyV2c9H3uBzu7Q
+	 2C/q+FSUznypeekshk+KoHSSM7q+K7/5m73vbuipm/QV5Is1MwDJkvHmRNMuMK5i1jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418202;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
+	b=SmgeyQ4pX7AcC9FGCRxswjmEPfnN/Ox8uWR/yH9/QCqED9qb9UkpZOUucs3HaSvfg2nT
+	 JUaO9NSvWWKpkrJCvxQRDz+UEPiOdXFpgBvWXXAOJvZuE+Sc1jSnqgW4thajBM6tH5Dz5
+	 Dl9Eq6BEawR33cL1PnIh5774FQSFBcNX7RBZdClp56bynnYIKdXn56gpJf4Cq0a99+A5U
+	 vjkSO0w2wiB2jv4xsWl8yoCievJiRnBuLVWp+nSK7ASQeuX1KTTj2UrSqLRlY1pvA0bSw
+	 tRsExe7hRCD7lG4doUHmmsh4mBLhidyKLs82rHcv1f1Xu8cC6ofXtlmIpENsgZJtvjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A466606A322
-	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 20:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A466606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98262606A322;
+	Fri,  4 Dec 2026 21:03:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=lWcvmUZz
-ARC-Seal: i=1; a=rsa-sha256; t=1796416830; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=SHQ0v/MezI5woCJ7ppHOOzu5IkJmSRm7yb2ziYOMPGfe0kU//Ezp4E+hNwn+PJySXKuJFSjLN82bRsWmODUPH7oq6VU0r2E7bWGZNOwpSrAKZO6+1anQa1PgTnoqYibif7lEPJm3d2wUg+Z5IEpZ2Cgj+cmSyR4dMdB7Zy0jJUw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796416830; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AkutBrBcKwWgAEFE7pZvNr8t3b6GHgdzL38AMaNQe1g=; 
-	b=MM4hHmBLwaKG1530g76eR6VX/I7l0Rj5zYzQHy1VRKUpSSX422na+wYo7USHVcv+hsGKPnMpwcNmdPPPrFQalCcgus/dyTJ3xqwJ7HmUC7a5r+blqBkAh7NrmiccSTW5zNyKH0OB73Xe2pLPXOQ2m8cXoEBNtK/jfe1p8bvw4OU=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=lWcvmUZzdZSYMH6LvJlgxKA8x3ohGBz1qf6yGFyrS8eIGcifmJJxCe/hvNm9pW3o9C4IgsYcOQbGyeZ93eBLXXRqgDfOdevdKKvuf8Hr3IzyWApTizN9tFq0QKkWUvZt7PCQdtmE9H3p0Q1ymdKUO7xubm+F2r8czktVsgCVyQ8=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=AkutBrBcKwWgAEFE7pZvNr8t3b6GHgdzL38AMaNQe1g=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796416827407425.85404001004827;
-	Fri, 4 Dec 2026 12:40:27 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIIktiEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851A41F00936;
+	Fri,  4 Dec 2026 21:03:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796418202;
+	bh=sRO5/kQGEI0EKsLM+L+5ZUTcgqy0KntpWcvfLDzV39s=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=GIIktiEk/VJVtyqPjiH8s5Iv0yw08C8E/pL9u4o5k5v+uEwvmYPkbdlM2eXtN4mLC
+	 CcTyzxMCRfl3fhDwpa31+te2rZ/zqmans8B+C3FQJk77hh6Z9W7M7Rd6DlJJ/wtp0E
+	 7y7UD6RXCay1/gz4hLl7qhSuqRToxKf+AIAm3Iw0R+SwCTXRzLmwqPQZBVF81N3Lhl
+	 N0ifHnoEIJsPTKUFKwB9crKBd4IjbTgnswUUvlLBbSJsZOrWIxaPF2m2waMcoWxM4/
+	 VMitZmMkYDQCz4fglM7IjwW7uSCLsy749JvK8Bcrma3JdEfG1UdsWJf1OfXu56UN4Q
+	 NSaxONBVrif6g==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -57,53 +48,116 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 2/5] drm/gem/shmem: Initialize private objects via
- drm_gem_shmem_init() too
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261203-rust-drm-gem-shmem-imported-sgt-v3-2-8ca393e83e20@jannau.net>
-Date: Fri, 4 Dec 2026 17:40:08 -0300
-Cc: Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Sami Tolvanen <samitolvanen@google.com>,
- Lyude Paul <lyude@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org,
- nova-gpu@lists.linux.dev,
- Deborah Brouwer <deborah.brouwer@collabora.com>
-Content-Transfer-Encoding: 7bit
-Message-Id: <17D9ABB1-BDB6-4C3B-B1C2-92668C3C16FA@collabora.com>
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-2-8ca393e83e20@jannau.net>
-To: Janne Grunau <j@jannau.net>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 22:03:11 +0100
+Message-Id: <DNC93OIE132Q.SO7BIP559JLG@kernel.org>
+Subject: Re: [PATCH v6 21/34] gpu: nova-core: vgpu: query VF assignments and
+ properties
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <3c007bb2a13cd7120a30a03e40007b1902b4e527.1796191007.git.alkumar@nvidia.com>
 
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +struct QueryAssignedVfVgpuType(Dbdf);
+> +
+> +impl CommandToGsp for QueryAssignedVfVgpuType {
+> +    const COMMAND: GmcCommandId =3D GmcCommandId::QueryAssignedVfVgpuTyp=
+e;
+> +    type Command =3D u64;
+> +    type Reply =3D AssignedVfVgpuType;
+> +    const MAX_REPLY_SIZE: u32 =3D cv!(size_of::<AssignedVfVgpuType>());
+> +    type InitError =3D Infallible;
+> +
+> +    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
+> +        u64::from(self.0.into_raw()).to_le()
+> +    }
+> +}
+> +
+> +impl MessageFromGsp for AssignedVfVgpuType {
+> +    type InitError =3D Error;
+> +
+> +    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::Init=
+Error> {
+> +        payload.read()
+> +    }
+> +}
+> +
+> +/// Query the vGPU type assigned to a VF by its DBDF.
+> +#[expect(dead_code)]
+> +pub(super) fn query_assigned_vf_type(
+> +    _dev: &device::Device,
+> +    cmdq: &Cmdq<'_>,
+> +    dbdf: Dbdf,
+> +) -> Result<u32> {
+> +    let reply =3D cmdq
+> +        .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
+> +        .map_err(|_| EIO)?;
+> +
+> +    Ok(reply.vgpu_type_id)
+> +}
+> +
+> +struct QueryVgpuProperties(u32);
 
+Please don't use freestanding functions for this, this should instead be
 
-> On 3 Dec 2026, at 07:14, Janne Grunau <j@jannau.net> wrote:
-> 
-> Rust drivers need to initialize private gem objects when importing
-> DMA-bufs. As with regular objects the ideal way is to allocate the
-> object in Rust and initialize it via the DRM gem shmem helper. Expose
-> the `private` to the exported drm_gem_shmem_init() function.
+	struct QueryAssignedVfVgpuType(Dbdf);
 
-The `private` parameter, perhaps?
+	impl QueryAssignedVfVgpuType {
+	    pub(super) fn new(dbdf: Dbdf) -> Self {
+	        Self(dbdf)
+	    }
 
-Reviewed-by: Daniel Almeida <daniel.almeida@collabora.com>
+	    pub(super) fn send(self, cmdq: &Cmdq<'_>) -> Result<u32> {
+	        let reply =3D cmdq
+	            .send_gmc_command(QueryAssignedVfVgpuType(dbdf), |_| Ok(()))?
+	            .map_err(|_| EIO)?;
+
+	        Ok(reply.vgpu_type_id)
+	    }
+	}
+
+Such that this can be called as
+
+	let type_id =3D QueryAssignedVfVgpuType::new(dbdf).send(cmdq)?;
+
+> +/// Query and decode the firmware properties of one vGPU type.
+> +#[expect(dead_code)]
+> +pub(super) fn query_vgpu_properties(
+> +    _dev: &device::Device,
+> +    cmdq: &Cmdq<'_>,
+> +    type_id: u32,
+> +) -> Result<KBox<VgpuProperties>> {
+> +    let properties =3D cmdq
+> +        .send_gmc_command(QueryVgpuProperties(type_id), |_| Ok(()))?
+> +        .map_err(|_| EIO)?;
+> +
+> +    if properties.type_id !=3D type_id || properties.max_instance =3D=3D=
+ 0 {
+> +        Err(EINVAL)
+> +    } else {
+> +        Ok(properties)
+> +    }
+> +}
+
+Same here.
