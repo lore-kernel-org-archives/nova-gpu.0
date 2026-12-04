@@ -1,122 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796395787;
-	b=PPvGt01lGzF3UtGzl9GsnvGea3oh1mSf2Ja/yFC7S57llgPrc7rOSwMl8F+JsruAUqri
-	 UMsmPq1KRmY/7ZA7ajo+uzIZrOgGv83gH1bm9X41rncOagsz9yWrpVxcaccZSn6pUgMCh
-	 UfJOkOn/spqfocqWrXR2tCvydFkKm1EamAPSeo9n4nlK1wOSJ8wevggXjMlj3bGnRIyXQ
-	 TQjXJo/ChYP5X2N0xlxYZvVy2DaKn088lvEBf7DxfDL6YfZsrhAo6c1M3JaD/uiyde8VK
-	 7CgV6ibuudKHTdOwxR5N9iWp8wTEJPUvV/l4TxmhBr8ahmcBSJDPmma+pZRT0HlMEcw==
+	t=1796401974;
+	b=lHsaBgL76ope83H67X7bXasYTTMpk7ZuyCz1C99xNCbQDP2PJku5ziORsHxN/tS3nNYD
+	 O+a9NfQpQLzkxyX3++DoirHLmdWwv5j1En5937/MZJpdC9C5wXeocG9GpsXsAgGVZGCZP
+	 knO0vPAgk3piw8F31frLxCZxIJfQojoZ5X6JqYagxgRMzgX/8Qsa/1Cdsh60dR8hds13+
+	 zWCfqTGJv9mWLHSbcnPhbor0QLOCIfGrbJCPfbllhDK5k0UMmBPtwsVkN9+UFFz5L7Yu/
+	 KZEPsRTsy/0KFWcxJDrjjlSQeyEdUWCRyJmdtO+L0s29WQbdRLInyJ16HkO5dKexhKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395787;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401974;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Zf6iWqylHMvUZercmEi7JcNLe5Mf5ZR2fR9P2AErWL8=;
-	b=2vkZbsMkmwZ+MlrVLtKbmf6E5k+HNpB8F4w8fvyvWKa2KzR8buXgGLhUWFpaL3na8+E8
-	 J44CgABk2ytwlKirds2IkO2TZtCkkE7dnQIrm8ZUON4PeQYB8iOlOQKiPqXlx/nQ0/Ljs
-	 GORTv4uNHrD43ofAgKfM1q0AuxTvjfklyeSDccowiKSrNJrgwkTJTg3uchN+46gQ9oAgo
-	 dv5Km41evEXGv+2u/JP/OH4D6InlhJ/tY+roh+07s/vAUoTIPDrIcg9soFhFyIW26k8S8
-	 +RAZ5MGgEdgzDcl3qLrlPptcUCfDf4tGTseqVjM3nhYJrXj/6v3GzvjIFx5g4ZdIFcQ==
+	bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+	b=BYrw877I4gnS4Xd0HQ1E0NP4PvvYBqBZUkfhOZ3ieqZEBilVaQV3yVVJG2XHPXdBRpFK
+	 BYHX7UCfQW3+d9BW86MdIFSB3+/8R6+Pms3Guz18tvNE/R62JLss7aBqxWPcWHM5rXr7X
+	 EkQusTEIaM5D7XezTXVm4yTF2hiB3vCh1tKtP8dYhWfMwFHM6a5S5DOUYeXtbalv4a/eR
+	 zKxcXsuF0Nt3k8yiPb9pe9Fr34Oyn8ZsfaNE+1OL8BvFTRgs+TMsXnjORKTWaW3ck5UI7
+	 Ck9OH+frgFDCiLpqEMCbBotc6T4rOUlgMYTNbKqKhvrPluAG0/brKxvYqHy1caZ/dJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gvm6HnXy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.58
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011058.outbound.protection.outlook.com [52.101.57.58])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.34
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011034.outbound.protection.outlook.com [52.101.52.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD3A606A68B
-	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 14:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD3A606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6E2606A334
+	for <nova-gpu@lists.linux.dev>; Fri,  4 Dec 2026 16:32:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E6E2606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Gvm6HnXy
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VMq6E29E
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XBHN9ZuW9FdJFZlK9st94MzbLnYFkS68C22sHW8Tu80i+rtdcINBCh/1mxTY5xVSlthJoJ5iSnqV8VPNlNfdm+gco3SZWMyxe2q6SHdITsrm6ppWt5UdcO4nwih2WkCgbcZ4kGRlj/YfYbCqlowQM1JulrA9Kr9HmcQhK02yUOlefzw8Dh5r6RAd2gtDpx2j8DB8D3Xl46aCRnyL/7GBkAitj3n00LeOuepElJuUUr9d+YGuXkM72fRUcRl6hz7E8nABK6nQVLX1myTiFNu5+HDggyNUzNm+oitz3KjjSKgN3synH7mlQf8z3rqEkLbkzHIpJ0fXC7yPmuY4ZKUnpA==
+ b=BKulboVZesX1yVtO2UKLU0yfLSOU49KLepowOIlKskb4JqIhEIGwYlsDQuOEoO6p30gBkocRODyZvil43IIKRzwp7P5TXgpaxWBpKqGUiDvItF8BhZ9KCbu0N35EmJCrbnhy6omoDwyFs0BdMZNo/fkhGkIr9yWlDTMS6MQ0mwuz7DmyXyMnruIzl3U6B7UGBbKooExIojPzPzWxM0DxtXmK046lLMqrl39703PzU8M+ct2qQjjFhBxynnTZa9xXppNAaD2kFvSBuyyUyO9oyBZHnTTtwoVULp78pmmdVwfDYSyh0u/G82dGA8Xpp7brXrbtNFHVzIO3+qmtO8aRnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Zf6iWqylHMvUZercmEi7JcNLe5Mf5ZR2fR9P2AErWL8=;
- b=uwLZubnUxfmeoLA5k0TeBkdNJcbu2L3Zt3Q6RzrBwwZO9HxjXQBst3VfN9ox7ZvvSjDgYsoUUFvN4oqDsmVY40dw6F2PM9YVtbCTnq1jRvmPcyMRvx111tKaeZzJ80j6pwdQjw0imsOJQ+AFxSirYR4qrcnMlh0G5OE/IEXEBzighqGvqy4SD/LiC8f/OC8PxZHw4XjQtqbM0NNBWsW+O6QqN7p/hh1qRLADvn6+Lwqa9jnU2VrctjqEH6Qx0WGaxoY3xAAOs1yMuRSuIDucwg+XSLNCk/7tG+sY667ga5rCUF3cPpbVHCIo/b/FkL2J/51ww0gy4NTa72bJIxaXCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=Cz46KeA8XET7RszWCZc5oXwVj50rh5rggTqXtK9SEnjVQvCi75V3t7KShmy/I8FLsBGuP2Tzh/UOxwaG9F9uS42xbKO3QrNnzpzu64JphWU3+0XQB7ziuZqv3dEOTSs4cl4LKvUguAu2h0LR0j7YUHhkMVGv86yeK5JWJAbeDSeowl+x2QES+USL6AiFOJM0l1gTV5TBU87uxDHuxyJsZQyrxfhJ5Kc+HVCaBGfSZpi6KSmpxdNJ/USb5pRANqFG3XC395Mr0HjVnfdeOJy2zOsEtffup5M7Zzsy8qkbld/TEVf4IlQ0zfwg9YIqj+eEKPApC0Z+34K44CTONfizYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Zf6iWqylHMvUZercmEi7JcNLe5Mf5ZR2fR9P2AErWL8=;
- b=Gvm6HnXyG5GhNlpu63Lj78R7iw4H3ewxsFA1QIABYDUWB6amqOmWvBoNzt8cKXPPt5B4an4PJI92vaos3TOssZx8i5HVPNkThKZA5gKpi+s8WxvA24NDnkeT8G0XCKNUeicOU3tDjBz0wtlDXJbrnjEF9fLykwumVdVCJZ/ETgUGvuxu6/uIZQKh7q9ccN+r8qugwnQ7joOGdrjUbm4vG2EvfP7ZqIxDDsHh0xgfNecMiLL3QclJLjV1GdDNXY9XfZAZ5OtoKy6fvYEOpi7XKllLcXD0HmKf760ebqkTerWqFQi2HDhUHAxJu35aI1UrGSWcz8PvARn0J0nZlcLXFw==
-Received: from MN2PR05CA0056.namprd05.prod.outlook.com (2603:10b6:208:236::25)
- by IA0PR12MB8328.namprd12.prod.outlook.com (2603:10b6:208:3dd::5) with
+ bh=qNkuiYCKq+E3UYfS5971Pw0CNVxZjUU6W1VedRFs78w=;
+ b=VMq6E29E9jpppaTeVyrEDxnmPGz2a6Q5H3UeXZMRPFnhANAGxTEzHsgV6G5BYEwblg+in+eYOZtzf7D9aKk1p7LjlBr7nkTBbBmIUlB/0Ts1FNlGs19tpI6mdTwOw+/2Roj3QSAsbDjWIiHZ+QzFJqF5xoFrpIkRTbNHRyTpEP+Zwyd7oGA/GDs3HkoVkvFwxNFNrFQsfzoStnJ07kWe20eOiWLOziqG1mHRtjLVWTz8cKrZEEciidSPXKmEoytY3gBnLv2+xWqbOvANXv58Ev0MLpAoZRgxqMUaIbOz2Ya/DiqxDEeD/h2Q8AJpUBOSTJ8yYbG4CDycDxILLOIP9g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by IA1PR12MB6212.namprd12.prod.outlook.com (2603:10b6:208:3e4::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 14:49:35 +0000
-Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
- (2603:10b6:208:236:cafe::88) by MN2PR05CA0056.outlook.office365.com
- (2603:10b6:208:236::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Fri, 4
- Dec 2026 14:49:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 14:49:35 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 06:49:17 -0800
-Received: from xinmengs-dev-vm-linux.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 06:49:15 -0800
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 16:32:48 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 16:32:47 +0000
+Message-ID: <acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+Date: Fri, 4 Dec 2026 11:32:41 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine
+ table
+To: Alok Kumar <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com,
+ kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
+ boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com,
+ apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com,
+ cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com,
+ aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com,
+ linux-kernel@vger.kernel.org, zhiwang@kernel.org, zhiw@nvidia.com,
+ boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org,
+ work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Language: en-US
 From: Simon Song <xinmengs@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>, "Liam R. Howlett"
-	<liam@infradead.org>, <linux-mm@kvack.org>, Lorenzo Stoakes <ljs@kernel.org>
-Subject: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Date: Fri, 4 Dec 2026 06:48:55 -0800
-Message-ID: <20261204144900.286240-3-xinmengs@nvidia.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261204144900.286240-1-xinmengs@nvidia.com>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
+In-Reply-To: <9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MN0PR03CA0017.namprd03.prod.outlook.com
+ (2603:10b6:208:52f::11) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -126,723 +112,189 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|IA0PR12MB8328:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7ff0d7ff-92c6-4790-40ee-08df5215d072
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|IA1PR12MB6212:EE_
+X-MS-Office365-Filtering-Correlation-Id: 129f5505-2895-4153-dacb-08df52243aeb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|36860700016|1800799024|7416014|23010399003|82310400026|10067099003|56012099006|261021121427099003|261021130227099003|261022105027099003|261021123027099003|261022115727099003|261009223027099003|261022113327099003|261022075727099003|261021135927099003|261102130727099003|261026140227099003|261026130827099003|261028144727099003|261102123227099003|261026121527099003|22082099003|18002099003|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|1800799024|376014|366016|7416014|23010399003|3023799007|4143699003|18002099003|22082099003|11063799006|56012099006|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261021135927099003|261009223027099003|261026140227099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	MFS/ORi/IGpl8itxpP2nfLGGsi/mmfOdzCCpPu76eSLJyT43J6mmXQxuxyckOIEmWzyOIjHGCaRvQnUAbYr2JNQ7oqTY3SWX/snQlmi/0tsiYqtnyrhkpne8B5T/3rriQRTZXzHWe3oVRcUNH4P2zXjCGzhDsBqjvexQACZ1L8UgASrnvWdJXbzDvSiS3/eDIjQRKrmmG2YFb9TACScSLngYAQpGh2Ie602LzwFglsNCKBaj1BCWvmFYytO5N/l0Y9ulKMGKV5CHjmFyk5CaS4qtbcte2p4B+9eh5MBPbrUy0RqqJw79LkgOf9aB0Yvk5XgdE2aY02RDeUIEDB+bXjUHL7qJWzxWbssnX5jO9zCEPdItLdTZZdRBRpPtrpkunZLC7BwHpCcqCuqabYTSKHUK4xsj9guJAVdU4HhGqBeJYlYYrcYka65IRUO1PcIQxWiFqKbLi2s1f2FODSy6TO4WR4NN3NOhn/fXH9cc5yHysUwcrg0VrwWWMy7+NnlSXynuTIUVSM65doJXe1gHngDtWLKTOUyc138JDA7fl85Xz3+bB1SGqHEiA3aTzWW1H/sHu7NB7q+gMocw/2Fq9kIjP/E2ZeVz8XY/y78GGZRI6mHgMDzSCda0Hk5h3bkSbntQP4ZP4Qa1ypI/7B2PbfDoaNCBDKh4IOxG7a+d9goLBsPQR4S7h6DHNO4wjTUrd65P8abzskl6tbpnU543+g==
+	WzgCyPjFljbnHNuY6P132/Mao65TI2k3LuHkhSY/K1J4YiSAlscASjNf2YT/3c6KASo874i9iz8F2uHCTkftlOcB11hqqi0IKN9YOkn0hzRkwtDb0xrtJTevm8K0XEtokHcQsWpfjYcwvDO1SL8y/PVl4wBd99zV2wMxrl6simwxekKKzjX4XifWq3FG6GaYxUMcoXzZZCG+zxuaXFmxxSF/OkuIXgiKgkyqAypDt33UhDie8kyCfzIBOKxcrtnKZBY9p0wDvfxiaQY/3VBhV0+SSVmiyqEY9WtxrvULAusT395jm2cYAnSghTbzWHNsh+FaGnoLFQM1N8o/kGuteXJ0zZI/dEFihmJRLCA3YaQWKel/zf3Pv/DRVczRIzXccMOGJNCnzMCWj/gvSRrkhYVpuNMt/87SfwvyLAVMDnfKH9msoK5lBvyvQymutNNXkgboEC9oyCKDTyvoXigmCfk2cebjmLh1L7r8upjolEty0/mfzHBtuXnJsdDiLQto6AXY/L+gWv0kJZexw/J90I2LtleweTruv/L9+/lUHQksZ4eUhmfgdKPXl8Wr3olncKZypPJxKup20pZ3Pddh6DqjIjPIjNqB9GaVkR+J+ltYegqWFdpveKcFbOBWbPvD078mNLsg6YVARc3HFbIks1O82ycWn1GdSHLTe7KqiBE=
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(36860700016)(1800799024)(7416014)(23010399003)(82310400026)(10067099003)(56012099006)(261021121427099003)(261021130227099003)(261022105027099003)(261021123027099003)(261022115727099003)(261009223027099003)(261022113327099003)(261022075727099003)(261021135927099003)(261102130727099003)(261026140227099003)(261026130827099003)(261028144727099003)(261102123227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(7416014)(23010399003)(3023799007)(4143699003)(18002099003)(22082099003)(11063799006)(56012099006)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021135927099003)(261009223027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	iHcvH0MJPtgpkEMfgay4XhTjeUBgawDNve36EEdMM5gwEBlfxcCgWj4mTN5z50UpDGg3GmRJEkyBCJFXZzdR4p8rmxNc7gCns9qO0WwyuiQj4QNg5m5PI4Zf//xWLSZ0VWwesOKl79wBxUukCTdEZyffUGI6AU4VAbVFS/ybeagffvyNqpEsz1Z44Q1yJ489J3l9F/c9GMSsxe209YtztYUB8Ew9maRf2PwgyCEQ67uFQEaEldzFhAzZqAYwo5u7DOq7ytuE99XUoh8UOVeGmub+yxHju827tHWlMhsdORPpy3EE/uT6bEc8elAPL2zceonH63Gq14PAt5RGXSpxe1uRXd2mNwIriyeotvZyZNVHQbeWFp36rFyxbN5rAe55cs4vyncjEmyAbW4rltM/2U/Ok4bhbHCVmJ3BbaNVkU7ztJndDy4jbqXrA88ryx9Y
+	=?utf-8?B?VU9OL2wxQzN2djYvZ1k4a3lNd3R3SmxOaFBwSEtabk12OXdSbFkvVHVQUStP?=
+ =?utf-8?B?c0RrZlVETkhCK205cURMaFhCVFZqMXNhWWl1WTBZN2hOaTNGbE0vNVRONUdQ?=
+ =?utf-8?B?N0xYcmF6NjAvT3NHSnpEVk9MOC9BRmNYTWh4YytxN3h1TGRYQXJmRnpRY0Jh?=
+ =?utf-8?B?VXpEZmljYm4xMmJnM04vd1V1M09TSWJ0RVd4YzVLTDAxaVVLYndDY3FlYU0z?=
+ =?utf-8?B?WTNuVHZEQ240b3FDSzBRbWdkcXZYZlEzQWFZcWpzZzh6b1hKRm5MUUtQYVgx?=
+ =?utf-8?B?Mk0vZ3BmSFRqV3BVcFhqVUdOMWlHWUQxQ2J5TjBzYVFwQVJXd2ZUL1dOV0Ix?=
+ =?utf-8?B?THJmekdSWjNYYm5qQ0o2anRXOWJqczByMDdoRmZKRlllN3hERHdBWHY2Ym1J?=
+ =?utf-8?B?cUNUbXRWZjRHZzBGRzB5TEliWitsTGk3aklRaUtTMVh3eWpEcUNUOFBnZ1cx?=
+ =?utf-8?B?QUgveTQ1WUpXYmxRQ3daREszSS80MUZtOHNHeFdyQnpFQnUxT0psRmdIVjZI?=
+ =?utf-8?B?cWpzQlhrL05VR3VFMC9GdzRhaElhVXBqVnJBVzNZaUVlQ0J0cHlaaXhGakVX?=
+ =?utf-8?B?QUdjUExPUDVKWHp6aG9LdXFZVEZSdHV0UCszcVZxQlFMbmdHRU5LbDRRUU1O?=
+ =?utf-8?B?bFY3dTJnK0ZpazkzZlNEZjhnMmJTdnlNc0VtZWcwWlhCdVY4a0tVS2VqbjE0?=
+ =?utf-8?B?WVJhVTQ0RDdraDROazV2SUlIdW5nRmYzQk51TXZHSHBrZjU2WTluRnhCUlo1?=
+ =?utf-8?B?d1hUNFR5ZlN6OE9RQUpYMW9kcEFGcERWU3lXTktNOXNrY2FMVVNVVHYzNmtu?=
+ =?utf-8?B?M2dIeVpHd2FvcDZ1dllWamJqbEZIS2hCYWRBbXhkZ2UvWndwemwwMWJLUlY3?=
+ =?utf-8?B?d1hmMG1UQ1dhYXB1ZXpMMlMralV4VUZUMEw4R0wxY3VjVjlyM2xsR2NmSW9z?=
+ =?utf-8?B?TmNiTVkyOXpNenhpR2xpdTVNc2J3RURPRXdTVmxRYlZDbDA1ZmJkeGtBYWNO?=
+ =?utf-8?B?Wk1seFQydmViWlJCY0hrZVF2WElVMjRUbzZKQ25RWEtuNGVZRGJkVG9vV24x?=
+ =?utf-8?B?bURhL2VlWHo2T0tLM2U4WG1TR2srOTJDU2Z4SkVscEhRaGFsTlN4dmwxajBW?=
+ =?utf-8?B?OHpoVGplenpMV0ZMZ3cyM0Jla3lZNGU4VHZHWW41eEdqQlBMay91bEFRelNJ?=
+ =?utf-8?B?TGV5a3ZUVi9aeEdnWTFzNysya1MwckdyL1hBYVRWdmdIUGxiZDBLTnd6YzJp?=
+ =?utf-8?B?SlFXUzhjQXpRczFXazdpdFY3RkwrWDlsejN1MjB2VXpuaEpNMlJEaVJ3SjBQ?=
+ =?utf-8?B?bkZTblR5NnUvRkxya2dSK2h0Tzg4UTVha2xCZTZPTzNYWEltY0Jvb3ozeXFF?=
+ =?utf-8?B?UnVmZ2F0Uk03bEhjNE5QTWRxT0xYdlJNVDUvYW1lZ1puVFJtR0ltQ29VSWhQ?=
+ =?utf-8?B?aHRTRUtZUkttbUp6eXlUZ29YQ2o1OXpaL1N2N21CYmVlRE5hbGpYQjkrV3k4?=
+ =?utf-8?B?ZTV2L0p3eXZ4Y2NqUXNyaStUOFVHVXEycFRFMmRRR2s0dVdzNllHTHFnWGdD?=
+ =?utf-8?B?MlpRMHc3VGZDMXVuNjZYTVJFVGJZaU5GdGtkUzRiN3VhcjRUNzIrVEhxKy8v?=
+ =?utf-8?B?S2RnRDJDYU1mWThON29YTVRvcjVyQ1J5Zk1teVV2Q1lBMUIxbHJ2b2cxOXRQ?=
+ =?utf-8?B?c0puUWtpUmtsOUhKMlJEU08rMDQwa1JHY3RkeW1VOHJmQ3dRTXppTlArVXAz?=
+ =?utf-8?B?MXFLa2I5K1Y0cXRxbGRHaXMwVjBKL1ZJc1ZYbytzQ1N3em11bC9sQUQzVWdJ?=
+ =?utf-8?B?c2xiak9PZEdmVlJyWENNcnRpaGZsQ3VlTGM3T21sK29iNHFRZkZ2ZURFRXND?=
+ =?utf-8?B?dGZ5V25qTmNpYVRVRy9RWkJ1YVZXRjNqbDJ5Z0lOM0RiNVFJVHNHYnZFdXJE?=
+ =?utf-8?B?YjRubXJxZTNKZXNEaUhRdFNKMWJqZDJINUQ3TmpWRWVsYU9Ra1NXRXV1Q255?=
+ =?utf-8?B?WU9ITjlZRWRRcjRIWXBQditWVm9Hc0MzS3ZhRExzZEJzRTlWcStzNnNxbkVO?=
+ =?utf-8?B?MlBVc0pFcXRaTThCMEpjV1paMkNLbzJJUU1RU01FSmRENWNseHB5UFdkeGtu?=
+ =?utf-8?B?aG5jWmFuWjRLMUtHMWhnTU1jOGVjc0tzenZNaUxlNEZRTEc3V3hWQUtHMFZR?=
+ =?utf-8?B?ZXJvNjhTbXQ1KysrOXZhbGR6eHVocjN3OEozOFprMmJKNU9NYlJiZzI2bDhz?=
+ =?utf-8?B?QmkyNTQ3ajlOcUd5N1F2QzFUNnFQdTUrMzhNOVJ5ZmRvblUybmdXSWJrekQ1?=
+ =?utf-8?B?RFJRaEZWOE8zL1FCOWtxN21oKzYwbnBLd1l3NGRPNmQyYmhsQll5dz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:49:35.3455
+X-MS-Exchange-CrossTenant-Network-Message-Id: 129f5505-2895-4153-dacb-08df52243aeb
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:32:47.2934
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7ff0d7ff-92c6-4790-40ee-08df5215d072
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005A.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8328
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZiEMzZDcdJozL+lpwmJMife6XmPGCSHH/5i67V4yjh30LS9gcdR7fykcvxxPs2j2Jefr45/iYvaFHgsbf64StA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6212
 
-From: Danilo Krummrich <dakr@kernel.org>
+On 12/2/2026 3:28 AM, Alok Kumar wrote:
+[...]
+>  // Decode:
+>  
+> +const MAX_FIFO_ENGINES: usize = 256;
+> +
+> +/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
+> +const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
+> +
+> +/// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
+> +///
+> +/// # Invariants
+> +///
+> +/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+> +#[derive(Copy, Clone)]
+> +pub(crate) struct FifoEngineList {
+> +    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> +    count: usize,
+> +}
 
-NVIDIA vGPU VFs need nova-core to manage their instances when assigned
-to userspace through VFIO.
+with MAX_FIFO_ENGINES increased to 256, and FifoEngineList implemented with Copy, it could overflow the stack,
+could we consider moving this to heap, similar to what's done in openRM?
 
-Add a Rust VFIO PCI variant driver that uses the typed SR-IOV PF APIs
-to create an instance on first open and close it on last close. Expose
-the assigned device and subsystem IDs, enforce the assigned BAR1
-aperture, and reset the active vGPU instance on PCI reset.
+something like this:
 
-Refuse VFIO_DEVICE_IOEVENTFD for a vGPU, since the VFIO PCI core would
-write to the BAR without the BAR1 limit, and add vfio::DEVICE_IOEVENTFD
-for that.
-
-Match the supported NVIDIA devices through VFIO override-only entries.
-Devices without an available Nova vGPU interface use ordinary PCI
-passthrough.
-
-Register the VFIO device from probe and keep the Registration in the
-PCI driver data, so that unbind unregisters it. Extend the GPU build
-rules to make nova-core crate metadata available to the VFIO driver and
-export the Rust symbols it references.
-
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Simon Song <xinmengs@nvidia.com>
----
- drivers/gpu/Makefile                    |  15 +-
- drivers/vfio/pci/Kconfig                |   2 +
- drivers/vfio/pci/Makefile               |   2 +
- drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
- drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
- drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 522 ++++++++++++++++++++++++
- rust/bindings/bindings_helper.h         |   1 +
- rust/kernel/vfio.rs                     |   3 +
- 8 files changed, 565 insertions(+), 3 deletions(-)
- create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
- create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
- create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
-
-diff --git a/drivers/gpu/Makefile b/drivers/gpu/Makefile
-index e372fc02139fe..5fd610a172ad1 100644
---- a/drivers/gpu/Makefile
-+++ b/drivers/gpu/Makefile
-@@ -19,8 +19,9 @@ nova-core-y := nova-core/nova_core.o nova-core/nova_core_exports.o
- obj-$(CONFIG_DRM_NOVA) += nova-drm.o
- nova-drm-y := drm/nova/nova.o
- 
--# Export Rust symbols from nova-core only if nova-drm actually references them.
--nova-core-export-deps := $(if $(CONFIG_DRM_NOVA),$(obj)/drm/nova/nova.o)
-+# Export Rust symbols from nova-core only if dependent modules reference them.
-+nova-core-export-deps := $(if $(CONFIG_DRM_NOVA),$(obj)/drm/nova/nova.o) \
-+	$(if $(CONFIG_NOVA_VGPU_VFIO_PCI),$(obj)/../vfio/pci/nova-vgpu/nova_vgpu.o)
- 
- rust_needed_exports = \
- 	{ $(if $(strip $(2)),$(NM) -u $(2);,) echo "__DEFINED_RUST_SYMBOLS__"; \
-@@ -57,10 +58,18 @@ $(obj)/nova-core/nova_core_exports.o: private cmd_gensymtypes_c = \
- 		$(obj)/nova-core/nova_core.o
- endif
- 
--# Output nova-core's crate metadata for use by nova-drm at compile time.
-+# Output nova-core's crate metadata for its Rust consumers at compile time.
- RUSTFLAGS_nova-core/nova_core.o += \
- 	--emit=metadata=$(objtree)/$(obj)/nova-core/libnova_core.rmeta
- 
- # Allow nova-drm to import nova-core's types.
- $(obj)/drm/nova/nova.o: $(obj)/nova-core/nova_core.o
- RUSTFLAGS_drm/nova/nova.o := -L $(objtree)/$(obj)/nova-core --extern nova_core
-+
-+# Build the NVIDIA VFIO driver here so metadata and generated exports share
-+# the same dependency graph as nova-drm.
-+obj-$(CONFIG_NOVA_VGPU_VFIO_PCI) += nova-vgpu-vfio-pci.o
-+nova-vgpu-vfio-pci-y := ../vfio/pci/nova-vgpu/nova_vgpu.o
-+
-+$(obj)/../vfio/pci/nova-vgpu/nova_vgpu.o: $(obj)/nova-core/nova_core.o
-+RUSTFLAGS_../vfio/pci/nova-vgpu/nova_vgpu.o := -L $(objtree)/$(obj)/nova-core --extern nova_core
-diff --git a/drivers/vfio/pci/Kconfig b/drivers/vfio/pci/Kconfig
-index 296bf01e185ec..dd9b755262a4c 100644
---- a/drivers/vfio/pci/Kconfig
-+++ b/drivers/vfio/pci/Kconfig
-@@ -74,4 +74,6 @@ source "drivers/vfio/pci/qat/Kconfig"
- 
- source "drivers/vfio/pci/xe/Kconfig"
- 
-+source "drivers/vfio/pci/nova-vgpu/Kconfig"
-+
- endmenu
-diff --git a/drivers/vfio/pci/Makefile b/drivers/vfio/pci/Makefile
-index 6138f1bf241df..1d9fb11eb3c21 100644
---- a/drivers/vfio/pci/Makefile
-+++ b/drivers/vfio/pci/Makefile
-@@ -24,3 +24,5 @@ obj-$(CONFIG_NVGRACE_GPU_VFIO_PCI) += nvgrace-gpu/
- obj-$(CONFIG_QAT_VFIO_PCI) += qat/
- 
- obj-$(CONFIG_XE_VFIO_PCI) += xe/
-+
-+# nova-vgpu is built from drivers/gpu/Makefile for nova-core crate linkage.
-diff --git a/drivers/vfio/pci/nova-vgpu/Kconfig b/drivers/vfio/pci/nova-vgpu/Kconfig
-new file mode 100644
-index 0000000000000..29fad96340ce6
---- /dev/null
-+++ b/drivers/vfio/pci/nova-vgpu/Kconfig
-@@ -0,0 +1,20 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config NOVA_VGPU_VFIO_PCI
-+	tristate "VFIO support for the NVIDIA vGPU"
-+	depends on NOVA_CORE && PCI_IOV && RUST
-+	depends on VFIO_PCI_CORE=y
-+	help
-+	  This option enables VFIO (Virtual Function I/O) support for
-+	  NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
-+	  GPU instance to userspace applications via VFIO, typically used
-+	  with hypervisors such as KVM and device emulators like QEMU.
-+
-+	  Devices without an available Nova vGPU interface use ordinary PCI
-+	  passthrough. Both paths use the VFIO PCI core defaults; vfio-pci
-+	  module options do not apply.
-+
-+	  The NVIDIA vGPU allows a physical GPU to be partitioned into
-+	  multiple virtual GPUs, each of which can be passed to a virtual
-+	  machine as a PCI device using the standard VFIO infrastructure.
-+
-+	  If you don't know what to do here, say N.
-diff --git a/drivers/vfio/pci/nova-vgpu/Makefile b/drivers/vfio/pci/nova-vgpu/Makefile
-new file mode 100644
-index 0000000000000..0875c782602e4
---- /dev/null
-+++ b/drivers/vfio/pci/nova-vgpu/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0
-+# nova-vgpu is built from drivers/gpu/Makefile for nova-core crate linkage.
-+# nova_vgpu.o (rust-analyzer marker - DO NOT REMOVE).
-diff --git a/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs b/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
-new file mode 100644
-index 0000000000000..21d3ad70c84ef
---- /dev/null
-+++ b/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
-@@ -0,0 +1,522 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+//! NVIDIA vGPU VFIO variant driver.
-+//!
-+//! Nova VFs own an instance between the first VFIO open and last close. Other
-+//! matching devices use ordinary PCI passthrough.
-+
-+use core::ops::Range;
-+use kernel::{
-+    bindings,
-+    device::{
-+        Bound,
-+        Core, //
-+    },
-+    io::resource::Flags,
-+    pci,
-+    prelude::*,
-+    sync::{
-+        CondVar,
-+        Mutex,
-+        MutexGuard, //
-+    },
-+    uaccess::{
-+        UserSlice,
-+        UserSliceReader,
-+        UserSliceWriter, //
-+    },
-+    vfio::{
-+        self,
-+        pci::{
-+            GetRegionInfo,
-+            Ioctl,
-+            Mapping,
-+            Mmap,
-+            Open,
-+            Position,
-+            Read,
-+            RegionInfo,
-+            Write, //
-+        }, //
-+    }, //
-+};
-+use nova_core::{
-+    NovaCoreVfApi,
-+    NovaCoreVfApiHandle,
-+    VgpuInstance, //
-+};
-+
-+struct NovaVgpuOps;
-+
-+struct VgpuRegistration<'a> {
-+    api: NovaCoreVfApiHandle<'a>,
-+    gfid: u32,
-+}
-+
-+#[derive(Default)]
-+struct InstanceState {
-+    active: bool,
-+    resetting: bool,
-+    reset_error: Option<Error>,
-+    fb_bar_reg: u64,
-+}
-+
-+#[pin_data]
-+struct NovaVgpuRegData<'a> {
-+    pdev: &'a pci::Device<Bound>,
-+    vgpu: Option<VgpuRegistration<'a>>,
-+    fb_bar: Option<u32>,
-+    #[pin]
-+    state: Mutex<InstanceState>,
-+    #[pin]
-+    reset_done: CondVar,
-+}
-+
-+impl NovaVgpuRegData<'_> {
-+    fn lock_instance(&self) -> MutexGuard<'_, InstanceState> {
-+        let mut state = self.state.lock();
-+        while state.resetting {
-+            self.reset_done.wait(&mut state);
-+        }
-+        state
-+    }
-+}
-+
-+struct NovaVgpuOpenData<'a, 'res> {
-+    registration: &'a NovaVgpuRegData<'res>,
-+    instance: Option<VgpuInstance<'res>>,
-+}
-+
-+impl<'a, 'res> NovaVgpuOpenData<'a, 'res> {
-+    fn new(
-+        dev: &vfio::pci::Device<NovaVgpuOps, Open>,
-+        rd: &'a NovaVgpuRegData<'res>,
-+    ) -> Result<Self> {
-+        let mut state = rd.lock_instance();
-+        let instance = match &rd.vgpu {
-+            Some(vgpu) => {
-+                // The firmware DBDF format has a 16-bit PCI segment field.
-+                let segment = u16::try_from(rd.pdev.domain_nr()).map_err(|_| EOVERFLOW)?;
-+                let dbdf = (u32::from(segment) << 16) | u32::from(rd.pdev.dev_id().into_raw());
-+                let vm_pid = kernel::current!().tgid().try_into()?;
-+                let instance = vgpu.api.open(vgpu.gfid, dbdf, vm_pid)?;
-+                let info = instance.type_info();
-+                dev.set_device_id(info.pci_dev_id as u16);
-+                state.active = true;
-+                state.reset_error = None;
-+                state.fb_bar_reg = 0;
-+                Some(instance)
-+            }
-+            None => None,
-+        };
-+        Ok(Self {
-+            registration: rd,
-+            instance,
-+        })
-+    }
-+
-+    fn bar1_size(&self) -> Result<Option<u64>> {
-+        let (Some(instance), Some(fb_bar)) = (&self.instance, self.registration.fb_bar) else {
-+            return Ok(None);
-+        };
-+        let physical = self.registration.pdev.resource_len(fb_bar)?;
-+        let size = instance
-+            .type_info()
-+            .bar1_length
-+            .checked_mul(1 << 20)
-+            .ok_or(EOVERFLOW)?;
-+        if size != 0 && !size.is_power_of_two() {
-+            return Err(EINVAL);
-+        }
-+        Ok(Some(size.min(physical)))
-+    }
-+
-+    /// Returns the length to which a `len`-byte access at `position` has to be shortened to
-+    /// stay within the vGPU's BAR1, or `None` if the access needs no limit.
-+    fn bar1_limit(&self, len: usize, position: &Position<'_>) -> Result<Option<usize>> {
-+        if len == 0 || Some(position.region_index()) != self.registration.fb_bar {
-+            return Ok(None);
-+        }
-+        if let Some(size) = self.bar1_size()? {
-+            let offset = position.region_offset();
-+            if offset >= size {
-+                return Err(EINVAL);
-+            }
-+            if size - offset < len as u64 {
-+                return Ok(Some((size - offset) as usize));
-+            }
-+        }
-+        Ok(None)
-+    }
-+}
-+
-+/// Overrides fields of a completed region read in the user buffer.
-+///
-+/// The fields must not overlap and have to be passed in ascending offset order, as the buffer
-+/// is only walked forward.
-+struct ReadOverride {
-+    writer: UserSliceWriter,
-+    /// Region offset of the writer's current position.
-+    offset: u64,
-+}
-+
-+impl ReadOverride {
-+    /// `writer` starts at region offset `offset`, where a read returned `count` bytes.
-+    fn new(mut writer: UserSliceWriter, offset: u64, count: usize) -> Self {
-+        writer.truncate(count);
-+        Self { writer, offset }
-+    }
-+
-+    /// Replaces the bytes of the read that overlap `data`, located at `data_offset` in the
-+    /// region.
-+    fn apply(&mut self, data_offset: u64, data: &[u8]) -> Result {
-+        let read_end = self
-+            .offset
-+            .checked_add(self.writer.len() as u64)
-+            .ok_or(EOVERFLOW)?;
-+        let data_end = data_offset
-+            .checked_add(data.len() as u64)
-+            .ok_or(EOVERFLOW)?;
-+        let start = self.offset.max(data_offset);
-+        let end = read_end.min(data_end);
-+        if start >= end {
-+            return Ok(());
-+        }
-+
-+        // These differences are bounded by the writer's length and `data.len()`.
-+        self.writer.skip((start - self.offset) as usize)?;
-+        self.writer
-+            .write_slice(&data[(start - data_offset) as usize..(end - data_offset) as usize])?;
-+        self.offset = end;
-+        Ok(())
-+    }
-+}
-+
-+/// Copies the bytes of a pending region write that overlap `data` into `data`.
-+///
-+/// `reader` holds the data of a write at region offset `write_offset`; it is not advanced.
-+/// `data_offset` locates `data` within the same region. Returns the range of `data` that was
-+/// filled.
-+fn peek_write(
-+    reader: &UserSliceReader,
-+    write_offset: u64,
-+    data_offset: u64,
-+    data: &mut [u8],
-+) -> Result<Range<usize>> {
-+    let write_end = write_offset
-+        .checked_add(reader.len() as u64)
-+        .ok_or(EOVERFLOW)?;
-+    let data_end = data_offset
-+        .checked_add(data.len() as u64)
-+        .ok_or(EOVERFLOW)?;
-+    let start = write_offset.max(data_offset);
-+    let end = write_end.min(data_end);
-+    if start >= end {
-+        return Ok(0..0);
-+    }
-+
-+    // These differences are bounded by `reader.len()` and `data.len()`.
-+    let range = (start - data_offset) as usize..(end - data_offset) as usize;
-+    // The VFIO core fetches the write from user space again, so the copy made here may differ
-+    // from what it stores. Use it for the driver's own bookkeeping only.
-+    let mut peek = reader.clone_reader();
-+    peek.skip((start - write_offset) as usize)?;
-+    peek.read_slice(&mut data[range.clone()])?;
-+    Ok(range)
-+}
-+
-+impl Drop for NovaVgpuOpenData<'_, '_> {
-+    fn drop(&mut self) {
-+        let mut state = self.registration.lock_instance();
-+        state.active = false;
-+        drop(self.instance.take());
-+    }
-+}
-+
-+impl vfio::Operations for NovaVgpuOps {
-+    type RegistrationData<'res> = NovaVgpuRegData<'res>;
-+    type OpenData<'reg, 'res: 'reg> = NovaVgpuOpenData<'reg, 'res>;
-+}
-+
-+#[vtable]
-+impl vfio::pci::Operations for NovaVgpuOps {
-+    const NAME: &'static CStr = c"nova-vgpu-vfio-pci";
-+
-+    fn open_device<'a, 'res: 'a>(
-+        dev: &vfio::pci::Device<Self, Open>,
-+        rd: &'a NovaVgpuRegData<'res>,
-+    ) -> impl PinInit<Self::OpenData<'a, 'res>, Error> + 'a {
-+        NovaVgpuOpenData::new(dev, rd)
-+    }
-+
-+    fn ioctl<'res>(
-+        dev: &vfio::pci::Device<Self, Ioctl>,
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        cmd: u32,
-+        arg: usize,
-+    ) -> Result<isize> {
-+        // The core checks ioeventfd bounds against the physical BAR and writes
-+        // without calling write(), bypassing the vGPU's bar1_limit() check.
-+        // Checking a copy here could race with the core's later copy from userspace.
-+        // On rejection, QEMU falls back to its userspace eventfd handler, whose
-+        // writes pass through write() and bar1_limit().
-+        if cmd == vfio::DEVICE_IOEVENTFD && open_data.instance.is_some() {
-+            return Err(ENOTTY);
-+        }
-+        let result = dev.core_ioctl(cmd, arg)?;
-+        if cmd == vfio::DEVICE_RESET {
-+            if let Some(error) = rd.state.lock().reset_error {
-+                return Err(error);
-+            }
-+        }
-+        Ok(result)
-+    }
-+
-+    fn read<'res>(
-+        dev: &vfio::pci::Device<Self, Read>,
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        buf: UserSlice,
-+        position: &mut Position<'_>,
-+    ) -> Result<isize> {
-+        let mut writer = buf.writer();
-+        if let Some(instance) = &open_data.instance {
-+            if position.region_index() == vfio::pci::CONFIG_REGION_INDEX {
-+                let offset = position.region_offset();
-+                return position.with_temporary(|next| {
-+                    let count = dev.core_read(&writer, next)?;
-+                    // The fields overridden below do not overlap and are in ascending config
-+                    // space offset order.
-+                    let mut overrides = ReadOverride::new(writer, offset, count.try_into()?);
-+                    if let (Some(size), Some(fb_bar)) = (open_data.bar1_size()?, rd.fb_bar) {
-+                        let reg = rd.state.lock().fb_bar_reg & !size.wrapping_sub(1);
-+                        // Byte 0 holds only the flag bits, which the core has filled in.
-+                        overrides.apply(
-+                            u64::from(bindings::PCI_BASE_ADDRESS_0) + 4 * u64::from(fb_bar) + 1,
-+                            &reg.to_le_bytes()[1..],
-+                        )?;
-+                    }
-+                    // A VF has no device ID of its own, so the core keeps it in vconfig, where
-+                    // it is set once at open. The core reads the subsystem ID from the hardware,
-+                    // as a firmware update can change it there, so replace it on every read.
-+                    overrides.apply(
-+                        u64::from(bindings::PCI_SUBSYSTEM_ID),
-+                        &(instance.type_info().pci_subsys_id as u16).to_le_bytes(),
-+                    )?;
-+                    Ok(count)
-+                });
-+            }
-+        }
-+        if let Some(limit) = open_data.bar1_limit(writer.len(), position)? {
-+            writer.truncate(limit);
-+        }
-+        dev.core_read(&writer, position)
-+    }
-+
-+    fn write<'res>(
-+        dev: &vfio::pci::Device<Self, Write>,
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        buf: UserSlice,
-+        position: &mut Position<'_>,
-+    ) -> Result<isize> {
-+        let mut reader = buf.reader();
-+        if let Some(fb_bar) = rd.fb_bar {
-+            if position.region_index() == vfio::pci::CONFIG_REGION_INDEX {
-+                let mut written = [0; 8];
-+                let range = peek_write(
-+                    &reader,
-+                    position.region_offset(),
-+                    u64::from(bindings::PCI_BASE_ADDRESS_0) + 4 * u64::from(fb_bar),
-+                    &mut written,
-+                )?;
-+                if !range.is_empty() {
-+                    let mut state = rd.state.lock();
-+                    let mut reg = state.fb_bar_reg.to_le_bytes();
-+                    reg[range.clone()].copy_from_slice(&written[range]);
-+                    state.fb_bar_reg = u64::from_le_bytes(reg);
-+                }
-+            }
-+        }
-+        if let Some(limit) = open_data.bar1_limit(reader.len(), position)? {
-+            reader.truncate(limit);
-+        }
-+        dev.core_write(&reader, position)
-+    }
-+
-+    fn mmap<'res>(
-+        dev: &vfio::pci::Device<Self, Mmap>,
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        mapping: &mut Mapping<'_>,
-+    ) -> Result {
-+        if Some(mapping.region_index()) == rd.fb_bar {
-+            if let Some(size) = open_data.bar1_size()? {
-+                if mapping.region_end()? > size {
-+                    return Err(EINVAL);
-+                }
-+            }
-+        }
-+        dev.core_mmap(mapping)
-+    }
-+
-+    fn get_region_info<'res>(
-+        dev: &vfio::pci::Device<Self, GetRegionInfo>,
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        info: &mut RegionInfo,
-+        caps: &mut vfio::InfoCap,
-+    ) -> Result {
-+        dev.core_get_region_info(info, caps)?;
-+        if Some(info.index()) == rd.fb_bar && info.size() != 0 {
-+            if let Some(size) = open_data.bar1_size()? {
-+                info.set_size(info.size().min(size));
-+            }
-+        }
-+        Ok(())
-+    }
-+
-+    fn dmabuf_len<'res>(
-+        rd: &NovaVgpuRegData<'res>,
-+        open_data: Pin<&Self::OpenData<'_, 'res>>,
-+        region_index: u32,
-+    ) -> Result<Option<u64>> {
-+        if Some(region_index) == rd.fb_bar {
-+            return open_data.bar1_size();
-+        }
-+        Ok(None)
-+    }
-+
-+    fn reset_prepare(rd: &NovaVgpuRegData<'_>) {
-+        // PCI holds the device lock, and VFIO may hold its memory lock. Open and
-+        // close release this mutex before entering the VFIO core.
-+        let mut state = rd.state.lock();
-+        state.resetting = true;
-+        state.reset_error = None;
-+        // A VF FLR is reported to the GSP firmware, but does not release all
-+        // guest resources or scrub the framebuffer. That work can exceed the
-+        // FLR time budget and delay other vGPUs if done in the FLR handler.
-+        // Request it first through nova-core, which owns the PF's firmware
-+        // interface, to quiesce the vGPU before its VF is reset.
-+        //
-+        // Using PCI's prepare callback also covers host sysfs function
-+        // resets, in addition to VFIO ioctl and config-space resets.
-+        // An error is recorded but cannot veto the PCI reset attempt.
-+        if state.active {
-+            if let Some(vgpu) = &rd.vgpu {
-+                state.reset_error = vgpu.api.reset(vgpu.gfid).err();
-+            }
-+        }
-+    }
-+
-+    fn reset_done(rd: &NovaVgpuRegData<'_>) -> Result {
-+        let mut state = rd.state.lock();
-+        let error = state.reset_error;
-+        state.resetting = false;
-+        rd.reset_done.notify_all();
-+        error.map_or(Ok(()), Err)
-+    }
-+}
-+
-+struct NovaVgpuDriver;
-+
-+kernel::pci_device_table!(
-+    PCI_TABLE,
-+    <NovaVgpuDriver as pci::Driver>::IdInfo,
-+    [
-+        (
-+            pci::DeviceId::from_id_vfio_override(pci::Vendor::NVIDIA, 0x2bb3),
-+            (),
-+        ),
-+        (
-+            pci::DeviceId::from_id_vfio_override(pci::Vendor::NVIDIA, 0x2bb5),
-+            (),
-+        ),
-+    ]
-+);
-+
-+#[pin_data]
-+struct NovaVgpuData<'bound> {
-+    reg: vfio::pci::Registration<'bound, NovaVgpuOps>,
-+}
-+
-+#[vtable]
-+impl pci::Driver for NovaVgpuDriver {
-+    type IdInfo = ();
-+    type Data<'bound> = NovaVgpuData<'bound>;
-+    const ID_TABLE: pci::IdTable<Self::IdInfo> = &PCI_TABLE;
-+    // SAFETY: VFIO hands the DMA ownership of the device to userspace. This driver never uses
-+    // the kernel DMA API for its devices, directly or through helpers.
-+    const DRIVER_MANAGED_DMA: Option<pci::DriverManagedDma<Self>> =
-+        Some(unsafe { pci::DriverManagedDma::new() });
-+
-+    fn probe<'bound>(
-+        pdev: &'bound pci::Device<Core<'_>>,
-+        _info: Option<&'bound Self::IdInfo>,
-+    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-+        try_pin_init!(NovaVgpuData {
-+            reg: {
-+                let vgpu = match NovaCoreVfApi::handle(pdev) {
-+                    Ok(api) => Some(VgpuRegistration {
-+                        api,
-+                        gfid: u32::from(pdev.vf_id()?) + 1,
-+                    }),
-+                    Err(_) => None,
-+                };
-+                let fb_bar = if vgpu.is_none() {
-+                    None
-+                } else if pdev.resource_flags(0)?.contains(Flags::IORESOURCE_MEM_64) {
-+                    Some(2)
-+                } else {
-+                    Some(1)
-+                };
-+                // SAFETY: The registration is stored in `NovaVgpuData`, this driver's bus
-+                // device private data, which is never leaked.
-+                unsafe {
-+                    vfio::pci::Registration::new(
-+                        pdev,
-+                        try_pin_init!(NovaVgpuRegData {
-+                            pdev,
-+                            vgpu,
-+                            fb_bar,
-+                            state <- kernel::new_mutex!(InstanceState::default()),
-+                            reset_done <- kernel::new_condvar!(),
-+                        }),
-+                    )?
-+                }
-+            },
-+        })
-+    }
-+
-+    fn reset_prepare<'bound>(_pdev: &pci::Device<Core<'_>>, data: Pin<&Self::Data<'bound>>) {
-+        data.reg.reset_prepare();
-+    }
-+
-+    fn reset_done<'bound>(pdev: &pci::Device<Core<'_>>, data: Pin<&Self::Data<'bound>>) {
-+        if let Err(error) = data.reg.reset_done() {
-+            dev_err!(pdev, "VFIO device reset failed: {:?}\n", error);
-+        }
-+    }
-+
-+    fn error_detected<'bound>(
-+        _pdev: &pci::Device<Core<'_>>,
-+        data: Pin<&Self::Data<'bound>>,
-+        _state: pci::ChannelState,
-+    ) -> pci::ErsResult {
-+        data.reg.error_detected()
-+    }
-+}
-+
-+kernel::module_pci_driver! {
-+    type: NovaVgpuDriver,
-+    name: "nova-vgpu-vfio-pci",
-+    authors: [
-+        "Danilo Krummrich <dakr@kernel.org>",
-+        "Zhi Wang <zhiw@nvidia.com>",
-+        "Simon Song <xinmengs@nvidia.com>",
-+    ],
-+    description: "NVIDIA vGPU VFIO variant driver",
-+    license: "GPL v2",
-+}
-diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
-index 06bc8508064d8..6f958cceeec03 100644
---- a/rust/bindings/bindings_helper.h
-+++ b/rust/bindings/bindings_helper.h
-@@ -118,6 +118,7 @@ const size_t RUST_CONST_HELPER_ARCH_SLAB_MINALIGN = ARCH_SLAB_MINALIGN;
- const size_t RUST_CONST_HELPER_ARCH_KMALLOC_MINALIGN = ARCH_KMALLOC_MINALIGN;
- const size_t RUST_CONST_HELPER_PAGE_SIZE = PAGE_SIZE;
- const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_RESET = VFIO_DEVICE_RESET;
-+const unsigned int RUST_CONST_HELPER_VFIO_DEVICE_IOEVENTFD = VFIO_DEVICE_IOEVENTFD;
- const size_t RUST_CONST_HELPER_GENLMSG_DEFAULT_SIZE = GENLMSG_DEFAULT_SIZE;
- const gfp_t RUST_CONST_HELPER_GFP_ATOMIC = GFP_ATOMIC;
- const gfp_t RUST_CONST_HELPER_GFP_KERNEL = GFP_KERNEL;
-diff --git a/rust/kernel/vfio.rs b/rust/kernel/vfio.rs
-index 2aad900e6d971..7aeadad206542 100644
---- a/rust/kernel/vfio.rs
-+++ b/rust/kernel/vfio.rs
-@@ -38,6 +38,9 @@
- /// Reset the VFIO device.
- pub const DEVICE_RESET: u32 = bindings::VFIO_DEVICE_RESET;
- 
-+/// Write a value to a device region whenever an eventfd is signaled.
-+pub const DEVICE_IOEVENTFD: u32 = bindings::VFIO_DEVICE_IOEVENTFD;
-+
- /// The context in which a VFIO device reference is valid.
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -331,19 +331,21 @@
+ /// Host-driven GMC engine IDs in hardware FIFO order, including any repeated IDs.
  ///
- /// Callback views can only be borrowed from the corresponding VFIO trampoline.
--- 
-2.43.7
+-/// # Invariants
+-///
+-/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots are the retained engine IDs.
+-#[derive(Copy, Clone)]
++/// The IDs are kept on the heap, so that the list can be moved without copying them.
+ pub(crate) struct FifoEngineList {
+-    gmc_ids: [u32; MAX_FIFO_ENGINES],
+-    count: usize,
++    gmc_ids: KVec<u32>,
+ }
 
+ impl FifoEngineList {
+     pub(crate) fn gmc_ids(&self) -> &[u32] {
+-        // PANIC: The type invariant bounds `count` by the array capacity.
+-        &self.gmc_ids[..self.count]
++        &self.gmc_ids
++    }
++
++    /// Returns a copy of the list.
++    pub(crate) fn try_clone(&self) -> Result<Self> {
++        let mut gmc_ids = KVec::with_capacity(self.gmc_ids.len(), GFP_KERNEL)?;
++        gmc_ids.extend_from_slice(&self.gmc_ids, GFP_KERNEL)?;
++        Ok(Self { gmc_ids })
+     }
+ }
+@@ -450,12 +452,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        // INVARIANT: The list starts empty and appends at most one ID per supported input slot.
+-        let mut fifo_engine_list = FifoEngineList {
+-            gmc_ids: [0; MAX_FIFO_ENGINES],
+-            count: 0,
+-        };
++    pub(crate) fn fifo_engine_list(&self) -> Result<FifoEngineList> {
++        let mut gmc_ids = KVec::new();
+         for (&gmc_id, &flags) in self
+             .fifo_engine_gmc_ids
+             .iter()
+@@ -463,13 +461,10 @@
+             if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
+-                // PANIC: At most one slot is filled per input, and the input has at most
+-                // MAX_FIFO_ENGINES entries, so the next retained ID always fits.
+-                fifo_engine_list.gmc_ids[fifo_engine_list.count] = gmc_id;
+-                fifo_engine_list.count += 1;
++                gmc_ids.push(gmc_id, GFP_KERNEL)?;
+             }
+         }
+-        fifo_engine_list
++        Ok(FifoEngineList { gmc_ids })
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands.rs
++++ b/drivers/gpu/nova-core/gsp/commands.rs
+@@ -70,8 +70,8 @@
+     /// Returns the host-driven engines in their firmware FIFO order.
+-    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+-        self.fifo_engine_list
++    pub(crate) fn fifo_engine_list(&self) -> &FifoEngineList {
++        &self.fifo_engine_list
+     }
+
+--- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
++++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+@@ -172,7 +172,7 @@
+-            fifo_engine_list: reply.fifo_engine_list(),
++            fifo_engine_list: reply.fifo_engine_list()?,
+
+--- a/drivers/gpu/nova-core/vgpu.rs
++++ b/drivers/gpu/nova-core/vgpu.rs
+@@ -164,10 +164,10 @@
+-    ) -> impl PinInit<Self> + use<'gpu> {
+-        let fifo_engine_list = info.fifo_engine_list();
++    ) -> Result<impl PinInit<Self> + use<'gpu>> {
++        let fifo_engine_list = info.fifo_engine_list().try_clone()?;
+         let vmmu_segment_size = info.vmmu_segment_size;
+-        pin_init!(Self {
++        Ok(pin_init!(Self {
+@@ -180,7 +180,7 @@
+                 fifo_engine_list,
+             }),
+-        })
++        }))
+
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -634,7 +634,7 @@
+                             &gsp_resources.boot_result.static_info,
+                             TOTAL_CHANNELS,
+-                        ),
++                        )?,
+                         GFP_KERNEL,
+                                      
