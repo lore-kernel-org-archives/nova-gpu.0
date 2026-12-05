@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796477825;
-	b=prHcRFNKY5CjgDGVSY8SMWXyV+/FMj0j4i1dr6rg9VvHgOKLMfDue4kH/P/wQeh9jmi/
-	 d9GE2+U+K1sngvxWztKh+VhENQdvJMJ/cP/vCVLkZIsnIwbDRKISu4d+NGAJjdYlnVqUj
-	 cI+JUN6aToEi79uFQyAg32Gboraaftq4cy7MZv4fdyVOLtNadI5VnI/WknQVJmHHT5kLZ
-	 kfvRayKdIXW84Bnf+LkUwQwiYHiOJNefgdF3RaMG5Q0WLDEuKMeq9wgUpgYLBD2OM80Db
-	 rBk3/J6rVJ1us/QiaZ1JAGqk9qn3J2lFYt74z2n3iQPfgMbSAbhG6bSCtjXwuFNiSEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796477825;
-	h=DMARC-Filter:DKIM-Signature:Received:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-ZohoMailClient;
-	bh=/juCD88uYeZjA9uHikXxovG3ss6XvhvG/zgcEJsIoEU=;
-	b=takyuz5d1St9/pavV9k7BnLSFmVa3RrWdhJqy3HCDk2VFUPt2NaIJuFauKUG2DilIGqr
-	 9hW621br+WGtTt2P/4JBGwJu0wy5IFu9SXP5yTrv9+M+CozKlSwJI4Nhyzw34RTPm/kg1
-	 C00j7eaD4L/GLkHrO8w05G+xu8p6FlnJc25NVkSlukpp3+ECusIKhneyhQ5NmoLcBNP4O
-	 am8M7IyyZ+ZgJabxQ32xruyJSLbaahAVklhVskNZGF6g5oXhH8LyOD6LeCq1sUQ3jrY1S
-	 zOwEeJc1gdvq8HK1z95XebY4Wakw1rhd1TEkaldCSlZHarJ/TDAU812sML+nh5nQAGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Sqaxy0aV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796482211;
+	b=KFG4FViw3UNs5M9H14wy71TgPBsEtrD5t94vK35WQrNBjRh/1qYbH6po5ZOcogoyN2Gq
+	 zaqRnGim2/5M8Kc2hYQVK3ZXkJ5KBgUXm0dU/B8H+2a0OKOuscc/lOHKK7foYvzjVjIqi
+	 KZoI7VGRuRuTmJ/TvbFLxAxMPhhMaV+oRoieczPdGoGVnxH+fQqgtO3JfevVnSil+CTDQ
+	 EAxJUfghk2GDPcSJYtR5nan/uPADnFTHu9yuKE2BaNzd4i3uD4JWtUs1EzSyoZUsCQreG
+	 WfDF+NgltKg9vTElS4xAhhAdNZmQElcoS+DdS5eHGbdyRGToO9XBNqsJoAhbQrJfhNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OzFDBWeBQ967fPEIGVFgqBvENwigXB9MhhEgk6dQjJ0=;
+	b=tA7oM4Lrae1LniM0alR8TqWAwMeUnzQN4XnNf6OP/O446jjMb6Azz056rQqaWD+WpbJi
+	 XbmeUK9ow9GYC2T7c3lOUyL0ybkKf6OMBE8B9bV1hp6TXlX0sUVBnu1sZNahxywK0+ut7
+	 3dEB2eMMOh9bTNBJ62vIBn0+WAjrnouSMzcpllsxOu1I2nkOBUmdvUAEf190ubgyOlIvL
+	 MHwzxpC7IilO0hmSAHzMoGsneLyBabHw+G2oVkJPpDW0QVDcgOnjJ0F1vRxpQA8zhEFZf
+	 b32I75r/5g2+hvgX1J1EFuatrJpcg+vrd5/g+AY97sX+QOu1ymhljK339wpI/woPQpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyRaCfnH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D1A606A322
-	for <nova-gpu@lists.linux.dev>; Sat,  5 Dec 2026 13:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D1A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B78606A322;
+	Sat,  5 Dec 2026 14:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Sqaxy0aV
-ARC-Seal: i=1; a=rsa-sha256; t=1796477797; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=UEakCmUTYkPOhtRzvWOgBT2SIqiQNrNYru+H6pefKEOE++OYzyzQl2ktq5YNZV3kv6a506Yo9D1wOOWowur2Qh/OLlm5XM7j7pPi1gSmfYJgJ9+T38H+jmvo72a37b1QydeqwAHxc3R0bZ2wcIl/ENX5CZKF/fy1vCvbWEb5ovo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796477797; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/juCD88uYeZjA9uHikXxovG3ss6XvhvG/zgcEJsIoEU=; 
-	b=eaeQwgyB1JRYUOF5xzAukdJAuWyyPZk1qLmmA2KcW8SF4Zw6HMSC6uydHhFLyZFLueodZpMOY1M7bIYJPPJoF6HLNRI2IfCuKI4tf4EGMms91iiu/w4ULLt7rBbCKg857nxhT46+3r74rZbSi+xcAcXFyVAZObTFgtgR1Bsejrg=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Sqaxy0aVDDCB6vlOqb0hpHJ0J4HVTbb8II1VGNoKo6tn7w/zdC+3FndGvIUq6NytyjRfcKTEIka8b8BxbHi3Tu3cseCptnTshQRW7qUgbTpwXOWjaq+goKUPbVB28fCoBf5clf8od7a7/IrgqxufI/OCS8nVrtlwA37ZF51bSvw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/juCD88uYeZjA9uHikXxovG3ss6XvhvG/zgcEJsIoEU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796477794387661.3615025590476;
-	Sat, 5 Dec 2026 05:36:34 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyRaCfnH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC31E1F0092B;
+	Sat,  5 Dec 2026 14:50:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796482211;
+	bh=OzFDBWeBQ967fPEIGVFgqBvENwigXB9MhhEgk6dQjJ0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fyRaCfnHvEnM1Tu055blO0yN6e/dqUmuCjYPReZLG+6FafNBqYU75w/8dh0rr/urm
+	 myEXauAGAIJBk2vWwTYowOLRaHzVj8/T+jdF+HWDIjaHR6V6Z75juOvqFeXazriS/8
+	 SZddqcjmUqKzvaBwq/nvvock1Dqoj0fnyh1Sfrs8M6C+cEurkIJ6/16ORSvqkPmu4l
+	 5wZWZcRxatfb8OJZgWtkGXq2zqvTW6OqqGdptuPJdu5rOCfi5Lv3XZmnSmk06to6Ek
+	 fKIYx4rRHkZZq38PdsSDfviyYChKNH2b0bsDTV3LhPxRSz4uHlwBYGT11KMqmH8Tn6
+	 vOUY98YWH2kGw==
+Message-ID: <sashiko-outbox-251657@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/2] gpu: nova-core: publish typed SR-IOV PF APIs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: "Zhi Wang" <zhiw@nvidia.com>, alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
+ R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>
+In-Reply-To: <20261204144900.286240-2-xinmengs@nvidia.com>
+References: <20261204144900.286240-1-xinmengs@nvidia.com>
+ <20261204144900.286240-2-xinmengs@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 14:50:09 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -57,65 +60,107 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v3 3/5] rust: drm: gem: shmem: Implement
- prime_import_sg_table callback
-From: Daniel Almeida <daniel.almeida@collabora.com>
-In-Reply-To: <20261205133515.GA551683@robin.jannau.net>
-Date: Sat, 5 Dec 2026 10:36:12 -0300
-Cc: Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>,
- Gary Guo <gary@garyguo.net>,
- =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Danilo Krummrich <dakr@kernel.org>,
- Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>,
- =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Sami Tolvanen <samitolvanen@google.com>,
- Lyude Paul <lyude@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- rust-for-linux@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org,
- nova-gpu@lists.linux.dev,
- stable+noautosel@kernel.org,
- Deborah Brouwer <deborah.brouwer@collabora.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <793B21E1-F015-4E61-99DF-EA1005F7B5E6@collabora.com>
-References: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
- <20261203-rust-drm-gem-shmem-imported-sgt-v3-3-8ca393e83e20@jannau.net>
- <0FBD4F41-517B-4108-AC90-9D89F960AA5F@collabora.com>
- <20261205133515.GA551683@robin.jannau.net>
-To: Janne Grunau <j@jannau.net>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-ZohoMailClient: External
 
->>>=20
->>>    /// The type used to manage memory for this driver.
->>> -    type Object: AllocImpl;
->>> +    type Object: AllocImpl<Driver =3D Self>;
->>=20
->> I think this should be its own, preceding patch, IMHO.
->>=20
->> This change is needed regardless. The problem only became apparent =
-now with
->> imported buffers, but it is otherwise a pre-existing issue.
->=20
-> I don't disagree but I forgot to split this off before I sent v4 out.
-> I don't think it justifies a respin. We're very close to -rc6 and I'd
-> like to see this in the pull request for v7.5.
->=20
-> Janne
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: sriov_enable() enables VFs when vGPU is
+  disabled
+- [Low] gpu: nova-core: unnecessary pin_data and existential lifetime on
+  NovaCoreVfApi
+--
 
-No concerns from my side
+commit 173e704bc431988bf97e2a84f11723ac19f1a271
+Author: Zhi Wang <zhiw@nvidia.com>
 
-Cheers,
-=E2=80=94 Daniel=
+gpu: nova-core: publish typed SR-IOV PF APIs
+
+This commit registers NovaCoreVfApi as typed SR-IOV PF data during probe,
+implements the sriov_enable() and sriov_disable() callbacks, and exposes a
+VF-side handle and instance guard for managing vGPU instances.
+
+> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driv=
+er.rs
+> index bea1b1b0844c9..34c35b5e648fc 100644
+> --- a/drivers/gpu/nova-core/driver.rs
+> +++ b/drivers/gpu/nova-core/driver.rs
+
+[ ... ]
+
+> @@ -154,4 +169,21 @@ fn probe<'bound>(
+>              },
+>          })
+>      }
+> +
+> +    fn sriov_enable<'a>(
+> +        _dev: &'a pci::Device<Core<'_>>,
+> +        _this: Pin<&Self::Data<'a>>,
+> +        token: pci::SriovEnable<'a>,
+> +    ) -> Result<pci::SriovEnabled<'a>> {
+> +        token.enable_all()
+> +    }
+
+[Severity: Medium]
+Can sriov_enable() enable hardware VFs on a PF that booted with vGPU
+disabled?
+
+probe() unconditionally installs _vf_registration even when
+VgpuState::Disabled leaves gpu.vgpu_manager() as None (for example on
+non-vGPU architectures or when FSP disables vGPU), so SriovEnable::enable()
+sees a non-null registration pointer and calls pci_enable_sriov().
+
+Writing to sriov_numvfs then creates PCIe VFs on a GPU whose GSP firmware
+booted in bare-metal mode without SR-IOV mode or WPR2 VF partitions, leaving
+unconfigured VFs that NovaCoreVfApi::handle() rejects with ENODEV.
+
+Should sriov_enable() check _this.gpu.vgpu_manager().is_some() and return
+Err(ENODEV) when vGPU is disabled?
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/vgpu_api.rs b/drivers/gpu/nova-co=
+re/vgpu/vgpu_api.rs
+> index b263e96098a80..1064e461cd269 100644
+> --- a/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+> +++ b/drivers/gpu/nova-core/vgpu/vgpu_api.rs
+
+[ ... ]
+
+> @@ -51,27 +52,38 @@ fn from(vgpu_properties: &VgpuProperties) -> Self {
+>  }
+> =20
+>  /// PF-owned operations available while a VF driver is bound.
+> -pub struct NovaCoreVfApi<'gpu> {
+> +#[pin_data]
+> +pub struct NovaCoreVfApi<'gpu>
+> +where
+> +    // The GPU resources are invariant in their lifetime, which outlives=
+ this API borrow.
+> +    exists<'gpu_resources>: 'gpu,
+> +{
+>      pdev: &'gpu pci::Device<device::Bound>,
+> -    cmdq: &'gpu Cmdq<'gpu>,
+> -    vgpu: Option<&'gpu VgpuManager<'gpu>>,
+> +    #[uses('gpu_resources: invariant)]
+> +    cmdq: &'gpu Cmdq<'gpu_resources>,
+> +    #[uses('gpu_resources: invariant)]
+> +    vgpu: Option<&'gpu VgpuManager<'gpu_resources>>,
+>      total_vfs: Option<NonZero<u16>>,
+>  }
+
+[Severity: Low]
+Does NovaCoreVfApi need #[pin_data] and exists<'gpu_resources>: 'gpu?
+
+Both Cmdq and VgpuManager already hide their internal invariant lifetimes
+behind their own existential clauses so they remain covariant, and Gpu itse=
+lf
+is covariant as relied on by NovaCoreApi::new().  The comment claiming the
+borrowed GPU resources are invariant is therefore inaccurate.
+
+Because any T implements PinInit<T, Infallible>, NovaCoreVfApi can remain a
+plain struct returned directly from NovaCoreVfApi::new(), avoiding the
+with_vgpu() and with_project_ref() closures and letting open_instance() take
+&self like close_instance(), reset_instance(), and is_available().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204144900.2862=
+40-1-xinmengs@nvidia.com?part=3D1
