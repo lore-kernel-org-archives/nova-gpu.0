@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684823;
-	b=dnRnpoD+kqYgUryJQJnTtkeXWI7pT5cS3hB2lX7x76rVG3Wmh5Z8Yki1kBny1zRbW24Z
-	 uhf3GBNH44t+GILEunq/eepaSQsCBao0zpnEg4x1KhHjv6ntFVf3yBTg/FKN7icW91gJF
-	 cisRcp5HGW2botJLakGzLJXzbRe6ljXzNgCisSrJKrvNiqCrMU9k3AFUREqhwpzvg3w62
-	 kPy1hfFGLn/P4ze/VB77FJ4vsGDBFYV38WUG30xtDloEa12gWl5zKtfmhKKAuA8dKnDnf
-	 65E059qIUUfXyccA0GKHykMR/KDTUuucisKpy/75cRy7t8Hzo8+BqLb/PJMTZtYGQYw==
+	t=1796686811;
+	b=IOusW4l2I5isnDjjCD3RsyLiR5KiTMnqHJnq4IIYKosNPR2Gce0yttOahEKP+JjpSt9c
+	 94cykHs7iybCqtaVlZgwBm0yRjO9/+lQZJnLeoJ7PSxX9wvWRP2+2Qjq4sW7NCiPaYLHn
+	 YC5uJpNLD5hwoYuA7mk7SvQ9ctCwm3OAlSa0MU+3uAPbaWotZwWMgJEPife2e0524knSh
+	 RQySb5kl5ApsxneSfqs52kecoO8qQVzf/djuGkVUVdjDRfJsPne2eXILA5iTCR3V6Fh6L
+	 K7b4x0P1/r5yFdkoW4I9L3E1yYKx2PYBeYrW0/AHI22IGagilWwjMnAtM6B7OCjAMJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
-	b=yP/ygvPmwP2+ALW40A3XlIFwvJpiGD7Xc5h8eGjpBkC+Jt3CIqtpQ6uca823xxhu/Glg
-	 8uxfexnhyCtjnKZUIqNvVaoOngYz/v27rXhpXnZt+pE3dgmljUU+Seh0qpO2hRXdzk6mm
-	 vwvD+IjTyLuD9eZk1s348Fe4p9cpKzrri/HXmBtGPDHI4h5wrXSpM2I5jlM2al+9Nrz44
-	 DdSFq5RoGNGbBJLj5j0mvKiAAfzFA1algYdFJpXqBtHS++1anK2BKv4dg4AZ6vk0j/8dP
-	 LadNp1ugLAv3ef9xfrXYjcC+fB+9U57I7q5Ib6XRzZ9D935cEmY1Vq92SqZVqYuM4hw==
+	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
+	b=z8QARc+c9Cjh29yAN0H7syDglm8uasXIdQ7Tc4+yEqWE7jhNvp2HwQjQmjbL8MhX+QIc
+	 nZO/s5CMXZVApYCNuI8ztuLMcwAqW4L72rQjuitcu+eWUBgNa1WvY5zFCK2WQ1oF51SZH
+	 fL+SgVKPcF2XfWyBvIlypha2moeMevI7AeHmVrNzPczBns2Bv0pWGlrVjGJDkfTlWhSlB
+	 CAI/Z1drB6DfcdbKYVOt803V/poROD17+3/T/YeQx28C0kfr5pN4+LSB7oj8PacLOo5T1
+	 EptDZr9jkNhdoXrtQwapHyG+HIIEBzx5WAzQub7btX4eXZquqI/jNa7+LMlyPxbyBzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14498606A32F;
-	Mon,  7 Dec 2026 23:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C2C606A31D;
+	Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C403B1F00936;
-	Mon,  7 Dec 2026 23:07:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1811F00936;
+	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684822;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
+	s=k20260515; t=1796686811;
+	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=obTZo42AaapEh5ILrXBL56mNvwIu/Aej7UCyC0E1cG2HDDfHj8jzn4nK8VP5nxNAN
-	 PcSMtJAkkRVE4W0tbQyi2mZJDBUDE8PaWbNYInSGYt8SUrW8+giSP1J0SrPj18UJJY
-	 s12NgAwhV/BaCSilNra9+aZDY8+Fw9rlB3gFD+EIo639aRb2CQXbnMXx9JlNCzmuXC
-	 PioUWV6XFzCcBg2MWDPTL6Rx1Jjblg09B2uiCHmle2vNAYTUUEUa2EaBufmBhncs2u
-	 SzHo4L3ytY+N0LDSkcbq17Ow0GSINWuEb9vYYY9h70boXU9DpDx58LPdVNUXQnexuA
-	 PSud4EVFL2TEw==
-Message-ID: <sashiko-outbox-255356@kernel.org>
+	b=VCAKSUzrAs2W0lobdqibOmvOrx6BC+xTZcUQeJGt+KfMbhNVOE8PxFlP4LMOzj2QN
+	 mheLKe0lDhb9x+gcpYxY6nioB7aSDkc2MgDUdLxor0IAryjrXwTXBkGSIRtd/unZpq
+	 woDV+rN0izoPQfI6s5BU+LIZ9oClQM4WD4uXUwkfmGimHhE3CyxrJpylVZm3+EJWDF
+	 iwe+fS5APs8ZoBq9ChBgjBN2mJMr1XPXm87rrDqMgIKK+bACXIsgtV1YqXUku8H/d6
+	 cTlNPBF2kPVQB19sPeTl/wdftsa7JeGv1pl8u/V6OKZ2Bqh9XA3hMuz3ShZ8YmJm0s
+	 SkhaPyl9ydEPQ==
+Message-ID: <sashiko-outbox-255402@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 21/34] gpu: nova-core: vgpu: query VF assignments and
- properties
+Subject: Re: [PATCH v7 22/34] gpu: nova-core: vgpu: add instance
+ create/destroy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
 Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
+In-Reply-To: <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
 References: <cover.1796642647.git.alkumar@nvidia.com>
- <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
+ <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:07:00 +0000
+Date: Mon, 07 Dec 2026 23:40:09 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -61,45 +61,107 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: stray pub(crate) widening of gsp::fw::r000_00
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: vgpu: VRAM pool retained on failed
+  create_instance()
+- [Low] nova-core: unnecessary SharedGpuMm wrapper around Gpu::mm
 --
 
-commit 3b5d14657231359e0b34fff72c48815f504060a5
+commit 3e7281c7984339ccc3269267225b243db257af34
 Author: Zhi Wang <zhiw@nvidia.com>
 
-gpu: nova-core: vgpu: query VF assignments and properties
+gpu: nova-core: vgpu: add instance create/destroy
 
-This commit adds firmware command helpers to query the vGPU type assigned
-to a VF by DBDF and to fetch and NVKV-decode the corresponding vGPU
-properties.
+This commit adds vGPU instance creation and destruction, pairing a
+pinned VRAM slot pool with an instance registry that reserves channel
+IDs and VRAM slots while keeping the pool cached after the last instance
+is removed. It also wraps Gpu::mm in SharedGpuMm so VgpuManager can
+allocate VRAM pools through it.
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index 7a2a45192c9a2..0ea27cb547b48 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -2,7 +2,7 @@
->  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
-AFFILIATES. All rights reserved.
-> =20
->  pub(crate) mod commands;
-> -mod r000_00;
-> +pub(crate) mod r000_00;
-> =20
->  // Alias to avoid repeating the version number with every use.
->  use r000_00 as bindings;
+> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+> index 87a88ada9e9fd..ec8c4581007c3 100644
+> --- a/drivers/gpu/nova-core/gpu.rs
+> +++ b/drivers/gpu/nova-core/gpu.rs
+
+[ ... ]
+
+> @@ -405,7 +406,8 @@ pub(crate) struct Gpu<'gpu> {
+>      ///
+>      /// Must be kept declared *before* `gsp_resources`, so that its comp=
+onents are dropped while
+>      /// the GSP is still operational.
+> -    mm: GpuMm<'gpu>,
+> +    #[pin]
+> +    mm: SharedGpuMm<'gpu>,
+>      /// BAR1 user interface for CPU access to GPU virtual memory.
+>      #[pin]
+>      bar_user: BarUser<'gpu>,
 
 [Severity: Low]
-Is widening r000_00 to pub(crate) needed here?  No code outside
-drivers/gpu/nova-core/gsp/fw.rs references gsp::fw::r000_00, and gsp::fw
-itself remains private to crate::gsp so vgpu cannot access it anyway.
+As reported by Danilo Krummrich on v6 [1], is wrapping Gpu::mm in
+SharedGpuMm needed here?
 
-drivers/gpu/nova-core/gsp/fw/r000_00.rs documents that the raw bindgen
-bindings must only be used through the parent gsp::fw module, so this
-looks like a stray change that breaks that encapsulation boundary.
+In GpuMm, buddy and tlb are already internally synchronized and accessed
+through &self; only pramin requires &mut self, and its mutable state
+(window_range and the hardware window base register) does not carry 'gpu.
+Synchronizing Pramin internally would keep GpuMm covariant and shareable
+as &GpuMm, avoiding the coarse outer SharedGpuMm mutex that serializes
+VgpuInstancePool::new() buddy allocations with other GpuMm users.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
+re/vgpu/instance.rs
+> new file mode 100644
+> index 0000000000000..06a952676cf99
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
+
+[ ... ]
+
+> +        if replace {
+> +            // Release the old reservation only after all its borrowers =
+are gone.
+> +            self.pool =3D None;
+> +            self.pool =3D
+> +                Some(vgpu.mm.with_locked(|mm| {
+> +                    KBox::pin_init(VgpuInstancePool::new(mm, layout), GF=
+P_KERNEL)
+> +                })?);
+> +        }
+> +        self.pool
+> +            .as_mut()
+> +            .ok_or(EIO)?
+> +            .as_mut()
+> +            .with_project(|this| this.registry.create_instance(vgpu, inf=
+o))
+> +    }
+
+[Severity: Medium]
+Can VgpuInstances::create_instance() leave a newly allocated
+VgpuVramSlotPool pinned in self.pool when creating the first instance
+fails?
+
+When replace is true, self.pool is cleared and assigned the new pool
+before registry.create_instance() runs. If allocate_instance() then fails
+(for example with EINVAL when max_instance > total_channels, or ENOSPC in
+chid_pool.reserve_ids()), the error propagates without clearing self.pool,
+pinning the full-layout VramBlock indefinitely with zero active instances
+and having already evicted any previously cached pool.
+
+Also, InstanceRegistry::create_instance() calls
+self.instances.reserve(1, GFP_KERNEL) before allocate_instance() checks
+duplicate GFID/DBDF, max_instance, and channels_per_instance, so rejected
+calls can over-allocate capacity or return ENOMEM instead of EEXIST,
+ENOSPC, or EINVAL.
+
+Validating channels_per_instance before replacing the pool, keeping the
+new pool in a local variable until registry.create_instance() succeeds,
+and running the pure checks before reserve() would avoid both issues.
+
+[1] https://lore.kernel.org/r/DNCD8960M1ZK.P9ZOHXOW58O6@kernel.org
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D21
+t.alkumar@nvidia.com?part=3D22
