@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605646;
-	b=bpdD2XU00AVfb1c0P8x4uGyEcd1hTBQKyubufaX0Z7EaeoSm9OoPr5d5iF8TKbFfmctP
-	 UI2XRhCxl9Z+AsxFuDtD4TyJQv+PX+228MaLah/gpPd5XvWMFFKe+O7GqgFFY/8aIull7
-	 K012sTdpzC+bR2Iiqm5Q6WOo/SI7kkPC98eJSAzKkCCEKbfJINjsg/2ealjs8ucN96AGY
-	 eaMOqQUrsL1kVGnyxIsXw/LXZgj9JTEsNlP6DtcumDIfEFXVt37Qbvriscd44q6OUXcsY
-	 eDB/CHPgFKs8tjrsdexcwwAzFuLTdt8FZyBPvMIVTGgBlVZpWan7tGYAsG3r+i8/pXg==
+	t=1796606266;
+	b=nmmZZ2BLU9QhKL9YhYZiakOlfsu4FTcnzbxphlVtKa0kj7RPIa3IvoD/qjqLfvWhRq2h
+	 QkbhQkCMCLsbK1gG/pJnJfvJnaXjPB+CjJHU3fxeF99zzt7GP/UwnGdKspViCTs8uYaew
+	 F7zBp2OwAIBWZifYjPKLP7Sj4ma8Ho3/WSZmOjNJ8WKrwXkP8fTzpv04Bb8TrjrN0cdrn
+	 JOrnduztCSIiH1bfo3CSkvog85G6Bjnd9f4Tg/VbYSg43GpgqsvPjldzgnmXbKA0jS5M3
+	 YkvtRL6nEknhbVhbjTrMbH5uJa/9S8hsL9d6sq1Rvjq4Iqn8X2qcSnV/4/Qf5z+x4Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606266;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2RUMuPV8Wr2xb3G8+CWk2ItNTYJCV7w31wbJTLrxo1s=;
-	b=OiskGmXVq2GqkJJudQosrjH7kNkAf650Ngm3u1biNn/tSNSrSnRBjSwcdxxyf4rHOawZ
-	 9DX0ESnE0+nHPT979sxm/xEXIu7nrJTB/S7H/m3LC3VnpU05bjoeX0ONHsMgVhkWX+lGt
-	 9EVk2YvrlZh7kmjUkf0AhW4F2z98GiU5nz5AmdISPWUKTWQqjQy3Mj8yGUrfuLkhtARO+
-	 pBaD3ys1GSgKYGQ67ILJy0PcQ6NWDQXy6l9bLKsPVvte01Nnn8+B5rlaP13urehPY37p+
-	 /uchXhdMZ2GFanQP02ppR8EpsUlCbphvhY4JBGW1ZcBAldNfFjD0+9rfoq2tt/cIDjw==
+	bh=brI/vgXkJlHQ1FOKgVFHCvMabZYkU8mKczM321M5IFo=;
+	b=OhRsKGo+ZUnFHsrdfBwzMAM8jLCNOibCNrwC6ks6ZN4lPKWp9JSXKgs7WOTjK4iqZPbT
+	 O4FMNrDerUZLidHR+77Q8edHi31EYEckYE5Q622xbeL0AXhEeQo5EJ3qzmhWKna2NNP8P
+	 dV+uBUp3CyHdNde9oWnss9dAkn+btbsnN3BdXiKFAJVMFMyorwyShHtNRy7ZJKZKry4pJ
+	 88FZn4611h2hvHNo3LJyHZBkSIfKCHoL4nzHWWgayYe8nvLgNUnd0yOBUYAAzRieBMzCA
+	 zCMPNkqk8kNgNOyChym7tgx4F3LH0L6wNLSs6XY/tJj1FBOLXQgGxBk3roER8GtriDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WF1ppA8O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHrappjs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11F8606A31F
-	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 01:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C29606A31F
+	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 01:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WF1ppA8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A751F00936;
-	Mon,  7 Dec 2026 01:07:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHrappjs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA7E1F0093B;
+	Mon,  7 Dec 2026 01:17:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796605645;
-	bh=2RUMuPV8Wr2xb3G8+CWk2ItNTYJCV7w31wbJTLrxo1s=;
+	s=k20260515; t=1796606266;
+	bh=brI/vgXkJlHQ1FOKgVFHCvMabZYkU8mKczM321M5IFo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WF1ppA8OBYz/cqhw4JK7UVB+K1qtq88l5OCmdIZLFGqMUXWCbIwPz0F08nRZV0KTZ
-	 xiwaIi09o/2OFnfK6szwbJYCVpF1XXYqUnGO9FHDKblxIUU8DEFAZe4zEPtzkkmKu5
-	 aQN3PMLFfs6RrS1wEObmRASh7jUqzB3vTQvNXPX3TaWo7QSnJszsE8YUHiHDpkH+jV
-	 AHQzJJlGCAPgDInEJB/TdxNZerZKzIERVUgdqCEskEL5t7VQHveVine5RrYhGIiW7z
-	 OaSovLqgd88+4a0pxUvzqYbc9glTC+Smd0NfhHzfhynj7sLZnaUu//BBf86g+ez8CZ
-	 f9ztIn8SQoenQ==
-Message-ID: <sashiko-outbox-253078@kernel.org>
+	b=GHrappjsK0tTsMY5a/p5PmD6iMNWrkG9cMNQW9OWoUTi6AW6oP12lSBmGI1Szn3c+
+	 YvJ1m/uOIXGBJ8K4luJ2Zwmo+4Xe7Kf1t5P1XtfVZNw2bnqrxm2p77gdOB1BQRWUCp
+	 29io5bgfaVpeCp/YNNIVUaZ+LtyZCDnD/WH2fF3VAZ16TXK0uNhHr/JHaOL2/eBxwR
+	 orp8FXVtDav3w9qgdUKPm0QNui6YzkVJ5LbtFR4kkJzw2icIbYxRCi7zmeKUGBsSmD
+	 dlPW4HuNNJ3i9VZdw/8v/9Odyd90kAX9Cijb3HYfl6xJ8+It52w9qRjYtX1LTC3xB4
+	 3DLOuNW/0sSSA==
+Message-ID: <sashiko-outbox-253085@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/3] nova-core: only bind to GPUs when explicitly
- requested
+Subject: Re: [PATCH v5 1/3] drm/nouveau: only apply DSM side effects to
+ bound devices
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dave Airlie" <airlied@redhat.com>, "Lyude Paul" <lyude@redhat.com>, "Danilo
  Krummrich" <dakr@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>
 Cc: dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev
-In-Reply-To: <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
+In-Reply-To: <20261207-nova-nouveau-gsp-v5-1-44e7c28a72a5@redhat.com>
 References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
- <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
+ <20261207-nova-nouveau-gsp-v5-1-44e7c28a72a5@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 01:07:24 +0000
+Date: Mon, 07 Dec 2026 01:17:45 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -62,65 +62,244 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nova-core: nova-core.bind_gsp=3D1 alone does not override
-  nouveau
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] drm/nouveau: nouveau_unregister_dsm_handler() clobbers foreign
+  handler
+- [High] drm/nouveau: runtime PM NULL deref and D3cold race in
+  nouveau_drm_probe()
+- [Medium] drm/nouveau: TOCTOU mismatch on parent->bridge_d3 between
+  init and probe
+- [Medium] drm/nouveau: nouveau_drm_remove() fails to revert
+  pci_d3cold_disable()
+- [Medium] drm/nouveau: vga_switcheroo handler not released on last
+  device unbind
+- [Medium] drm/nouveau: unconditional pci_d3cold_disable() expands ACPI
+  DSM quirk
+- [Medium] drm/nouveau: race in nouveau_register_dsm_handler() leaves
+  handler NULL
 --
 
-commit 9122ad4a63db7a762a36d36bfa1698a9d4933125
+commit 961f5711d034cd9474e0118ab582e468f0c8544c
 Author: Dave Airlie <airlied@redhat.com>
 
-nova-core: only bind to GPUs when explicitly requested
+drm/nouveau: only apply DSM side effects to bound devices
 
-This commit adds a bind_gsp module parameter to nova-core so that probe()
-returns -ENODEV by default when nouveau is built with
-CONFIG_DRM_NOUVEAU_BIND_GSP enabled.
+This commit moves the D3cold disable workaround and vga_switcheroo
+handler registration out of module init into nouveau_drm_probe(), while
+keeping DSM detection at module init.
 
-> diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/n=
-ova_core.rs
-> index 84f7778445926..f5481112d49e3 100644
-> --- a/drivers/gpu/nova-core/nova_core.rs
-> +++ b/drivers/gpu/nova-core/nova_core.rs
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_acpi.c b/drivers/gpu/drm/nou=
+veau/nouveau_acpi.c
+> index 9e6906490db59..a42d54a61fa8b 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_acpi.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_acpi.c
+> @@ -225,12 +225,10 @@ static void nouveau_dsm_pci_probe(struct pci_dev *p=
+dev, acpi_handle *dhandle_out
+> =20
+>  	*has_pr3 =3D false;
+>  	parent_pdev =3D pci_upstream_bridge(pdev);
+> -	if (parent_pdev) {
+> -		if (parent_pdev->bridge_d3)
+> -			*has_pr3 =3D pci_pr3_present(parent_pdev);
+> -		else
+> -			pci_d3cold_disable(pdev);
+> -	}
+> +	if (parent_pdev && parent_pdev->bridge_d3)
+> +		*has_pr3 =3D pci_pr3_present(parent_pdev);
+> +
+> +	/* D3cold is kept disabled for bound devices in nouveau_drm_probe(). */
+
+[Severity: Medium]
+Can optimus_skip_dsm and pdev->no_d3cold diverge now that
+parent_pdev->bridge_d3 is sampled separately at module init and at probe?
+
+parent_pdev->bridge_d3 can change via pci_bridge_d3_update() when sysfs
+d3cold_allowed is toggled on the GPU or a sibling function between
+nouveau_drm_init() and nouveau_drm_probe().  If bridge_d3 flips from
+false to true in that window, optimus_skip_dsm stays false while probe
+skips pci_d3cold_disable(pdev).
+
+That allows both Optimus _DSM and bridge _PR3/D3cold to run together,
+which commit 279cf3f23870 ("drm/nouveau/acpi: use DSM if bridge does not
+support D3cold") was meant to prevent.  If it flips from true to false,
+optimus_skip_dsm stays true while probe permanently sets pdev->no_d3cold,
+preventing power-off via either path.
 
 [ ... ]
 
-> @@ -97,6 +115,10 @@ fn init(module: &'static kernel::ThisModule) -> impl =
-PinInit<Self, Error> {
->              default: false,
->              description: "Keep the GSP-RM log buffers in debugfs after t=
-heir GPU is unbound",
->          },
-> +        bind_gsp: bool {
-> +            default: !cfg!(CONFIG_DRM_NOUVEAU) || !cfg!(CONFIG_DRM_NOUVE=
-AU_BIND_GSP),
-> +            description: "Bind to GSP-capable GPUs, making nova-core the=
- default NVIDIA driver",
-> +        },
->      },
+> @@ -315,22 +311,22 @@ static bool nouveau_dsm_detect(void)
+>  		pr_info("VGA switcheroo: detected DSM switching method %s handle\n",
+>  			acpi_method_name);
+>  		nouveau_dsm_priv.dsm_detected =3D true;
+> -		ret =3D true;
+>  	}
+> -
+> -
+> -	return ret;
+>  }
+> =20
+>  void nouveau_register_dsm_handler(void)
+>  {
+> -	bool r;
+> +	static atomic_t registered;
+> =20
+> -	r =3D nouveau_dsm_detect();
+> -	if (!r)
+> +	/* Called from the first successfully bound device: nouveau must not
+> +	 * claim the vga_switcheroo handler slot while it owns none, e.g.
+> +	 * when all of its GPUs were left to another driver.
+> +	 */
+> +	if (atomic_xchg(&registered, 1))
+>  		return;
+> =20
+> -	vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
+> +	if (nouveau_dsm_priv.optimus_detected || nouveau_dsm_priv.dsm_detected)
+> +		vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
 >  }
 
+[Severity: High]
+Does nouveau_unregister_dsm_handler() now clobber another driver's
+vga_switcheroo handler on module unload?
+
+nouveau_drm_exit() calls nouveau_unregister_dsm_handler(), which still
+checks only nouveau_dsm_priv.optimus_detected ||
+nouveau_dsm_priv.dsm_detected and calls
+vga_switcheroo_unregister_handler() unconditionally.
+
+Because registered is local to nouveau_register_dsm_handler() and the
+return value of vga_switcheroo_register_handler() is discarded, unloading
+nouveau after binding zero devices (or after a failed registration)
+clears vgasr_priv.handler owned by another driver such as nova-core.
+
+That can cause a NULL pointer dereference in
+vga_switcheroo_runtime_suspend() or vga_switcheroo_power_switch() for the
+other driver.  Tracking registration in module state only when
+vga_switcheroo_register_handler() returns 0 would prevent this.
+
 [Severity: Medium]
-Does passing nova-core.bind_gsp=3D1 actually make nova-core the default NVI=
-DIA
-driver?
+Should the vga_switcheroo handler be released when the last device
+unbinds rather than only at module exit?
 
-In drivers/gpu/drm/nouveau/nouveau_drm.c, nouveau_bind_gsp depends only on
-compile-time Kconfig options and does not inspect nova-core.bind_gsp.  With
-both drivers built and CONFIG_DRM_NOUVEAU_BIND_GSP=3Dy, booting with
-nova-core.bind_gsp=3D1 alone leaves both drivers trying to bind to GSP GPUs.
+registered is a one-way flag and nouveau_drm_remove() never unregisters
+the handler.  If all GPUs are unbound from nouveau via sysfs while the
+module stays loaded (or when built-in), nouveau keeps occupying the
+global handler slot with zero bound devices, causing another driver's
+vga_switcheroo_register_handler() call to fail with -EINVAL.
 
-When both drivers are built-in, drivers/gpu/Makefile links drm/ before
-nova-core.o, so nouveau registers first and claims the GPU while nova-core
-never binds.  When both are built as modules, they race during PCI
-autoloading.
+Counting active bound devices instead of using a one-way flag would allow
+releasing the handler on last unbind and re-registering on rebind.
 
-Switching drivers at boot requires setting both parameters (nouveau.bind_gs=
-p=3D0
-nova-core.bind_gsp=3D1); the bind_gsp parameter description and the commit
-message should reflect that bind_gsp only controls nova-core's own binding
-and does not disable nouveau.
+[Severity: Medium]
+Can atomic_xchg(&registered, 1) let a concurrent probe finish and
+runtime-suspend while vgasr_priv.handler is still NULL?
+
+On a dual-NVIDIA v1 DSM system under async probe or concurrent sysfs
+bind, two devices can enter nouveau_register_dsm_handler() at once:
+
+CPU0                                  CPU1
+nouveau_register_dsm_handler()
+  atomic_xchg(&registered, 1) =3D=3D 0
+  vga_switcheroo_register_handler()
+    mutex_lock(&vgasr_mutex) ...
+                                      nouveau_register_dsm_handler()
+                                        atomic_xchg(&registered, 1) =3D=3D 1
+                                        return;
+                                      /* probe finishes, runtime suspend */
+                                      vga_switcheroo_runtime_suspend()
+                                        mutex_lock(&vgasr_mutex)
+                                        vgasr_priv.handler->switchto
+                                          <-- NULL pointer dereference
+
+vga_switcheroo_runtime_suspend() and vga_switcheroo_power_switch()
+dereference vgasr_priv.handler without checking for NULL.  Serializing
+registration with a mutex instead of atomic_xchg() would ensure
+vgasr_priv.handler is populated before any caller returns.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouv=
+eau/nouveau_drm.c
+> index 5e1336615cf6d..14fe9b00ecca5 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_drm.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
+> @@ -914,6 +915,13 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
+>  	drm_client_setup(drm->dev, format);
+> =20
+>  	quirk_broken_nv_runpm(pdev);
+> +
+> +	/* Keep D3cold disabled if the upstream bridge never enters D3 itself. =
+*/
+> +	parent =3D pci_upstream_bridge(pdev);
+> +	if (parent && !parent->bridge_d3)
+> +		pci_d3cold_disable(pdev);
+
+[Severity: Medium]
+Should pci_d3cold_disable(pdev) stay restricted to x86 ACPI
+CONFIG_VGA_SWITCHEROO Optimus systems rather than running unconditionally
+for every PCI device?
+
+Previously it lived inside nouveau_acpi.c (CONFIG_X86 && CONFIG_ACPI &&
+CONFIG_VGA_SWITCHEROO) to keep bridge _PR3 D3cold from clashing with the
+Optimus _DSM path.  Calling it unconditionally here caps the device to
+D3hot in acpi_pci_choose_state() on non-x86 ACPI platforms or builds
+without CONFIG_VGA_SWITCHEROO.
+
+It also permanently latches pdev->no_d3cold on non-Optimus systems when
+parent->bridge_d3 is only transiently false at probe time due to a
+sibling function on the same bridge, preventing pci_bridge_d3_update()
+from re-enabling bridge_d3 later.
+
+[Severity: Medium]
+Does nouveau_drm_remove() need to call pci_d3cold_enable(pdev) if probe
+disabled D3cold?
+
+pci_device_remove() does not clear pdev->no_d3cold, and
+nouveau_drm_remove() restores pdev->pm_cap from drm->old_pm_cap but does
+not undo pci_d3cold_disable(pdev).  If a GPU is bound to nouveau and
+later unbound to hand off to vfio-pci or nova-core, pdev->no_d3cold
+remains stuck true for the next driver.
+
+Recording whether nouveau transitioned pdev->no_d3cold from false to true
+and calling pci_d3cold_enable(pdev) on remove would avoid leaking the
+workaround without overriding pre-existing PCI quirks.
+
+> +
+> +	nouveau_register_dsm_handler();
+>  	return 0;
+
+[Severity: High]
+Can runtime autosuspend run before pci_d3cold_disable(pdev) and
+nouveau_register_dsm_handler() execute here?
+
+Inside nouveau_drm_device_init(), nouveau_vga_init() installs
+vga_switcheroo_runtime_suspend() on v1 DSM systems, and
+pm_runtime_allow() followed by pm_runtime_put() arms autosuspend on pm_wq
+before drm_dev_register() and drm_client_setup() run:
+
+nouveau_drm_probe()                     pm_wq
+  nouveau_drm_device_init()
+    nouveau_vga_init()
+      vga_switcheroo_init_domain_pm_ops()
+    pm_runtime_allow()
+    pm_runtime_put()
+  drm_client_setup()
+                                        vga_switcheroo_runtime_suspend()
+                                          vgasr_priv.handler->switchto
+                                            <-- NULL pointer dereference
+  pci_d3cold_disable(pdev)
+  nouveau_register_dsm_handler()
+
+If autosuspend fires during drm_dev_register() or drm_client_setup() (or
+after userspace lowers autosuspend_delay_ms), v1 DSM laptops hit a NULL
+pointer dereference on vgasr_priv.handler in
+vga_switcheroo_runtime_suspend() or vga_switcheroo_power_switch().
+
+On devices with !parent->bridge_d3, nouveau_pmops_runtime_suspend() can
+also enter PCI_D3cold prematurely and race on the struct pci_dev bitfield
+word shared by pdev->ignore_hotplug and pdev->no_d3cold.  Running both
+steps before runtime PM is enabled would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-nova-nouve=
-au-gsp-v5-0-44e7c28a72a5@redhat.com?part=3D3
+au-gsp-v5-0-44e7c28a72a5@redhat.com?part=3D1
