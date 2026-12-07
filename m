@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796604990;
-	b=GYYpPQvs6mGyvbjq3cCoWNgQEac/h8k2cvDze8ZLxqtjKiobu6janxIRw1Oss6PpisOt
-	 Wug4ZWRlzm4Z6Oqvn08ZaZXB3TzpqkP/Muo0x08jtNrC4seWL7Dl0D+zYcOyxmgKMvZlz
-	 P3JcP5x50CAJzmoMoYObBVl/y+cFaieHiEVfwJclMwQv43mJfbYEKW/O94vXb2VCOWRIT
-	 bpUAz1jezk+DsGhUlzhTicrPdeMLWB90XSvlu1dkztZ5we7o25blenE3oS3prZCAnVQAf
-	 gywFSU/qcOkV2tEuGhVeGORwEBecTvHSTz7sIZ6gYGPx9nVHcsZotWzZeknR3bw48HQ==
+	b=N8Vu1ZMLb7lwrQOPmbDAODkLvYkRETvgJIXPzq4m4yFex7WE1viEi4N1yanZy7of2gh1
+	 OIEJGqMwXBngUESK5SuxYmXE62C19WYRa8qo2DBvXRfGGT8oDgC5znS1e0f7zg4nAFlzF
+	 rWze6W8a0/4MgYO+YmqvUJq3p2uUfrs/QVlYcG/ghXCqpTMDvQqgS06w0dAuj/vfGDMNt
+	 58lRONfUJU9Gpiw8pq8EiM4Q12wKdwi4flTIDKFo/STql34B3X9PAXQQ4YVDAQAfQ+Zfj
+	 Leksg1+gJ68ZNuZM0KRDbRbyuQpyTiX9Rwt7araA/bsznMHQm1bXzqs+by6z8lJrvmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796604990;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q67TghQtwiLPWJhr2WmG4vNDnjmJRrhxL9CawgXfTW8=;
-	b=a71ZVYXD7a05EpT7s7u8uk5Rr3EMqEG8jtH5WAXFxbFHZVbDr6a7wLy7ZqR1IIYlA8l8
-	 KpCSa73zPbkRum2twOS2rGjvXZR15iPF9Dd87Bf9qvwiX+hlDFlK1IQaOWE0ls5uiHGzf
-	 XFgJHhm+m2lP7stIE76HCBAO2D26FmYZRK+0R4RXCiSIff83aMtqBur/4+uXcIK0NQNhB
-	 HW2CalBZb97VkaXLsDmErbYGSKBS9w1Jz8Je4jpRjBnwF0bJjgD4Uv+YwqdoxESN0sU1I
-	 BbOVDESTHhbV+aQWI5Dm2z0E2yeQh1LUBe6KUsaWPXhfHow4gDxHLaWlWYd/bVTANyw==
+	bh=SxBlv/BbDFVPVOV2n8NlYoom0Rp1KmtzaU5sFsRpe/Y=;
+	b=V5Hff9T3jhH+UabqcREM3rdDa3fD70pYWJwxiPj3aibzE+pR6uQk7qIebJhPwz386yCj
+	 Q9RnzwVQliexsA97arz1C8/o8Dcuz19RiywKocQeXI81Ma1ZChG+8z9vqP0u68IFehZ68
+	 LJyWkaugyrBNZlF65vNZ+DmUr65Ybmp1iBPzOoSC6f9LbJgy4W2sR59LOBMd1HpoSBS2D
+	 f6Y4vVg8UGeZqpzdxSpniCpOVlkt3NGajemRmTibsIJ+t8HNgJe7Ohdm1OrDcVZlVIjT3
+	 8RQR0L7u0miP2P92yRxmChweiIp/fHAc6z6z6ijQd9NJK/B/laWutKeq8V4jJJOdv7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unba9tSf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8AdjJBc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22833606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C2EE606A31F
 	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 00:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unba9tSf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B8AdjJBc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796604989;
-	b=nQUEb9rdR3JWiLkCGyIxVTzgKRgtNXnf7JB5qvJq3xrh0yHhETCDoxdnzg4ESQsGkIeQ
-	 slaPX2NAQY46IvGqf8yx+gs3ar2fq5IQwCQ7uZBdvBBNfOzMN/0xYanEnh9ChrzfC8OSN
-	 9G6tIC/QbVg3WXen21Av5frrak3Vi060LeBZFBloDHGUWxMK6Lo1/i4+0VV12sgFYWFvo
-	 6iKOa7L+Bl3kURrWBPD4sf3VUY9xbjBByUEPQfQM6w3ewcYWAC0oITvVaa5DTReFXn7Xq
-	 KCq4WuNyuqk2w5Kxyv6SZJQULdN7fXPC9gGVSBnbaMOtlxlOQz2zxQY0KVBpnHzwPdQ==
+	t=1796604990;
+	b=mzFMPuBQGKa4jgpHUQELL8GXpLOiaBtLXEk1m+AIj/JcdFRj5EaoMiIk0rDXpaBjTTzg
+	 sYBxKXJVSyMRPRIa7PXn2//pzhlv+1NXeyUIt7cXiIqExnjfB8QmNgLa6w2/VX+MUYF6W
+	 kVxeZ/BtJnt7JD6dcK6Q6/JD9v7ZBwefBpBjSeMLgviI3B8PNoBM8itTC++/wHyesdLkN
+	 222rNk4vrvd1L6PeOV58lEbRKHo6tSRifYDjIqIrYfiPoznoyAsRF+TtJn9IJN4vJwoPZ
+	 dSSzR/8GsVUvWVXlzCYKugzUaKD3zkpIB90062rez6vg18gv/AMx/bEDIVrW9Wt9iCw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796604989;
+	c=relaxed/relaxed; t=1796604990;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q67TghQtwiLPWJhr2WmG4vNDnjmJRrhxL9CawgXfTW8=;
-	b=TpyyDCSXrUilrQIKztx1vrllt9igmS6FQ4EVRgnBocrmzInkGi8SksDCFteE7e7jzOtT
-	 X5bNPH+XxuArswBmphgnzg/JYtvCiVLneQUmLXuUCYTxipLE49AvpeBzDv0i13P56ihEl
-	 Zkjjte7uBHFmKdYBfbJJ5cosdjbPoEIDkCQIlUxnwEtdkRz4xCEvvrPW+LHLNBBGO6+t/
-	 9vu+Sv6yJq606YWwsAay8bpeKpnHBmrb5qThdYJ4jGrhi9uxS48/aAPzf8oOIjAbapmpY
-	 A1q8FLY3NT4xl7H5cW3UsdTwUPVosgxOLT60pHrS1Y1SRbxL+6sn7R95hfLZi9a2zLA==
+	bh=SxBlv/BbDFVPVOV2n8NlYoom0Rp1KmtzaU5sFsRpe/Y=;
+	b=YlcLdE8AklrUTQLhb9cLoArw0It5lgjn+VsAXRbl+Eg/8InjHSIpjueoC9l6wM5mxLpz
+	 GFFcC5S3q4rBDHJ8lEgedmLgytPPS4BE587nL0oQ9MndDvtEj9wfPvuJHO4KvvAnlawSk
+	 F4kqcAGV2MGyWY5civl8KljB/cPHiPKlVCx+QAf6ZI5YB/7Se3qF0o4uinN5CouzaoPoC
+	 AAjNH86I5fuhzBggTvhhw2zAxCYG3n8dGbbaGl4MzI8cdxLJUVEOzPzMu5/Cj+VO/4Mqh
+	 a5iRV0u9BuQsPvXy7NyXy6V1htnKHMZChJcLBWJO5jgMh9myOlBLnNscaYVSot0Rwbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3D0B71F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 915EF1F00A10;
 	Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796604989;
-	bh=Q67TghQtwiLPWJhr2WmG4vNDnjmJRrhxL9CawgXfTW8=;
+	s=k20260515; t=1796604990;
+	bh=SxBlv/BbDFVPVOV2n8NlYoom0Rp1KmtzaU5sFsRpe/Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Unba9tSfEijT57Hik88lvYDZQB+hP0RC+kT2kXZQDfOp7Ee4lYcLJHNCCu9nvuHwp
-	 Ko7gveXKoZNAJ7p+6r2PgA/z9T3YNntzht0uEAnoRW/5v1aIcZ7HMZgHjzteORlyOO
-	 1+3OcSLu0CWmUia2/lYAYlmRrlfqCmUHuZpNO/gtFp8aJe94FOqEzZeVveXtDsugpF
-	 xAchIUvaesKNNTV1ZHLa7q++hYowp+PIl4/tmEmz/DvbuPtye4BRBTwIi2wuJubZ7h
-	 kMNasdB47BR5j06hXagnR8D2BBV+8GSCWOyKg7PuNcNcuz9RMOVKI6Rr2byWB5E2bh
-	 lIeFGpa8IscqQ==
+	b=B8AdjJBc/Clq7/cF1vALziEmYg5XIyrPmIbMHGOQYlN4j99T0zSRPTFv09+TTP61U
+	 Xs3sW82sIR6g8nX7yVKtziLuJkqh0N0hopgaydHP0IxBQTROLwXRhw3WwcwSUl4x/F
+	 9iZ6KxiXcaq+VVJQdWQ9HRlA7pxpm3Xpf2Z7CKw46LrT1jr8FeKwoBvtidC0B/DAI6
+	 VgyAgenmsQRHx8n4ueXT7hRsWpa5GWjst2Jdy2zn6rCTU4+5Cs6zAgHljq4ANZjdRe
+	 aoOdqnpyLJoY06qVaG+48Pg/BvDIirJg7Mufu9AEySePsQTxYfajoXX3ic5ozR85aT
+	 4agtaK1I5ds5w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C0F8950A13;
-	Mon,  7 Dec 2026 00:56:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 210D550A1E;
+	Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
 From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
-Date: Mon, 07 Dec 2026 10:56:17 +1000
-Subject: [PATCH v5 1/3] drm/nouveau: only apply DSM side effects to bound
- devices
+Date: Mon, 07 Dec 2026 10:56:19 +1000
+Subject: [PATCH v5 3/3] nova-core: only bind to GPUs when explicitly
+ requested
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-nova-nouveau-gsp-v5-1-44e7c28a72a5@redhat.com>
+Message-Id: <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
 References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
 In-Reply-To: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -92,21 +92,21 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
  nova-gpu@lists.linux.dev, Dave Airlie <airlied@redhat.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6397; i=airlied@redhat.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3465; i=airlied@redhat.com;
  h=from:subject:message-id;
- bh=CeOZPB/g4rsNCiHvL0bELKwEkscO7XwBiFPQ+NYpbuo=;
- b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFgQ7z1vHlQ10D3cm6BtUjyQOA5wx4soTC6+wd
- JGyvUBkMy2JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYEOwAKCRAMdPNZecSG
- vu0xD/9Z74fvKEdUot/n/IxC7b//4FWq54zsOK3w52Y2+SBk7odZIAGM+AOdm8tU2GtTzp0oDbz
- fJB4Cgw8HQ3vZmxGYqN95ucH08v0kQVi85c1BtL0wrJMYmbQJCbUAfSPEzJD4ymXY9tlaZEAteq
- ldxXUqSmmAsvQJoyQpaiV53Xc7kfd+hWCEdlw9QT0uZRWsNrXFjChqZM/yYGzB85Kr+InwNPniO
- +WB7mellgURVNwViIdXsHagpPsbeTbMKRTSxdRgmtzQubrI0x6drtIYfT+kcAXElZJe1/Uxlah4
- F0VpdzY6/VidF1RRoDOdFz9rRACcgQJNXZ4Lt/zjy8e42KlwZESVuDRZNj2gUDJesC7DrY+hN7A
- FeTcF9wDH8VGSST+0bhpPWSglMwnpNcQv9gBplQaUcM7qsDmiB4bkNnyNnQ8OloSR/cmvVnL+pp
- DhWUJB+flazDTFJ7Ec2mHD/hbHA+jZy1u6dRSoEP99NXSMgyH+BzpjiEMZ4Gnnl98rg0vGWYV8k
- IydxqxTkgknfi1nD0D+lpRl/W634KEiYqroFmNys4uwdDi9It7jgT0ECY59HgAQqrN33Cp62RVG
- IPU3Z39lCh+hHn7QeUQUGNlEUW7TYV+8XQVM8Ig1NLWoH5J2haKVzLKw00kIEvShQgcvXgGgPAu
- vwrZqNHmZETGsOA==
+ bh=X0m++rZUsT0izqDHPFnWUhwSMPSz1hgLfehvsYhxDc4=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFgQ7EThax9EQXqccyZOT1siakVBbpK6xkU17L
+ soeF+n2l6WJAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYEOwAKCRAMdPNZecSG
+ vr9SD/99Wl8YbLF9L2PxX6LlGWbq0Wy0lIG28X7DGo8SYJiO9AjCZqz1X08ClZX43jmc3Z/9Wf2
+ /Nuh5AT1h2/B9zvHwK+JFSnzCyySWM2yWUp9XAiVcjPjDWHnHmqCwnHU0Oa4jz7BMOaZOjJNbTz
+ WRqkn6ej9EH3mfzKVuWJJnhiZsAYwXmrdVpnQ/YvcF9IW1+dA7q3BOEtNGOR1LqMj8OswD15DUD
+ C7/Sc6wOuIJiVC3GguzBmixhWR1Ev7jdvhHkPAClzmDQBbfVlsI3j/OFHWSXtGRBwN3Q++AgViT
+ W7uzs02yjWZ/sFOfgwqcqsOAK51Lj404SVelGK5N8YVkda9Kxqp6IRei81nSLgQWvT3/yb5SMrB
+ EkNJovSs7vN6yHxJaBm6AWmWzCMD7ttS4XvISJnZlpekMyWFdvAhmMej9AgvNDzYT/rqm/X05El
+ I9QL08nrm8nCBmdcIMiBvp/8HDqoUyCKKjWtu2zV+QnGSGR0v10yX+5TlUmYUtUS9lqqdJ+bUD7
+ szxQ0DsOn7j2EDaAdQAOjtWLohQmytxquxQBWGIY4LdkzM2NTC3NFJ072YT7zVt4TgKGZZpzKeH
+ IFBwPEKazhGVtE3XWVDmezS2XJ+Vfvld0r5Daman3OtVh/e46CED6J+MJfcz046b4YfusCCXvLs
+ VUlC0DBL76gcksQ==
 X-Developer-Key: i=airlied@redhat.com; a=openpgp;
  fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
 X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
@@ -117,176 +117,93 @@ Content-Transfer-Encoding: 7bit
 
 From: Dave Airlie <airlied@redhat.com>
 
-nouveau_register_dsm_handler() runs at module init, before any device
-is probed, and has two side effects that outlive it:
+nova-core currently binds to every NVIDIA GPU it supports
+(GSP-capable, Turing and later GPUs), competing with nouveau for the
+same devices.
 
-- nouveau_dsm_pci_probe() disables D3cold for every NVIDIA display
-  device whose upstream bridge does not participate in D3, including
-  devices that are not bound to nouveau, and nothing re-enables it:
-  pdev->no_d3cold cannot be cleared from sysfs.
+Add a bind_gsp module parameter, defaulting to true unless nouveau is
+built and configured to claim GSP-capable GPUs itself
+(DRM_NOUVEAU_BIND_GSP, default Y). Unless binding is allowed, probe()
+rejects the GPU with -ENODEV and leaves the device to other drivers,
+such as nouveau. The PCI driver still registers, so module autoloading
+via modalias keeps working when binding is disabled.
 
-- vga_switcheroo_register_handler() claims the global handler slot
-  even if nouveau ends up bound to zero devices, e.g. because all of
-  its GPUs are bound to another driver such as vfio-pci, blocking
-  later registrations, which return -EINVAL.
+Configurations that do not build nouveau are unaffected: nova-core
+binds automatically, as it is the only NVIDIA driver.
 
-Move the D3cold workaround into probe(), so that it only applies to
-devices nouveau actually binds, and claim the vga_switcheroo handler
-from the first successfully bound device instead of at module init.
-DSM detection itself stays at module init, since its results are
-consumed during probe().
-
-This also prepares for leaving GSP-capable GPUs to the nova-core
-driver, where nouveau would otherwise cap the handed-off GPU at
-D3hot and occupy the handler slot with no bound devices.
+As nova-core is work in progress, the default (with nouveau built) is
+to not bind at all. Developers can make nova-core the default NVIDIA
+driver with nouveau's DRM_NOUVEAU_BIND_GSP=N, or boot with
+nova-core.bind_gsp=1 on the kernel command line.
 
 Signed-off-by: Dave Airlie <airlied@redhat.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_acpi.c | 31 ++++++++++++++-----------------
- drivers/gpu/drm/nouveau/nouveau_acpi.h |  2 ++
- drivers/gpu/drm/nouveau/nouveau_drm.c  | 10 +++++++++-
- 3 files changed, 25 insertions(+), 18 deletions(-)
+ drivers/gpu/nova-core/driver.rs    |  4 ++++
+ drivers/gpu/nova-core/nova_core.rs | 22 ++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_acpi.c b/drivers/gpu/drm/nouveau/nouveau_acpi.c
-index 9e6906490db5..a42d54a61fa8 100644
---- a/drivers/gpu/drm/nouveau/nouveau_acpi.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_acpi.c
-@@ -225,12 +225,10 @@ static void nouveau_dsm_pci_probe(struct pci_dev *pdev, acpi_handle *dhandle_out
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index bea1b1b0844c..89f53944597c 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -106,6 +106,10 @@ fn probe<'bound>(
+         dev_dbg!(pdev, "Probe Nova Core GPU driver.\n");
  
- 	*has_pr3 = false;
- 	parent_pdev = pci_upstream_bridge(pdev);
--	if (parent_pdev) {
--		if (parent_pdev->bridge_d3)
--			*has_pr3 = pci_pr3_present(parent_pdev);
--		else
--			pci_d3cold_disable(pdev);
--	}
-+	if (parent_pdev && parent_pdev->bridge_d3)
-+		*has_pr3 = pci_pr3_present(parent_pdev);
+         try_pin_init!(NovaCore {
++            _: {
++                crate::NovaCoreModule::check_bind_allowed(pdev)?;
++            },
 +
-+	/* D3cold is kept disabled for bound devices in nouveau_drm_probe(). */
+             _: {
+                 pdev.enable_device_mem()?;
+                 pdev.set_master();
+diff --git a/drivers/gpu/nova-core/nova_core.rs b/drivers/gpu/nova-core/nova_core.rs
+index 84f777844592..f5481112d49e 100644
+--- a/drivers/gpu/nova-core/nova_core.rs
++++ b/drivers/gpu/nova-core/nova_core.rs
+@@ -4,6 +4,7 @@
  
- 	dhandle = ACPI_HANDLE(&pdev->dev);
- 	if (!dhandle)
-@@ -263,7 +261,7 @@ static void nouveau_dsm_pci_probe(struct pci_dev *pdev, acpi_handle *dhandle_out
- 	}
+ use kernel::{
+     device,
++    device::Core,
+     driver::Registration,
+     pci,
+     prelude::*,
+@@ -68,6 +69,23 @@ pub(crate) fn debugfs_data<'a>(_dev: &'a device::Device<device::Bound>) -> &'a D
+     }
  }
  
--static bool nouveau_dsm_detect(void)
-+void nouveau_dsm_detect(void)
- {
- 	char acpi_method_name[255] = { 0 };
- 	struct acpi_buffer buffer = {sizeof(acpi_method_name), acpi_method_name};
-@@ -275,7 +273,6 @@ static bool nouveau_dsm_detect(void)
- 	bool has_power_resources = false;
- 	int vga_count = 0;
- 	bool guid_valid;
--	bool ret = false;
- 
- 	/* lookup the MXM GUID */
- 	guid_valid = mxm_wmi_supported();
-@@ -307,7 +304,6 @@ static bool nouveau_dsm_detect(void)
- 		nouveau_dsm_priv.optimus_detected = true;
- 		nouveau_dsm_priv.optimus_flags_detected = has_optimus_flags;
- 		nouveau_dsm_priv.optimus_skip_dsm = has_power_resources;
--		ret = true;
- 	} else if (vga_count == 2 && has_mux && guid_valid) {
- 		nouveau_dsm_priv.dhandle = dhandle;
- 		acpi_get_name(nouveau_dsm_priv.dhandle, ACPI_FULL_PATHNAME,
-@@ -315,22 +311,22 @@ static bool nouveau_dsm_detect(void)
- 		pr_info("VGA switcheroo: detected DSM switching method %s handle\n",
- 			acpi_method_name);
- 		nouveau_dsm_priv.dsm_detected = true;
--		ret = true;
- 	}
--
--
--	return ret;
- }
- 
- void nouveau_register_dsm_handler(void)
- {
--	bool r;
-+	static atomic_t registered;
- 
--	r = nouveau_dsm_detect();
--	if (!r)
-+	/* Called from the first successfully bound device: nouveau must not
-+	 * claim the vga_switcheroo handler slot while it owns none, e.g.
-+	 * when all of its GPUs were left to another driver.
-+	 */
-+	if (atomic_xchg(&registered, 1))
- 		return;
- 
--	vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
-+	if (nouveau_dsm_priv.optimus_detected || nouveau_dsm_priv.dsm_detected)
-+		vga_switcheroo_register_handler(&nouveau_dsm_handler, 0);
- }
- 
- /* Must be called for Optimus models before the card can be turned off */
-@@ -355,6 +351,7 @@ void nouveau_unregister_dsm_handler(void)
- 		vga_switcheroo_unregister_handler();
- }
- #else
-+void nouveau_dsm_detect(void) {}
- void nouveau_register_dsm_handler(void) {}
- void nouveau_unregister_dsm_handler(void) {}
- void nouveau_switcheroo_optimus_dsm(void) {}
-diff --git a/drivers/gpu/drm/nouveau/nouveau_acpi.h b/drivers/gpu/drm/nouveau/nouveau_acpi.h
-index bc3ccca7b338..32e70ed88927 100644
---- a/drivers/gpu/drm/nouveau/nouveau_acpi.h
-+++ b/drivers/gpu/drm/nouveau/nouveau_acpi.h
-@@ -9,6 +9,7 @@ struct drm_edid;
- #if defined(CONFIG_ACPI) && defined(CONFIG_X86)
- bool nouveau_is_optimus(void);
- bool nouveau_is_v1_dsm(void);
-+void nouveau_dsm_detect(void);
- void nouveau_register_dsm_handler(void);
- void nouveau_unregister_dsm_handler(void);
- void nouveau_switcheroo_optimus_dsm(void);
-@@ -18,6 +19,7 @@ void nouveau_acpi_video_register_backlight(void);
- #else
- static inline bool nouveau_is_optimus(void) { return false; };
- static inline bool nouveau_is_v1_dsm(void) { return false; };
-+static inline void nouveau_dsm_detect(void) {}
- static inline void nouveau_register_dsm_handler(void) {}
- static inline void nouveau_unregister_dsm_handler(void) {}
- static inline void nouveau_switcheroo_optimus_dsm(void) {}
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 5e1336615cf6..14fe9b00ecca 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -872,6 +872,7 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
- {
- 	struct nvkm_device *device;
- 	struct nouveau_drm *drm;
-+	struct pci_dev *parent;
- 	const struct drm_format_info *format;
- 	int ret;
- 
-@@ -914,6 +915,13 @@ static int nouveau_drm_probe(struct pci_dev *pdev,
- 	drm_client_setup(drm->dev, format);
- 
- 	quirk_broken_nv_runpm(pdev);
++impl NovaCoreModule {
++    /// Check whether nova-core is allowed to bind to GPUs.
++    ///
++    /// Binding is allowed by default unless nouveau is built and configured
++    /// to claim GSP-capable GPUs itself (DRM_NOUVEAU_BIND_GSP, default Y);
++    /// the `bind_gsp` module parameter can override this in both directions.
++    /// Otherwise, NVIDIA GPUs are left to other drivers, such as nouveau.
++    pub(crate) fn check_bind_allowed(pdev: &pci::Device<Core<'_>>) -> Result {
++        if crate::module_parameters::bind_gsp.value() {
++            return Ok(());
++        }
 +
-+	/* Keep D3cold disabled if the upstream bridge never enters D3 itself. */
-+	parent = pci_upstream_bridge(pdev);
-+	if (parent && !parent->bridge_d3)
-+		pci_d3cold_disable(pdev);
++        dev_info!(pdev, "Not binding to GPU; (bind_gsp=0)\n");
++        Err(ENODEV)
++    }
++}
 +
-+	nouveau_register_dsm_handler();
- 	return 0;
+ impl InPlaceModule for NovaCoreModule {
+     fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+         try_pin_init!(Self {
+@@ -97,6 +115,10 @@ fn init(module: &'static kernel::ThisModule) -> impl PinInit<Self, Error> {
+             default: false,
+             description: "Keep the GSP-RM log buffers in debugfs after their GPU is unbound",
+         },
++        bind_gsp: bool {
++            default: !cfg!(CONFIG_DRM_NOUVEAU) || !cfg!(CONFIG_DRM_NOUVEAU_BIND_GSP),
++            description: "Bind to GSP-capable GPUs, making nova-core the default NVIDIA driver",
++        },
+     },
+ }
  
- fail_pci:
-@@ -1537,7 +1545,7 @@ nouveau_drm_init(void)
- 	platform_driver_register(&nouveau_platform_driver);
- #endif
- 
--	nouveau_register_dsm_handler();
-+	nouveau_dsm_detect();
- 	nouveau_backlight_ctor();
- 
- #ifdef CONFIG_PCI
 
 -- 
 2.56.1
