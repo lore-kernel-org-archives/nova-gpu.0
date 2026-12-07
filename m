@@ -1,59 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651746;
-	b=o8q9EHeC1953Lbpk2M3o7bpURtSXJa5wLcp8GEcEr/lRpbaLYwX7MLOEdqG1paU/e9p3
-	 eG8Qy2ogL/ZCFzSi8rVzOeRJPlaGO8aZkKriI4ZpwGVhzx3uLjd8oATm4UNZePzwRAEfU
-	 7csylxe2c+nZp7LZBJ1DjU3BZOSwc6UE7cniUX+r7csVO4W/VZJJjJoTU/g7ND973hprF
-	 hVeSsw2YpWvR6F73W2YQLjRDvEgfPATtJZYYpXIU6sEGQm7RBZwc1cP14NkMmFah+NJIk
-	 0BixbpSP9T9M3j27r9fFxqHeNz3A4egF2+uw5W/rVP71aKkksBnoSyNwTDb54pZcICQ==
+	t=1796654306;
+	b=bI09/rDT0vjCkXk3rUzSSmPqUZrUMn+48Ou7npSUeUA1O5fOH5dsCLpyOjvvL6PHPFPO
+	 uKSDo2defezBmTCKHEFroN3+sABNaPkGTr0mlJkq+nnMft/21GELfIq3o0xg7HWAkYpTK
+	 JmrPf6wpVUlojkN5E87LtDch1eByHDdgfuk15iouXNleXnJHaSGPrmyXMZmNYsyYp9R5u
+	 FS5tEtwalDPyakmhCb2jiPxpbdosG35xbLSUHb4SLKDTvMcXzuTjO7LH73UjM8P23eeDd
+	 Wnw5SLy07XUH58bC/gnskQNEAupV27y95CWwQO8QuDbmk9EiVNXIUcaxMm+/M6ChNXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651746;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=gg+61byOmwJ+SjdXGL53bJhIpr0WfHrg0sP5NpwMRXI=;
-	b=fUqO0C6QkJW8taJafBaZ6Ry5TuGiCkR96nRkQtrB6gqY33MKxXqUb4OGSiL675FuJrVB
-	 BNMEKWSuoxsy63WII+g4Zm/AXjcrwF4lHJGYyxgt9fLjmYHPSseC779b5ap72r5X/bNkJ
-	 ooKtq7zwJADWTP0GsrgryogY99RYtvOqFAAnngQL8jkcOtDj1Tsw8uDH//s9lv0V8NXIe
-	 6WxHvTZj5CieAAUuPho+d4XhtfUzdp541CqmKT2YEUfDeQ3yuDDooLVJzAkRsVAjtKZZg
-	 ZK+VhdXPyDGUrP91xVuTgT3XR1VjDo6KV7eSWQiZzPuLNTrNr949eGi07qB7wVaYVHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654306;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=Hn/q3fKozSeB4vhfD/ULtMDGLpELrtRGCghlh/QcNm4=;
+	b=xW1JQQjRNe2kegkqEUBPa41g/l/hvNzgy17qAmHecykCUuZtXavZOuLzwBWnEX+rWzci
+	 BOFRqhqGEDtY65jnZ4LF8ELNogRB8bIqo5S0jSfx/HOh0K6KV2w0w5a3noqrANZjRfrw6
+	 FhF1VtKvrhR0ImQ4Oml9xG64L7wI/JLNakMzhRdC3QrlXiEiBRLw03c945d4hfJC+WLC/
+	 My1ddzIrI+GoJfe79/X5706RmRZCXIFtUo9Him7AyLW/MYiFSVjfsmgPl7SYO3fmtUGYC
+	 x++L5NgMzgJaRT+jXuvU8yURANylEhsrs+ccFpH/jAnPd8Dg856+ouYbLT6Gy+jHGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNReJNCL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxOirwuv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A268606A32D
-	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 13:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6307F606A32D
+	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 14:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNReJNCL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DE601F00936;
-	Mon,  7 Dec 2026 13:55:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gxOirwuv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE07A1F00A15;
+	Mon,  7 Dec 2026 14:38:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796651745;
-	bh=gg+61byOmwJ+SjdXGL53bJhIpr0WfHrg0sP5NpwMRXI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TNReJNCLWk5DTTPfGPl55CSaOJRBc7FwGQ4podJpbgbs408Z2lrfPflGv90Ktrr66
-	 8Nfoe47zOKMAUoYTtgRsfQAH45AAhwKWUKxr0xBT58OEDNZKaGD8fNu9E2BuYv2MnX
-	 j9xLCaQkhy7mqPobRPUuSvxmtiNGQBJTK9SDDFJW2AalwH2tFHDBSTqr9s5uIbSnkw
-	 PeM7BAdba2g19P8EeJMJzj/ej+kxzF+0UKsPjTzKEu2UOCVFNLDK7X6STkrWIrPGcS
-	 X5REDWyJPUysaIcWJPG/Y0hcGjLVox1H8SYXN/uVCoTzTU4mjZHH8P71z78zs+8d8d
-	 zRKFExvbm+HJw==
-Message-ID: <sashiko-outbox-254181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] gpu: nova-core: gpu: return None for GB10x PCI config
- mirror range
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eliot Courtney" <ecourtney@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Alexandre Courbot" <acourbot@nvidia.com>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
- Tabi" <ttabi@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261207-gb-pci-v1-1-c7b7a8891002@nvidia.com>
-References: <20261207-gb-pci-v1-1-c7b7a8891002@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:55:44 +0000
+	s=k20260515; t=1796654306;
+	bh=Hn/q3fKozSeB4vhfD/ULtMDGLpELrtRGCghlh/QcNm4=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=gxOirwuvHXUsA1X4de2Vnxk/W+Lat5gF6Z/kJj2v99GnZ702Aiyyqy0v6V9Bf7KPc
+	 lL7KMR5cu3LzSBjkIHyuI1xqpEGSwjWL+uelFZXOnMpSLKdUz/izQHX/JmzKgtV5wW
+	 IAXLer+8Dh0KyxMYvPdiIrENee2IfchFb04Dp4sbsPXcc7ZUfhvfasE847cukwlrAs
+	 QWB3l+EqezZKDAJLGvu/m+A19LCrj0EzrpfucqK10w9pAR80zXSwE1L4LjzIbmw7Iq
+	 MCHGTXIleQkrCPzupy00JmZ8ITc1tllX9DJK6gEyouOCl9BS8ZsmEhYl3lgQYcqEe2
+	 hb90K7zyE3EIw==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -62,31 +48,68 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 15:38:23 +0100
+Message-Id: <DNEKSOK3PYZ4.CA4J2RBOITGL@kernel.org>
+Subject: Re: [PATCH v5 3/3] nova-core: only bind to GPUs when explicitly
+ requested
+Cc: <airlied@redhat.com>, "Lyude Paul" <lyude@redhat.com>, "Alexandre
+ Courbot" <acourbot@nvidia.com>, <dri-devel@lists.freedesktop.org>,
+ <nouveau@lists.freedesktop.org>, <nova-gpu@lists.linux.dev>
+To: "John Hubbard" <jhubbard@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
+ <20261207-nova-nouveau-gsp-v5-3-44e7c28a72a5@redhat.com>
+ <286ba5e4-6358-44b6-92a7-63f08bbf8184@nvidia.com>
+In-Reply-To: <286ba5e4-6358-44b6-92a7-63f08bbf8184@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: missing Fixes trailer for GB10x PCI config
-  mirror fix
---
+On Mon Dec 7, 2026 at 6:48 AM CET, John Hubbard wrote:
+> Can we please go back to the old days (v4 of this series, to be exact),
+> and let NOVA_CORE_BIND_GSP default to "n", with "depends on NOVA_CORE &&
+> DRM_NOUVEAU" and the nova-core default set to:
 
-commit cea97fc4a7d69b2360836376292ab1f87d0f1540
-Author: Eliot Courtney <ecourtney@nvidia.com>
+As mentioned in v4, I don't have a strong preference between the two; both =
+have
+advantages and disadvantages.
 
-> gpu: nova-core: gpu: return None for GB10x PCI config mirror range
+For instance, consider that eventually nova-core / nova-drm will be the def=
+ault
+driver and then DRM_NOUVEAU_BIND_GSP becomes default 'n'.
+
+I think it might even be cleaner this way around, as nova-core won't have a=
+n odd
+Kconfig bind switch. Of course we could also change the whole Kconfig optio=
+n
+once Nova becomes the default, but I'd avoid that since it could be confusi=
+ng.
+
+The fact that making nova-core take precedence requires setting
+DRM_NOUVEAU_BIND_GSP=3Dn intermediately seems like a minor inconvenience, w=
+hich is
+also only present if DRM_NOUVEAU is enabled in the first place.
+
+> Also, the commit message (and the bind_gsp parameter description) say
+> that nova-core.bind_gsp=3D1 alone switches the driver, but we actually
+> have to set two boot args, right?
 >
-> GB10x do not use the PCI config mirror range. So, make
-> `pci_config_mirror_range()` return `Option<Range<u32>>`, add a `gb100`
-> GPU HAL returning `None`, and map that to a 0 base and size.
->
-> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+>      nouveau.bind_gsp=3D0 nova-core.bind_gsp=3D1
 
-[Severity: Low]
-This fixes GB10x sending the GH100 PCI config mirror range to GSP-RM.
-Should this include:
+Yes, and I'd love this to be a single switch as well, but that's actually n=
+ot
+straightforward (and it is the same in v4).
 
-  Fixes: ee9414e6055b ("gpu: nova-core: Hopper/Blackwell: new location for =
-PCI config mirror")
+A single module parameter needs an owner accessible to both drivers. Puttin=
+g it
+in either driver would introduce a dependency between them; otherwise, it n=
+eeds
+to live in shared code.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-gb-pci-v1-=
-1-c7b7a8891002@nvidia.com?part=3D1
+nova-core deliberately does not depend on DRM, so putting it there is not a=
+n
+option. I don't see an obvious existing common component that should own th=
+is
+policy.
+
+- Danilo
