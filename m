@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796586431;
-	b=2TI2LFlKjdATpMrXSscjGIdOZvuUiX+Kd13BZynqYmFEVpqBePYGd5JtH2nWbY/6gGOx
-	 bl0SZoBTgLqUwYNVFVm9Bf5swbnUy+LGsEElcjv4wHgKOc5u4rY69Z+sfUFy/7FLz5bT5
-	 jPtq5uPw0grEM4KkA6Oc0ya+YzEwok7Ym12JoiUERIHBZNpnZwqLT355CvvZRB+m2dvNr
-	 KXN+3jkc1FboMefpg3HlK8psMXa8QdFHQuYVkrbFCfkVwvZQkuWOuQr7qommhCwYszqK4
-	 k6wibBsgWl3GuJ0hipIHMxQAOr64lDQFS1l3FkdRByx/Si0gHgRKu9L5Tt7nWJMMRIQ==
+	t=1796604990;
+	b=xCki1MVs9skO636dQXxgrjJq2zUPO6jzt7szgZcxAfrd80WmzBwyII1C+f6jkjnAJA6X
+	 e8F5be0k6x6wlcgCQ4eJoO/z3iS2+ELjwwWWIRBAkB9KZm5W2UWDChpMGHcGdTIAeCJWK
+	 Nr17ch3uaRp6/XQUpbrR9z3XVshaIrvalkICvD/HPFmWfl1srcwKUd4tyyxHtuwUqaAbk
+	 e+Rx9l0HXcHZri3bZHkcSkAunRAdz9u+yZg0GC5iYcuAUBnoCtrHLvhgVhlrvlPTy76Hv
+	 Jq6vFe4rsQp4VRrkNansqHHbK2MonE7vnO8hvOkwlgxOvPVPcwPMMtsLIy0DnYXiNRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/p5YbWvPfoFpxQ4PCaEq6Ko0dfJE3oYsLJ8g1WimtZs=;
-	b=A6z5jHDLMg3i809tsTApi+99dzMgiOwuF3SEVfSrO4N00JuAjRglBOZ/hnosNysd/24F
-	 rIKbUZZp84bwoW54nAj1HCvD8wCMZVMiiPgk55mha6JNJQsN6UBV//vnNuGlF4Dh9RUOW
-	 s7UdC/iiK2zrsN985B34clTwnCsurHqVOW0zdCcQ44Bf6umSziaLxp5wEmq4tm35Xk8Iu
-	 DNEoobpNbjzk4FLjhecdez58WrIZjGNxK5gBgyOwsYEhg0zgccuAe2xzxoCxfWMV44TRN
-	 lzpja99h1KZZ6LW5AtF4C3h7CKGMR2LJo2NjVHwR3oCOWfwUiYGaKLORzb/mhzf19CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604990;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+	b=23fLSEUKDRXvxGoFrZ00TldmMBzMyZbwAO1cCy4cXdOTKPVF13w1skOaZaFSB0e4dEy5
+	 51/zXfG3Uja+a/Q0h5oqe6SWW2zdD3yMMCRot4BI408yA6C10chWFWIBatQXe9j1Ai9K7
+	 cwevoSx9h1/BhEjJLPTEb8dRC8Hz+VxQ8sg7JFf/tJOJMamQ/0i9uKwsIykJ/7K2a4H2C
+	 64zRY70RBz7fNt2qx4NplYCryfOVIWGSuIQk64L19MsdEWgiA0jk8cod5CsfPj/zF9VB8
+	 Yl26zBfQ58xav6qnJyDhjTCzlxrg/PdFZwiEvRJ70+LXwWHGxwkvB1VIy9TNQCFvRNA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebePpCZD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQxRNBk0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027E9606A31F
+	for <nova-gpu@lists.linux.dev>; Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQxRNBk0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796604989;
+	b=IozS2jPH9dIC7j1JRT4jink4QJZVOB7W8/jHt7CSoPg4DsvFk/fDqJP41ZUkzIJZntAx
+	 q2rLUdt2xOTh5EiY2R29DENQ15x4pEWb4L5g1ZNohDdewLHLPPWS8N5hVg4sBkAY0tTiz
+	 zN/Y5M12OM76ytKmLrDqRePoxRqCshbcn3GIOEpQEL6MfVAncEgB/hCkX/VzhD/tvCvod
+	 SaUr9vCNQ8D18V1YX2UrQ7NkA7qyjrDh0uoJe3iEe6CoNruXXstkij8Ep6Vkb9VXYGj1+
+	 rLRwIaNN31xcqtly3EnoFEDof+UI1EOY6ddhh2D6TDUSw5rSftebjQsQSfMoqJ+3JjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796604989;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+	b=EO7njLMw/wSK60EwzEcPNpqR9+MFCa4VISY5cpV/eQAv2LFHLv9pn0vr75p42MoHVFLl
+	 o1tRsaUMnigRaJEQqfwH5haHG/QQ3P/i9Ka8YzcEWbyiVVoJx+xEJ/iW5dlUZz3fC7/7Y
+	 MLVSXXQ0dUeGhFelRj9pegV2zp8PitO9HUzYoP9gmxvRWSLsLRHA+JGztDFeLp3Q9c4pY
+	 cTYt10Y1B1ND3Hl477ytAu+8CLpyBbBY9Gk4M5jD2C32xEurXRjyMKuWFUwCji8hvY09J
+	 x3dpMinReks4veY4LyUPxDysOpGl9iMfAm2YP2qvqUPgn5G/98wq8l2QlJqxsmexm0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E214606A31F
-	for <nova-gpu@lists.linux.dev>; Sun,  6 Dec 2026 19:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E214606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebePpCZD
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02653366bso340221fa.3
-        for <nova-gpu@lists.linux.dev>; Sun, 06 Dec 2026 11:47:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796586430; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YIoSRGc8Fp6Dh2FNYSwROM+FDFFAdV7PC67PUQNvzrdBp2iOGLUQvtiNIa6QmHwX9K
-         6PNVL+ueU/xtx0B4H/oujN17IWTITR0BwhZtHhADs2VZO2wltr3E4VJCl8jwBpzbWZoc
-         tA25fj6ouW+LJGb2m8MZOhOODMW+hiT2vrXxz8OyIZUz32ZCE0IBuoDq1QNVKJiiu+9S
-         4zknTjiczhWLVlAwMmXt6SpCvMyDV1LK7Q+IiTeNTFlnB9DySyFEgR8lZGqmaz9mL9T/
-         PR7V4bGmunr/dQzrD2UnDt7Mud8TxBcIyaP8X26i+3ddLkG82CRZtN5sDo005Yk7uXw6
-         GvKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/p5YbWvPfoFpxQ4PCaEq6Ko0dfJE3oYsLJ8g1WimtZs=;
-        fh=4EjMCD10gdoFDq8lWCj//+Yb+H1FqNjmEt1JYYGCMkY=;
-        b=Ev8LWVX0yZ/Mo2a4qq6D8heR3PXKycDOfCJFTXCLtWq3TGNWV1EWIrYNecSOWK3UR0
-         hSQh7Ok54G2tupf31L9MFqVvXLqAY/QlqobfYmSU9FI+d2kjFUBK9sPxfce1ta2yWOjp
-         nYGpRW6qKRZX3wKb1bs189zVX5IwTSjLrp4z5iFtVNtVFhQrxjy6ANeWwa+4XBqcYZ8/
-         1mMuc0MF/SuCjjptCjJKRkMQROCwzwe/v8nn4JOW9M207ImmKr1esvzC7OuSWLF4eP4T
-         LxPZdGwiVn5X6hYo6GXklEGmZfDcIKwlSZ40ubpVuKNgXRCTjHNaHImmXy1qYtlHIgFj
-         V9aw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796586430; x=1797191230; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/p5YbWvPfoFpxQ4PCaEq6Ko0dfJE3oYsLJ8g1WimtZs=;
-        b=ebePpCZD2gSONuH629GPdnyqIjCj+jv0juMOxAOn6qk6LP/LgRW5LHLZvAtUwXAOuk
-         6833x2183G/VqqN9rWhF50x66mli/6N0XbUpY5TXg0vQCPjszYrO8S6a7v783he9i6Ri
-         KvcOwhncgtBriipMHki/ArWiJob4acU2w4XVuxaJ3ABOmvL2xd8cugCvr7yyf2tBoDDS
-         7vsxOK+TDTqIyc4gvrdtvKhO9QSZJzY3PDpuZR2jI73fVnGLvW9h9+ArHpvpnPkt7zF1
-         LpWqLamcTiz4wjhge53gD5xp5vgwD0SxK7YypZHMu39TvgruGFbgWy31xjglSuovkY/F
-         nYyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796586430; x=1797191230;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/p5YbWvPfoFpxQ4PCaEq6Ko0dfJE3oYsLJ8g1WimtZs=;
-        b=hJ+4BTAAzxYPYMyauiMS5Lli8R15+wGwy0fAirtbvpaXq2y9vRYf1cs+IkQWRxhiE6
-         bmWVDi9wEJWA+/1BLVUnv4UPqrKaJ/LyLA3uE3zyD4gWjDmUKNVXN5Y/nvYw3tvCeOxk
-         DJNb9c6hKEcxAGV/I/8UAY+qY4Ya8QhpdON5XJ70MHRHPPnP1XuwoJK52Pzy5J8B4+Ry
-         nGNUI/hQJbMmgN2WRqn1ctPiCmnHQId7JipkHt9oKw2kdlzkmpWLpCeftzr+nbbImNMz
-         0TVqyhICXQhCWJXyAbU4hFrCc1mjVuIgMKOeVg7x0tE7q8Ia6l0xkUTemgY5Orwbkjtq
-         y5IQ==
-X-Forwarded-Encrypted: i=1; AL+hErGtjf+xkDLTicjp8vuJGhtOaF2aykPmPRLA0QfeSo9FhxDI+WuV1OrN93WILuuq4gU5w4yLWgpAxw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHahjRpI6d84+oJLfeLWe3jbFwCvfovgvKcTiOOmgqL1HxRLtoW
-	XcZXc5cStgoslN/pmpGEmmMXNztTmaApf7lUiqEQCUQx8RWqIwtHKfhCQpCc/0B02jXBKUFbYmS
-	c2lYFtzSgfMqOv2XWrU7NshsnXy2XPQ8=
-X-Gm-Gg: AZFdTZfq6NHofdZimr9Ycm8nyW2WIETsL/zsIpI6FYs+1Xw4lnHNO7Hq3XTNDXQ4Pbr
-	CoMurFe+8tMXXjnPQUxXY5Rojlc1S6AEtqPVXclpXom12cMiBUfJ0EiMKkS2m9koFhk18t7CC/u
-	Cl7AhDMZrNAoEeDX8wQtP6ktCd6l7YSsTdWl1tdM8jjt0cm38utCXA15i5M0BqRSatk5C9C2e7d
-	yoFc/tmwpuxPXDN+4mMe8BVTMRn5v2GWD+zXNqai37prmVUbzIHkI+V6S0Ic0PoDf7tlWwh5dfT
-	nF0xK98C/GWFAYaIQHqpQfWSNS34uio1ot1qQANaPfNH4fZSeAaER/NCgosWaaiAtseWnRL/psB
-	FQP35Xt723u3ShuRViywz/I+p1bAWAf2OJp5NLHOQHYsrQq0cpR+okYwT+feud0ah+Kh/J+6KYZ
-	0+epIFp4VDHZgHUBd1eq+DCocEZDocrOukLWb4hFltOXmEMsvq6HICdUE4C8/f5u4tLZDb+y1GN
-	P6w6GSP/VUjz5Xg9fJj+Cmpa8TSFWqWKpEK46fTSm1ZJ80OByKpQU4BJ9OzwGu8cy8v33Udew==
-X-Received: by 2002:a05:6512:1114:b0:5c1:57b6:c731 with SMTP id
- 2adb3069b0e04-5c38b9329demr1709166e87.0.1796586429457; Sun, 06 Dec 2026
- 11:47:09 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 05AF41F00936;
+	Mon,  7 Dec 2026 00:56:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796604989;
+	bh=OPf7EdViF9EDHwBRjNuYfv6SJ/VwqRh6NLvXuASWqf4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=EQxRNBk05K/n7RkEUGCywGLEWkri9ZdoePMv6R9AFkha7TnIAn/tp+smqFCYsGZOY
+	 noxqR3zB/6hKnP9ihpUyOx8JW+igVluPG9xNEUIOmgT36zfnXN466k/uvAahE4nK1g
+	 0hazbZimync3b0h9ieLcw2643aVXJTtKmh0Zu6G6AzgH6QWhWaRo26zlQMIdnlXLfU
+	 C01tk3nLRvO5fDTtKqiOP+CNXeqYFa3Rtiq12jmDlVXC0EqbKFGffYt79oG5sWqeCF
+	 dZ4rCYfHeACFmEwmQcWz9OqeHemx5TbEGSiLPvOk/jwYcJp2K1DtR3vWrwZIa/dnEg
+	 3FR4aqMrgM+dg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5B8B150A16;
+	Mon,  7 Dec 2026 00:56:28 +0000 (UTC)
+From: Dave Airlie via B4 Relay <devnull+airlied.redhat.com@kernel.org>
+Subject: [PATCH v5 0/3] nova/nouveau: add configs/module options to control
+ binding behaviour
+Date: Mon, 07 Dec 2026 10:56:16 +1000
+Message-Id: <20261207-nova-nouveau-gsp-v5-0-44e7c28a72a5@redhat.com>
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -106,41 +84,97 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204034830.117532-1-michaelkongboming@gmail.com> <tencent_DD14C9B737B5E33E88714C74BA1B4A3FB20A@qq.com>
-In-Reply-To: <tencent_DD14C9B737B5E33E88714C74BA1B4A3FB20A@qq.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Sun, 6 Dec 2026 20:46:56 +0100
-X-Gm-Features: Aa3M54ojTCDD9i_RL19gr6nXTMqjDddyuOCKTILLpFCFa8BwwHnR1u0v9FSbotA
-Message-ID: <CANiq72mexuQUM-i5mOnDY_nf+efy4ojY-J+ayyybt=TyUhSmqg@mail.gmail.com>
-Subject: Re: [PATCH v2] rust: bitfield: implement compile-time bitfield!
- overlap check
-To: Shuai Liu <847807867@qq.com>
-Cc: michaelkongboming@gmail.com, rust-for-linux@vger.kernel.org, 
-	acourbot@nvidia.com, gary@garyguo.net, yury.norov@gmail.com, ojeda@kernel.org, 
-	dakr@kernel.org, aliceryhl@google.com, boqun@kernel.org, lossin@kernel.org, 
-	a.hindborg@kernel.org, tmgross@umich.edu, daniel.almeida@collabora.com, 
-	nova-gpu@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33PwW7CMAwG4FdBOS9T7DhtymnvMXFIE0NzWIsSi
+ ECo707ay5iodrH0W/Jn+yEyp8hZ7HcPkbjEHKexBvOxE35w44llDDULVNgAQCfHqbharoXdVZ7
+ yWYI62tYidZZJ1LFz4mO8reT3oeYh5suU7uuGAkv3H6yAVJJ8YOw9AWj8ShwGd/n0049YtIIvA
+ uoNAatg2HpsnbPGmDdBvwq0IegqMBAparvAoXkT6FdAtXUDLUKv2fDyZmP/CPM8PwFq8y04dwE
+ AAA==
+X-Change-ID: 20261119-nova-nouveau-gsp-10f8782498e4
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ nova-gpu@lists.linux.dev, Dave Airlie <airlied@redhat.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2396; i=airlied@redhat.com;
+ h=from:subject:message-id;
+ bh=bG+uMCF47qnbJrSR4++m8iDKrGPCbp1eryK843py4B0=;
+ b=owEBbQKS/ZANAwAKAQx081l5xIa+AcsmYgBrFgQ2w9lBkJ9breT3XgPJa8QkgLxsDbKNP9mFt
+ NXFKG4olB+JAjMEAAEKAB0WIQQQptkdobBb0p9t66wMdPNZecSGvgUCaxYENgAKCRAMdPNZecSG
+ vpnxD/4wV7ArsC/moSl9ug2MZG9k/wXKez4iJ531Z2hMDL+1qkvK8iCA0cHGTFoJ4QFqcYhNfrl
+ FwTm60/Hq3EDsnqh+19DYrL8xxUGU5H+qvT1sByu+8yDSN24ymSni+4KNvkByTlCgp58ZUSXCA4
+ TYrAxkuiCl3fQohv25iBe8MoARyqkD6FIppYSnKbi0h79K2hoCXIJF8aCWh7X6jAlq+UHQvRyJX
+ DRTolmzK6t06Ur9plS9J253uwzlqlsWg0737TDTzPlcuKc0ID7MBGIgyzyTi6neaYYmARsiBytd
+ yXqFt/2pTRBPUm7BtQsRzNsUzIZj7fzmBPWJecboyEVxv8EZnF65qFTciwd28w6dDk5fiFffENW
+ +iL2ZEsbxwX16zSTlphXBcgwc2v1Df8MIXXthcJFSOM9wZLeUWlfnKlHiXHc7ww2ozm9rXqcrlK
+ EwGu2Eghf1Z+4KH1w/sEIoOmROiMHRP7Pvv9qao7mrkLHxEeQHnpYmhEvXqLmJpb8Y/ZUEuqQ2X
+ jglea2OcU3jMJM/X/rNqwC0Oi6+kYKhHBKDcngvjZ+lSW+gRDQqVqo/hpSHjYycCw4fSAAfmpAp
+ IY6Qa2LpNfx+/w8hhP9+8X88MpS2ehFVQJKIVbvH/ZXu9nFjiV+wOioNK7GHZDTyg2+ruB2+Rag
+ DQnNtLaKrebrxoQ==
+X-Developer-Key: i=airlied@redhat.com; a=openpgp;
+ fpr=10A6D91DA1B05BD29F6DEBAC0C74F35979C486BE
+X-Endpoint-Received: by B4 Relay for airlied@redhat.com/default with
+ auth_id=1321
+X-Original-From: Dave Airlie <airlied@redhat.com>
+Reply-To: airlied@redhat.com
 
-On Sat, Dec 5, 2026 at 10:46=E2=80=AFAM Shuai Liu <847807867@qq.com> wrote:
->
-> Regarding your note about a preferred way to test compile-failure: there
-> is an in-tree precedent for compile-fail testing via rustdoc doctests,
-> rust/kernel/types/for_lt.rs uses `compile_fail` on a doctest, and
-> `make rustdoc` checks those blocks.
+We want to be able to build both nova and nouveau and maintain the
+status quo for now of nouveau binding to all GSP enabled GPUs.
 
-We don't have support for `compile_fail` yet -- that example is also
-`ignore` for that reason.
+In the future we may suggest switching the default to nova, but
+for now the default is to let users use command line options for testing
+and developers building their own kernel can set the kconfig.
 
-So I would suggest doing the same here, so that when we introduce
-support we can remove the `ignore`s.
+This version isn't exactly what Danilo asked for, but I think it does
+the same thing, a single option that is NOVA only, and nouveau still respects
+it.
 
-By the way, the doctests in general aren't checked by `make rustdoc`,
-that target is intended to render the docs. But we do convert doctests
-into KUnit tests as part of the normal build when enabled.
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+---
+Changes in v5:
+- change nova msg (John)
+- handle ACPI binding for nouveau properly (Sashiko)
+- Link to v4: https://lore.kernel.org/r/20261203-nova-nouveau-gsp-v4-0-eb3e5e111968@redhat.com
 
-Thanks!
+Changes in v4:
+- use a single Kconfig option (Danilo)
+- Link to v3: https://lore.kernel.org/r/20261124-nova-nouveau-gsp-v3-0-e1440479ded6@redhat.com
 
-Cheers,
-Miguel
+Changes in v3:
+- back to single nouveau patch
+  - fixes ctor teardown path (Danilo)
+  - fixes passing bind_gsp flag (John)
+- nova
+  - move to using a function (Danilo)
+- Link to v2: https://lore.kernel.org/r/20261123-nova-nouveau-gsp-v2-0-5e8c27aa8555@redhat.com
+
+Changes in v2:
+- nouveau dtor path is broken, so fix that before adding the new code. (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261119-nova-nouveau-gsp-v1-0-4cde2bc41132@redhat.com
+
+---
+Dave Airlie (3):
+      drm/nouveau: only apply DSM side effects to bound devices
+      drm/nouveau: leave GSP-capable GPUs to nova-core when requested
+      nova-core: only bind to GPUs when explicitly requested
+
+ drivers/gpu/drm/nouveau/Kconfig                   | 20 +++++++
+ drivers/gpu/drm/nouveau/include/nvkm/core/pci.h   |  6 +-
+ drivers/gpu/drm/nouveau/nouveau_acpi.c            | 31 +++++------
+ drivers/gpu/drm/nouveau/nouveau_acpi.h            |  2 +
+ drivers/gpu/drm/nouveau/nouveau_drm.c             | 21 ++++++-
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c | 67 ++++++++++++++++++-----
+ drivers/gpu/drm/nouveau/nvkm/engine/device/pci.c  | 11 +++-
+ drivers/gpu/nova-core/driver.rs                   |  4 ++
+ drivers/gpu/nova-core/nova_core.rs                | 22 ++++++++
+ 9 files changed, 147 insertions(+), 37 deletions(-)
+---
+base-commit: 113a13cae8c3e8edc0af77df39aa473aef936cf8
+change-id: 20261119-nova-nouveau-gsp-10f8782498e4
+
+Best regards,
+-- 
+Dave Airlie <airlied@redhat.com>
+
+
