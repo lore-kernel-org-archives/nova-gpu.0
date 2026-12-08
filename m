@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697063;
-	b=JNTLf2mJuc44C7JsWpPS3jEcw0ILtrXnGZHJZAQqJNG+hKB2yt2YqXsp2sRcr0WlmSC6
-	 PJJSygWr3S6M+8Q/+/dUaPLilHtXUudgKhDjnso0L8Tc9EVrGT6b5QYi5tVlcn7igaf8x
-	 /OURDaZ0SJ36+lft19+6qTiLTKseX5sPfYsAwjeCFkJRHkKjBAaoNzDO/5duu9A1ZHZxr
-	 rGuulneLyQvUG7b6CvtSys+aGdkn08rMnvU2tOHu9891qp3Z9+Y7+0SkFGmNagGXUQOHm
-	 sHwW+gjnBHTUieoSlW5oXKU0J4P97h7RuKSw1sBxWaLi/L0NexeM5+NiMFJaPP1R7DQ==
+	t=1796697884;
+	b=3ipAI/14AJU59JP4LKlde0xDewLrNCaESxmKRuPxtsqw+virxR+JAOXx0HleSrL8fFoU
+	 DRFCpUS2E1dF+3SG2JfoNIRwncNdiSUZ3k5sqJw3Fj0PE4B7JgWP5AvdpAUVKIa+mTZ17
+	 EmPfcM1AGMaiwuaxQL6hHlryE9rOqB8S6k1zY42zWGombUUr1SF6o8dTzCislMPutpZjE
+	 K8GD3yszvZtj78bxYu96BeJOKBr3yTs6sT9U4dDN1DhnOPWYkc0bpvl293db2GNDqCXnP
+	 rbcHMdQoZZfD/UQQiWEvAUCMSNVKAgzDDKi6kYP335/IYaiqGwyNtxCjW3yFU0ydpfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697884;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=V93pr2xjqzl4Wx2o1z8/uLefkazHVwIhtoVrVKoDjaY=;
-	b=sPUMTKw6Y5w8q2LLHjl5UQPphprL4SnFOnq/ZLy9rzD00+lo+ZRcqIBOHzhRa7XlBYNp
-	 CwC0OH5l6A3alHQbJ1GicXyhe1IrX5Jio6LvE3WgjmOn+ycy57XCz9HGfp8YaqBjDKRN1
-	 Mvjog3KX3eujWk4st08/bKrozd24561tlMF5FqrwM49hMi8kwOiJBL3ONI/EwuYrM1qN4
-	 8I6JN8gWnPP1TQ9DT6mLbVAeS6XWzHtXtLuUiFm9kDuiVHOky3KXpvz7UOHPMpOOQKGPV
-	 cWMe629GSmpULPxCT1TehiGMVn7rmrA/OmftYvR6pF8n59zBosLddT5WbmJpPHiMrOw==
+	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
+	b=3OnDfZGfWyKFfBOMY0TEb/SirK3hTuT5iDtNpcTCJ5GqJ56OB/5YXGqae79zWAfhU0wX
+	 0Z1GjZadr8r7BikGzydnBKedLKZt+lekmPEGZzkYeu6AJz5E2rSwS7fHaR8PjU3Evxese
+	 tV8ncm9k7ri8Da0x2ySx+NFTC8SOU4n5ZGvWdyixc8tSATyLUcsccxkxxxqzoUDiEbYYJ
+	 v3FQMWj9uOCOw1PuYgRscuZqe57rIdrGezWzpgsOW6S3zFKgDwJ0tODUOQUChMCuu609C
+	 w94RAhbd6u7EbcBfqyAng8Fwdf1Wcc166Xru/YaZ4h0rWygLC0S3R5zBhpJqCfMLW1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGaU+cPg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4948A606A31D;
-	Tue,  8 Dec 2026 02:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEB6606A31D;
+	Tue,  8 Dec 2026 02:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGaU+cPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40B4F1F00936;
-	Tue,  8 Dec 2026 02:31:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D26C1F00936;
+	Tue,  8 Dec 2026 02:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697063;
-	bh=V93pr2xjqzl4Wx2o1z8/uLefkazHVwIhtoVrVKoDjaY=;
+	s=k20260515; t=1796697884;
+	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VGaU+cPgulo86RMxbgwpCmHXqcTFrs/oyV7q4WoMmzHHY/OCGWAwIje/NnYramE/F
-	 E6RjPaqpujgDO9abrWJ1QfczQaYMiM8pd8OQZ9huPv8NR15lrmzgRpGscogzQH4BYZ
-	 b1f3WI1fzwYLOA+vBINYPun7CKoYvl04gD6+1o6N2czrtBCdcTO5ArTQ5cBb0G7he2
-	 kklvAGDVugXS76XWaT1iI66teZiwJKKs0Xw7rQQoFO0mBHUBoC/MjRENglSwErhC87
-	 Aik30D2a1pltkBFR4Jlo07zLOwtFDrXokRePjYMRCO146GNC3UeHEuLkU+X5pA4WDX
-	 HOHSylrZBbdpQ==
-Message-ID: <sashiko-outbox-255642@kernel.org>
+	b=XeMyenyQPVeLWF9YOoSJ92bN6chBvCYKU+ycCyw8HOxEGwJ4l8+uqxvcU6o7ipybl
+	 k6OnOlXrEDRDNhVmLsBzZZiwP9MdTKZg74wtkZ5nOpgnO0VhmFeoIx7lNL8aXBL1qB
+	 n4OJrfA+GqlRmqRvcAM3+uSWGkhdmK9AdmvxLwL8xjQFkLTLZGGRoPY9xzqCShIl85
+	 YUKJLBX+A0i4Rn4YgiDC5mfAO+W8Kq9JzyZZb4+gEcYOponS7OJ2719Pf94JmLoAHs
+	 0bS45gm4JbZJgMIJ6ked00TsSIvDpT49KzIdZNYVVnkhv7dyd+GzH8gyq2KeackFDz
+	 KwQjgcrSWdlLw==
+Message-ID: <sashiko-outbox-255656@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 30/34] gpu: nova-core: vgpu: update the GSP plugin
- BME state
+Subject: Re: [PATCH v7 31/34] gpu: nova-core: vgpu: add CeUtils commands
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
 Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <d87751284e0ffe7ec3f2c39bc0d231a63eca1f04.1796642647.git.alkumar@nvidia.com>
+In-Reply-To: <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
 References: <cover.1796642647.git.alkumar@nvidia.com>
- <d87751284e0ffe7ec3f2c39bc0d231a63eca1f04.1796642647.git.alkumar@nvidia.com>
+ <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -61,63 +60,59 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:31:00 +0000
+Date: Tue, 08 Dec 2026 02:44:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] gpu: nova-core: missing BAR1 readback in submit() before BAR0
-  doorbell
+- [Medium] nova-core: alloc_ceutils() hardcodes swizz_id to 0 instead of
+  WHOLE_GPU
 --
 
-commit 28a008364cdb4c066d8cb7ee7f6d02fdda3cac2c
+commit 808ea5ffce17db7213e932de406302984294c302
 Author: Zhi Wang <zhiw@nvidia.com>
 
-gpu: nova-core: vgpu: update the GSP plugin BME state
+gpu: nova-core: vgpu: add CeUtils commands
 
-This commit adds the UpdateBmeState plugin RPC message and its NVKV encoder,
-and calls set_plugin_bme() to report enabled bus mastering to the GSP plugin
-after initial configuration succeeds.
+This commit adds Cmdq operations to allocate and free a CeUtils channel and
+submit guest VRAM scrub requests, along with reply decoding and semaphore
+validation.
 
 > diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
 re/vgpu/commands.rs
-> index 0b08eab900063..1a5cc1a35433c 100644
+> index 1a5cc1a35433c..bce1a127e5733 100644
 > --- a/drivers/gpu/nova-core/vgpu/commands.rs
 > +++ b/drivers/gpu/nova-core/vgpu/commands.rs
+
 [ ... ]
-> @@ -245,3 +246,13 @@ pub(super) fn send_plugin_config(
->  ) -> Result {
->      rpc.rpc_call_nvkv(dev, RpcMessage::SetupConfigParamsAndInit, config)
->  }
-> +
-> +/// Update the bus-mastering state reported to the GSP plugin.
-> +pub(super) fn set_plugin_bme(
+
+> +/// Allocate a CeUtils channel and validate its semaphore description.
+> +#[expect(dead_code)]
+> +pub(super) fn alloc_ceutils(
 > +    dev: &device::Device,
-> +    rpc: &mut PluginRpc<'_, '_>,
-> +    enable: bool,
-> +) -> Result {
-> +    let bme =3D encode_plugin_set_bme(enable)?;
-> +    rpc.rpc_call_nvkv(dev, RpcMessage::UpdateBmeState, &bme)
-> +}
+> +    cmdq: &Cmdq<'_>,
+> +    gfid: Gfid,
+> +    chid: u32,
+> +) -> core::result::Result<u64, CeUtilsAllocError> {
+> +    let request =3D AllocCeutilsRequest {
+> +        gfid: u32::from(gfid.get()).to_le(),
+> +        fixed_chid: chid.to_le(),
+> +        force_ceid: u32::MAX.to_le(),
+> +        swizz_id: 0,
+> +    };
 
 [Severity: Medium]
-Does CommBufferRegion::submit() need a BAR1 readback before
-PluginRpc::rpc_call() rings the BAR0 doorbell?
+Should swizz_id be SwizzId::WHOLE_GPU (0xFFFF_FFFF) in little-endian byte
+order here instead of 0?
 
-set_plugin_bme() calls PluginRpc::rpc_call_nvkv() -> PluginRpc::rpc_call(),
-which runs CommBufferRegion::submit() and immediately rings the BAR0 VF
-doorbell.  submit() writes the payload, control.message_type, and
-control.message_seq_num via posted BAR1 MMIO without a BAR1 readback.
+Both encode_vgpu_bootload() and encode_plugin_config_params() in
+drivers/gpu/nova-core/vgpu/fw/commands.rs pass SwizzId::WHOLE_GPU for
+whole-GPU, non-SMIG mode.  If firmware expects the same encoding for
+VgpuMgrAllocGspCeutils, passing 0 can fail CeUtils channel allocation during
+vGPU instance initialization or target MIG partition 0.
 
-Because BAR0 and posted BAR1 writes take separate paths, the doorbell can
-wake the GSP plugin before the BAR1 writes drain to VRAM.  If the plugin
-reads a stale message_seq_num, it ignores the doorbell and wait_response()
-stalls for 120 seconds before failing with ETIMEDOUT.
-
-CommBufferRegion::clear_plugin_ready() in gsp_plugin_comm.rs already reads
-back message_seq_num to flush a posted BAR1 write.  Adding an
-io_read!(control, .message_seq_num) at the end of CommBufferRegion::submit()
-would drain prior BAR1 writes before ringing the BAR0 doorbell.
+If the firmware ABI requires 0 for this command, a brief comment explaining
+that difference would help.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D30
+t.alkumar@nvidia.com?part=3D31
