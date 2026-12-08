@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686811;
-	b=IOusW4l2I5isnDjjCD3RsyLiR5KiTMnqHJnq4IIYKosNPR2Gce0yttOahEKP+JjpSt9c
-	 94cykHs7iybCqtaVlZgwBm0yRjO9/+lQZJnLeoJ7PSxX9wvWRP2+2Qjq4sW7NCiPaYLHn
-	 YC5uJpNLD5hwoYuA7mk7SvQ9ctCwm3OAlSa0MU+3uAPbaWotZwWMgJEPife2e0524knSh
-	 RQySb5kl5ApsxneSfqs52kecoO8qQVzf/djuGkVUVdjDRfJsPne2eXILA5iTCR3V6Fh6L
-	 K7b4x0P1/r5yFdkoW4I9L3E1yYKx2PYBeYrW0/AHI22IGagilWwjMnAtM6B7OCjAMJw==
+	t=1796688318;
+	b=vDWCDCbM+LN84hzSx996GJN8diV0udtdpL24Tw37Aai90MOr6g3ET4DRd7JlSKhCfSUl
+	 uEYKkvkgtnTlu0ux7akBZ8TTPmtknQlLxPJL1zkoydRyKkyYRgjO6bfwjzPMV+lHDPzyt
+	 O/G1JTk9iKeg0TZBmpbJ9wbWVBddfLPgyjiXpkf2cRcU8GQ6ez5q65l8U9IvSD/pBHrE2
+	 RCaDwrMrqUPdvClaItbqhQA8OP4D9X6LTkSjc+xFMeukFxgC+mgbOOJoG4lWjtS9Y2Rjn
+	 +Te5evq+kyVfDxe0kQo16ebrSpRwpwb9yXw0Ds6nQ4nJwngeIs+HSPOcg6x2rwvoLFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688318;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
-	b=z8QARc+c9Cjh29yAN0H7syDglm8uasXIdQ7Tc4+yEqWE7jhNvp2HwQjQmjbL8MhX+QIc
-	 nZO/s5CMXZVApYCNuI8ztuLMcwAqW4L72rQjuitcu+eWUBgNa1WvY5zFCK2WQ1oF51SZH
-	 fL+SgVKPcF2XfWyBvIlypha2moeMevI7AeHmVrNzPczBns2Bv0pWGlrVjGJDkfTlWhSlB
-	 CAI/Z1drB6DfcdbKYVOt803V/poROD17+3/T/YeQx28C0kfr5pN4+LSB7oj8PacLOo5T1
-	 EptDZr9jkNhdoXrtQwapHyG+HIIEBzx5WAzQub7btX4eXZquqI/jNa7+LMlyPxbyBzQ==
+	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
+	b=rBFW+LA1XCT3O/3WDOFO67eAFdhYmIBJ9K4raT+PCTkbUZXZNOQoC4bTMoZrNWtmHcMS
+	 N5ffGD1IZ9OFRIazU4X4RdgYwVUfFwfxdqNiaax3WCYckMrXEUPV6rMYceqxyVI2hcy9K
+	 68qkPqVWbVUHy1H1vS2/oZN6jJZHdjQScPTwrpR+3FpFzL1Nnu7PLtQkwe3JCtXC3KN7j
+	 2uB+F4I/4dgnxg9Ml+5PWMUrdqJOnNG3y4I0Y09XkOsDgZco9IocW6MuXdktKYzKTdQ8A
+	 3kM0J+K6dftRBt+YpSeYE29xuy961A4V/MSA4zQ1jJtHN0kxzHLCDfsWdk3hlOPFnRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C2C606A31D;
-	Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632B606A31D;
+	Tue,  8 Dec 2026 00:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1811F00936;
-	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A741F00A06;
+	Tue,  8 Dec 2026 00:05:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796686811;
-	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
+	s=k20260515; t=1796688317;
+	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VCAKSUzrAs2W0lobdqibOmvOrx6BC+xTZcUQeJGt+KfMbhNVOE8PxFlP4LMOzj2QN
-	 mheLKe0lDhb9x+gcpYxY6nioB7aSDkc2MgDUdLxor0IAryjrXwTXBkGSIRtd/unZpq
-	 woDV+rN0izoPQfI6s5BU+LIZ9oClQM4WD4uXUwkfmGimHhE3CyxrJpylVZm3+EJWDF
-	 iwe+fS5APs8ZoBq9ChBgjBN2mJMr1XPXm87rrDqMgIKK+bACXIsgtV1YqXUku8H/d6
-	 cTlNPBF2kPVQB19sPeTl/wdftsa7JeGv1pl8u/V6OKZ2Bqh9XA3hMuz3ShZ8YmJm0s
-	 SkhaPyl9ydEPQ==
-Message-ID: <sashiko-outbox-255402@kernel.org>
+	b=GDJLF9ijBfQgzgoXNDAayEnalFL7Bc5QzRzqZkcCCzGLLTmBZKKixcdW+9FtnOvhJ
+	 Gg/sax6D2AtZZHrI33h5ldX1iPzc6U/z0eYMZdvf1X2c2gNywF/6y71zriCgSW7113
+	 fOuYbLoCaFSnS85mP7WSnEBu0lroO4Dml2bEF7qNJFC1lHiTYfexFCAr5KX7U7ThAc
+	 J+uWjLOcUf0TfK4d0RQ/3TEhT1asotBpV3UnvnjO6S1BSjeFD2d13jCEor7aykVolZ
+	 l4BAlnj6nZAwLQruFsUVRsXXr0PRDvBLDsF+kvhrtSkiAJoRb9lmhMfaF0qUvf8Y4P
+	 NKgxsNfXYJglA==
+Message-ID: <sashiko-outbox-255431@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 22/34] gpu: nova-core: vgpu: add instance
- create/destroy
+Subject: Re: [PATCH v7 24/34] gpu: nova-core: vgpu: add GSP plugin
+ communication buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
 Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
+In-Reply-To: <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
 References: <cover.1796642647.git.alkumar@nvidia.com>
- <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
+ <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:40:09 +0000
+Date: Tue, 08 Dec 2026 00:05:15 +0000
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -61,107 +61,120 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] gpu: nova-core: vgpu: VRAM pool retained on failed
-  create_instance()
-- [Low] nova-core: unnecessary SharedGpuMm wrapper around Gpu::mm
+- [Medium] nova-core: CommBufferRegion::initialize() leaves host_info
+  and response stale
+- [Medium] nova-core: CommBufferRegion::new() maps unused 2.5 MiB tail
+  into BAR1
+- [Medium] gpu: nova-core: missing BAR1 posted-write flush in
+  initialize()
 --
 
-commit 3e7281c7984339ccc3269267225b243db257af34
+commit aafed4b165e0959fdbe8a594057a4517978c4e0e
 Author: Zhi Wang <zhiw@nvidia.com>
 
-gpu: nova-core: vgpu: add instance create/destroy
+gpu: nova-core: vgpu: add GSP plugin communication buffer
 
-This commit adds vGPU instance creation and destruction, pairing a
-pinned VRAM slot pool with an instance registry that reserves channel
-IDs and VRAM slots while keeping the pool cached after the last instance
-is removed. It also wraps Gpu::mm in SharedGpuMm so VgpuManager can
-allocate VRAM pools through it.
+This commit adds CommBuffer and CommBufferRegion to describe and map
+the vGPU GSP plugin communication buffer through BAR1, check the plugin
+boot-ready marker, locate the plugin log regions, and initialize the
+control and response regions.
 
-> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
-> index 87a88ada9e9fd..ec8c4581007c3 100644
-> --- a/drivers/gpu/nova-core/gpu.rs
-> +++ b/drivers/gpu/nova-core/gpu.rs
-
-[ ... ]
-
-> @@ -405,7 +406,8 @@ pub(crate) struct Gpu<'gpu> {
->      ///
->      /// Must be kept declared *before* `gsp_resources`, so that its comp=
-onents are dropped while
->      /// the GSP is still operational.
-> -    mm: GpuMm<'gpu>,
-> +    #[pin]
-> +    mm: SharedGpuMm<'gpu>,
->      /// BAR1 user interface for CPU access to GPU virtual memory.
->      #[pin]
->      bar_user: BarUser<'gpu>,
-
-[Severity: Low]
-As reported by Danilo Krummrich on v6 [1], is wrapping Gpu::mm in
-SharedGpuMm needed here?
-
-In GpuMm, buddy and tlb are already internally synchronized and accessed
-through &self; only pramin requires &mut self, and its mutable state
-(window_range and the hardware window base register) does not carry 'gpu.
-Synchronizing Pramin internally would keep GpuMm covariant and shareable
-as &GpuMm, avoiding the coarse outer SharedGpuMm mutex that serializes
-VgpuInstancePool::new() buddy allocations with other GpuMm users.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
-re/vgpu/instance.rs
+> diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/=
+nova-core/vgpu/gsp_plugin_comm.rs
 > new file mode 100644
-> index 0000000000000..06a952676cf99
+> index 0000000000000..5aa98fdaf7b9b
 > --- /dev/null
-> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
+> +++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+> @@ -0,0 +1,247 @@
 
 [ ... ]
 
-> +        if replace {
-> +            // Release the old reservation only after all its borrowers =
-are gone.
-> +            self.pool =3D None;
-> +            self.pool =3D
-> +                Some(vgpu.mm.with_locked(|mm| {
-> +                    KBox::pin_init(VgpuInstancePool::new(mm, layout), GF=
-P_KERNEL)
-> +                })?);
-> +        }
-> +        self.pool
-> +            .as_mut()
-> +            .ok_or(EIO)?
-> +            .as_mut()
-> +            .with_project(|this| this.registry.create_instance(vgpu, inf=
-o))
+> +    /// Map the communication portion of a plugin management heap.
+> +    pub(super) fn new(
+> +        bar_user: &'res BarUser<'res>,
+> +        mm: &'res SharedGpuMm<'res>,
+> +        management_heap: &VramRegion<'pool>,
+> +    ) -> Result<Self> {
+> +        let region =3D management_heap.subregion(0..u64::from_safe_cast(=
+size_of::<CommBuffer>()))?;
+> +
+> +        Ok(Self {
+> +            map: CommMapping::Mapped(BarMapping::new(bar_user, mm, regio=
+n, true)?),
+> +        })
 > +    }
 
 [Severity: Medium]
-Can VgpuInstances::create_instance() leave a newly allocated
-VgpuVramSlotPool pinned in self.pool when creating the first instance
-fails?
+Does CommBufferRegion::new() need to map the entire 2.52 MiB CommBuffer
+(644 pages) into BAR1?
 
-When replace is true, self.pool is cleared and assigned the new pool
-before registry.create_instance() runs. If allocate_instance() then fails
-(for example with EINVAL when max_instance > total_channels, or ENOSPC in
-chid_pool.reserve_ids()), the error propagates without clearing self.pool,
-pinning the full-layout VramBlock indefinitely with zero active instances
-and having already evicted any previously cached pool.
+Only the first three 4 KiB pages (control, response, and message) are
+accessed over BAR1 MMIO; plugin_logs() only slices the physical
+VramRegion, and the remaining 641 pages (including the 2 MiB migration
+buffer) are never touched through BAR1.
 
-Also, InstanceRegistry::create_instance() calls
-self.instances.reserve(1, GFP_KERNEL) before allocate_instance() checks
-duplicate GFID/DBDF, max_instance, and channels_per_instance, so rejected
-calls can over-allocate capacity or return ENOMEM instead of EEXIST,
-ENOSPC, or EINVAL.
+Mapping all 644 pages permanently pins ~121 MiB of contiguous BAR1 VA
+across 48 VFs instead of 576 KiB, and amplifies synchronous BAR0 PRAMIN
+page-table walks by ~215x per map and unmap under the SharedGpuMm and
+BarUser::vmm mutexes (~18k BAR0 MMIO ops on map and ~10k on unmap per
+instance).  Mapping only the 12 KiB control, response, and message header
+while keeping the full VramRegion for plugin_logs() and compile-time
+offsets for initialize() would avoid this.
 
-Validating channels_per_instance before replacing the pool, keeping the
-new pool in a local variable until registry.create_instance() succeeds,
-and running the pure checks before reserve() would avoid both issues.
+[ ... ]
 
-[1] https://lore.kernel.org/r/DNCD8960M1ZK.P9ZOHXOW58O6@kernel.org
+> +        io_write!(control, .migration_buf_cpu_access_offset, 0);
+> +        io_write!(control, .is_migration_in_progress, 0);
+> +        io_write!(control, .error_buff_cpu_get_idx, 0);
+> +        io_write!(control, .guest_rpc_trace_buff_cpu_get_idx, 0);
+> +        io_write!(control, .attached_vgpu_count, 1);
+> +        io_write!(control, .is_gr_init_done, 0);
+> +
+> +        io_write!(control, .message_type, 0);
+> +        // Replace the boot-ready marker with the initial RPC sequence.
+> +        io_write!(control, .message_seq_num, 0);
+> +        io_write!(response, .message_seq_num_processed, 0);
+> +        io_write!(response, .result_code, 0);
+
+[Severity: Medium]
+Can CommBufferRegion::initialize() leave control.host_info,
+response.message_seq_num_received, and the rest of RawResponseRegion with
+uninitialized or stale VRAM contents?
+
+When a vGPU instance is destroyed and a later instance reuses the same
+management heap VRAM slot, nothing zeroes or scrubs mgmt_heap before
+initialize() runs.  Setting attached_vgpu_count to 1 without initializing
+control.host_info, or leaving response.message_seq_num_received and the
+GSP producer/status fields stale, can cause the GSP plugin to fail
+initialization or RPCs if it inspects those fields.
+
+Zeroing the 4 KiB control and response regions before populating the
+control fields would avoid exposing stale state to the plugin.
+
+> +        io_write!(control, .version, fw::VGPU_CPU_GSP_CTRL_BUFF_VERSION);
+> +
+> +        Ok(())
+> +    }
+
+[Severity: Medium]
+Should CommBufferRegion::initialize() flush its posted BAR1 writes before
+publishing control.version and returning?
+
+BAR1 writes are posted asynchronously, and initialize() writes to the
+response page (offset 0x1000) immediately before writing control.version
+on page 0 without any BAR1 readback.  Because the subsequent BAR0 VF
+doorbell in PluginRpc::rpc_call() uses a separate register path and does
+not flush prior BAR1 writes, the GSP plugin can observe stale or partially
+initialized control and response fields.
+
+Commit "gpu: nova-core: vgpu: add instance boot" already performs a BAR1
+readback in clear_plugin_ready() for the same reason.  Adding a BAR1
+readback after the response writes and after writing control.version (and
+similarly before ringing the BAR0 doorbell on submit) would ensure the
+writes reach VRAM.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D22
+t.alkumar@nvidia.com?part=3D24
