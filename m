@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796970361;
-	b=W5531YVaz7Y+E3SM6C74FCPFMYxR1vs6ZAMbon7eyhtfF0LUZK6wfFmJPYdsfgfhYw9k
-	 kXwk4+e1kwyOXf2RZZJZhMLctKU5kv3GBAMcsRYTBcI7tECVs7m+SwO2e/WEOUJmRp9Bn
-	 cgw9QiF0ohqdUr9Rz3ccPQmPYO6SfzsQBF2UgycqYdiVkGQW4aak/RYpsevM+qzwj9FSN
-	 QKp6jky1WW+5jF5wTivm3H4eRTRBmj6GyQwrwenNQuY2et/zoGWImbthIM1mGEtdBzlq5
-	 yAj6H4NBrRr+0loPE1fzEQk/WEdzMTF84oy6Zloq4IzK66qIeYhEbErT+Q+8idcUkdg==
+	t=1796970707;
+	b=ldyexwtS85AWQv1Xfz54/x2Aa8ev10fkyEKhjPMlALfHQU0IAXWxGNOfoMOqdh9T4SZZ
+	 BGgI9RjV/etX+b0uYGY44Kk2GopeBKryry4ostplhNNsyOXpF47Yb0kgTUJM+iPRwbBLA
+	 R7jESHk1exav0hUZ9KXCB+2Irj3TrHcB9NTQ3M3zXOup+bmV1yXkdy37IA/q7ZmGt7d8f
+	 6CjVPnxAgik0c7OYlICYpcjKOdOIPZN4LIKGHnYzc0M11IJEaqsQlLmU6VWVS9xfJHPPU
+	 +LLEP5fGigNTen31iO2gfr4yn/2A2Fa8q+mzV6+YigypjiBIo1Bc35RZaNEQsScMxMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796970707;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EJuCF4R19APBLA8/UiuL8WMCZl6CgYI+huiixXxt3ro=;
-	b=YuGghOxI4ceeFAWbFehVhOs17xvMvTEWS7/4pByx/MO6v2WdYleirQE29rNBC3g2cikY
-	 IEZqoxdLPZA6+9wZPOb36g8ZWPR7BTtRVj57aJ0RlABMbzZzVuKDRqTKzL1rGoGxlMq6L
-	 14KxHHpukUydcK9Dw7aziQtd2v9LnPZdaHbTY4mk5CgLTN68KidgPloGSXXf+5IVJ+VmD
-	 MotSPWfMUk/qlaz6h/7M/WrvKjKl8wnNQStOB+JlsvcmmdG0h+Oxuc2zYwIctky2QF9us
-	 u61qmlLW/zBXEfhRwSlqKjVTdK95vwhAH5m6yEUO6zjKvctsvgkz5AHwV1l2B0Fth6g==
+	bh=K2JNMjSVoKoclBiMfMaDOtMHijaMoCFCdJZ5bLdK6hk=;
+	b=Mn5EG2WesQ3qI9Z2cy3Zo8pKZmiebfCiXRddjfhOlgfYTzwS5DkPxPa9xe9x13PHrLAk
+	 rjvkCN6nUfo4bb0iFTjARD0VPTRbdRccKW1A8dRsd+Rc1hQxfgx6Q4I39+pnZCyH4jOKZ
+	 kV84WprOpowkMu4bjCpEdHec5lI3AIllzmMbzoFBfVzn68rMUR40BQw2U44f9XX4ao5kC
+	 TKXkoc0DQJWTVkudjsl46R3xb/dPVC618xgWQgsnvEEMsDKad7cg7w0i8WJzMXEZpwsHb
+	 Q71nqf0n4DhAmWlXcZo/49d1yK+a+6UfsYP4d4+viHPmPOBIp+gBjZ0jMzn0o0MGvwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsy6ktGT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUF7BgOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E753B606A681
-	for <nova-gpu@lists.linux.dev>; Fri, 11 Dec 2026 06:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE6C606A680
+	for <nova-gpu@lists.linux.dev>; Fri, 11 Dec 2026 06:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsy6ktGT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215171F00A06;
-	Fri, 11 Dec 2026 06:25:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUF7BgOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01FDD1F0092B;
+	Fri, 11 Dec 2026 06:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796970360;
-	bh=EJuCF4R19APBLA8/UiuL8WMCZl6CgYI+huiixXxt3ro=;
+	s=k20260515; t=1796970706;
+	bh=K2JNMjSVoKoclBiMfMaDOtMHijaMoCFCdJZ5bLdK6hk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Gsy6ktGT2ZQ2H4flztIEzsgIoFvyom3P9JQP3VSygpQAPrzbXuCTMAUsp+HWUOM9J
-	 ox9yyT2GkHwboJ3b+NrwUYx5+R9Zz3vspLx86ivVxtvOPdDt19ibOhsMw73CLRZ5Cf
-	 Bk3G0ip4+dyn1ho4aaFyYW83VEtoQIxpkvOJWVmqrsaJJaxtI6C+eKmBiLnxXlF8OX
-	 nn3TH1bDoHrpE/HChipeQUyKYkGMijwMRM8tc70DzwUH1mt7wCZiqkx0fK+i6nsfM7
-	 qJ5kQ2x6cJW6cRRbmcydRvuw3h9wsR3c35Z9akK+71F3BypBnRBHkzbtbDVOTUD2pe
-	 5tnmja37Oa1fg==
-Message-ID: <sashiko-outbox-262675@kernel.org>
+	b=cUF7BgOPNUjIARSR7HA4NtRVVAEA4ni9MjW+0fgrpxQtPFFZQ55FIHg5pPDFLX3g7
+	 WBDppDTI2nBDDHdoG2C6I26/AVt5gCjMe4rHzohil79ItaVpBrwuCcQRU9tNFtYNJG
+	 6rYb5RTxpRlGH+7u7WWWqUx/MWRRWYh10gEJGDSb+PezhLaOG2f6qEDC5TiTrWcZiC
+	 vAaXRoV/ccLY4pZx9LFHpDo+3iG3JCx2OSKFxtSeTjWxe+4p7S5ASXPcBEjJFAkerH
+	 Ry3pwCLFQ5Uxk0+NtqBAZ9FnjbuGX80gfvlQbp6i5ptiqfljSYYDZR1LUIP/tNfi7X
+	 NGIfW5hFLIpqg==
+Message-ID: <sashiko-outbox-262685@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 11/17] gpu: nova-core: gsp: drain the message queue
- while waiting for GSP suspend
+Subject: Re: [PATCH v2 03/17] gpu: nova-core: gsp: add the GSP_INIT command
+ and its reply
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
  Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
@@ -55,9 +55,9 @@ To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.o
 Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
  Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
  Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261211-b4-r000-switch-v2-11-0b869dcbefec@nvidia.com>
+In-Reply-To: <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
 References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-11-0b869dcbefec@nvidia.com>
+ <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -69,83 +69,144 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 06:25:58 +0000
+Date: Fri, 11 Dec 2026 06:31:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpu: nova-core: unbounded cmdq.drain() bypasses
-  shutdown_gsp() timeout
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] gpu: nova-core: hardcoded BAR1/BAR2 indices in
+  GspInitRequest::new()
+- [Medium] gpu: nova-core: non-yielding 15s udelay busy-wait polling
+  GspInit completion
+- [Low] gpu: nova-core: zero_padded_array() omits NUL on truncated GPU
+  name strings
 --
 
-commit e017144d5c90f31255547186b22d0976ee75df31
+commit 15e0b1986129ee7d180a50ecfaf077511f778083
 Author: John Hubbard <jhubbard@nvidia.com>
 
-gpu: nova-core: gsp: drain the message queue while waiting for GSP suspend
+gpu: nova-core: gsp: add the GSP_INIT command and its reply
 
-This commit replaces the gsp_falcon.wait_for_processor_suspend() call in
-Gsp::shutdown_gsp() with an inline read_poll_timeout() loop that drains the
-GSP message queue on each poll iteration while waiting for the RISC-V core =
-to
-suspend.
+This commit adds the GSP_INIT GMC command, populates GspInitRequest from
+the PCI device and default registry entries, and decodes the NVKV reply
+into GspStaticInfo.
 
-> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
-p/boot.rs
-> index 2904f1ac74593..e19733e49049b 100644
-> --- a/drivers/gpu/nova-core/gsp/boot.rs
-> +++ b/drivers/gpu/nova-core/gsp/boot.rs
-> @@ -106,8 +106,27 @@ fn shutdown_gsp(
->          // Command to shut the GSP down.
->          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
-ode))?;
-> =20
-> -        // Wait until GSP signals it is suspended.
-> -        gsp_falcon.wait_for_processor_suspend()
-> +        // Remains `true` as long as `cmdq.drain()` succeeds.
-> +        let mut drain_ok =3D true;
-> +
-> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
- while it suspends, and the
-> +        // GSP event interrupt is already freed, so this poll drains the=
-m.
-> +        read_poll_timeout(
-> +            || {
-> +                // Check `is_processor_suspended()` before draining to k=
-eep waiting for suspend even
-> +                // if draining fails on a malformed message.
-> +                let suspended =3D gsp_falcon.is_processor_suspended();
-> +                if drain_ok && cmdq.drain().is_err() {
-> +                    drain_ok =3D false;
-> +                }
-> +
-> +                Ok(suspended)
-> +            },
-> +            |suspended| *suspended,
-> +            Delta::from_millis(10),
-> +            Delta::from_secs(5),
-> +        )
-> +        .map(|_| ())
+> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
+-core/gsp/commands/gmc.rs
+> new file mode 100644
+> index 0000000000000..b0058398b3d0e
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+
+[ ... ]
+
+> +impl CommandToGsp for GspInit {
+> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
+> +    /// Largest reply that the driver accepts, in bytes.
+> +    const MAX_REPLY_SIZE: u32 =3D cv!(GMC_MAX_PAYLOAD_SIZE);
+> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
+s.
+> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
 
 [Severity: Medium]
-As reported by Eliot Courtney on v1 [1], can the unbounded cmdq.drain() call
-bypass the 5-second suspend timeout here?
+Can waiting up to 15 seconds for GspInit monopolize a CPU in a busy-wait?
 
-CmdqInner::drain() loops calling consume_element() with Delta::ZERO until t=
-he
-queue is empty or a framing error occurs, without a deadline, message cap, =
-or
-reschedule point.  read_poll_timeout() only checks the 5-second timeout and
-sleeps after the closure returns.
+CmdqInner::await_gmc_reply() passes COMPLETION_TIMEOUT to
+CmdqInner::wait_for_msg(), which polls via read_poll_timeout() with a 1 us
+delta.  Since fsleep() maps delays <=3D 10 us to udelay() and
+read_poll_timeout() never calls cond_resched(), this spins without yielding.
 
-If faulting GSP firmware fails to suspend and keeps posting valid messages
-during teardown, shutdown_gsp() hangs indefinitely while holding the Cmdq
-inner mutex.  That prevents Gsp::unload() from running unload_bundle to res=
-et
-the GSP and risks a CPU soft lockup on non-preemptible kernels.
+On CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY kernels, spinning for
+over 5 seconds on slower SKUs (or up to 15 seconds on timeout) starves
+runnable tasks on that CPU and risks RCU stall or soft-lockup warnings.
 
-Bounding drain() with a deadline or message cap would preserve the timeout.
+[ ... ]
 
-[1] https://lore.kernel.org/r/DNBO1S1E1492.31ZNAOWG9Q72U@nvidia.com
+> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-=
+core/gsp/fw/commands.rs
+> index 7938ad45e39f3..5273ed93f5f7e 100644
+> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+
+[ ... ]
+
+> @@ -408,15 +470,71 @@ fn new(dev: &pci::Device<device::Bound>) -> Self {
+
+[ ... ]
+
+> +impl GspInitRequest {
+
+[ ... ]
+
+> +    pub(crate) fn new(
+> +        dev: &pci::Device<device::Bound>,
+> +        chipset: Chipset,
+> +        sys_timer_offset_ns: u64,
+> +    ) -> Result<Self> {
+
+[ ... ]
+
+> +            gpu_phys_addr: dev.resource_start(0)?.into(),
+> +            gpu_phys_fb_addr: dev.resource_start(1)?.into(),
+> +            gpu_phys_inst_addr: dev.resource_start(3)?.into(),
+
+[Severity: High]
+Are the hardcoded resource indices 1 and 3 wrong for GPUs with a 64-bit
+BAR0?
+
+On Blackwell, Hopper, and some GA100 SKUs, BAR0 has IORESOURCE_MEM_64 set
+and occupies slots 0 and 1, shifting BAR1 to slot 2 and BAR2 to slot 4.
+Slots 1 and 3 are zeroed upper-half placeholders, so this sends 0 for
+gpu_phys_fb_addr and gpu_phys_inst_addr to GSP-RM and breaks initialization.
+
+Computing the BAR1 and BAR2 indices dynamically from IORESOURCE_MEM_64 (as
+bar1_resource_index() in driver.rs already does for BAR1) would handle both
+layouts.
+
+[ ... ]
+
+> +/// Copies `src` to the start of a zero-initialized array.
+> +fn zero_padded_array<const N: usize>(src: &ArrayVec<u8, N>) -> [u8; N] {
+> +    let mut dst =3D [0u8; N];
+> +    // PANIC: `src.len()` never exceeds `N` per the invariant of `ArrayV=
+ec`.
+> +    dst[..src.len()].copy_from_slice(src);
+> +    dst
+> +}
+> +
+> +impl GspInitResponse {
+> +    /// Tag of a general-purpose region. Any other tag marks a region th=
+at GSP-RM reserves for the
+> +    /// use that the tag names.
+> +    const FB_REGION_TAG_NONE: u32 =3D 0;
+> +
+> +    /// Returns the GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_NA=
+ME_LEN`] bytes.
+> +    pub(crate) fn gpu_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LE=
+N] {
+> +        zero_padded_array(&self.gpu_name)
+> +    }
+> +
+> +    /// Returns the short GPU name, zero-padded to [`GspStaticInfo::MAX_=
+GPU_NAME_LEN`] bytes.
+> +    pub(crate) fn gpu_short_name(&self) -> [u8; GspStaticInfo::MAX_GPU_N=
+AME_LEN] {
+> +        zero_padded_array(&self.gpu_short_name)
+> +    }
+
+[Severity: Low]
+Does zero_padded_array() drop the NUL terminator when a GPU name fills all
+64 bytes?
+
+GspInitResponseSchema decodes gpu_name and gpu_short_name using
+TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }, ...>.  If GSP-RM
+sends 64 or more non-NUL bytes, truncation strips the trailing NUL and
+zero_padded_array() fills all 64 bytes without one.
+
+GspStaticInfo::gpu_name() and gpu_short_name() then fail with
+GpuNameError::NoNullTerminator, which makes DRM_IOCTL_NOVA_INFO fail with
+EINVAL in GpuInfo::new().  Decoding into MAX_GPU_NAME_LEN - 1 bytes (or
+forcing the last byte to 0 for name fields) would preserve NUL termination.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-b4-r000-sw=
-itch-v2-0-0b869dcbefec@nvidia.com?part=3D11
+itch-v2-0-0b869dcbefec@nvidia.com?part=3D3
