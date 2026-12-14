@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797247529;
-	b=0jx5x39plWk1QfAAPBq0MomGKkCoXE2TW/gdGIgAXAANGodcd46AuvLtU5piIBzielTi
-	 A1oTXeo0BBuzHbs1KXcbWyh46cKLjbBoi6JT8tgyMmVjQJ0Hnq1R8sXR6o/62I68xUpa+
-	 VCLySpWhwGF+emwXlDVSIGNrIePM1hk2scR0aWtOBpDnF7M03U1lLMupljfI4Qv20ItSu
-	 BV5g8chQ7Jt3WBmWXJ6HJyia4TY5gT7ja4+6Ey1nhx/C/TxbiSw6921PvuIJ1GNTKGm0A
-	 kwDkwqLIBAGbcTdmDQpIKaRr/2sFCl/F4v6duyjH80Nwmtqj5wvw9MRx6b7gHvZbb2A==
+	t=1797250230;
+	b=veZIjtaU0k2RSelteOxnIhq2JHOvm61BwtGKa87YilIDzrlob7mITOQQ/PH5HZ2bV4X7
+	 g+nFxcyyq9mDtCn884QPMQGs+ddG2Vx1BFjyDS37zny6Iv9mYi4Fw68tsk9akzOmr6j8G
+	 H2VpaVzoTF6MUyzPa7C31q5RCfgRhfqZBvXUvLfpXc9JF6RAYxQ2rrIbRzZ71h+t9rDCD
+	 Go1OJ6ZlDSeK2c4BkGKOR/qTHMD1u6G5loWEbb02nAOpesq5ZQE212YFVNJ360JO7xwec
+	 eWu8UuZd3pAA6e86HMmB88TUgRSDZFQ2Lnb42qmv6nEvRKIuPH7CquCw48WnODJ2FBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247529;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250230;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -25,83 +25,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dZKgsJZ1GIj9R0/mUe9TmCiRpwRt5UP15Gp833c7XXk=;
-	b=WNAWQ3tO1ouRnee7lYBIdO1L/m9c80shQomrzA8APuUaIF7N9MnxCJu/+4gdoM6rXwjk
-	 1Oi0SJyCEUHIepJE1QkvGPqMC8v27XGmJwrmaiosgfi/2QG6IhxYF/goCLn+iRtaxEjbR
-	 A7dqlSS8m7eq5MrrfZu9eP1yp+Vw5eG2iFU18wtKeVW/CmKr8ZYeUBbzdAiHNjA9pU4Gh
-	 k2+uiV1+8XB/WUMEbkIeSRkHiRwjCNInpuh2vcM3WotoIi4OQr+fcpKRLUjQXGfsqXjAV
-	 Q0cync6fpOQlQwHB43BfJHNYv/lkDbMMNlEJdm14GH+L7jEuabzOBS/aX8sHcz/JQDA==
+	bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
+	b=G31Cv7pXSxVDbEWXlo1TkKedBHXu51mC9nV/QoiwY2Jd9UxqiqQBNIV4lwRfDmsS3fr/
+	 YV5PNx344qKsQA16eOc/Z05HZc4dKMLwc9Yec9wyz32FisOmemkfbB26JuvSL7ZleFOOp
+	 Jt37EABePJJO4RToAe0ZhBt/Aww03R7Fujvv63w5bm8OgI2SAhA1ylJCls5Te7PYTyQq9
+	 Rm+Rm8JJI0tOkQeDR+/NhIy5ZtspOqZy6QtMu2t7P1TsPocKaxhwTsp6hwAzKSmRy0lkn
+	 8PYIiBKoa5PC9n6jtLGKPK+ir32LADZ055N0O2km5dqJmAxfzy3UqYFzBl1BiXFPaNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r8GIUMyI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.21
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012021.outbound.protection.outlook.com [52.101.48.21])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K10FVZ+L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.8
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010008.outbound.protection.outlook.com [52.101.56.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E199606A6A1
-	for <nova-gpu@lists.linux.dev>; Mon, 14 Dec 2026 11:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E199606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64ED5606A32C
+	for <nova-gpu@lists.linux.dev>; Mon, 14 Dec 2026 12:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64ED5606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=r8GIUMyI
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=K10FVZ+L
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=p/DMToNi1jMFvZHxbZVRdyQqCVU+9dE9VukQ0/H786G6isS7DiRE5ysHlRyXFU4G+yfDtuTD96+5SKpc1cKp3Wy42V9FUEeVjlL++4igyoToG62DWfyARNgHywCB4v/v3ALGq1qZnbh4Ssl/0/qBcBZ/MHp61f55iGDKX3/YTn8CvSas2dIpYBuF+gAB3ROd6dUVNmMwJ5Hfm+IYlLYWX01tkHbnBmaBsAHlGGMgtJhbcbOqfE5R4pTdwzzbdERbJjIx1rEJmbpOhW5dshw4HHLgwuehnnZhZNNk8FCwu3H5SHRgOdsthzHKpXmuJV5IqGQTdvAz6XDfCA5QyfZqrQ==
+ b=L3zLGVZYbPk6Fsajt4h2Ud7gs4zkUSg28Lnmn0YcS9m0igKqP1FPAiebZ54L8PvX8WIAsGDbtBLfFfVp4IBKqohTEdrUMRp3IaIiTZn7UVjvJ2IThR5SZrndNSGsuaMhlCVSkoI+W20wkoSFCo9T0MHmorhPpCRdJmiuNHyNznrzMFUyXjo5AosCbci1umxHXjEhFKiDuOlTt1Er5iBgxzWxqw8nL55bc7x8OWiugdchxquao+cJNDnu6610F8VIVN2xwxknTOaIiVMkJt8mNFNXHo1Ou4QMrirEml02b6uOjvJwSm0U+V2HcCdPEq2iTAQdXMHUZPI62UqrMU4kVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dZKgsJZ1GIj9R0/mUe9TmCiRpwRt5UP15Gp833c7XXk=;
- b=sTVVA3M8UBo4Hy2I8+FmHmcCaEQN00OOZmclM/hEGUZRZQysEh6e8HoOgPyLUda74l0zFrhFSg2i2vJJZ8ab/kXvOprCMupVm8FGJ96d0WmnXtnVaVMjCs3aTcsSA0NisU7+SrU5WzIZVbG6eYlh6vSEof6DiliJf2lZHvdFNu3wdEX+XETBZQQ0ZSt/p42TW/+Vl2zMD1tONuLZVan+fafYEfvnop3NRGCenMOWKVac3B035SzDN2dXpmVAyZut+et8K67aDt8vCJK1p9Irrx5JIMIlD98exXPh13ZihhpZRFxqfRybwMXDR8Hf+WccN4bHbt5xtC3c2lwFWBmNkg==
+ bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
+ b=CNk6KzX8//+Pomhp1sIjY6c5GYO/A+kBKVsor+bnvBrxktWZt9CR5DuG7i0cSchaRM3XAyNKYIxLsPq1Jkc0diFQ/gOUXUgyeyNZjGbZIMs9OCb3Vad31BZwUOpfDit9y7d9AwptFawvyqeQC+pIT9Yfgipg3gZf1sRxKJ+3MWROBE+t0y5epeS4O0SppKSPCOXi8UJW3jTeG8sCsSGE/IBn9D2abnUKrInAtbIFEeOf47neEbfRa/7jLAcAbUNrpoIXs9K98MYlSa4AKVUaGAbR+7EYVpWby/AxYK0dIYFp3NIjvLAEgBAxiluNJQEPZFPf2PRgpR1lq3mbTeSTCQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dZKgsJZ1GIj9R0/mUe9TmCiRpwRt5UP15Gp833c7XXk=;
- b=r8GIUMyIqCoFXXUY9sNW/O82pqsaxpJ+Wk20XpT+7LO1/Xfsa20KBSuJ4nBwjRgXYbxkIBCK7bZ9Jcb4GcPogW0yuhn754LwyLqGeCF8Y1QK3qsEtoiPLhWJ15vjLsVXFBZLHDhUUGBX8jok7aAGM9VEyS87n/+xWl2WxlNr/1bxSrSJd/q90rZ37xfI+iPW1sERU8oQaEMK58QUE3ywClS2yD4Lw8SoTJ6CXuP/JW8eylBH03M5lbkdR28eQ7HS4I8uJkyxlhynhTsMNlcWXMuAf+54bXKM+fy633OSUmicqhpt5t9eLAi50EioJiJL1bNSVP1lB2OIpqEgYBoKZw==
+ bh=Xxgfq6LNR7XgEbSeHcZc3N2x5dnSxh09imUuqRPSsqo=;
+ b=K10FVZ+LlAV/vKP+fHCr1TUYL++uqrAhy41jD3kN2vGWbyoKKEVzdKNG+I4hjcZ3nGjC4jBrkIE0IY/fDOu0gKxm1Fs53JtJtTFJICU/8BRYOd2Xjo0cqGrHNBTmLjqH7ZEyzFFpORtzoPnlcNU2/s5Qj8Tlr5t5Oc0A/H77hwbTEaEpEILDGD6mqgHqCsq+Pjim04oON6NbYjz3bvYzn7H99wZEmZ8TSBONbvr0AZ+9AKa97WVketyGmMOgAtRw3WT/KdIGy3defiMFkQKTRtQZyqfEI1H+r2ku4hPfOpJWJdlpjbBVGkP628uC2zCgn26mjkhALUvmRWc/O4DUXA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
- by PH7PR12MB6610.namprd12.prod.outlook.com (2603:10b6:510:212::22) with
+ by CY8PPF3712FBF37.namprd12.prod.outlook.com (2603:10b6:93f:fff6::545) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 11:25:21 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 12:10:25 +0000
 Received: from DS0PR12MB9322.namprd12.prod.outlook.com
  ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
  ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 11:25:21 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 20:25:18 +0900
-Message-Id: <DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 03/17] gpu: nova-core: gsp: add the GSP_INIT command
- and its reply
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
-In-Reply-To: <20261211-b4-r000-switch-v2-3-0b869dcbefec@nvidia.com>
-X-ClientProxiedBy: TYCP301CA0012.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:400:386::10) To DS0PR12MB9322.namprd12.prod.outlook.com
+ 12:10:25 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Mon, 14 Dec 2026 21:09:01 +0900
+Subject: [PATCH] gpu: nova-core: resolve PCI resource index for all GPU
+ BARs
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-b4-r000-preqs-v1-1-0083b9985784@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2N2w6CMBBEf4Xss026LfdfMTxs263WBJAWjAnh3
+ 63i45nMmdkhcQycoC92iPwKKcxTBrwUYO803VgElxmUVDUqLIUpRZRSimfkJQnT1qirqqbGSMh
+ OTn14//auw8lpMw+263fk38jmlo/WswaGEgs7j2NY+8KRp05ha7Xxjj26fIDIpVNWda01uiEkJ
+ g3DcXwAIv+7Mb0AAAA=
+X-Change-ID: 20261214-b4-r000-preqs-b8613556a7b0
+To: Danilo Krummrich <dakr@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TY4P286CA0086.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:369::16) To DS0PR12MB9322.namprd12.prod.outlook.com
  (2603:10b6:8:1bd::14)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
@@ -113,381 +106,247 @@ List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|PH7PR12MB6610:EE_
-X-MS-Office365-Filtering-Correlation-Id: 51f96f81-a3ec-46b1-1380-08df59d4f07b
+X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|CY8PPF3712FBF37:EE_
+X-MS-Office365-Filtering-Correlation-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|921020|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261021123027099003|261021135927099003|261021121427099003|261022113327099003|261022075727099003|261022105027099003|261009223027099003|6133799003|4143699003|11063799006|13003099007|3023799007;
+	BCL:0;ARA:13230040|366016|23010399003|10070799003|1800799024|376014|18002099003|10067099003|261009223027099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|56012099006|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	HhyzQOugQGXQJcvlpeqDf0VKygc0NYdL18jDxErImadqVgWLWOcPXrs/2ZoLWcOsSaskxLdUuP6mnCGSGAQVl4pjYfEv4SYxIpsUisylexONn42jFlKnYMEm3towmGqDVgjkpxQqn3Gw9rzZEBqM5mtrmLLxX4JOVTyC7iTfpXUPT6wtiFIXTACpSOpKhCVZbbioarsXBOGiEFJrgQj6hC1B89umvObcHHwMFNxtSyNpaq+G8ieUAtNWj4uxJp+CrIYNgIuMCBnyYc5aoyfCMbMGTIPozzzydmmN9QcwgHLlbXEaWhxCmBYRo9/CzgrL4nxV0Pt4RyFHGNs2rzKgOSdAj8bZIpclGqquPu4waCZ172st1jnUlDqCjr+CCP42N8k4E2grGwzDk4aPI3npRV2Dxetzabmb/jmj5K/MgfsxUWYiY+GQOSrb7819b7gylj9E/5AnRmQYZlRxi3YMMt5nKouaLELz8Oa1D6MWBdVeAlk+Zvu1yy9kE58bKt4n5f7IAMZHkLxhJjiz6H5Z86I0Tb3MXZBzwcKeFEhO4NjkfthIhbO+VhG8AtdiV/PMWZgyTsD2yGyCId0azt7eExBI+fgyAEdpavKqlxaCjjIDfwosKfV5NHfspT4VSjI/4sBvTDWZXZMnV0hRh3wx7ieSpt0rtyRhaXvIs0sZy8Yzzq8ZGpIX+VXOjzyF+qD8dCrNK1NeYoJR6mHGqwGUDA==
+	h21arNColWqJk3T+X2bDlbKM/azt6GCy8PgG5e3InTtpSbQb0gw2a2+3QB7xL9c23xdNr/LbEDhYayd/GEjuP9WfqL4PU3SyEV4yOmhrnAZQ4nGCAx1c1HZfV7i8D4xx+k4I0q+ovi48W7G76c8Fymfr5qiQX/SQ4mIXTf6Wzw5XH30FPWDmsdiRdayWforYTPMkoFfVhwZF4tblpAhn8JppQOjeyOKpUfHDgBatIGiWURlZH/LIsRAdre074TLGrK0EK07K+YD+LV5UY7lfIXaIcRoEBxJGcmjpvKDqVd711IFri8tw3HhZC2QEH+QESu7JJgnarV/QuDmH8r84w0vi9Fff8y9+LVM6CccKOCaH6OhbX1NNXrVof765TJN/W0s3+JwNGHsSedyZLgb31+jqTF949LZDGLgZIP20hFNUxovkGvykjEn2WSX9G3AELupEoSHUUyyeizWRM+Tw5tRFUexrx05ZlREhAu8zqATzbodaXB14q5L85gL+OPJN69rtCgxSow4EEsLuzRB9S9hP8PLDfICaxLli6j4iWJdFoevT8kzoeSfpJ89kZYD8QZFu3srcBlcJ6Tb0QSwjVAQgc+YW1aWerRHGBl2brWuNdxtXzhesJ0qzy8nsUWqywKUebgz50r9nVEvB2Z+EYizamqdt01xbxZprW73Pvtc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022075727099003)(261022105027099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(10070799003)(1800799024)(376014)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dEdzM1huZnh0MGlQWTc1Q0h5VVM0U0ZSZFRNb0FPaU1FM1V4NFZhUEsreURm?=
- =?utf-8?B?YUwyZkdVbXYxY2xVb01ENXhxamQxY1FLWnZ3cUd3SkFORUpkdmFUdU1QenZp?=
- =?utf-8?B?eWRiUnlGRk5BZStEMXRYUjEzSWlCdm1IZjAzQUhjcVpKVEdabWRxWjMrbENu?=
- =?utf-8?B?NWgrSWZhMmFZR0lnVTF6aVNVN1l6SmhTYTJscDR1dHRXQ1kwam1zVzJpV3hG?=
- =?utf-8?B?engwRmcvekhHa2NzQVpDVG4vT3pDVVpBa2lncVdncEdldkJoWGRaUmlVZEd5?=
- =?utf-8?B?UGk4QitvUElGaGJhTEpPVHduY281WFJGdy8xUmQxRFQ5TUZWWi9CK01LalYr?=
- =?utf-8?B?UmpFN3hOT0UyM3NzT1BDY1F2cFI3bEVSNWRKbmhtcEJaclUrRU9Yd3RNd3lJ?=
- =?utf-8?B?R2tuSkVrYXZnSHlTOUI0WDh3MmRVU3Jhc1ZpclRCS2xiazBBcGE4YmVlallq?=
- =?utf-8?B?YjFGYkEwSXpwdHdDZ212WGExMTJtRTFnSGdJc2Y4RGNzTmNDcmxXN2hheDJ1?=
- =?utf-8?B?TDM5SENSNGVJNkxkQ0JtVEVGK05lRHNteEExODVIeENYVTdyUVl3Zk9Yd1N0?=
- =?utf-8?B?emtCUGRMamdNZmN6TFlvVmNIYXdUb3krWHpLSE5IOXZKM1FzQnFMOGpBdm1l?=
- =?utf-8?B?dkFpZitWYmpGTEVsSFJzUnVSeFhRNjBLcTdYS1ZzaVhKcTl2a3RuR3VGL0t1?=
- =?utf-8?B?SjNUaENzZmRxTGtZdEZKTUZ6Rzg2bHZDaHBnRTZtQXRsdFZ1STlqYzdEWk9h?=
- =?utf-8?B?b1hMaGdqVkFma1VqdFhRc2tZUlBSZytiakJ6SHY3cW50UERWMG51SU43WFFO?=
- =?utf-8?B?Rm8rU2d0VHlENE5Vb2x1VlFvNTJJa2pBcEVOSDY0RWkyWkdZNEdaSUs5SGhJ?=
- =?utf-8?B?UVhhTE1PRDZieEEyN0wxODYxenZoazgyc3o3QlkxNDBidFJ5RVg5endDZ1o1?=
- =?utf-8?B?Y3ZWQjFnMWtxOHRJaTE0ZmFNQUJwRVBhd2RaaUg2am1CaTZWeEw4SWs5aW5x?=
- =?utf-8?B?clZKYlU2SUN4S1pqQ3NYejYwbXFYM25MTDlXVi9zemZIcmFVRHA1Z3d4ZWZ6?=
- =?utf-8?B?YW95c29yMDVZeDcyZ3ZXMzRyZ3NLcGlhMVV0NXVkei9zSENwRGNtdEZITUZz?=
- =?utf-8?B?ZUd3aEZRTzZjRFdiS3lzTFVMNDRGR1A5bUtIV3ZTWVVrcFhrQVpmdnJwcWxh?=
- =?utf-8?B?eFhxSXBWcTFtSjdiMjh3SzNHKzFIUFNOcHVCa3l4eG1nbi9DWjNxbWxPNG44?=
- =?utf-8?B?MXBuNkF0KzZoNkZvazlFRWNEK0V1VkRnWjVkM3hicmo5NklRYjkxQTUwSCtx?=
- =?utf-8?B?Q01QblZ1djFlRVdOaTJoZVFSdGVzVHYxZnYxTGxBTThGZmUzTkd4eEhmWmY0?=
- =?utf-8?B?T3lxN0FnT3FtbGhBMjRHT1pFYTZNUkdyU1E5Q2hSeUlVMXAxekY0bTd5UkRx?=
- =?utf-8?B?aTgzdDlEWG50MXFGOVA4K0pvakUvM05vZ2FzdmZCeTRZWll0dmRIWDhkQjNP?=
- =?utf-8?B?VUlVdjdJL0NDczkzMEU2Q3pGc3N5QWdKZzZpVnBNUDg3WjZiK3hOUk1BSUhQ?=
- =?utf-8?B?Sml4L0NTN0x1L0dtb1RKRjFuN2hieVhqd2RKMWZXS0xMaWdtbkh5RG9UVWJX?=
- =?utf-8?B?dmNBSFRHYmZoQXhPZVoxcVNydGJrR0tzcHZjSGFxU25EY09nY3Z4VFJnOXd5?=
- =?utf-8?B?dklyZGRuSTNzTVhlakVFbXZmSldlRFgxMEJmZ1RhdmhSNVZCc1NtN01PWXFH?=
- =?utf-8?B?cVhoelFqLzMydVkvZm0rNTZOZ3pGeEs1aVBndDZqTXZUN2pIVDZQQmtnb2NM?=
- =?utf-8?B?RERMR3ZHMWcwZUlGblRXSXhjQjlFQ1UwTnFnU0FEWWROZEJlNUNmSURhVElo?=
- =?utf-8?B?UzZJRU9NQkpKMEZvQ0dMNkdVTUg5VElRbkJtdTd4K1NHVENQaUdBWGN6U3Vq?=
- =?utf-8?B?ZWZHcERZd0pXclZmY1hhQmhpM1ZNWFZSaVgyVmlmeVZDaTFVMFp6ck9YS0FS?=
- =?utf-8?B?KytqTnR5Y2ZJbnpEeEp1SFRBR0RENkxIODFEN3luem11NjIxRlZ1ckp3VXlj?=
- =?utf-8?B?WFVyOUw3RDJ2RitHZTE3ZGpoUWxKcldaYklYMFNBc0NvY1d0cW9YejNnZ2hs?=
- =?utf-8?B?Y3pRaXBoclZOSXJScDB2allvVU9tTGJEeGpHbTlQWkc1TEVoSjUrK3Fxc00y?=
- =?utf-8?B?OU9jR2dSVUN4QXQ1aUpnSjJHU1FaNVpDaXJhcEdpekdUdnNxWXY1bGl6Q1Zs?=
- =?utf-8?B?cFpYNVJWZ2RFSnBMaXgwTDFmaittRUo4cmYyc3EzVHhaUnU0TWRoTUR4QnB2?=
- =?utf-8?B?Sm8wRWhsenp5d0pHSERJVjYrdmdGK2lPWDNTbUFtcUhUaDhrZjlUbG55dWMy?=
- =?utf-8?Q?BWKJq6rOvZclfUsJMLlKLkgsfHG24j9NhIKPAPYSKlHsU?=
-X-MS-Exchange-AntiSpam-MessageData-1: TS2Bl96AtB/nbQ==
+	=?utf-8?B?ZHdQbEt2TFpoc3FMM3JwVlQzRzZlalp4RVpXQUdvMUVJTXZ0MXMvVG16MmNT?=
+ =?utf-8?B?bWlPRjBBeVloaEltTFB3d280ZDZ6QndBT0phVDhpTUpxa0cwZXM2cml1MEhU?=
+ =?utf-8?B?dTMrTlJqelk1WEhheFo2QlQxU2F3aGNGK0ZIbXFYeVJDL29Sa09iK0hMaFQ4?=
+ =?utf-8?B?U3psUW5kSmRGdEZBSjlwcE5wUGhOaFNEUVVXWWl6NGpxV1ZCZ1lvLytxV2Ru?=
+ =?utf-8?B?WVYra0dZdFVOZTRQOWRNM3Zpd3JaOXl5YWhNS1lqMmI3Q09VL2hGcnE1R3R6?=
+ =?utf-8?B?QUdxSWVDaG9YbWFlYmNIaVpjTDk3Q0RpcC9leHUwZzZueEJXL2FrTVN3WVI2?=
+ =?utf-8?B?eTVrZEo4T2dodHFCWEZOQzREQzIvUktjWXVxWFJTTTM1UGpudDhOSXhVemJU?=
+ =?utf-8?B?UXRoMW8xOEpVRm1HR2FSNncvaFVBMk5Gdis5SFRURzJCN3VVUHIrRmJoUFJK?=
+ =?utf-8?B?UUZCWU5ldzZSbU44akdCYzNMYWFTMjRHbzlGOXBpOTBncGVFZkltVWV6QzBI?=
+ =?utf-8?B?Si9VYWc0RHpUSmlzaHFwSmk4NWM0T09EYXczQUNjV3h3NUdURGY4N0d5RzZD?=
+ =?utf-8?B?SUcrRDJ6Mm5QaXZ2RS9selhsbkVaT3FZMnovaGVFWTZDcDRXTi9yeDZYS1kr?=
+ =?utf-8?B?ZXhhL2psckhYQXlHVlRxMTV3KzVmaTZIQ212SjUvZlB4elk4d29OdGI4dU9N?=
+ =?utf-8?B?WG8yUUtlVmYxWWoxUTB5eEZDWEZYUndNQkxCOThMQlpRUHMxTFVjUEx4ZElt?=
+ =?utf-8?B?NDdNVlhUSDkvZmFGZjJQUGFYOTlQZVllYnJtREtsUlovSk9TTE4xbC9TU29R?=
+ =?utf-8?B?MW50YndUbHRmaWd0V2VMS0xPc1crZ2gwUFkxWTU3Q3pGRk5SbVdyMXN6ei9P?=
+ =?utf-8?B?djFGTDhkR0RSNlJ1UlpIMSt2NVJQYUU0a1RiQzlXU05UMi9SbDRIblFiREJP?=
+ =?utf-8?B?QlYyaWFDUHVUVFV3L1pwcmhXKzRYdGhPZXNFQXRTTng2ZnhWMDFHZEhTUmx4?=
+ =?utf-8?B?clNKcWQ4ejJXbVJkRkp2S1hNR0h6OGdrMlJIdXpoZjdCRlo5bGJzazdSMkha?=
+ =?utf-8?B?SXFxeEdoR0FQMXdxSk9jZGZHY0liYlBpVzR4NWxMZkJOc1BsMmtmZnpyMDRP?=
+ =?utf-8?B?d1dVYU54UEpKT0R1TTd6ZjRiV1hIY0tWakRLU1l6cEJYM3ZoYWk2dmJsVmlY?=
+ =?utf-8?B?N0hOK053VS80WDZMUWl1T21zSGdIWHptUE9EdXc5T0NTUWx1MFZWQkRoTVRF?=
+ =?utf-8?B?RWFWWFRhcU41ejgwWnhvU1JkY0d0c0lxT3pXbTRxYjA3OWxyLzZFZHR5YzB0?=
+ =?utf-8?B?VGhCQmdsa09sQm56bXJMeVBKckhyWXVEQUtyV2FubERydjZWajN0MGpjTkM0?=
+ =?utf-8?B?eG5BS3RBWm5zWTM3ZzZ4VzcyS3Rkb016UWdCS2lhbVlLaGN3Y1JjZ1lGY3RP?=
+ =?utf-8?B?S1YydnYzS0M4SFJ1S0dRelNWeklNR0JSNTZnbXlOdG5HbkxUOFN0U3RIZnhI?=
+ =?utf-8?B?NkNyZXFHTnJRbnpHVEhEZjNxZlN3NjA4QTVEaWFWd1VGTnZEQ3FtTTd2RzNy?=
+ =?utf-8?B?WHZtci8zdk5NcmFiRWFrQ3REM0trVHBacHA0aUxRUC82bEZ5YWdzN2VBYjdO?=
+ =?utf-8?B?N0hndlRnU3Z1TitPbkdYeUFPUG45MGEveWFUYWdPN1JnT3FmaEFPUjJKSGFa?=
+ =?utf-8?B?WmRkV1hqczBJTjdCYnZ1OEpBeG12MWl3RVN5SElWL2JIbEVyU2R2TmRmQm11?=
+ =?utf-8?B?LzhQMmVOKzBETUd5WlZ6Q1pqTEplVW1hbVJ6UjhUaENWMFAyVzBaUlpmUnVr?=
+ =?utf-8?B?NFJ4T1Rkb2RHc1NRbFMwOWJhMlBkdDNISHF4VGdWeGNxb1lYYVhVb3pFNkRw?=
+ =?utf-8?B?bGlNZVYzcDliUitUT3N3a1BGbnYvNE5zM1lGVEI3V0VtYk80R2dST3l0RUNP?=
+ =?utf-8?B?NzN1Ym1tc21UT1FQeFVwb25GSGRLSHNTL0RLaEl4RWRCZlp1dlVkVG1hWmlB?=
+ =?utf-8?B?dXpNNmszb2ZzTW0vOFJCTWZ5OWdWdktETmgySWhlTkNCajcrNjAvRGIwQlc4?=
+ =?utf-8?B?N0J0Q1hsc0xHUFBuTjhDV05saHByaWdnY1pSTW9ackJNZEpzNjRWY0xIY3NE?=
+ =?utf-8?B?MXNjOGV0VWY2eENqcUh1Z1IwR1Mwdkt3b3BxdVRzQUdTcE81c0xaMHJ6ZFNn?=
+ =?utf-8?B?N3VtdXRnbGlHL1VrWWpQcWRqSE14UjBUVW9UWWhKSG9ZNUlwVjBDNFVqQVlh?=
+ =?utf-8?B?WGY2RWovd1pzeTIycTNIakVoMHp6WEE2elJFdElJd2NqcDNNZ0ZRQ2NjVkIx?=
+ =?utf-8?B?NUg0T3Q3WTdtM3NXL2dHMmZjM2dmNlVYMGVhdHVRQ3dJVWFlQy9qVEU1c3FI?=
+ =?utf-8?Q?rGli5hzJhUeV/19d/c5YV05W9jNnn/Pc4ovfwQweAikuV?=
+X-MS-Exchange-AntiSpam-MessageData-1: 0YMcZDuGvp4XXg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 51f96f81-a3ec-46b1-1380-08df59d4f07b
+X-MS-Exchange-CrossTenant-Network-Message-Id: 66b6d3c1-dbaa-4a15-755b-08df59db3c68
 X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 11:25:21.4984
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:10:25.8047
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1qfw44sTAB1OYIVssd5iwQL19pfrOoFbIOoAa4b7Nc7JtyA3Rulv57gWSVGk1hWtIuOyEytc20sHiUU4GnQeBg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6610
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7gBoKpSNFM3DR/d6SUN8Cb+f0ol7PGHFbD+bH7XZP2bMP6zReSS/k805V6Sg48FNT1vlg8xYSOmqquEcCmTsXg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PPF3712FBF37
 
-On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> The r000 boot protocol replaces the system-info, registry and
-> static-info RPC commands with one GMC command, GSP_INIT, whose payload
-> is an NVKV stream of key-value pairs. GSP-RM answers it once it has
-> finished starting, with the static GPU configuration.
->
-> Nova-core has the NVKV codec and the GSP_INIT schemas. It has no code
-> that fills the request schema in from the PCI device, and no code that
-> decodes the reply into the static configuration type that the boot
-> sequence returns.
->
-> Add the GSP_INIT command, whose variable payload is the encoded request,
-> and decode its reply into the static configuration type, so that the
-> rest of the driver reads the same configuration whichever firmware
-> reported it.
->
-> The request carries the registry keys that the r570 registry command
-> sends, and it reports the architecture that the kernel is built for.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> [acourbot: declare `REGISTRY_ENTRIES` as const `Key`s.]
-> [acourbot: avoid double-copy in `read`.]
-> [acourbot: use `CStr` in `RegKey::new`.]
-> [acourbot: return fixed-size arrays from `GspInitResponse`.]
-> Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/cmdq/gmc.rs     |   7 +-
->  drivers/gpu/nova-core/gsp/commands.rs     |   3 +
->  drivers/gpu/nova-core/gsp/commands/gmc.rs | 132 +++++++++++++++++++
->  drivers/gpu/nova-core/gsp/fw/commands.rs  | 209 ++++++++++++++++++++++++=
-++++--
->  drivers/gpu/nova-core/sbuffer.rs          |   2 -
->  5 files changed, 336 insertions(+), 17 deletions(-)
->
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-cor=
-e/gsp/cmdq/gmc.rs
-> index 8de8e93ddd7f..fe02773b1cd6 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> @@ -29,13 +29,18 @@
->          fw::{
->              GmcApiHeader,
->              GmcCommandId,
-> -            GspMsgElement, //
-> +            GspMsgElement,
-> +            GSP_MSG_QUEUE_ELEMENT_SIZE_MAX, //
->          },
->          GSP_PAGE_SIZE,
->      },
->      sbuffer::SBufferIter,
->  };
-> =20
-> +/// Maximum size in bytes of a GMC message payload.
-> +pub(crate) const GMC_MAX_PAYLOAD_SIZE: usize =3D
-> +    GSP_MSG_QUEUE_ELEMENT_SIZE_MAX - size_of::<GspMsgElement>() - size_o=
-f::<GmcApiHeader>();
-> +
->  /// Trait implemented by types representing a GMC command to send to the=
- GSP.
->  ///
->  /// The main purpose of this trait is to provide [`Cmdq`] with the infor=
-mation it needs to send
-> diff --git a/drivers/gpu/nova-core/gsp/commands.rs b/drivers/gpu/nova-cor=
-e/gsp/commands.rs
-> index 91f63f704e55..b48cf30978cf 100644
-> --- a/drivers/gpu/nova-core/gsp/commands.rs
-> +++ b/drivers/gpu/nova-core/gsp/commands.rs
-> @@ -1,6 +1,9 @@
->  // SPDX-License-Identifier: GPL-2.0
->  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
-AFFILIATES. All rights reserved.
-> =20
-> +// The r570 firmware does not use GMC.
-> +#[expect(dead_code)]
-> +pub(crate) mod gmc;
->  pub(crate) mod rpc;
-> =20
->  use core::{
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> new file mode 100644
-> index 000000000000..b0058398b3d0
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> @@ -0,0 +1,132 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFIL=
-IATES. All rights reserved.
-> +
-> +//! GMC (GPU Management Controller) API commands.
-> +
-> +use core::convert::Infallible;
-> +
-> +use kernel::{
-> +    device,
-> +    pci,
-> +    prelude::*,
-> +    time::Delta, //
-> +};
-> +
-> +use crate::{
-> +    gpu::Chipset,
-> +    gsp::{
-> +        cmdq::gmc::{
-> +            CommandToGsp,
-> +            MessageFromGsp,
-> +            GMC_MAX_PAYLOAD_SIZE, //
-> +        },
-> +        commands::GspStaticInfo,
-> +        fw::{
-> +            commands::{
-> +                GspInitRequest,
-> +                GspInitResponseSchema, //
-> +            },
-> +            GmcCommandId, //
-> +        },
-> +        nvkv::{
-> +            Decoder,
-> +            Encodable,
-> +            Encoder,
-> +            Schema,
-> +            UnknownKeyPolicy, //
-> +        },
-> +    },
-> +    sbuffer::SBufferIter,
-> +};
-> +
-> +/// The `GSP_INIT` command, which carries the system information and reg=
-istry keys to GSP-RM.
-> +///
-> +/// GSP-RM answers it with the static GPU configuration once it has fini=
-shed starting.
-> +pub(crate) struct GspInit {
-> +    /// The NVKV-encoded request.
-> +    payload: KVVec<u64>,
-> +}
-> +
-> +impl GspInit {
-> +    /// Builds the request for `pdev`.
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `ENOMEM` if the request or the encoder buffer cannot be alloca=
-ted.
-> +    pub(crate) fn new(
-> +        pdev: &pci::Device<device::Bound>,
-> +        chipset: Chipset,
-> +        sys_timer_offset_ns: u64,
-> +    ) -> Result<Self> {
-> +        let mut encoder =3D Encoder::new();
-> +        GspInitRequest::new(pdev, chipset, sys_timer_offset_ns)?.encode(=
-&mut encoder)?;
-> +
-> +        Ok(Self {
-> +            payload: encoder.finish(),
-> +        })
-> +    }
-> +
-> +    /// Returns the request as the bytes that the GSP reads.
-> +    fn payload_bytes(&self) -> &[u8] {
-> +        self.payload.as_bytes()
-> +    }
-> +}
-> +
-> +impl CommandToGsp for GspInit {
-> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
-> +    /// Largest reply that the driver accepts, in bytes.
-> +    const MAX_REPLY_SIZE: u32 =3D cv!(GMC_MAX_PAYLOAD_SIZE);
-> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
-s.
-> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
+Add a `GpuBar` enum plus a function that maps each BAR to its PCI
+resource index. Currently, there's only `bar1_resource_index` which does
+this for BAR 1, while `GspSetSystemInfo::init` hardcodes indices 0, 1,
+and 3. On GPUs with a 64-bit BAR 0, indices 1 and 3 are the empty second
+slots of BAR 0 and BAR 1, so GSP receives 0 for `gpuPhysFbAddr` and
+`gpuPhysInstAddr`.
 
-We poll every microsecond; it feels a bit excessive to do that for up to
-15 seconds. either we could include the polling rate, or derive it from
-the timeout. let me send as a follow-up since it's not a correctness
-issue.
+Resolve the resource index for BAR 0, 1, and 2 with `GpuBar` and use it
+for all BAR lookups in nova-core.
 
-[...]
+Fixes: edcb134264f7 ("gpu: nova-core: gsp: Add SetSystemInfo command")
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+Note that we still need to support BARs being optional as a follow up
+(Dave had some work on this).
 
-> +impl GspInitRequest {
-> +    /// Host OS type value identifying Unix/Linux systems.
-> +    const HOST_OS_TYPE_UNIX: u32 =3D 1;
-> +
-> +    /// Creates the request for `dev`.
-> +    ///
-> +    /// The registry keys are [`REGISTRY_ENTRIES`].
-> +    ///
-> +    /// # Errors
-> +    ///
-> +    /// - `ENOMEM` if the registry list cannot be allocated.
-> +    /// - `EINVAL` if a PCI BAR resource cannot be queried.
-> +    pub(crate) fn new(
-> +        dev: &pci::Device<device::Bound>,
-> +        chipset: Chipset,
-> +        sys_timer_offset_ns: u64,
-> +    ) -> Result<Self> {
-> +        let mut regkeys =3D KVVec::new();
-> +        for entry in REGISTRY_ENTRIES {
-> +            regkeys.push(entry, GFP_KERNEL)?;
-> +        }
-> +
-> +        let (pci_mirror_base, pci_mirror_size) =3D chipset
-> +            .pci_config_mirror_range()
-> +            .map_or((0, 0), |range| (range.start, range.end - range.star=
-t));
-> +
-> +        Ok(Self {
-> +            pci_device_id: PciId::device_id(dev).into(),
-> +            pci_sub_device_id: PciId::sub_device_id(dev).into(),
-> +            pci_revision_id: u32::from(dev.revision_id()).into(),
-> +            pci_config_mirror_base: pci_mirror_base.into(),
-> +            pci_config_mirror_size: pci_mirror_size.into(),
-> +            host_arch: HostArch::host().into(),
-> +            host_os_type: Self::HOST_OS_TYPE_UNIX.into(),
-> +            host_page_size: cv!(page::PAGE_SIZE =3D> u32).into(),
-> +            gpu_phys_addr: dev.resource_start(0)?.into(),
-> +            gpu_phys_fb_addr: dev.resource_start(1)?.into(),
-> +            gpu_phys_inst_addr: dev.resource_start(3)?.into(),
+This is based on drm-rust-next.
+---
+ drivers/gpu/nova-core/api.rs             |  2 +-
+ drivers/gpu/nova-core/driver.rs          | 68 +++++++++++++++++++++-----------
+ drivers/gpu/nova-core/gpu.rs             |  2 +-
+ drivers/gpu/nova-core/gsp/fw/commands.rs |  7 ++--
+ 4 files changed, 52 insertions(+), 27 deletions(-)
 
-This is using fixed indices for the BARs, but sometimes they're 64 bit
-and take up two slots (see driver::bar1_resource_index). Let me send a
-patch extending that helper so we can use it for bar2 as well, so you
-can use it for both what's currently 1 and 3 here.
+diff --git a/drivers/gpu/nova-core/api.rs b/drivers/gpu/nova-core/api.rs
+index a665eabc44c2..7203e31d1c08 100644
+--- a/drivers/gpu/nova-core/api.rs
++++ b/drivers/gpu/nova-core/api.rs
+@@ -52,7 +52,7 @@ pub fn spec(&self) -> &Spec {
+     /// Returns the size of the PCIe BAR used for accessing VRAM, typically
+     /// BAR1.
+     pub fn bar1_size(&self) -> Result<u64> {
+-        let bar1 = driver::bar1_resource_index(self.pdev)?;
++        let bar1 = driver::GpuBar::Bar1.resource_index(self.pdev)?;
+ 
+         self.pdev.resource_len(bar1)
+     }
+diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driver.rs
+index 89f53944597c..41d0c690a5ee 100644
+--- a/drivers/gpu/nova-core/driver.rs
++++ b/drivers/gpu/nova-core/driver.rs
+@@ -2,10 +2,7 @@
+ 
+ use kernel::{
+     auxiliary,
+-    device::{
+-        Bound,
+-        Core, //
+-    },
++    device::Core,
+     io::resource,
+     pci,
+     pci::{
+@@ -50,22 +47,46 @@ pub(crate) struct NovaCore<'bound> {
+ pub(crate) type NovaRegisters = kernel::io::Region<BAR0_SIZE>;
+ pub(crate) type Bar1<'a> = &'a pci::Bar<'a>;
+ 
+-/// Returns the Linux PCI resource index that holds BAR1 for an NVIDIA GPU.
+-///
+-/// On Maxwell through Ada, BAR0 is a 32-bit memory BAR occupying a single
+-/// Linux PCI resource slot, so BAR1 lives at index 1. Starting with Blackwell
+-/// (and on some Ampere GA100 / Hopper SKUs) BAR0 is a 64-bit memory BAR that
+-/// consumes two consecutive resource slots: index 0 holds the low 32 bits and
+-/// index 1 holds the high 32 bits (with no `flags` / or size of its own),
+-/// shifting BAR1 to index 2.
+-pub(crate) fn bar1_resource_index(pdev: &pci::Device<Bound>) -> Result<u32> {
+-    // Probe the `IORESOURCE_MEM_64` flag of BAR0 as a robust way of exposing
+-    // if BAR0 and hence BAR1 is 64-bit.
+-    let flags0 = pdev.resource_flags(0)?;
+-    if flags0.contains(resource::Flags::IORESOURCE_MEM_64) {
+-        Ok(2)
+-    } else {
+-        Ok(1)
++/// Logical PCI BAR of the GPU.
++#[derive(Clone, Copy)]
++pub(crate) enum GpuBar {
++    /// MMIO register aperture (BAR0).
++    Bar0,
++    /// Virtual memory aperture for CPU/user access to GPU memory (BAR1).
++    Bar1,
++    /// Virtual memory aperture for driver-internal related usage (BAR2).
++    Bar2,
++}
++
++impl GpuBar {
++    /// Returns the Linux PCI resource index that holds this BAR.
++    ///
++    /// A 32-bit memory BAR occupies a single Linux PCI resource slot, while a 64-bit
++    /// memory BAR consumes two consecutive slots (the first holds the full BAR and
++    /// the second is empty), shifting the indices of subsequent BARs.
++    ///
++    /// Preceding BARs must be implemented and assigned so the `IORESOURCE_MEM_64`
++    /// flags are valid and can be used to work out the width.
++    pub(crate) fn resource_index(self, pdev: &pci::Device) -> Result<u32> {
++        let steps = match self {
++            Self::Bar0 => 0,
++            Self::Bar1 => 1,
++            Self::Bar2 => 2,
++        };
++
++        let mut idx = 0u32;
++        for _ in 0..steps {
++            if pdev
++                .resource_flags(idx)?
++                .contains(resource::Flags::IORESOURCE_MEM_64)
++            {
++                idx += 2;
++            } else {
++                idx += 1;
++            }
++        }
++
++        Ok(idx)
+     }
+ }
+ 
+@@ -115,10 +136,13 @@ fn probe<'bound>(
+                 pdev.set_master();
+             },
+ 
+-            bar: pdev.iomap_region_sized::<BAR0_SIZE>(0, c"nova-core/bar0")?,
++            bar: {
++                let bar0_idx = GpuBar::Bar0.resource_index(pdev)?;
++                pdev.iomap_region_sized::<BAR0_SIZE>(bar0_idx, c"nova-core/bar0")?
++            },
+ 
+             bar1: {
+-                let bar1_idx = bar1_resource_index(pdev)?;
++                let bar1_idx = GpuBar::Bar1.resource_index(pdev)?;
+                 pdev.iomap_region(bar1_idx, c"nova-core/bar1")?
+             },
+ 
+diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+index ee7ee97b0009..0184c43b67f5 100644
+--- a/drivers/gpu/nova-core/gpu.rs
++++ b/drivers/gpu/nova-core/gpu.rs
+@@ -580,7 +580,7 @@ pub(crate) fn new<'a>(
+             bar_user <- {
+                 let info = &gsp_resources.boot_result.static_info;
+                 let pdb_addr = VramAddress::from_raw(info.bar1_pde_base);
+-                let bar1_idx = crate::driver::bar1_resource_index(pdev)?;
++                let bar1_idx = crate::driver::GpuBar::Bar1.resource_index(pdev)?;
+                 let bar1_size = pdev.resource_len(bar1_idx)?;
+ 
+                 BarUser::new(
+diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova-core/gsp/fw/commands.rs
+index 7938ad45e39f..af1a03a893ab 100644
+--- a/drivers/gpu/nova-core/gsp/fw/commands.rs
++++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+@@ -17,6 +17,7 @@
+ };
+ 
+ use crate::{
++    driver::GpuBar,
+     gpu::Chipset,
+     gsp::{
+         commands::GspStaticInfo,
+@@ -88,9 +89,9 @@ pub(crate) fn init<'a>(
+             .pci_config_mirror_range()
+             .map_or((0, 0), |range| (range.start, range.end - range.start));
+         let init_inner = try_init!(InnerGspSystemInfo {
+-            gpuPhysAddr: dev.resource_start(0)?,
+-            gpuPhysFbAddr: dev.resource_start(1)?,
+-            gpuPhysInstAddr: dev.resource_start(3)?,
++            gpuPhysAddr: dev.resource_start(GpuBar::Bar0.resource_index(dev)?)?,
++            gpuPhysFbAddr: dev.resource_start(GpuBar::Bar1.resource_index(dev)?)?,
++            gpuPhysInstAddr: dev.resource_start(GpuBar::Bar2.resource_index(dev)?)?,
+             nvDomainBusDeviceFunc: u64::from(DomainBusDevice::new(dev)),
+ 
+             // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems wrong because
 
-> +            bus_device_func: u64::from(DomainBusDevice::new(dev)).into()=
-,
-> +            // Using TASK_SIZE in r535_gsp_rpc_set_system_info() seems w=
-rong because
-> +            // TASK_SIZE is per-task. That's probably a design issue in =
-GSP-RM though.
-> +            max_user_va: ((1u64 << 47) - 4096).into(),
+---
+base-commit: dafa9218c3bfdef1d86111e4d2c298cb37a1aea3
+change-id: 20261214-b4-r000-preqs-b8613556a7b0
 
-Agree using TASK_SIZE sounds busted, otoh this value is x64 specific
-IIUC and even 4/5 level paging specific. What about using TASK_SIZE_MAX
-on x64 and TASK_SIZE_64 otherwise? There is no rust helper for this atm,
-let me send a patch.
-
-> +            sys_timer_offset_ns: sys_timer_offset_ns.into(),
-> +            regkeys,
-> +            vf_info: None,
-> +        })
-> +    }
-> +}
-> +
->  // Decode:
-> =20
->  // Should decode with UnknownKeyPolicy::Ignore.
->  nvkv_decode! {
->      /// Schema for the `GSP_INIT` response.
-> -    // TODO: expect() doesn't work here before rustc 1.97.0
-> -    // https://github.com/rust-lang/rust/pull/154377
-> -    #[allow(dead_code)]
-> -    struct GspInitResponseSchema =3D> GspInitResponse {
-> +    pub(crate) struct GspInitResponseSchema =3D> GspInitResponse {
->          gpu_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAME_LEN =
-}, 0x2000>,
->          gpu_short_name: TruncatingArray<u8, { GspStaticInfo::MAX_GPU_NAM=
-E_LEN }, 0x2001>,
->          gpu_gid: TruncatingArray<u8, { GspStaticInfo::GID_LEN }, 0x2002>=
-,
-> @@ -427,10 +545,7 @@ struct GspInitResponseSchema =3D> GspInitResponse {
->  }
-> =20
->  /// Payload of the `GSP_INIT` response.
-> -// TODO: expect() doesn't work here before rustc 1.97.0
-> -// https://github.com/rust-lang/rust/pull/154377
-> -#[allow(dead_code)]
-> -struct GspInitResponse {
-> +pub(crate) struct GspInitResponse {
->      gpu_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
->      gpu_short_name: ArrayVec<u8, { GspStaticInfo::MAX_GPU_NAME_LEN }>,
->      gpu_gid: ArrayVec<u8, { GspStaticInfo::GID_LEN }>,
-> @@ -439,6 +554,72 @@ struct GspInitResponse {
->      vmmu_segment_size: u64,
->  }
-> =20
-> +/// Copies `src` to the start of a zero-initialized array.
-> +fn zero_padded_array<const N: usize>(src: &ArrayVec<u8, N>) -> [u8; N] {
-> +    let mut dst =3D [0u8; N];
-> +    // PANIC: `src.len()` never exceeds `N` per the invariant of `ArrayV=
-ec`.
-> +    dst[..src.len()].copy_from_slice(src);
-> +    dst
-> +}
-> +
-> +impl GspInitResponse {
-> +    /// Tag of a general-purpose region. Any other tag marks a region th=
-at GSP-RM reserves for the
-> +    /// use that the tag names.
-> +    const FB_REGION_TAG_NONE: u32 =3D 0;
-> +
-> +    /// Returns the GPU name, zero-padded to [`GspStaticInfo::MAX_GPU_NA=
-ME_LEN`] bytes.
-> +    pub(crate) fn gpu_name(&self) -> [u8; GspStaticInfo::MAX_GPU_NAME_LE=
-N] {
-> +        zero_padded_array(&self.gpu_name)
-
-nit: it's (theoretically) possible for this to be sent as longer than
-MAX_GPU_NAME_LEN (with the null byte). OpenRM's behaviour is to write
-the 63 indexed byte as 0 to ensure it's always null terminated.
-
-Ideally we can also return ArrayVec here instead of the static array.
-But that's a bit awkward to do with r570 code still around. Let me send
-a follow-up for this.
-
-I think the only thing that can't be addressed as a follow-up is the bar
-index stuff. Let me send a pre-req patch and if you use that,
-
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
