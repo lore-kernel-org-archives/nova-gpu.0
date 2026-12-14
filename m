@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291320;
-	b=tgWGB2CcJLrYbLwzQzr7YAENIjn+0KyTaa876XAKrRnMAyd9JfoHRuHLO92pKlNK6B29
-	 nKb4fxxCLZq1TcaWNWVudJ2Qd/k9ZQtDlIYqMBn0hoTn0XoWKUf80/ru4YaT8WFp7oN25
-	 FDVE+WnNnXhbS4oBJO0bLet15bh8RuTaGSHrN/cEHMCYDVxJ5kk8iYaLponk1gAKvTvMe
-	 z620iSTTYMDNJDEsepdkmxUYLWF+E1qlNoeCknfKlqM4/hbAQNAeL5QLAEA3S/t5cBd/y
-	 3iJAFRF6WbADSVSD9le6yJySpnnVzc8jwbpXUtAFqSBLehaWwa1Ps6v4MJ1scHInRjQ==
+	t=1797291511;
+	b=1WKVhNjNWbz6myPTqIvx4M0Lb6f1Y5RHVbJSyAXlzklXedgt+wcEAaDrneR5Se4/oar3
+	 FETskLK+5Cozn3eSTDjzD57oc3Thav0tC8bK7U52wYPZW9KxqFKxEF8lqxpjHDs75IpHk
+	 HlTh5YG5rtHZPuPQqrkgr37VbUQfNgcWYiSK6w2akzcEW5taGQauzKTqRouqZ00Vg17ij
+	 OslWFH2RclDtgJo/mCJKbhWmyIeajZKgYgxhBog4fHCDyBv7Q3+Yeez7k8pK2677r8wuy
+	 uUC1ycztA5GP7cT874egJ95mxnyd8U6Es32p913eN6lnM5NT0Y724dDuwft0rP1hgtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291511;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CFs1JsaoSEHVWQP3GodSqjsUW0ivuvQgIBzQs00sr/8=;
-	b=OB5elGSxRfQRlnyW7c4Ooe+UnlySTW/8KMJELzKm9wEPRT/714Ibnes+3Fj19DSBYkZX
-	 qBmthBmFfH7a8uatYukXKA7rjFjoqkzPAMnEuwEUGWcjv+MXSaPgkLmUgwjcYU5YJynwD
-	 dxPiZqovhDQ3qSao1aRk8VSntmDth2pkiB809GpxP/u9aw7SWM1i77P/uCzHbdqyZoTgp
-	 VRHc5Ua9PANeQiyw+RRCVU6rpPHtNDIagSDFEGpryWeSF+lJVcPu+CO+inloUprbZ/ZGb
-	 LOgozGBLeTiZjni1jb/NLOnc4SGqAyiZxqBHipNntvwvWFAbNRjzx7kRNwkq5sKHX1A==
+	bh=DIBziq7d9d6ikOoIdmYAEMvagPLADB1NX9iyk2emrFo=;
+	b=ITYkN/9uUB9bjRZP6KkBMtSCc6Ipz7DX9On4lAJUV9Nns2d+43YBR7+Gx0UkYBzjeIQm
+	 VARgKWFr1/rEAC/xDgmnDs3N+6xmYhK7rMDhXtMrPRz4Nu86a59Bkm1ITQiclI+wVpMQ3
+	 9xvz3Yd3OGxQlqvSwvXbinlNyzG2wcbZ6F0sHwp+USB62RnMi6bM/zOK6XbimOJ4OXxQ/
+	 VFbcRu5MZxUmjJIF6K/CaV5drY5CBJSct9P0Jh6izWmbvr+Ez9F2BaAFMCaVFJxZ5GF+4
+	 KG+PTSSgZtP9D7Vusw1S6MUHOkVlAfoe10G/2D7TZ41kKCvLLA3E747ZFWTbhE4pQaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCRf5uTP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEYKJMDZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F8060A5BC2
-	for <nova-gpu@lists.linux.dev>; Mon, 14 Dec 2026 23:35:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BE1606A32F
+	for <nova-gpu@lists.linux.dev>; Mon, 14 Dec 2026 23:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCRf5uTP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EDF1F0156F;
-	Mon, 14 Dec 2026 23:35:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEYKJMDZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F68B1F00936;
+	Mon, 14 Dec 2026 23:38:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291320;
-	bh=CFs1JsaoSEHVWQP3GodSqjsUW0ivuvQgIBzQs00sr/8=;
+	s=k20260515; t=1797291511;
+	bh=DIBziq7d9d6ikOoIdmYAEMvagPLADB1NX9iyk2emrFo=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=KCRf5uTPcw6xRvF/E2SRfig7Qa4IEL5wj2qAQjSMUSu7QXAk7TFsdPUxOKWCGI1wM
-	 Z1Zv50n2g1gf1mlogwTLDlYVCKFaT4ZhCH2pG+VGt5r4OX+tPGbOTl00qaVlmJqdNd
-	 5GkkuSJN3+4ypXGRKHmTkY2qvDU3mI3orY3hsNKSDrDT2R8zqzdmBfQNlVItGU/FR0
-	 R6sFFiXhOPF3Z62GdffmIGxNG4xWcVYUcVFIijEnkBfKx3y6OVGdomoXCu+bxOlGC0
-	 YaRWwp3aydeOfTCIc5YNxpGz8FKXXVSFSq3DfeQxLM7kcBhBSF22HB0Drhrr0mrYrR
-	 KDU85RgbueFlQ==
-Message-ID: <sashiko-outbox-269618@kernel.org>
+	b=VEYKJMDZLmG4tfsMMWpNvdui/TtyYcoUX4IF2CyXMj/2kJEXLTaD7HPT8Esq95BGg
+	 bPJG031mpHGWEGytq8P9R+v85MQuXuVtJPIcVP6oiN0lhvWIOwnkPiSMVazTzCjAKh
+	 wYX94eOJuzjN/AUBibRRJsqrfNQjpfHksEzg4naIdZHGKHLSe4CJ9VliuS/8rgAwaW
+	 oLd428lEu1emyFrPMH82dyX1jIsNdO6MZitl90KQb8dDLROqPd2YlgScVkUe3YOxLR
+	 IVhmRdx71Vtyw9vbqYIRBB5zdcqFJJGAhiXSsLkcXZsrAsJXCqYIq4lfZu/cPEZS0H
+	 us4ZLBo5v/iPg==
+Message-ID: <sashiko-outbox-269622@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/4] gpu: nova-core: add a character device for each
- GPU
+Subject: Re: [RFC PATCH 3/4] gpu: nova-core: add a revocable gate for the
+ GPU API
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Timur Tabi" <ttabi@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alexandre
  Courbot" <acourbot@nvidia.com>, jhubbard@nvidia.com, ecourtney@nvidia.com, nova-gpu@lists.linux.dev
-In-Reply-To: <20261214232400.2459837-5-ttabi@nvidia.com>
+In-Reply-To: <20261214232400.2459837-4-ttabi@nvidia.com>
 References: <20261214232400.2459837-1-ttabi@nvidia.com>
- <20261214232400.2459837-5-ttabi@nvidia.com>
+ <20261214232400.2459837-4-ttabi@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -61,158 +61,100 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:35:19 +0000
+Date: Mon, 14 Dec 2026 23:38:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] gpu: nova-core: exposes /dev/nova-core<N> with undefined stub
-  UAPI
-- [Medium] gpu: nova-core: missing parent PCI device link in
-  misc::register()
-- [Medium] gpu: nova-core: NovaCoreMisc::ioctl() returns 0 instead of
-  ENOTTY
-- [Low] gpu: nova-core: inverted ioctl direction comment in
-  NovaCoreMisc::ioctl()
+- [Low] gpu: nova-core: driver-local unsafe SRCU gate duplicates kernel
+  revocable
+- [Low] gpu: nova-core: GpuGate::with_gpu() hardcodes Result<KVec<u8>>
+  return type
 --
 
-commit 263a11fc9d2c6725af1919be057a9341ab452218
+commit 57f3cd4ec003872da971ae5aab133e3667974758
 Author: Timur Tabi <ttabi@nvidia.com>
 
-gpu: nova-core: add a character device for each GPU
+gpu: nova-core: add a revocable gate for the GPU API
 
-This commit adds a per-GPU /dev/nova-core<N> misc character device to
-nova-core with a stub ioctl handler that accesses the GPU through GpuGate.
+This commit adds GpuGate and GpuGateOwner, an SRCU-backed revocable gate
+that lets character device file descriptors access NovaCoreApi while the
+PCI device is bound and waits for in-flight callers during unbind.
 
-> diff --git a/drivers/gpu/nova-core/driver.rs b/drivers/gpu/nova-core/driv=
-er.rs
-> index 874a98acf83d4..2e85e15fff5fa 100644
-> --- a/drivers/gpu/nova-core/driver.rs
-> +++ b/drivers/gpu/nova-core/driver.rs
-[ ... ]
-> @@ -187,6 +193,12 @@ fn probe<'bound>(
->                  // and hence revoked, before anything it points at goes =
-away.
->                  unsafe { GpuGateOwner::new(&*core::ptr::from_ref(api)) }?
->              },
-> +
-> +            _misc <- {
-> +                // SAFETY: `NovaCore` is dropped when the device is unbo=
-und;
-> +                // i.e. `mem::forget()` is never called on it.
-> +                unsafe { misc::register(id, gate.handle()) }?
-> +            },
->          })
->      }
->  }
-
-[Severity: Medium]
-Should nova-core unconditionally expose /dev/nova-core<N> before a uAPI is
-defined and documented?
-
-NovaCoreDriver::probe() registers a misc device for every bound GPU, while
-NovaCoreMisc::ioctl() is a wildcard stub with a TODO to forward GSP/GMCAPI
-commands.  Documentation/gpu/nova/guidelines.rst requires uAPIs to be fully
-documented with kernel-doc comments before exposure.
-
-Documentation/gpu/nova/index.rst also defines nova-core as a 1st-level
-abstraction layer for 2nd-level drivers rather than a direct uAPI character
-device.  Exposing the node now creates premature ABI surface before the
-interface and driver boundary are settled.
-
-> diff --git a/drivers/gpu/nova-core/misc.rs b/drivers/gpu/nova-core/misc.rs
+> diff --git a/drivers/gpu/nova-core/gate.rs b/drivers/gpu/nova-core/gate.rs
 > new file mode 100644
-> index 0000000000000..59eb1f171efff
+> index 0000000000000..4b8bf79b330e9
 > --- /dev/null
-> +++ b/drivers/gpu/nova-core/misc.rs
+> +++ b/drivers/gpu/nova-core/gate.rs
+> @@ -0,0 +1,138 @@
+
 [ ... ]
-> +    fn ioctl(data: &NovaCoreMiscFile, _file: &File, cmd: u32, arg: usize=
-) -> Result<isize> {
-> +        // For simplicity, start by assuming it's an IOWR ioctl call.
-> +        let (reader, mut writer) =3D
-> +            UserSlice::new(UserPtr::from_addr(arg), _IOC_SIZE(cmd)).read=
-er_writer();
+
+> +/// Revocable access to the [`NovaCoreApi`] of one GPU.
+> +#[pin_data]
+> +pub(crate) struct GpuGate {
+> +    #[pin]
+> +    srcu: Srcu,
+> +    /// Whether `api` may still be dereferenced.
+> +    alive: AtomicFlag,
+> +    /// The API of the GPU this gate guards.
+> +    ///
+> +    /// `'static` is a placeholder. The pointer really stops being valid=
+ when
+> +    /// the device unbinds, which no Rust lifetime can describe. Giving =
+this
+> +    /// struct an actual lifetime parameter would spread it to the open =
+files,
+> +    /// and `MiscDevice::File` requires `'static`.
+> +    ///
+> +    /// `alive` says whether the pointer may still be used, and `with_gp=
+u`
+> +    /// lends it out for a single call so that the placeholder lifetime
+> +    /// cannot escape.
+> +    api: *const NovaCoreApi<'static>,
+> +}
 > +
-> +        let mut request =3D KVec::new();
-> +        // Copy the request buffer from user space if IOR or IORW.  Othe=
-rwise, `request` will
-> +        // just be an empty buffer.
-> +        if (_IOC_DIR(cmd) & uapi::_IOC_WRITE) !=3D 0 {
-> +            reader.read_all(&mut request, GFP_KERNEL)?;
-> +        }
+> +// SAFETY: `api` is only ever turned into a shared reference, `NovaCoreA=
+pi` is
+> +// `Sync`, and the other fields are `Sync` too, so a `GpuGate` may be us=
+ed from
+> +// any thread.
+> +unsafe impl Send for GpuGate {}
+> +// SAFETY: As above.
+> +unsafe impl Sync for GpuGate {}
 
 [Severity: Low]
-This comment says "IOR or IORW", which contradicts the _IOC_WRITE check
-below it.  _IOC_WRITE corresponds to IOW or IOWR (with _IOC_READ used later
-for copying replies back to userspace).
+Should this sleepable revocable gate live in rust/kernel/ instead of as
+driver-local unsafe code in nova-core?
+
+GpuGate combines Srcu, AtomicFlag, raw-pointer lifetime erasure, and
+unchecked Send/Sync impls with no compile-time Sync bound on NovaCoreApi.
+Other Rust character device drivers need this same pattern, which belongs
+alongside Revocable<T> and DevresLt<F: ForLt> in rust/kernel/.
+
+The self-referential pointer to NovaCore.api is also avoidable since
+NovaCoreDriver::probe() already constructs NovaCoreApi by value for
+auxiliary::Registration.  Owning the value in a generic SRCU revocable
+type in rust/kernel/ would drop the raw pointer and enforce Send/Sync.
 
 [ ... ]
 
-> +            #[expect(clippy::match_single_binding)]
-> +            match cmd {
-> +                // TODO: Add a method to NovaCoreApi to make standard
-> +                // GMCAPI calls.  For example:
-> +                //
-> +                //     NOVA_CORE_IOCTL_FOO =3D> {
-> +                //         let reply =3D api.cmdq().send_gmc_command(
-> +                //             Foo::new(&request)?,
-> +                //             |_event| Ok(()),
-> +                //         )?;
-> +                //
-> +                //         reply.into_bytes()
-> +                //     }
-> +                //
-> +                _ =3D> {
-> +                    // Echo the request back in the meantime.
-> +                    let mut reply =3D KVec::new();
-> +                    reply.extend_from_slice(&request, GFP_KERNEL)?;
-> +                    Ok(reply)
-> +                }
-> +            }
-> +        })?;
-> +
-> +        // If there is a reply, write it back, but only if we're suppose=
-d to.
-> +        if !reply.is_empty() && ((_IOC_DIR(cmd) & uapi::_IOC_READ) !=3D =
-0) {
-> +            writer.write_slice(&reply)?;
-> +        }
-> +
-> +        Ok(0)
-> +    }
+> +    pub(crate) fn with_gpu(
+> +        &self,
+> +        f: impl FnOnce(&NovaCoreApi<'_>) -> Result<KVec<u8>>,
+> +    ) -> Result<KVec<u8>> {
 
-[Severity: Medium]
-Should unrecognized ioctl commands return Err(ENOTTY) instead of Ok(0)?
+[Severity: Low]
+Can with_gpu() return a generic Result<R> instead of hardcoding
+Result<KVec<u8>>?
 
-Because the wildcard arm succeeds for every command, probes like isatty()
-(TCGETS) return 0 and falsely treat /dev/nova-core<N> as a TTY with an
-uninitialized struct termios.  Read-only _IOR commands also skip
-writer.write_slice() and return Ok(0) with an uninitialized output buffer.
+NovaCoreApi methods return other types such as Result<u64> from
+bar1_size() and GSP continuation payloads use KVVec<u8>, so callers
+needing anything else cannot reuse with_gpu().
 
-Before cmd is validated, reader.read_all() also allocates a KVec and copies
-up to _IOC_SIZE(cmd) bytes from arg whenever _IOC_WRITE is set (and echoes
-it back on _IOC_READ, which is undisclosed in the commit message).
-Validating cmd first and returning Err(ENOTTY) for unknown ones fixes this.
-
-[ ... ]
-
-> +pub(crate) unsafe fn register(
-> +    index: u32,
-> +    gate: Arc<GpuGate>,
-> +) -> Result<impl PinInit<MiscDeviceRegistration<NovaCoreMisc>, Error>> {
-> +    let options =3D MiscDeviceOptions::new_indexed(c"nova-core", index)?;
-
-[Severity: Medium]
-Does misc::register() leave the misc device without a parent PCI device link
-in sysfs?
-
-MiscDeviceOptions::to_raw() leaves miscdevice.parent as NULL, so
-misc_register() creates /sys/class/misc/nova-core<N> under
-/sys/devices/virtual/misc/ with no device symlink to the PCI GPU.
-
-Because DEVICE_ID_COUNTER is incremented at probe entry before probe can
-fail and is never recycled across unbind/rebind, userspace and udev cannot
-reliably map /dev/nova-core<N> to a GPU on multi-GPU systems.
+Making it with_gpu<R>(&self, f: impl FnOnce(&NovaCoreApi<'_>) -> Result<R>)
+matches NovaCoreApiHandle::with<R>() in drivers/gpu/nova-core/api.rs and
+preserves higher-ranked lifetime soundness.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214232400.2459=
-837-1-ttabi@nvidia.com?part=3D4
+837-1-ttabi@nvidia.com?part=3D3
