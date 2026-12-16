@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388853;
-	b=GRRMeK3qUkwEMlAtyBR6ZD3A2GKxO5I2pSp8Rq/crrPxVp3cs/+j7eOiO7NYgIM1HEbV
-	 lz+XXKueVG0LsDP9e330IqHmYnklPLOiUTDRR5EioFrvZTgThR+H6C+++Ceb8uYh1XySU
-	 6nCwU9jUMBUQc0Rzdt7I/nkaB/uJZYmJyeJioAUL6t/bne7V3MqV6ZEzXZfooAjN8oUL3
-	 MmnTtbgohmx0H63nduWyqbbk3Z7MlL8ldkzpMHNs/XJEiRnZ0hVSmBx2ZUjA7TMxOKdQF
-	 6O6qmMEePFv54OhKjqmxJo3jXCLlQliY3G0OVYaD1VQ7rMqZyoTCy4PYsxRT5ftYcxA==
+	t=1797389045;
+	b=hi/EW6R234wYpNkCtMEP+WtlobE0GRUbtPuMTLaGlmh31/7IGeUcF93FeLx/zfkOkly6
+	 Osh5NTNhCkFwbHJ6lr0rfjCITxwhAJBxpbKFO06y6zMbiL6QOkDz6z4huAsT6A/jeI9hz
+	 pZ2Yac/NShk0fLh7NXRpi2XyDxM3nQs1upxX3yuLlpfkSFkD27hKzkPXjdYsruokC//7M
+	 Rej5sup1nl2m9IInyjW7mVn8yRaDCmQlmdwuRu3RB0LL+kae34Z/adyIXCd0i1jVHpzoa
+	 CAKvZgczdFM4POX2kfquNbMTMjsxmCEV9V719VkwB6rzorfHGK33l2GkmyfOj4aSzxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389045;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DC6qc1UahG4l/Kbxe+Ap+cZwFicp7XmQL2kixNdUDxU=;
-	b=mZPNTezxjQec0x1DUubPHfZiCRnW5CykqpqVZ+qoVPo1wsOzzLQ+bE8XBhxiRL9an1aj
-	 ACPehGdYYY/RNTCfqz2DLDoQJFLT3Is9W3QgiLj72nM3EcfblHJkOstrtTlfACahfX/4q
-	 uHrtWqO9T3aiIa9q1hyzJ2daF95jbIbsbtYPwL4a0+/8x1UrWdS9wZVJQJ4xLTzBKESaN
-	 6NWtBXv8v6tQpk//rAQVlCZlMOJLl9TzRgTWX0MyFLA0KxVxsIr/ONViGy03K17Rpx5QE
-	 72MzNHDQ2Tk5rtxJraynH2bWjANTu+k8+kztge2QPfwEPo6veKQI+TTLodFwPXNghcw==
+	bh=Sa4l48uFmubkprprtydbSSf2c1n/OA8oNO/8BV3I+NQ=;
+	b=pB4rCLSRc1vcrJIC9zdly5HGkGwvwKZ1xpT4LBqMjkpw8U3hHYUZjHa5712bpOX9hf7N
+	 iACBOIoP1Bep5XzNYG5dRnQVwstlawVuFxlPIDfxpbWhVuy0Vfl1s4KwvRpS79oEA3tDg
+	 GhkT/YlkkFeQF0uM72VS7dn8aSHOYxQ6ilOdD/R7bygSPFhKsCWqSlEaNjYnrikL23Uzj
+	 tRu39uUssDi3szwKlALYstSv+mQDU8pOxTTd3bItRRGvcmiy3aiwKWwvjbyow+3pEhhwU
+	 mAb3aoZ4JBNfAmmZ1IhggxY8BgOBZI+349IuvS2DfmqvPZX4biqU9+e1rjbhcKDdzVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvVD1rll;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV44y+dA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 447EC606A33B
-	for <nova-gpu@lists.linux.dev>; Wed, 16 Dec 2026 02:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EAB606A33B
+	for <nova-gpu@lists.linux.dev>; Wed, 16 Dec 2026 02:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvVD1rll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4331D1F00936;
-	Wed, 16 Dec 2026 02:40:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV44y+dA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92DE21F00936;
+	Wed, 16 Dec 2026 02:44:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797388852;
-	bh=DC6qc1UahG4l/Kbxe+Ap+cZwFicp7XmQL2kixNdUDxU=;
+	s=k20260515; t=1797389045;
+	bh=Sa4l48uFmubkprprtydbSSf2c1n/OA8oNO/8BV3I+NQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HvVD1rll3RK657R9MV9Lfprd0j22EtpAX6qAka8b5q/Y2ZFrH2Z4lb2SzTAMXXIe8
-	 q0nCvMHVgTTrEsE9rCl5wC07d/Y4DSwJsaHQIH16xbuW/mGMS7ipxBEujQHc8zwdHD
-	 lMq2OWvd+zIyNBVGikJpoO2JjRSNWQ/TLHQEJkYLwuyYmMFeGxb0udxyePbAqAk8Ng
-	 xmfpiJTMzgadGlcw2XEqcnHGuaUor/ERelN58Qyfb/Jio0MxxqQkYwOsE0EBHAE3EC
-	 DLZzb9eNKjFfjbE0i9Yi8JToJEC4QNKO884RpygnXKBCE9MUyYTuNPa2IPMbn35f4d
-	 BQ5SN1SW3nrjA==
-Message-ID: <sashiko-outbox-271900@kernel.org>
+	b=lV44y+dASCFj/KJ1/Tm21T+2OOBVUqdBU2zJQJz1/KFjPRIAAz5rAD84ImRgTU3t5
+	 JmFkR9xEpI6gSccUQpgBkCBev5u97VjMxCYXtvF6XMs8siVtWGWW9F1olMtM+9CO3v
+	 X0hixLpqdz0VXjPFEeajHHWrL/jyLeG87mwgNw6WUhuOU3km42oJlhcuABvpJ+c/TW
+	 eegRAGkpxSC7ZDcSCfa9qtFHDlMQe/UHWKxWmn7zgnBfRmyqFjCQNVFTsv/8DNx2CP
+	 xW4VAbVjFmG5NQzSCj6PcQfj9zPoHatyeVNJhxHG6opIfMas6pnb9x1aA54fEY+zY5
+	 xRLGdZheZnB9g==
+Message-ID: <sashiko-outbox-271904@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 12/18] gpu: nova-core: gsp: drain the message queue
- while waiting for GSP suspend
+Subject: Re: [PATCH v3 04/18] gpu: nova-core: gsp: add the GSP_INIT command
+ and its reply
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
  Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
@@ -55,9 +55,9 @@ To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.o
 Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
  Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
  Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
+In-Reply-To: <20261216-b4-r000-switch-v3-4-613f7bf5ec08@nvidia.com>
 References: <20261216-b4-r000-switch-v3-0-613f7bf5ec08@nvidia.com>
- <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
+ <20261216-b4-r000-switch-v3-4-613f7bf5ec08@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -69,79 +69,59 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:40:50 +0000
+Date: Wed, 16 Dec 2026 02:44:04 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] gpu: nova-core: unbounded cmdq.drain() bypasses
-  shutdown_gsp() timeout
+- [Medium] gpu: nova-core: non-yielding 15s udelay busy-wait polling
+  GspInit completion
 --
 
-commit e83ad9f4f4e2e79dd9f911c56ecc6ae78c9b230c
+commit 2fcfd13f7ccb2ad1f4f89f1686d8a7ac7b064e4d
 Author: John Hubbard <jhubbard@nvidia.com>
 
-gpu: nova-core: gsp: drain the message queue while waiting for GSP suspend
+gpu: nova-core: gsp: add the GSP_INIT command and its reply
 
-This commit replaces gsp_falcon.wait_for_processor_suspend() in
-Gsp::shutdown_gsp() with an inline read_poll_timeout() loop that calls
-cmdq.drain() on each iteration while waiting for the GSP to suspend.
+This commit adds the GSP_INIT GMC command, fills its NVKV request from
+the PCI device, and decodes its reply into GspStaticInfo.
 
-> diff --git a/drivers/gpu/nova-core/gsp/boot.rs b/drivers/gpu/nova-core/gs=
-p/boot.rs
-> index 2904f1ac74593..910a653b581d5 100644
-> --- a/drivers/gpu/nova-core/gsp/boot.rs
-> +++ b/drivers/gpu/nova-core/gsp/boot.rs
-> @@ -106,8 +106,29 @@ fn shutdown_gsp(
->          // Command to shut the GSP down.
->          cmdq.send_rpc_command(commands::rpc::UnloadingGuestDriver::new(m=
-ode))?;
-> =20
-> -        // Wait until GSP signals it is suspended.
-> -        gsp_falcon.wait_for_processor_suspend()
-> +        let mut drain_result =3D Ok(());
-> +
-> +        // Wait until GSP signals it is suspended. GSP-RM posts messages=
- while it suspends, and the
-> +        // GSP event interrupt is already freed, so this poll drains the=
-m.
-> +        let res =3D read_poll_timeout(
-> +            || {
-> +                // Check `is_processor_suspended()` before draining to k=
-eep waiting for suspend even
-> +                // if draining fails on a malformed message.
-> +                let suspended =3D gsp_falcon.is_processor_suspended();
-> +                // Only drain if it didn't fail before.
-> +                if drain_result.is_ok() {
-> +                    drain_result =3D cmdq.drain();
-> +                }
-> +                Ok(suspended)
-> +            },
-> +            |suspended| *suspended,
-> +            Delta::from_millis(10),
-> +            Delta::from_secs(5),
-> +        )
-> +        .map(|_| ());
+> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
+-core/gsp/commands/gmc.rs
+> new file mode 100644
+> index 0000000000000..b0058398b3d0e
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> @@ -0,0 +1,132 @@
+
+[ ... ]
+
+> +impl CommandToGsp for GspInit {
+> +    const COMMAND: GmcCommandId =3D GmcCommandId::GspInit;
+> +    /// Largest reply that the driver accepts, in bytes.
+> +    const MAX_REPLY_SIZE: u32 =3D cv!(GMC_MAX_PAYLOAD_SIZE);
+> +    /// `GspInit` can take longer than 5 seconds to complete on some SKU=
+s.
+> +    const COMPLETION_TIMEOUT: Delta =3D Delta::from_secs(15);
 
 [Severity: Medium]
-As reported by Eliot Courtney on v1 [1], can the unbounded cmdq.drain()
-call here bypass the 5-second suspend timeout?
+As reported by Eliot Courtney on v2 [1], does waiting up to 15 seconds
+for GspInit completion busy-wait the CPU in udelay(1)?
 
-read_poll_timeout() only checks its timeout and sleeps after the closure
-returns, while CmdqInner::drain() loops unconditionally over
-consume_element(Delta::ZERO, ...) until the queue is empty or fails,
-advancing cpu_read_ptr without yielding or checking a deadline.
+CmdqInner::await_gmc_reply() passes COMPLETION_TIMEOUT to
+CmdqInner::wait_for_msg(), which polls via read_poll_timeout() with a
+1-microsecond delta.  Because fsleep() uses udelay() for 10 microseconds
+or less, read_poll_timeout() spins without sleeping or cond_resched().
 
-If misbehaving GSP firmware fails to suspend and keeps posting valid
-messages, drain() spins forever holding Cmdq::inner.  This hangs
-Gsp::shutdown_gsp() and device unbind, preventing Gsp::unload() from
-running unload_bundle to reset the GSP.
+On CONFIG_PREEMPT_NONE and CONFIG_PREEMPT_VOLUNTARY kernels, a GspInit
+wait over 5 seconds on slower SKUs (or 15 seconds on timeout) monopolizes
+a CPU while holding the Cmdq mutex, starving runnable tasks and risking
+RCU stall or soft-lockup warnings.
 
-Bounding drain() with a monotonic deadline (like
-CmdqInner::await_msg_with()) or a per-call message cap would keep the
-5-second timeout effective.
+Could the polling interval be configurable per command or derived from
+the timeout so fsleep() sleeps with usleep_range() instead?
 
-[1] https://lore.kernel.org/r/DNBO1S1E1492.31ZNAOWG9Q72U@nvidia.com
+[1] https://lore.kernel.org/r/DNKF2NMMQN5G.Y8YU6TIZ6R4F@nvidia.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-r000-sw=
-itch-v3-0-613f7bf5ec08@nvidia.com?part=3D12
+itch-v3-0-613f7bf5ec08@nvidia.com?part=3D4
