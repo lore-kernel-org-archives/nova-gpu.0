@@ -1,101 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454127;
-	b=s2qskp59B7om3L4E6oXhbfGTNyV7izz6Zh6FS3i6zl6WykAGmoCIA8AACkLYiHiUEh9s
-	 hCCM6BEVzX6vaRAYYgSROtE+wuxFvgienK4ZKS+Z87n9XTYLCh4DF0eDSL1vA6kNkeOhw
-	 7+yY7rUHW9VcaT/5YWCyw8+53co3oQh8P322DqskEQYpPIgx/eL+YGPe0DYgN1RAgB9Wm
-	 eTfg6NZqRq+RV7eMoF+TRMrP3MQz6KZ7imdcxtndo3Ui8XbMU8ERNIvbFfWZoPfo587Rh
-	 J29xHhGpT15w2lHQkpnxHOpmwipY/27eBpZ0jB1Opu7DFl74bZwR3xGdUO24LktsX3A==
+	t=1797458286;
+	b=tQchYFG7hhfkw00JYziG6ILSFrRk1gamFpIam3yJC/daTRVrlS2qft1wK2VFri/sNey5
+	 acBU4OR9rpHFQFmzNhY7S6x7LyIgxhUk2GnknA0D56ZdESqb6mxha3MS6onPUHxAPsmAH
+	 Zc6buUKkrhPsi+AQwQgiau/Fa7xTZsj1qBC8VR9/6wV679EiZ/+lxM7uJ40s9Lbgj4GmW
+	 ecAIU8Z5FdNxFjujTSuzsdXRr8XjAm6VohYXHZGI0Ky+lI3W5Db7nCmcU6h2NEWhf9QvU
+	 IzWXU9UMApGZNrO8RPuYIERwirInOFZbrPYupKT9jsqfta2YrmmqWKkIS1OllAS407A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454127;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	b=f6hR0egl1P18qe/9hljNN3y1TGOuuexiyijTv/S7dxO9DcL+LXP3cuw0grViUqsNrs9j
-	 TW4drR+mZzAL49JYDmgVBk+F981LdCFzQyFIo581VQyeuOv4wFjOpFT6IloTP4SK5cKY1
-	 AVRpU1jqzE1kgQuaiE7NZjaxa63VusUIqyJxL01Tn+h+OXQZH0PFPMR/KdpT9Ec/vI2cV
-	 y8z0Hoc+DUzhjL8iy7akTr31fEGHKInfPJZQ9qEojvq4ZtxlWVD08e9AOzMo0OUB05RZ1
-	 OlhYL2udkuax+0qsXcT0NYPmLcZXo0AXKtdSTFjNvnfD4ZH0v2gP+QUY73/j+GBRg9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458286;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
+	b=WtuEJs/L0eBYMQ8lC97+rSe01Te8Ix26tXLnxxvIES19MZiC10qSsHhHSaXkVyciDhc4
+	 a3XDm2T8L5WxbddocTAur6c2CuTTdskKa/HP/QaAW4e3skVbe7d+y8OZIKFIjoEBqcI0X
+	 zrCW5fAlTbtieJixp6WwgLLDopJtPMDmjwcZRwmTobgSjNDCml2cVCN5ML3Qr7RxGyfmm
+	 VNb0qfT/js7j/LqlJn5c/5zhdG/isOV+RLNz7gx+DhQoYWwIYgk+MRQbY/lIid20F2dEV
+	 yzTCpsY9PykEch8lgUdmDDsi8yTO0m5NFP7M2llmVCGR3aI5hOxs78XjlZEwZSbLh7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6WMBkoK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqY6K887;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C0C606A33C;
-	Wed, 16 Dec 2026 20:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A99606A31D;
+	Wed, 16 Dec 2026 21:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B6WMBkoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A929A1F00936;
-	Wed, 16 Dec 2026 20:48:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqY6K887
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2CA61F01562;
+	Wed, 16 Dec 2026 21:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454127;
-	bh=8lfmtfdftO3N87Ntoph46o3NZnDMJKc8H3NIHXU43FU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B6WMBkoKedLDL3xBaOAhrDk/BT3xeeWlbrxB+uBWplEjCU52A7KefaqcoGdbDXc9F
-	 E/cg4ddjKubBuKLwDvlFh/igoZmkiUO3gk+UsMvWWM/Ry37UzKWNdyD730HS2EuAtG
-	 5h5DitG34DB1T4I/ZOB9Rv+t3ulioCUQ0eXwBmOAoG71HUScVZH3yTuK9TWE+QYU8l
-	 MTYRWZ9lk1L4EvEm5WPWBoeiTbjq9VDlKtE+QWCSZjGIWRL2dtuDTiaJjMImjpaCq/
-	 CuBY0gt3ZZVz9PeDaGVrWlktPjk8MlWl27uKmWYMWp3tKCkEWzEQtVi5+dUXhDyE3A
-	 rdCc0iCGzptHg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Simon Song <xinmengs@nvidia.com>
-Cc: dakr@kernel.org,
-	acourbot@nvidia.com,
-	kvm@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	nova-gpu@lists.linux.dev,
-	linux-pci@vger.kernel.org,
-	alex@shazbot.org,
-	jgg@nvidia.com,
-	yishaih@nvidia.com,
-	skolothumtho@nvidia.com,
-	kevin.tian@intel.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	boqun.feng@gmail.com,
-	gary@garyguo.net,
-	bjorn3_gh@protonmail.com,
-	lossin@kernel.org,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	jhubbard@nvidia.com,
-	ecourtney@nvidia.com,
-	cjia@nvidia.com,
-	smitra@nvidia.com,
-	kjaju@nvidia.com,
-	alkumar@nvidia.com,
-	ankita@nvidia.com,
-	aniketa@nvidia.com,
-	kwankhede@nvidia.com,
-	targupta@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	zhiwang@kernel.org,
-	zhiw@nvidia.com,
-	boqun@kernel.org,
-	daniel.almeida@collabora.com,
-	tamird@kernel.org,
-	work@onurozkan.dev,
-	jgg@ziepe.ca,
-	bhelgaas@google.com,
-	kwilczynski@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	peter@colberg.org,
-	"Liam R . Howlett" <liam@infradead.org>,
-	linux-mm@kvack.org,
-	Lorenzo Stoakes <ljs@kernel.org>
-Subject: Re: (subset) [PATCH v7 0/8] Rust VFIO PCI support
-Date: Wed, 16 Dec 2026 21:48:29 +0100
-Message-ID: <20261216204829.3478065-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215012447.2730289-1-xinmengs@nvidia.com>
-References: <20261215012447.2730289-1-xinmengs@nvidia.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1797458285;
+	bh=G6ML7KReew4GNj3qds+d+nBAGoaFNFrilWm7TA+bFTo=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=mqY6K887hRhh6z8JFyUSi+HKteD/za6PJOyZMXoedkISQNQGQ0XAOc+ksK6YkpwrM
+	 1xopRLr1sPvBG/QajVzuxH733qjBN5a0LWNOBrLAiUZQ+SgWORiEMEw+eA47Gb2rR9
+	 6yWqJhvFm6hG4sk4ICpT/upOnWAj1wJ6I//1S7Pmh1ykwO8uO68e2qkisntOONNEog
+	 fnsFYz7kB3UBVgra7E4RYtBI2UYkdZmyDO/vOKcEYoJ1cCO/3sz6qJ4r/oGMLSw8qh
+	 kyyu6Hl0gfTgEHeuTRwaKKn1bLBpFhMd3lGVNri3PcEToZIqrNjYTSs3GkO9bStHD6
+	 hrjJ0wsqgRyRg==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -104,33 +48,57 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 22:57:55 +0100
+Message-Id: <DNMHS49P9L1X.24FRKECZKP438@kernel.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v7 7/8] rust: pci: add StandardBarIndex and
+ Device::from_raw()
+References: <20261215012447.2730289-1-xinmengs@nvidia.com>
+ <20261215012447.2730289-8-xinmengs@nvidia.com>
+ <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
+In-Reply-To: <DNMGANF4EAH5.17YNEI1ZWS6F5@kernel.org>
 
-On Mon, 14 Dec 2026 17:24:35 -0800, Simon Song wrote:
-> [PATCH v7 0/8] Rust VFIO PCI support
+On Wed Dec 16, 2026 at 9:48 PM CET, Danilo Krummrich wrote:
+> On Tue Dec 15, 2026 at 2:24 AM CET, Simon Song wrote:
+>> +    /// Returns the index as an integer.
+>> +    #[inline]
+>> +    pub const fn as_u32(self) -> u32 {
+>
+> I'd rather name this into_raw(). Also, most PCI functions use int instead=
+ of
+> unsigned int I think.
 
-Applied, thanks!
+I was looking at C functions, but I think this is for use with Rust APIs. I=
+n
+this case I'd use keep it as-is, but rename it to into_u32().
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+I think an unconstrained bar index could also be a new type BarIndex, and t=
+hen
+we could add a corresponding From impl, but this could be a separate follow=
+-up
+and doesn't need to be a prerequisite of the two remaining patches of this
+series.
 
-[1/8] rust: uaccess: support bounded forward buffer traversal
-      commit: 46e8a25b00d0
-[2/8] rust: vfio: add common VFIO device handling
-      commit: 69f9d34f1a01
-[3/8] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-      commit: 2bc4d09e9618
-[4/8] rust: pci: add a conversion from pci_ers_result_t to ErsResult
-      commit: 812ce4039cda
-[5/8] rust: pci: add checks on the driver bound to a device
-      commit: 497d9fdd1111
-[6/8] rust: vfio: add PCI variant driver abstractions
-      commit: d7144d6ba5ce
-
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+Thanks,
+Danilo
