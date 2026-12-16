@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389373;
-	b=SsPZ7spUML2XOwj1nmcTDSvTFXRTR40EKnsV4uAII0BaPME7AOj31GbhItGFg75it6Jm
-	 TFAK2ZVRPW5wOwTVWExtDBs6fKONQHPezvuMgwBAZIe4burYilEwbvZC8PIvHT82hax8k
-	 QJvNgW+x/jlZZDDpquYdC14orfZvHilgHbuV+eFTgLu+/EiCS+3UcmmQcWDW2vC8VQwTg
-	 7w17ZzNwpZ8l4b6a51PF9c5Qm8OWHgKtdbPKHti3rzw7WKBgwl5RKoD6ZbvI5q4X9xaXD
-	 uA11eAkawfwCWDAfGi8ymdjt7/mg9YwEh+5Lr+HQRFFthdrt9KuJrSh/uqk11Ddhabw==
+	t=1797396586;
+	b=HVJ8NIEBv79qAtliMZUnxThOEHWr4ZaPrHKG7LQAvDRPnqQAkaJQw7KypPhdBnbaUdov
+	 CVtLfDSb69j7pV0objM52XSVfpmcNoOlkSRKRJ21a1caaKBc/pOnjt5qM54Itgh0u1aA3
+	 ObqRZg4aFk6QpbVymCFvZiv936B1EoS6m/MnjvMZREOkxDgvLFQXRQvURQ0L4++3kJtYd
+	 7g3qT5H2kLmE160GL8MS4DJXwPdT5NF+AsvlWl4nowssU1WZYZ495VAa6bDHTYT6MT9eE
+	 klxIMcj4tiYuC7xUrG64U2xgd/KF4xvKXUGUd1+Qyga/bo0Q1cSLZbrUOmL9LQbi1jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+L/7Q0qECRqRU2CGgkc1JoCHXUhjcuEHO8e0F9AbAmc=;
-	b=d3qveA7QyMwvEOctEUl3NOAUjQdwi3kwbQXbsosD3siVw91MZO1i79/DVzV9QGjln+aP
-	 WgI9tm4WE+43p48dm6VvcmvYTtwjtSvGaP+ssNay7nasQvb8/OvSx4Yd6maa5dqItEV5y
-	 WHE/lPB1r5O6bj9ZesB6KpH6vgNvhMwvr8Y4KEhN3f39d6AUOEoeD7h4Jv8EugJ7TJBh/
-	 jjkU6JYx/e+LzYxsRp9pFdJKTHtXr2e40VFJNvHMHGSV4iFFtCNlb1Zq2FhRwePysm+H8
-	 sKBxXAH3lWyggjU+/irSKI6rCX10T7AcPpZblSLAnutXAg2+EKclQ+bhYkMhn4g1GsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396586;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0LsLvsuLoBBRIYqkfnZ9P7dMN9Qu4VYytbakA0hOj4c=;
+	b=txBwwrJZ0hpsUjS4sfrlUsRsz53TqOD+poIWK1ExQjlYcjV6zVL//u9Lf1Gvf5FIikVk
+	 9OWy/92kXBtSpEtJr420Dx15rZkzcr+lwf2qi0cjeY7iV3hpQyxPdZkZWtCDXEYI0rIC7
+	 TEVOC/MGkM+f/C8P58vTJzjn8wRO6KcsBPzGuYAWSe2etCrYUMeZcVbzgRcyvk5U0wf7g
+	 gSS15PwZM4FfTKB5LuNWPJlcMeORM7BUBp9aXp2KfqkSDVxmsGFSwma9tUTtlmaX3fIG7
+	 wVEw32I4NsRleoXxBEudLwy7KO98d5odGRDYS8F/9IHHBrIHkMdEyNfe+YeF90+D3Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBL4ISGV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1E0606A31D
-	for <nova-gpu@lists.linux.dev>; Wed, 16 Dec 2026 02:49:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBL4ISGV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED121F01565;
-	Wed, 16 Dec 2026 02:49:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797389373;
-	bh=+L/7Q0qECRqRU2CGgkc1JoCHXUhjcuEHO8e0F9AbAmc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HBL4ISGVKj4iLueETSsLNECvjFuzafQ2IQXEWfXk6Y2t6x3+ziODki5/SM5vdxw3z
-	 r3hHUWFY5GcUXC/48d4ohecyMV7p7h5E4z0TEjYHImzCa4cxMO9VB+Gr0PuxfS49ON
-	 +da63SNR1vV0CpBBOKA5RdqHgynjwxQGj9l27rGxbsRf2LfQDB1255GyB4DXoXEVSN
-	 3klUDnNkgEjGuEB0KMCtYCmxsCbBIrz011Yl0cwLuWNN9lbf3sMcrNB6yL/mDGRgBF
-	 TJAUgfTEDWDNOTY98p3ILtAuE7zHfV8JGkV67bAgJbl3UX7kIpwBSfKyxoEyy0qlDF
-	 UYDjXB5M3XV6g==
-Message-ID: <sashiko-outbox-271912@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/18] gpu: nova-core: switch to the r000 GSP
- firmware
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary
- Guo" <gary@garyguo.net>, =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir
- Duberstein" <tamird@kernel.org>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
- Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
- Wang" <zhiw@nvidia.com>, "Alok Kumar" <alkumar@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-b4-r000-switch-v3-15-613f7bf5ec08@nvidia.com>
-References: <20261216-b4-r000-switch-v3-0-613f7bf5ec08@nvidia.com>
- <20261216-b4-r000-switch-v3-15-613f7bf5ec08@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68972606A31F
+	for <nova-gpu@lists.linux.dev>; Wed, 16 Dec 2026 04:49:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68972606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797396577; x=1797655777;
+	bh=0LsLvsuLoBBRIYqkfnZ9P7dMN9Qu4VYytbakA0hOj4c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=PFKfVIOY5Lcq2kvbcoLQKnmCxomOhFeW4OuLGor3hxdRe+SGcccFiDvbjc0GYS/Ex
+	 d0bBWPBYVcbluXVFxtTj1J3ThbzpsCjqQodkb6DEmoqen3p07yene7SLPDbe65raKk
+	 eFWnGd/FwzqvrPZVYAXCzwNSvuAQtYvq35MrcbmDr5ywPzfhl5APUqLav3n+iuMD2j
+	 ImHORseAYJKG13Ff59vvzSE8aBLRWoorgZ3v6/XHE0iUWqtyn5LwIEUeGmLHtQV3wk
+	 CDEV1Rsf1c0eUTglhmkTj6erllHR1NFs2aVG5X2jBlBXwjaztrhKswFEeUeEwT7I9H
+	 A/7yqwgdR4oCQ==
+Date: Wed, 16 Dec 2026 04:49:32 +0000
+To: John Hubbard <jhubbard@nvidia.com>
+From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+Cc: Gary Guo <gary@garyguo.net>, Danilo Krummrich <dakr@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, =?utf-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, =?utf-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of transmute::FromBytes
+Message-ID: <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
+In-Reply-To: <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com> <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com> <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net> <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
+Feedback-ID: 139501482:user:proton
+X-Pm-Message-ID: 583218a718365f2c17777750fc9587717ffdd29f
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -69,279 +61,89 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:49:31 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] gpu: nova-core: non-monotonic BAR0 queue pointers break GSP
-  reset recovery
-- [Medium] gpu: nova-core: double gsp_read_ptr() read in
-  allocate_command() risks panic
-- [Medium] gpu: nova-core: DMA TOCTOU on QueueElementHeader can panic or
-  livelock cmdq
-- [Medium] gpu: nova-core: 1us BAR0 MMIO busy-wait polling in cmdq spins
-  CPU
---
+Hi all,
 
-commit 799327c1c7e55de5bc84674b64ff554f1e149848
-Author: John Hubbard <jhubbard@nvidia.com>
+Thank you both for your responses, I really appreciate it. I understand
+the concern around AI-generated code, especially since nobody here knows
+me. I never try to send anything that is purely AI-written, I always
+review, and I am honest about any usage. I'll be sure to introduce
+myself on Zulip and check before sending patches in the future.
 
-gpu: nova-core: switch to the r000 GSP firmware
+I did want to test this, however the only GPU I have access to at this
+very moment is an RTX 50 series card, which does not boot through
+FWSEC. I do have an Ampere card somewhere that I can hook up later for
+future use and to test this patch if that is still wanted.
 
-This commit switches nova-core from the r570 to the r000 GSP firmware ABI,
-moving the command queue pointers to BAR0 registers, replacing the queue
-element framing with QueueElementHeader, and booting and shutting down GSP
-via GMC commands.
+Thank you!
+Adam
 
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gs=
-p/cmdq.rs
-> index a2358f7224afc..9c5efd591062f 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+On Tuesday, December 15th, 2026 at 2:14 PM, John Hubbard <jhubbard@nvidia.c=
+om> wrote:
 
-[ ... ]
-
-> @@ -291,12 +296,12 @@ fn gspq_readable_slots(&self) -> u32 {
->      /// - `ETIMEDOUT` if space does not become available within the time=
-out.
->      /// - `EIO` if the command header is not properly aligned.
->      fn allocate_command(&mut self, size: usize, timeout: Delta) -> Resul=
-t<GspCommand<'_>> {
-> -        if size_of::<GspMsgElement>() + size > GSP_MSG_QUEUE_ELEMENT_SIZ=
-E_MAX {
-> +        if size_of::<QueueElementHeader>() + size > GSP_MSG_QUEUE_ELEMEN=
-T_SIZE_MAX {
->              return Err(EMSGSIZE);
->          }
->          read_poll_timeout(
->              || Ok(self.driver_write_area_size()),
-> -            |available_bytes| *available_bytes >=3D size_of::<GspMsgElem=
-ent>() + size,
-> +            |available_bytes| *available_bytes >=3D size_of::<QueueEleme=
-ntHeader>() + size,
->              Delta::from_micros(1),
->              timeout,
->          )?;
-
-[Severity: Medium]
-Now that gsp_write_ptr() and gsp_read_ptr() read BAR0 registers instead of
-coherent system memory, can the 1-microsecond poll interval in
-allocate_command() and wait_for_msg() busy-spin the CPU for seconds?
-
-read_poll_timeout() passes Delta::from_micros(1) to fsleep(), which calls
-udelay(1) for intervals up to 10 us without sleeping or yielding.  During
-probe, Gsp::boot() now waits on GspInit with a 15-second COMPLETION_TIMEOUT,
-so wait_for_msg() continuously issues non-posted BAR0 reads of
-NV_PGSP_MSGQ_HEAD in a tight loop.
-
-On non-preemptible or voluntary-preempt kernels this pins the CPU at 100%,
-risks RCU or soft-lockup stalls, and floods PCIe while GSP-RM is booting.
-Using a sleeping poll interval above 10 us (or backoff) would avoid the
-busy-wait.
-
-> @@ -308,8 +313,8 @@ fn allocate_command(&mut self, size: usize, timeout: =
-Delta) -> Result<GspCommand
->              (slice_1.as_flattened_mut(), slice_2.as_flattened_mut())
->          };
-> =20
-> -        // Extract area for the `GspMsgElement`.
-> -        let (header, slice_1) =3D GspMsgElement::from_bytes_mut_prefix(s=
-lice_1).ok_or(EIO)?;
-> +        // Extract area for the `QueueElementHeader`.
-> +        let (header, slice_1) =3D QueueElementHeader::mut_from_prefix(sl=
-ice_1).map_err(|_| EIO)?;
-> =20
->          // Create the contents area.
->          let (slice_1, slice_2) =3D if slice_1.len() > size {
-
-[Severity: Medium]
-Can calling gsp_read_ptr() twice in allocate_command() panic on multi-slot
-commands if the second BAR0 read regresses?
-
-read_poll_timeout() validates space through driver_write_area_size(), and
-driver_write_area() immediately calls gsp_read_ptr() a second time.  Because
-gsp_read_ptr() does not enforce monotonicity, a second read returning
-0xffffffff on PCI link loss (when cpu_write_ptr < 64) or 0 on a reset can
-shrink the writable area below size, causing the unchecked
-&mut slice_2[..slice_2_len] indexing to panic.
-
-The second call also performs a redundant non-posted BAR0 read and mb(Full)
-on every command submission.  Deriving the writable slices from the single
-validated slot count and using fallible slicing avoids both.
-
-> @@ -327,76 +332,73 @@ fn allocate_command(&mut self, size: usize, timeout=
-: Delta) -> Result<GspCommand
->          })
->      }
-> =20
-> -    // Returns the index of the memory page the GSP will write the next =
-message to.
-> -    //
-> -    // # Invariants
-> -    //
-> -    // - The returned value is within `0..MSGQ_NUM_PAGES`.
-> +    /// Returns the GSP's count of posted messages.
->      fn gsp_write_ptr(&self) -> u32 {
-> -        let ptr =3D MsgqTxHeader::write_ptr(io_project!(self.mem, .gspq.=
-tx)) % MSGQ_NUM_PAGES;
-> +        // ORDERING: `readl` ends in a read barrier, which orders this r=
-ead before the data reads
-> +        // that follow it.
-> +        let ptr =3D u32::from(self.bar.read(regs::NV_PGSP_MSGQ_HEAD::at(=
-0)).val());
-> =20
-> -        // ORDERING: LOAD->LOAD ordering needed to order `gsp_write_ptr`=
- read before data read.
-> -        dma_mb(Read);
-> +        // Ignore out-of-range reads (e.g. a register zeroed while GSP-R=
-M is suspended).
-> +        if ptr.wrapping_sub(self.cpu_read_ptr) > MSGQ_NUM_PAGES {
-> +            return self.last_gsp_write_ptr.get();
-> +        }
-> =20
-> +        self.last_gsp_write_ptr.set(ptr);
->          ptr
->      }
-> =20
-> -    // Returns the index of the memory page the GSP will read the next c=
-ommand from.
-> -    //
-> -    // # Invariants
-> -    //
-> -    // - The returned value is within `0..MSGQ_NUM_PAGES`.
-> +    /// Returns the GSP's count of consumed commands.
->      fn gsp_read_ptr(&self) -> u32 {
-> -        let ptr =3D MsgqRxHeader::read_ptr(io_project!(self.mem, .gspq.r=
-x)) % MSGQ_NUM_PAGES;
-> +        let ptr =3D u32::from(self.bar.read(regs::NV_PGSP_QUEUE_TAIL::at=
-(0)).address());
-> +
-> +        // ORDERING: the data writes that follow must not pass this read=
-. `readl` orders only the
-> +        // reads that follow it, so the writes need a full barrier.
-> +        mb(Full);
-> +
-> +        // Ignore out-of-range reads (e.g. a register zeroed while GSP-R=
-M is suspended). If `last`
-> +        // made `cpuq` look full when the register reset to 0, GSP-RM ha=
-s already drained `cpuq`
-> +        // before suspending, so advance to `cpu_write_ptr` to avoid dea=
-dlocking the next send.
-> +        if self.cpu_write_ptr.wrapping_sub(ptr) > MSGQ_NUM_PAGES {
-> +            let last =3D self.last_gsp_read_ptr.get();
-> +            let ptr =3D if ptr =3D=3D 0 && self.cpu_write_ptr.wrapping_s=
-ub(last) =3D=3D MSGQ_NUM_PAGES {
-> +                self.cpu_write_ptr
-> +            } else {
-> +                last
-> +            };
-> +            self.last_gsp_read_ptr.set(ptr);
-> =20
-> -        // ORDERING: LOAD->STORE ordering needed to order `gsp_read_ptr`=
- read before data write.
-> -        dma_mb(Full);
-> +            return ptr;
-> +        }
-> =20
-> +        self.last_gsp_read_ptr.set(ptr);
->          ptr
->      }
-
-[Severity: Medium]
-Should gsp_read_ptr() and gsp_write_ptr() reject backward jumps relative to
-last_gsp_read_ptr and last_gsp_write_ptr?
-
-gsp_read_ptr() only rejects ptr when cpu_write_ptr.wrapping_sub(ptr) >
-MSGQ_NUM_PAGES.  If a falcon reset zeroes NV_PGSP_QUEUE_TAIL while
-cpu_write_ptr <=3D 64, 0 bypasses the fallback and overwrites last_gsp_read=
-_ptr
-backwards; at cpu_write_ptr =3D=3D 64, cpuq_free_slots() becomes 0 and
-allocate_command() stalls until ETIMEDOUT.  On PCI surprise removal while
-cpu_write_ptr < 64, a 0xffffffff read also passes (cpu_write_ptr + 1 <=3D 6=
-4)
-and corrupts last_gsp_read_ptr to 0xffffffff.
-
-In the fallback branch, advancing to cpu_write_ptr only on exact equality
-cpu_write_ptr.wrapping_sub(last) =3D=3D MSGQ_NUM_PAGES still starves multi-=
-slot
-commands (up to 16 pages) when last lagged 49..=3D63 slots behind
-cpu_write_ptr.
-
-Symmetrically, gsp_write_ptr() only checks against cpu_read_ptr, so a zeroed
-register when cpu_read_ptr =3D=3D 0 or any backward read can regress
-last_gsp_write_ptr and hide unread GSP messages.
-
-[ ... ]
-
-> @@ -642,23 +618,34 @@ fn wait_for_msg(&self, timeout: Delta) -> Result<Gs=
-pMessage<'_>> {
->          }
->          .map(|(slice_1, slice_2)| (slice_1.as_flattened(), slice_2.as_fl=
-attened()))?;
-> =20
-> -        // Extract the `GspMsgElement`.
-> -        let (header, slice_1) =3D GspMsgElement::from_bytes_prefix(slice=
-_1).ok_or(EIO)?;
-> +        // Bytes the GSP has published so far.
-> +        let readable_len =3D slice_1.len() + slice_2.len();
-> =20
-> -        // Validate checksum after truncating the message to its exact l=
-ength.
-> -        if Cmdq::calculate_checksum(
-> -            SBufferIter::new_reader([header.as_bytes(), slice_1, slice_2=
-])
-> -                .take(header.msg_length()),
-> -        ) !=3D 0
-> -        {
-> -            dev_err!(&self.dev, "GSP receive: bad checksum\n");
-> +        // Extract the `QueueElementHeader`.
-> +        let (header, slice_1) =3D QueueElementHeader::ref_from_prefix(sl=
-ice_1).map_err(|_| EIO)?;
-> +
-> +        header.validate().inspect_err(|_| {
-> +            dev_err!(&self.dev, "GSP receive: bad queue element header\n=
-");
-> +        })?;
-> +
-> +        if header.element_len() > readable_len {
-> +            dev_err!(
-> +                &self.dev,
-> +                "GSP receive: element larger than the readable area\n"
-> +            );
->              return Err(EIO);
->          }
-
-[ ... ]
-
-> @@ -682,14 +670,25 @@ fn consume_element<R>(
->          f: impl FnOnce(GspParsedMessage<'_>) -> R,
->      ) -> Result<R> {
->          let message =3D self.wait_for_msg(timeout)?;
-> -        let elem_count =3D u32::try_from(message.header.msg_length().div=
-_ceil(GSP_PAGE_SIZE))
-> -            .map_err(|_| {
-> -                dev_err!(&self.dev, "GSP receive: message length overflo=
-w\n");
-> -                EIO
-> -            })?;
-> +        let elem_count =3D message.header.element_count();
-
-[Severity: Medium]
-Can borrowing QueueElementHeader directly from coherent DMA memory allow a
-concurrent DMA mutation of mctp_payload_size to panic or livelock the queue?
-
-wait_for_msg() validates header in place via ref_from_prefix(), and
-consume_element() later re-reads mctp_payload_size through
-message.header.element_count().  If the device increases mctp_payload_size
-between those reads, advance_cpu_read_ptr() can push cpu_read_ptr past
-last_gsp_write_ptr, causing gspq_readable_slots() to wrap near u32::MAX and
-panic in driver_read_area()'s unchecked io_project! slice.
-
-Conversely, overwriting mctp_payload_size with 0 makes elem_count 0, which
-livelocks drain() while holding the queue mutex.  Copying QueueElementHeader
-by value once before validation and clamping gspq_readable_slots() prevents
-both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-r000-sw=
-itch-v3-0-613f7bf5ec08@nvidia.com?part=3D15
+> On 12/15/26 2:11 AM, Gary Guo wrote:
+> > On Tue Dec 15, 2026 at 2:48 AM GMT, John Hubbard wrote:
+> >> On 12/13/26 8:28 PM, Adam Elkerkouri via B4 Relay wrote:
+> >>> From: Adam Elkerkouri <adamelkerkouri@protonmail.com>
+> >>>
+> >>> Replace the manual `unsafe impl`s of `transmute::{FromBytes, AsBytes}=
+`
+> >>> with `zerocopy` derives, and switch callers to `ref_from_prefix()` an=
+d
+> >>> `mut_from_prefix()`. This lets the compiler check the layout instead =
+of
+> >>> relying on `SAFETY` comments. No functional change intended.
+> >>>
+> >>> Converted using Claude. I have reviewed and compiled, I have not
+> >>> runtime-tested.
+> >>
+> >> This is a device driver. Runtime testing, even if only on one particul=
+ar
+> >> GPU, is a big part of the value of a patch to a this device driver. If
+> >> you are going to contribute to this project, I expect you to at least
+> >> least take the time to test whatever it is that you've posted.
+> >
+> > I wouldn't encourage doing that for many other changes, especially Nova=
+-targeted
+> > ones, but this one is part of RfL core cleanup (see the referenced GitH=
+ub issue)
+> > and for tree-wide changes it's often reasonable to only do human review=
+ + build
+> > testing. I often do that for tree-wide changes that affect Nova and Tyr=
+ and I
+> > have no way of testing Tyr at all.
+>=20
+> Yes, agreed. My response here is aimed at a patch that is purely AI-gener=
+ated,
+> by a new contributor who has never communicated with the community at all=
+,
+> and who hasn't done any testing either. There is a steady trickle of this
+> kind of "contribution" attempt, and I think a slightly higher bar might
+> help. Maybe.
+>=20
+> thanks,
+> --
+> John Hubbard
+>=20
+> >
+> > This change looks fair mechanical and it does look fine.
+> >
+> > Best,
+> > Gary
+> >
+> >>
+> >> If that's somehow too hard, then please consider looking at some other
+> >> project to send patches to.
+> >>
+> >> Also, some prior communication with the community can also ease the
+> >> way. It helps people figure out where a patch fits, in the spectrum
+> >> from "drive-by AI-generated noise", to "a human actually thought about
+> >> this and it is reasonable".
+> >>
+> >> thanks,
+> >
+>=20
+>=20
+> 
