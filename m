@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486800;
-	b=rk1ytc0iFyZ7e+B1xafnQ0Owk0iJXl6aNibF4xVQpIePzT8CqyPMRTqu0LCgg3Yw10DF
-	 4/+zw9K0EUqOQurTboRJbHLVL4yPMA41LpbLVE8Z6VkgHF2iVmyYrmAwWhhDsWIR9AZdU
-	 CI9X99LmX99RKC/eNoKIGAzIEO7Cc11gR/KDgaCCkOGLyujWk5b6Cvk1K0ck2PSJ2MQUi
-	 kWBkLasi49y7DdegFc2twIFi94E5lUy/pNBa1lzrID3ypfDJk0sGuaawEQwun7QlL6+WD
-	 b14F9VcGHpe/CUypMoDADg32EiXLyWsL2EmfAVLNqDbChlspnf/hQhg9vA/kQjfIyOQ==
+	t=1797486805;
+	b=BJespjcDQhIdr2eHCQpGNMK/akYN/2J1zO3x7BiJWuSz9VVZR9ZkRnNVN74VjM1dcLqe
+	 pXzhCqyA9JdurG82Ijag4ueE5Uj5CKsL9UFi5juxpKLJcqmB1zT+HsWO4SGSONkno40lF
+	 ogM272JlLxvYvmUwijIronaWKEeM/RR8fGKlqyq16UNXqCkAES8/N23F6fEfFUO3au4u4
+	 NvHYn9hZRrYy2mknbfVRwZ4lxhUVmh0fImL/dXeEeEvgXjZ1jsyhND6gaHIMOczlxTsmI
+	 KkT8ouzlfigE9IpX2QiviiJcHZ+kAaEo9nlPWDjPlB5uU/5vs/80MmovrCy/wqRZ0Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486805;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=XPBJyXCt0QnQjBHSbjbCN/BlIyklxZrcmZ92FipA+aE=;
-	b=M5US5dkFK844DFckWVa/TmTLd/GKB8YuJvd2IfLNXXwj6osJu5k+imiWqTU6xm22yzIS
-	 CXIIxoVtWjPNJknch/BuO5cBve0v9qob4SkymdXO9XN4t8uX5K9nSqbdHpa5krrFFCHEE
-	 8Dp5d8ahCgUSWz453hTyG3gr90+THUU5boVujNV4YBIpO8nLY6gRe7jtwc4S5jABSVSP+
-	 x/Vrm/lxgLVDYryX2rpMjAVteCFuiFuHwCQMLp4VZ0lEtAhtxLL3nUALdVOPtWokvPXVU
-	 PJ6toOnZEOtktictZgqYpsVEf/V++Zir7nJQ4mTlQjl5aKnQXqDvjy+QY+m/Vm5oF1w==
+	bh=9ljzcknyugV0VHvs7PUdfa2UaoaBsx0gc2kdvjO3Cm8=;
+	b=tZggGdiJ/FXmrndu03t/VV2IxQE5yMkMAUuyumEldMHTzOtOUP2sYD3BPXKwtHyscL6h
+	 e48Sjl2qOtGexLnx72iTmIa6nRCj8zEO3SRSJy8nNm+YDapAvhxYuuJdwgbR3zZJaRfsH
+	 Hl+ayZPOGPWXDHD8HWIW49x9EeI/O9mFEKZtOWj+qFkibU5PYdkQO/1rISe44T5tT8So1
+	 sk+wJdQg6aUwv4InMmY4d2pSUDdSCZS/6ugCBrHNdA0l59AZSLPVUO9anxjskB0d8CNY4
+	 zmbD6t7DTnoTqOVF3n/sFqXxCI7yWm9XN8yffTojAU5zj/GmZmU/sHkMI6ozePCLUDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ebht5r1x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1rS06Sj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2508606A336;
-	Thu, 17 Dec 2026 05:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57489606A327;
+	Thu, 17 Dec 2026 05:53:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ebht5r1x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237301F0156C;
-	Thu, 17 Dec 2026 05:53:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1rS06Sj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2C191F01564;
+	Thu, 17 Dec 2026 05:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486800;
-	bh=XPBJyXCt0QnQjBHSbjbCN/BlIyklxZrcmZ92FipA+aE=;
+	s=k20260515; t=1797486804;
+	bh=9ljzcknyugV0VHvs7PUdfa2UaoaBsx0gc2kdvjO3Cm8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Ebht5r1x/2rSYERiJqRTV3xtFMFWNoTzpned11ynUHDKAs03bmRk1zhldCrctI4Fs
-	 zqBJu/9GiCVHEoPHAtlRAGPy9GJzQg4C4p6wk3R1Vm5GihXhGmEd64Ixpzsx4dOHNs
-	 GR/HOaMUgSNrvdTsw8BM22eYvyggwWVcXMbyjG/IERdXpAaNUELOCjzKYxTS49RytP
-	 591m6BczAtRxszRaSjIiKWzGQ0I0xoRq6L0QKQrtdZxUkS8ZsBuJxxIyOTEPevl6Fg
-	 UZ+JzA2aW8N+quiqHWkM9WfMIu2ZilA0S35NVDP9IerkHLbRTi7JkQ+N+Vl1AxnyNP
-	 6N2e5jHlFhQIg==
+	b=R1rS06SjYb/XsJNv/i5jEOn7+Oj6gQn6i28MhfM2wcFdd3UcNVJCPG2xkJROlkBkA
+	 IbqhMMqD6mzAzRgCWu/Qb1tZvfUAeYYNzf2motxQL+MpVj89ccfBPZoWvimcikQVqq
+	 e758pZRIhXGtgVbX08ahX0ZOJkJjM+Wy3+exnXfx+ODqdObOQ1Ko9CZe+EzczdBNnr
+	 ngTNiPZfxZ9T0JNj2dZVPvgLiuV7Ev8kCKTHOXK2PMlsFmC/bw2bGPkS6x+AveYi/8
+	 lLgkHH4u3a1qG4mozsdYmpQjfwm8G1gpTHZuYNIoXMynnkerZJJzUrF5WNS4uhZLcv
+	 xVZ1hX4xUa0bQ==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:46 -0600
-Subject: [PATCH v3 03/14] drm/i915: report the device type
+Date: Wed, 16 Dec 2026 23:52:47 -0600
+Subject: [PATCH v3 04/14] drm/xe: report the device type
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amd-staging-drm-next-v3-3-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-4-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -100,26 +100,27 @@ Set the DRM device type via drm_dev_set_type() so that the generic
 dev_type sysfs attribute reports whether the device is discrete or
 integrated.  The type comes from IS_DGFX().
 
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/i915/i915_driver.c | 3 +++
+ drivers/gpu/drm/xe/xe_device.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
-index aeb7b24c81c8b..1fffa04b3d3f0 100644
---- a/drivers/gpu/drm/i915/i915_driver.c
-+++ b/drivers/gpu/drm/i915/i915_driver.c
-@@ -613,6 +613,9 @@ static int i915_driver_register(struct drm_i915_private *dev_priv)
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 7e6027f49a4ca..a4361d6e84bc4 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1049,6 +1049,9 @@ int xe_device_probe(struct xe_device *xe)
+ 	if (err)
+ 		return err;
  
- 	intel_vgpu_register(dev_priv);
- 
-+	drm_dev_set_type(&dev_priv->drm, IS_DGFX(dev_priv) ?
++	drm_dev_set_type(&xe->drm, IS_DGFX(xe) ?
 +			 DRM_DEV_TYPE_DISCRETE : DRM_DEV_TYPE_INTEGRATED);
 +
- 	/* Reveal our presence to userspace */
- 	ret = drm_dev_register(&dev_priv->drm, 0);
- 	if (ret) {
+ 	err = drm_dev_register(&xe->drm, 0);
+ 	if (err)
+ 		return err;
 
 -- 
 2.53.0
