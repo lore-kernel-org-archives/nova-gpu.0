@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496511;
-	b=gOPwNtum4JfruCKxWnnD9FRZGzLQwUfsQYvA1MRjGwunen0Xpi4twUlXTE1wboKnoCrO
-	 i9oSuhxiGgvJKbZRLbON5Xbw4mx9JibVKrWRfLx5kqozmUqWS9aa4J1lwrE0ke/mLtNYY
-	 8qu3yMvnvwtqw9TWuuY+Sj91pvSMWEUdiA+aPphG0O2M4yjUzUvoFq3zYLIQb6gv4+5bP
-	 nJ5ESabeufFkvp89qTYYKuWhd27nry4OU48lG3m1C0Aqhl7MfTzdhQVDQQps1J0eUI3dY
-	 NPWbtQrrfsrrKgR+bRzsyK4DxJU2qojq3H9cRpLfk7UQ0Djpvo3Zl53rgGUsz/wZccQ==
+	t=1797496515;
+	b=H8EZKztpdqN+H7jBRVz/NKku0HKAg5pX00DLdyXr6Oa+7HNhoDvcpDVDxDqOV9PImoqQ
+	 H1Z75TU42fl8ZRADlgQad23+hKC5n/voMhNn8UUR1CbirDdyoVLmvx/NfURJbL50ucb4L
+	 qsRfR0hbnTOYUDMP7XOcg/Y3RU/T2KDd6Z2Wf7TQak9Cs5EhVQjTWNsvJHBhTkURrrOEC
+	 gCDHYulBPGJrx7vU4UYTp5rEX8YD/W9N8E1nlewOz+UhAlyqRB3QOSnIvjNe38pR9kNcr
+	 Qw2B/qnR/L6tpsNbGJQ7HCjYJxlBux2LQzp7weiObA0CG1WAdA3hwFspNwqZBJLb6tA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496515;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,61 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Pr/KmZ+9taIDCk2CG6aNlziqFwxq0zgwgYD//Vcc6to=;
-	b=FYJyxC0/keYWMKud43wmpSWfrlfyZp8ucmylRsLdmVL7KOf1/Inu+/xvLq6oIUf44z8R
-	 i4OcIQkgHm2KEZ8nUicQ4g5+RfPsdyVsyOAKruekV5U+Q0C8zbwX43xnYqiS+ovjpeuQq
-	 9rdOyhkLjogG1IgwPdXe2btR9wO5CyqI8kbL0FGltFmBmYOFZpJoBu0CCFLHg/Ovc3vak
-	 46h7R9P/KXHLG+CFSKvVU0bFJNFzqCZ8zr7WTnQ1/1/xMqlnBxvUXqNoOOWCG1+EzCY0z
-	 esVKlOKM0hw0AAxpsi/fQ4PU9VELhW3XAIWt2O0zrQ8JW6+e/dvTeGwVqMZSw7+J71A==
+	bh=YGyJ9+gJyCh6fN2SxAacA4feCnTpjkrrYp+3wqE/yqM=;
+	b=oL/4QR1DnWRFs9xiBbZPcJhll5LR/35VxfUHV3K/G9FJ8x8UUgeGILTe+u/aEhtEBJfD
+	 DR+DDa9X6zuefZAlCXu9Tyh2FFvI83hV1ZC1w3DypDdKIqZooP3/9q+ilS/Sccx0j6Gn7
+	 q8TA75LByRgjh0dqisocqiEnYe6h3BgbwBU+SeTxCPQ5hotnZRMD++wzrd7/2i9zIY5Mj
+	 G08f0OsBGnsj7YYKkePXYVdEvjGkr/BW+107UYKBMqLnAqlTlcRyQtz3hyhV3hp9iSzWS
+	 mLxorUSxzr2b+w779RIig7y8Yd0KV/LWPEy1uJM0+p5SK4EXZkyck7NkG+paHmhiclQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PPJnFYNg;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=emIqnhqM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.3
 Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011003.outbound.protection.outlook.com [52.101.52.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257FE606A69E
-	for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 08:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 257FE606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD71606A6AA
+	for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 08:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD71606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PPJnFYNg
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=emIqnhqM
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=la4yB93TzqdEIoUXYwcvMZ1FPde5fIDExKalilPUB0K38DWLB/FWQlDzqIagKwxoGMPp3qrluRj6DA6R5JzTbl0D4YbEWOJYyO35SfzFGDssUX4C6bR8fK85BTMVIIGxGMFURjkz09anTq58RFcy7WocApc14PFmNdUevTfF+fMGmi9o1ezIasVFCXaeAsd1m9crWh0XuoDSUchQdUCatqJZ2UbFpjcpQzTj8FoAGYvAHz9b27HYNbo3/PdsCdLYJ8vtufc8kNtUBb72XyGXGxUcTfwfg4Cnz7V7am4sSKMoJzHFWWwY5G29MHwPLJMvoRyxyl5MtlYemHUzitYGhg==
+ b=CM7ZIaD37AZ3zvbifO3BbQusTD5mKnDn+p+YwO3fI/4zhMkmBLFkiApnqoCK5s6atVgwns+w1Q2NEUzLkkLAc0n7fhbV0/dQPrAa3hSK+zJHCZ7kD5nebiJN8g9i5cUTuhIANsDWpIBllT7UtmwK3OCwAKqiBp6YKWqovEyhXDHjAaJjmI6A47iEli884YbRjdwvd0E7HFjbaG24Xsu3Ag7R32APgxLbSdBAT/Rv9xWYlVWZ8kI+gP3uCzUJah3Yv/A2f3nUR+S3tHGx84vM1B/bwpy8aXEVrT1/rxyhiWIdhHda1CnCsEFSdUOFLud1DXiBpZkxueXj0wRxnbb/vw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Pr/KmZ+9taIDCk2CG6aNlziqFwxq0zgwgYD//Vcc6to=;
- b=XCYMhM60h46oe9Va0Glp3feK4HnnWAfLqD5YH0am4m1WY+4M4gYH0WaR5SLxUgSsGuEmTfBk59yEvnP2nP5YeMHipISYIaExNxRF9CHVkC8Zb9LIH4dmSbULeaeFwddw2GylwNQpZyqWudIe+/IhfEbwSoqQKQAGFxkQVOjz+m2t281TwI56RSHAWLmVHbqtdPEQTf9FlVtG2jFnNy+wzX9RnNufgNXCST9l+f3uZE4ZZTyzTlEdRIhlTeEYXk5xOu5wjcp21poL1UQEzc+NYlmdWFuLMpqy76go90O3zSWC1wYRpFZW3zTqQTLbfYOizeWeXCTXthWqXfoH7qDjIg==
+ bh=YGyJ9+gJyCh6fN2SxAacA4feCnTpjkrrYp+3wqE/yqM=;
+ b=rBiXEXo7fK5SNG2GlAyrWQ9pCYThtIvVvqM070MT8otYvw+45rPSisJ8UW6snvqs6DUNjxHXxlgQ9THromOezU8R6dlFqUBhF6ILeBRKH8kppBOXV2Be291zVf88qTfEEJmes5nBcCBFdG7ASUFwCz4DAGrppgtdyOTOD4rDYMr+JHGMF2kKgTwrDGweCY8xpzc80es97VLfrjc8HKzNZlty/4bA7h84QYuLRiYQFwUVOsWj8FgOCKFK9heEQzD47wJs4OAn/xuLwPyCvExTzJdBBv02ow8oVmgBFDJ9glrArnwiWT9rT6CjWJh34Db5KMd5XWuLduAY2uNG1yqKfg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Pr/KmZ+9taIDCk2CG6aNlziqFwxq0zgwgYD//Vcc6to=;
- b=PPJnFYNgycKrySsRcGeGLasloz/2s9UMJWlg1roGl6HEguMnhRRMjCwvl3IywOxn8k/HG1zCH2l+vmq+ZjH1jg9UMUoq8X0Gh94fOQmQ1nSRptGsHVGNvuOGkafREHuHChKRMNcmtMfANNiUpdg4mcK95CjeQhFUc5vmvl7MWAPvdvYQx4x7y+IOL/EYJ67ECKWdUavsQIymBuREVxWGmblY51B9gODHk3htMQDXihrKmh47U+OvK+D9tc7TyVBiCLtRFhV+6/f+XYcWLBbMrKkCcvj804FkHIixqYSF3OOH5+axGO4DPLaZu4DwdpQwzFnr6Ps70KOQTcZN5c7e3Q==
+ bh=YGyJ9+gJyCh6fN2SxAacA4feCnTpjkrrYp+3wqE/yqM=;
+ b=emIqnhqMUtXzOer7A+WxUbDCyPKYq6kyie4MGX6B9r3Q2/FzkKjnv3S/34lLKFD7Zk6O6ia8/0A2ub1LCZYYXD6RCS0mimA5mDR248QuJG2BURdjd88XxudzwhitIpnoClfEyIIe19Z5ysaspPhaK7C7iHZhoMdue7CZHKPT/MU+AgvALnfoYyv//YdA0TAR6FdOxMBtItbCHJwLaGNjJxoEc9BrNXOn63Hm+M37s6KhUdScMCjO+JqG+c3a0XenEsN9kVknxhRo8OU1/1aJGOcuEEVnQfQlfh24LyFWUrlkXn6G7MNWIfdJ3mcvMn6k4nnQinGPLxfk7Z/bUD/REg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by SA1PR12MB7247.namprd12.prod.outlook.com (2603:10b6:806:2bb::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 08:35:04 +0000
+ 2026 08:35:07 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 08:35:04 +0000
+ 08:35:07 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Thu, 17 Dec 2026 17:34:35 +0900
-Subject: [PATCH v4 09/18] gpu: nova-core: firmware: add the ucodes firmware
- loader
+Date: Thu, 17 Dec 2026 17:34:36 +0900
+Subject: [PATCH v4 10/18] gpu: nova-core: gsp: define
+ GSP_MSG_QUEUE_ELEMENT_SIZE_MAX without bindings
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-b4-r000-switch-v4-9-5bdb5cfe3d4a@nvidia.com>
+Message-Id: <20261217-b4-r000-switch-v4-10-5bdb5cfe3d4a@nvidia.com>
 References: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 In-Reply-To: <20261217-b4-r000-switch-v4-0-5bdb5cfe3d4a@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -113,177 +113,106 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|SA1PR12MB7247:EE_
-X-MS-Office365-Filtering-Correlation-Id: dd78d1a2-6336-4c22-5d48-08df5c18a5fd
+X-MS-Office365-Filtering-Correlation-Id: 4ddc34ab-bdfd-4d0e-09ac-08df5c18a761
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|921020|22082099003|18002099003|261102123227099003|261022075727099003|261022113327099003|261022115727099003|261026121527099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|7416014|10070799003|1800799024|376014|23010399003|366016|56012099006|11063799006|261009223027099003|3023799007|921020|22082099003|18002099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	G5Xr2uLQ3tadpJlxDdxDo2EpmJDMHTjS2UCHv8j9mN/xEnJ0LciPDGfTmYA/DbWB5LXMToKT/qClDG6uTPrX82N56ME+8rpJ70ctwwt4cZg+hp+IUgLkYtKH0i96Vlv4sq6EA+q1/KogKz4K9PAuELbsiqldFD7iJ3vcryZB/ezChD453c8E5Gc0wmqO3ddZnkoCJuYq1KiRBrpEE74MOG18v32ULtm0lPNFQ8w28ZCeBxM7xJGHNa8tmQD/ihN7IqIlqyspryrhdUc+4gREP6Lxg4T2AnibOq+mYO0WeLAtEz2KI8qgDMNZeRPoGYPTaxdvaB/kry604XEC9yaeV/100NTT3fmrNgZ+AesYwlAw2oGfgpinVNDfv0LZLlRJgFliNIvD+rhE1bI5IhaVu8JYtfwNukNKRVvvYGSE8CDRlcbBNpHqFon0Qz+cXUF/jiXoKy9dkXspnPt/emhETEEbY/e8ABWnWcIznK9s6vP3WFRpbkpYkaXgkfGhDKkHAqvXYaJrz/vKWBC0y5JXE8sEGnlOHs4Qzs/0GukXTJy/Vyo8vcnYgB8czQezNt4k1R9yE7+hcsYo6+HpPO3/BXmLc+g1jbVgFpJCqLIbhulaYZNK+m69KhgdSH9kayVNFgippVPcw0+vd5H6oDlsz69giopVfP0lDCqyqxJOci9tM0fUBSvyYy6NXdwBuAcKMMrZbTK4S/vkFUY6xmiFLQ==
+	bbZ4ebwTXQUuIwFUbI4clH322BOTs1j143DGEfc6VpSAXUh2KISReIx8/vR9A6sZAvD8fq55wkz03qA/O/jgWIk/+VabPgJo4EKHxvHWMBnk5oAlARk87pcKVI/rmKzc4XV5cp6h1cBPuX13HJTP0HyRKWcHRYUxGPnpJpnW2WrJl7BoiTWkZpjglQ6B2UiQ7gW1hHFrBrBB0ujIIvfzw+QybCqR3vd44wENAh919fH1K3EGNAPKZNSP71jx0iCKiIJnac7Y+gwS2XBgSYhu9e9VkzdzQAcvLsnqD+JUFEpfhsLm2gfq+rIqOvCyLC1y2ugKmyB5rl2xDwa/GQi1wZPswjr8r7C2ZuowgMybNaDBE3QijHmu3MuRIzE+9FviQyrkEVUxR/C4zj9CC+qMYslzuTdct7XIWLJXvQsNnYptb3SYolNl++VhWS5LMG6pHlJ8Cp17Rlc77ntD6LHzF3RAyX8waL8gO+4iQc0Q6Ul1RhL1O1AOF2A7yzF5BJPCSPZcl9g3msRH2pvL2ByJiEu4PdodjY2ft2ZRkdYv0NNc2DqxY6TIDfYrvef5z5SGrN/2vP6CJ27ETvlhSJz+cr7tZ9DCvz59as/I8IkqGmoIrkMn8bnFpLZ7HoMchq9lyfbhezV86ssDJS6Z+8FSNa5A4LxSHYnZq0WrS0hpX0sAzvivWjp7v/vWFUYZBfKo8N7Ab1XRovEbxeffTXaxnA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(921020)(22082099003)(18002099003)(261102123227099003)(261022075727099003)(261022113327099003)(261022115727099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(10070799003)(1800799024)(376014)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(3023799007)(921020)(22082099003)(18002099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZXJ0dFY3bERuUHlTSWIwaVFadWRhYVcvSzNQSnd3cTRVRE1sQ3FpNExtdkp1?=
- =?utf-8?B?SjVNWE45L2o3WUhrR3dKOVlRMHF5T2JIbGoxL2tDRnZiNE5GVnRQYWNCdHFS?=
- =?utf-8?B?b0g4SzNiTG82Nnlzanc2UitJbzU1eDNxQUQxV2ZqNUtCZTNTNS9iNWhJd3c2?=
- =?utf-8?B?bGNscVpLNWN3Ulg2UWdxeVZxbHlIVzcvR2pIbzJsRDcrVDFRdVJFa1ZTQ1p1?=
- =?utf-8?B?OEpiWUQwbDFJb1J1TnUyZ2JteDRzcS93ZXJSWEJYenF4QzcvRHRnWnFVV2Yv?=
- =?utf-8?B?NDMrNTJITndhMk9jWUZSZmlhVU9TZXg1Z1h2U0ppVjZEeU44OS9ZeDNxKzVX?=
- =?utf-8?B?alc5R2h6V0dXWEJkdFNyNmR1WFFhejJhNlJQQis4WjFkMWlNeldXZVhENytM?=
- =?utf-8?B?cFloWFluZVFlUmpwRlh3MWR5bURtYVBsWUR5UUFIaVZpMkI1V0hTZy9hUjNz?=
- =?utf-8?B?MXlxYVZMUnVGSGVDdnVzam15UmxsWjV2KzRtdEtrR25hSXdzcytHVloxTjhF?=
- =?utf-8?B?QzlIQVpZa1daRkJqU0tBaFBTcUc5SWtmcGl0Y0I2K3NhdkNlOGtobzYyS2Ju?=
- =?utf-8?B?UkN2eEVaNDJkSjdUSHZDRndhd2ptS2RUamt0OUlNVUg4Z0VZckFielpaZzFL?=
- =?utf-8?B?bU9UeXBERk5vQmo5eXZwRHhHWTJqa3ZVTUd6MU00dmNuay9KVVpZSEMrY053?=
- =?utf-8?B?bTFsL0xzWFlMUm9mdEZKNjRvbFl0OHpTTFRlU0N4bnVPa3Jic3Y0a2NGKzJn?=
- =?utf-8?B?WEh0T1lEK0FmaWJYa3pPT2Yyb2FUTlh1R1ZXQUNaNzBoeCsyNUpxR3VCcVlN?=
- =?utf-8?B?ZzVYM3plZHdqaGJQVzFwVnVwMXY4UEFhTVRKNlFsRk1acUhXMmVmYmh3WElO?=
- =?utf-8?B?Tm9lRUF1OXl1OGpEbjVmM01VK1l5YzdzMUJFdld3d0xhTXdLSHVHM1o5aGdQ?=
- =?utf-8?B?Uk1aVUtLdXhiUFNQbXJPOFNFSVRoNXkrNU43MjV0Q2xwVVdQdm5BVTVlMFg2?=
- =?utf-8?B?Y2M1S1pKYS92MzhMOWJzekpIWXBzbWlKbDVjNisyL214T1F2TEh2MnhTdWNN?=
- =?utf-8?B?L1RzdG8zYlZWZ3JxSGU0ekZQQ09TUHpEUitkczUwS3NEYzVnQjMvcEZtRVg4?=
- =?utf-8?B?ajlpd2FPNW5LZXRMMmsyaHpjZms2MDRhWjBLbG1vdStlNVY3MDIzTFR5akEw?=
- =?utf-8?B?NGhhanhpYm0yRnNMZmtnWjVDTHNxeG01aElBYWZwYVRCYlAzZUZXbEtnRTZN?=
- =?utf-8?B?WHFPZTdvYlI4eWl0Z1A4Y0hZSlhSVGJCcndRTjZuc2plb3dEd2JFQ0szeG9n?=
- =?utf-8?B?Z0NSVERQM3NBNUNvZWpuQm5jRU5xMkRId24zQUJ3QnNDdThMMGtSR0I4dGJS?=
- =?utf-8?B?dFczdW40OHFNRUU3d2Q5NDIySUtCSXVLTlBMZ25KRm51VjlId1VHeUdIMDlk?=
- =?utf-8?B?NnJwN2o0N1R1SDRudFdycnpnaVcxMWN2dUF2Rk16M0E3cFhxOVNmb1kzTnc5?=
- =?utf-8?B?MGsvS2UrMjZFaitXOFhlYVFXVTMvT0FFZFF1VU9QNmtxVmxFa2RYL1ppWExX?=
- =?utf-8?B?ejBWL1lnenExY3puZmJMeFVkTUN1aXg4TjNOUjVjNnk2bUxreGh3VzNVY0ZH?=
- =?utf-8?B?V2k0LzJoMDY1cENTbFpHRC9rbm1QMmI1UVZBUUdFV01jNGxkUU1mS3p5MDla?=
- =?utf-8?B?NUR1WW12T3dWM2hNMzBpT3pIc2pnWW9QbTZ6RW1aNUtyWXhFTTZ6VXBiQzBY?=
- =?utf-8?B?Y3FyM3pIRzRVSDdMeWJyUHNuU0lqbzRuVTI5SEw4TzF6ZDBaaUNxV1Zpc0tz?=
- =?utf-8?B?eml4OVFGYW81VjZONWh0eWZnMXkweFV2MFByQUJLcUx3QXJuZzRSZmlUL3Vq?=
- =?utf-8?B?YkdnU01ML25reWk4VXVENWRMNnZiQm8wSVk0WWhyUit0RGNQNTdVUnlrUkxW?=
- =?utf-8?B?MzlZMWtrVlhXMENKU3NEajB3RDNuKzVsZ2dVTkdxS1FERE5CbnFSQTFZUGl6?=
- =?utf-8?B?SzNKQXVLUFVQS1RpRGF6TSs5RTNTUXZ4bUxHNVNsdkxNWTFMZno2b29JdFJO?=
- =?utf-8?B?WjVaMnR6ZjY3Wkh6bzVLRGcxSEVRUUNFaktOek9oOVM3NjFVYzVvRmRsRHhK?=
- =?utf-8?B?VTdDL1RlQ1NJQnBQZlBsVzVmRmVzYWtlYnZ5UjJkTlY1b1JQM2t2Rno1dGdW?=
- =?utf-8?B?RVNqVnBoT1AwVE1VVlVaWVdoRWFpaUNoelFCd1dCaHRJT3NYU1k4UDB4NURJ?=
- =?utf-8?B?VE9hd2ZhUjBYZC9jQk9QQ3k3S08vaWtLZXVDT0o2ckQrSnNILzNvVHdwdk5u?=
- =?utf-8?B?NHdJZThiU3RwbHlHOUlDUjhDdTlJTzJubFFUZVJjL1dFYmRCN0xUSndlNkti?=
- =?utf-8?Q?HvS3qHJHrmq5sShTsmn8dMwexD/9un0VCBNx8iHT2rWyv?=
-X-MS-Exchange-AntiSpam-MessageData-1: qsfeTbi68WRVHA==
+	=?utf-8?B?TGU4WSt0YUJWd3FndWkvN0wzdUtCV3VVSVNKdWM4bmFvYkF5TVIySjFzMUs3?=
+ =?utf-8?B?QTdiRWE3WFZJOWtwcGc0RFVlYkFVMzNzOHRzQW9qRFFvRVViTUV0bkNSVnY5?=
+ =?utf-8?B?aHEweWJ0dVdjWEZaSHdsMW5qZ2tFb0ZrVi9QWHphNStST0k4RFA4U3pwZVAr?=
+ =?utf-8?B?ZHQ1cVRVSlJ6Szg2YzFmdW9va1FDTHYvRi8venQ2YVA1amZQOXEwVnl4RHU5?=
+ =?utf-8?B?REFPMEJmMTBQV1pXd2pLaUhoNDNBQmxnS2tOUWVPZXlMNWhKNEk2a211TGNH?=
+ =?utf-8?B?NTYwenhTdTV6ZHpPd3F2ODBscmlSaVk4M1NCV1BDM094ZkNUdjRBVDQ5ODFX?=
+ =?utf-8?B?WElsWUd5bXQvQStyRjl4WTdlK0hkazArU1R3RjgreTBJSDJud3V4RlBFdVpB?=
+ =?utf-8?B?STYwaWN2YWthbkRTdTFJNjFidDY5elBTWnZacndkdEtlcjV2T3hzSlZyN1J5?=
+ =?utf-8?B?WEZmUjlMS2lsQk9PTGRFdGp2OE11aDF6TlhvMWNKTUFjdDl4bkc3Sm1vUDlU?=
+ =?utf-8?B?Z1hCbXArL3VVNldwWXRTQkVGaUdQVlg0ZWFHUWQvaTVhdDlkRGc0Mlh1Z3Nh?=
+ =?utf-8?B?T3VORTNickREYXduZ1ZmVWNDRlZyRzh6aXI5MitjSHIrUVEyTlNmSmkzR1NF?=
+ =?utf-8?B?RmRQZHdwOG1NamtVUUFiZ0ZhT1dyQTBpMkpnR3RFWDlqazR3dTZ4T0w5UU1M?=
+ =?utf-8?B?K1FiRitKaDl2Y1pKM1Znd0c0ei9BZEJ0aUY1MVltcGpBdEx1b2VGY2xLSndM?=
+ =?utf-8?B?N09FdE5LYllpcUFTTVVtaUxJcEVGN2VmK1Y0ZFk3TzUvWUZWeVRJVTZmckRl?=
+ =?utf-8?B?MUxzc09hTHpubS9aVEVMTUYwRUZGamxtZjRudWV0TGdKb1RNYzRBUnFxeExC?=
+ =?utf-8?B?VkJFaDM1MW45SUZET0Fpbk93R2pYbVJBQzBvRzNhc3U5ekdOQmlFSUlOT1li?=
+ =?utf-8?B?VFk2ZnZuMXQydm8zTUhSaWFDT1JjTjhwVTBUais3Vmppak9QRUxIZjZGMlNk?=
+ =?utf-8?B?cTNjQlJ5WXB5TlByYWoxajB5L0xEV1NTMXQ5TzUwQ3VMejBIaitkZEZjSkNO?=
+ =?utf-8?B?NWp4VFcrRDNweWxKcmhBZ3FaNG9uZjhCODFDdUo3R1AzcW5VcWg0WElFN2JX?=
+ =?utf-8?B?dmFkWldubi91aS9nS0hrenFnRU5EcDBjVkFHYkZzZElmRGhKSWdvTld1VUxI?=
+ =?utf-8?B?OEdvanN0QVEzNEQxMFM4WUp3em03bkRtT3E5TTVReGdpclBpaUliSkZYb3pi?=
+ =?utf-8?B?ajR3Q0xQZkp3ZWFGN2RFOGd5Q21adk5GYWlLYjJmSjFFMjBLZnFYUW53VEtm?=
+ =?utf-8?B?dEZYR0hLYUlXdlZCdXltTURadk9rSm11N1c2TTBhT3NOVlozdi9CV0tlaHFE?=
+ =?utf-8?B?aUJTQVd5bGtCLzJNZE1vb2JvSXI3RUdjWXhJc0YzMWRrUStmYWpXMGdOMktZ?=
+ =?utf-8?B?U1hjWXdUd2VqTUs3L2pscWhtL2YrTXBRUGJYRE9SVTIyZGRGSWNYMVkvV3dw?=
+ =?utf-8?B?blJZZnRpRG8vVDZlc2RqNlJIKzZUTzNsdjdkRDB3ZEFDazgyQUw4QldIWGI1?=
+ =?utf-8?B?b1ZpVldkUEhzaG5SNG12alRHOW04ejM3R2NXODFkTkZSSzNKMXlVdkRQbk9m?=
+ =?utf-8?B?ZmcvNUhmZTBFa0VJL1h3d29SWjkxeFBlRzM2NTV0VWIyK0xMUEl2TDJidDNY?=
+ =?utf-8?B?MEdqWWZSNThLN01jczJMSG1GbEdEU1FJSDF0SVJOVVNDVmxobTUyZnY1cGJi?=
+ =?utf-8?B?K0puZE1MU3dSaXlaUDVUOXp4WVR5Uy9odUovWUNJb3dZUUwxcXE5TTAxdTFK?=
+ =?utf-8?B?RXZMenZDemZmazAzZWZsNzA1TWg5czE4OGQrQ1hUbHdxTkY3T2wwdjdwM0cw?=
+ =?utf-8?B?a0lnUlpXRmlLaklVYjF4U293azFCWWc3c2RVaEl1WlFvampHT2dRNDZmY2pv?=
+ =?utf-8?B?OWNFTGRtS1NDd0FqQlVWWk9hZWZtcXpqMmprbEZCZ0pnNURjVG1hVjh5V1Zr?=
+ =?utf-8?B?NHlMS3dudFJiSUV1YnBRUVhvUmdjSWt5WUd1NGI0a3V0cnlNUVVNNlMzbVg0?=
+ =?utf-8?B?dDF3a2JMd25STks1eTZLU0IxcG9pUUQ4U0tGTjJJR2puSGllNEdUQjlxU2sx?=
+ =?utf-8?B?WEM3NXJtREpBdHZ0SERMeVhIdWo3cWR4WFpqRGQyTlNuWktRVVg1ZmM3NjNY?=
+ =?utf-8?B?M2hGelp5OWM3aEdGKzFsbGpIRC9OeGVWbzFLbWlUQUpSWFViOWR2VXA2UlVX?=
+ =?utf-8?B?SUpUbjJNUC8wRWhWa2dFaWY5MlEwL1BReWtJVTBuN1FOTFVhRGhyS1JqdzRH?=
+ =?utf-8?B?cGJ0LzhXMmgwejdYS2QvdEtwaWJlM3ZkdGU0S082ZWlyR2gwbWZCNi80LzFi?=
+ =?utf-8?Q?LiSaFBPjR5F4FBcK1kLy61z4WrOOoVUgcKABNhjkhKQCN?=
+X-MS-Exchange-AntiSpam-MessageData-1: 1OKQLL9Ytaw8jg==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dd78d1a2-6336-4c22-5d48-08df5c18a5fd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ddc34ab-bdfd-4d0e-09ac-08df5c18a761
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:04.5902
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:35:06.9094
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Qs1jrS3WO1ipLY9q3VDEYeC/iy03LuP9OVH6FifPM0AQSwkzs3YWpob2vjDERNpj9GtVbWKjXImU/D6t3KlibQ==
+X-MS-Exchange-CrossTenant-UserPrincipalName: +ruFA7+C1kOomMxGZ/W631QM/0yc4AOGYCCVDPW+V3UjN6VG5tt/1nh2pEqLvQXJE0AOmQgg5imB2wbhZ18F+w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7247
 
 From: John Hubbard <jhubbard@nvidia.com>
 
-The r000 GSP firmware includes a ucodes image, microcode that GSP-RM
-loads at init time from a buffer that the driver maps for it. The image
-is described by a TLV whose FILE tag names a separate file and whose
-SIZE tag gives that file's length, which is the convention that the GSP
-firmware image already uses.
+The r570 bindings define GSP_MSG_QUEUE_ELEMENT_SIZE_MAX as 64 KiB (16
+GSP pages). Starting with r000, GSP-RM no longer hardcodes this limit in
+its headers and instead expects the driver to configure it at boot via
+MESSAGE_QUEUE_INIT_ARGUMENTS.queueElementSizeMax, which both sides then
+enforce on sent and received queue elements.
 
-Add the ucodes loader on top of the TLV parser. The loader maps the
-image through a radix3 page table, as the GSP firmware image is mapped,
-and the image is required on every chipset that nova-core supports.
+Define GSP_MSG_QUEUE_ELEMENT_SIZE_MAX directly as GSP_PAGE_SIZE * 16 so
+we don't depend on the r570 bindings.
 
-This is part of the r000 support, and dead code until the switch.
+No functional change.
 
 Signed-off-by: John Hubbard <jhubbard@nvidia.com>
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Reviewed-by: Timur Tabi <ttabi@nvidia.com>
 Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/gpu/nova-core/firmware.rs        |  1 +
- drivers/gpu/nova-core/firmware/ucodes.rs | 66 ++++++++++++++++++++++++++++++++
- 2 files changed, 67 insertions(+)
+ drivers/gpu/nova-core/gsp/fw.rs | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/firmware.rs b/drivers/gpu/nova-core/firmware.rs
-index a67c1b5b6459..9b32fecec8ca 100644
---- a/drivers/gpu/nova-core/firmware.rs
-+++ b/drivers/gpu/nova-core/firmware.rs
-@@ -27,6 +27,7 @@
- pub(crate) mod radix3;
- pub(crate) mod riscv;
- pub(crate) mod tlv;
-+pub(crate) mod ucodes;
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index ee861b47eeff..fe4e3e3d3283 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -68,8 +68,9 @@
+ };
  
- /// Structure used to describe some firmwares, notably FWSEC-FRTS.
- #[repr(C)]
-diff --git a/drivers/gpu/nova-core/firmware/ucodes.rs b/drivers/gpu/nova-core/firmware/ucodes.rs
-new file mode 100644
-index 000000000000..95e1c20b5c13
---- /dev/null
-+++ b/drivers/gpu/nova-core/firmware/ucodes.rs
-@@ -0,0 +1,66 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+//! Loading of the ucodes image, the bindata blob of microcode that GSP-RM loads during
-+//! initialization.
-+
-+use kernel::{
-+    device,
-+    dma::DmaAddress,
-+    prelude::*, //
-+};
-+
-+use crate::{
-+    firmware::{
-+        radix3::Radix3,
-+        tlv::{
-+            request_tlv,
-+            Tlv, //
-+        },
-+    },
-+    gpu::Chipset,
-+};
-+
-+/// The ucodes image, mapped for GSP-RM through a radix3 page table.
-+pub(crate) struct UcodesImage<'a> {
-+    /// The image and the page table that maps it.
-+    radix3: Pin<KBox<Radix3<'a>>>,
-+}
-+
-+#[expect(dead_code)]
-+impl<'a> UcodesImage<'a> {
-+    /// Loads the ucodes image named in the `ucodes` metadata file, and maps it for `dev`.
-+    ///
-+    /// # Errors
-+    ///
-+    /// - `ENOENT` if the metadata file is not installed.
-+    /// - `EINVAL` if the metadata is malformed.
-+    /// - `ENOMEM` if the page table cannot be allocated.
-+    ///
-+    /// Errors from [`Tlv::load_file`] are propagated as-is.
-+    pub(crate) fn new(dev: &'a device::Device<device::Bound>, chipset: Chipset) -> Result<Self> {
-+        let firmware = request_tlv(dev, chipset, "ucodes")?;
-+        let tlv = Tlv::new(firmware.data())?;
-+        let image = tlv.load_file(dev, chipset)?;
-+
-+        dev_dbg!(
-+            dev,
-+            "loaded ucodes firmware v{}\n",
-+            tlv.get_string(b"VERS")?
-+        );
-+
-+        Ok(Self {
-+            radix3: KBox::pin_init(Radix3::new(dev, image), GFP_KERNEL)?,
-+        })
-+    }
-+
-+    /// Returns the DMA address of the level 0 page of the page table that maps the image.
-+    pub(crate) fn radix3_dma_address(&self) -> DmaAddress {
-+        self.radix3.dma_address()
-+    }
-+
-+    /// Returns the size of the image in bytes.
-+    pub(crate) fn size(&self) -> usize {
-+        self.radix3.size()
-+    }
-+}
+ /// Maximum size of a single GSP message queue element in bytes.
+-pub(crate) const GSP_MSG_QUEUE_ELEMENT_SIZE_MAX: usize =
+-    cv!(bindings::GSP_MSG_QUEUE_ELEMENT_SIZE_MAX);
++///
++/// GSP-RM receives this value at boot and allocates a heap staging buffer of that size.
++pub(crate) const GSP_MSG_QUEUE_ELEMENT_SIZE_MAX: usize = GSP_PAGE_SIZE * 16;
+ 
+ /// Empty type to group methods related to heap parameters for running the GSP firmware.
+ enum GspFwHeapParams {}
 
 -- 
 2.56.1
