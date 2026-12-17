@@ -1,108 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797471089;
-	b=dGuUvEFL9m0SXizy+iPFRyTNwHJoiT+yGMT+S5gLv6sXWdjDZHz1Mz/HMKZ1lP9AeMDP
-	 UODH6QyjK2TEX/lgVu8LnTTLEV8rpAZc0NRpT3CwwP9MFrCCwxV6NQEHAzpp64FEyNphk
-	 AfLj7zWalpuyV3UY79npuAPVzUEocOaBuMemFAX4u3WMBTmxFdhAoYkJzBN1jsmfJnUBR
-	 ubP+H+Kfk8RV0ekRMYCZR7oI2oVdW0LqBFzlJ6WV0hsI0nLUTRg8S4rpSmh0xfQacJvGL
-	 CXlfzWFpqyqruYDUr+oVC3DzSRuR9OQ8ldosDkyn/JYrwfQYSZE3AV+YBwzJIyG2bmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
-	b=kmE7KJVKat0xEkrnzP0fOcVk49ShhwKKiiUYE6RGxmo3X3TTqEnX3OSruPv6uKLSbUCv
-	 jQ/8KXwFM41BUSWQ76Atjg8j6Ts3EWwvdwWvfaD8aVU6mHZjnuMGMbeEWvv43p/Lpu8TS
-	 /2vjhjtVUOw4lowCCHcM+bIZjM187paYeGOIk8FyeFwlaIS3EHX0T53agm2QVNNrJ6rjF
-	 b1EBQUjNU2Mft9DBhBjaFCRs82FZx+0Vgd4L5l7fQcZ1EFiRQmABiJUMNt865RiB6gW8/
-	 6v2rcW22sYMRDtA8GqYa8aLslCGL0XsPxq7greCtNHqBJi3/UFJeeXv2hTkme/giNsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MEa7+y3Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.5
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012005.outbound.protection.outlook.com [40.107.200.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797486787;
+	b=1pUqNi1OyR8He4fDCys/mfUFaVhbLeGPtY34A+Hru1irKERWqneMLuEVuWv/NAqJpQOh
+	 FerO42KF43x+3WWleySl2vAgBFrnRci5Zt4dNAxjiTWdNcjWvwoVsG7sigyF2/td/IpZx
+	 ciIZauZfGxHP/15eTNL9IlukgzQ2zsgESyPZ/6fyRwSv85EekfLYNxo1fKAkVCP+czoHz
+	 SD9GbMrF/2SOMg+0gzQqrXNPZdfVTyEjADVKL2GsAqTnyjXTZctpoyCgJYm+88MXtL6Xg
+	 I48oN3jyz5YFNVnkVvjPBqi8FaXmY0AxQUCfQqTUMhrmvkdDvABpXTcgnJ94+TrvzDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486787;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+	b=kF4K4PCL52nIqtcx0s+hlPwMTgnUYEzCSdzFWkBNLVBQnfikMCti5EJkvHjRpbTp2FBl
+	 0xrVLcDhndQBoVJaL2637adSD/t8nBJS+AGUu0GLvJaBdwWSEjMPiAVfwyb486sZRc9o7
+	 K7eCrIbHzIRBjLnjZ7DwlQRjRzP/E2UAi8xIB/e6QbgHD5hgm2rKcK4uwaGwbWLmq2X/5
+	 lSLKaokKVOXpV3uIGW5sgSuGDdG3TYJ76Zsi852WhWrxwHGhWkld0ywzmTpfJzB/ukzWM
+	 UdiN7o086yA6TUc/a8TpsoSxdUKBbZM6DLnii+Fvbo96PFlVzvNQLq2Vr3V6mN3XX4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEA8606A321
-	for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 01:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEA8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025DD606A32D;
+	Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MEa7+y3Q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r2SfGBe9BDhoKY8k75ObnN8fg7p5ZbSltmkewYUCjWUn0lfjZGR2W3jMj9a/Tyav1QOd84rVHOMNNeYoh7yxk9y8EOx07mDvtnkcE5k2UUuoBRkRbf2L9YetmfQSlIs0jKVG2SiJm7TRaKip3exCIV/iDGZb9MjpPe9N7xN8bC5mDDvDsRNiII2NqTt5rOFU96PVXPvECxjA6PUduA16ngCIdk3Ulgy0L+Vbf+dcSx/8YIHpfJ+mdy6kxeSsRwwQiqcrx+cKUjpeowvPV/Krm5MZgWY0QvjTUelORABmPeoLFu/CWy9dV3VxkVtjbvriF5jkaaQxuLHYZ+l7ER07GA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
- b=MuMB/ni68FZMWgouf49lrW0FMw/Eusu6lb1BcA75zInJXszrVMzv2FAkHpmQtTziBl4uSi/U1PlyrTZ/UJOCXODBO4CFEeRkU67GkYs7zT5FKNPrkvKjRO/k88pVCZUvNiqknjfm++PaTYrig5r2Xl8GFzcJLhhNYT5mZotebOzAVo8TF54p3EnpNPoITwn2hS/pOPW0DYmk3nZD6r+idl2z3GgtecdY6/47ZByAxIC9qWKXZOqE6kcAxQiwF0aosSg8eXTZNtIIn3uVhHO80xT0IURIvhTphHMbJItkP/GdJ4Dc4YE+BafWyRD5OGF8kiwoNFQ+isVyOlNn9sv8fw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R076vXAoRFhnNM887k5RNZuNaYkjhOQOUH2NO4+sePo=;
- b=MEa7+y3QweDaWTfOmZ/GfbAkMQUetdqBLxpiQhtToNM/zBq7pti4I8hB6jjktGARXxiAiGtLDKx34NbHF6CSTZcfRrBL6KKl2XJt7uZGUoe/OmBhWE9Vv9STxLlwFS06AtWe7fQTeLPmx52fizD3//5n86riEOb9zLNoee4tWnb7bCVowKAaedORKaKKGXTgs5WyK5f+UK0K/O2w7Q/y5Col/hVAGcW1MoXwSPY5NS/44c/sbslVthryAi3ALH5FRfaJAgW4xhaGQjHAPJH9z58Mvx0IY4c7290gecMfXV1Tr9O6K2rJFpcfWk2q/yEmgiFMfDmtPiPfw1KuUAyDJg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
- by CY5PR12MB6178.namprd12.prod.outlook.com (2603:10b6:930:25::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
- 2026 01:31:15 +0000
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 01:31:15 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 10:31:11 +0900
-Message-Id: <DNMMBEUVDOJO.K69GP484AYYX@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v3 12/18] gpu: nova-core: gsp: drain the message queue
- while waiting for GSP suspend
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
- <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda"
- <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Trevor Gross" <tmgross@umich.edu>,
- "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
- <tamird@kernel.org>, =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261216-b4-r000-switch-v3-0-613f7bf5ec08@nvidia.com>
- <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
-In-Reply-To: <20261216-b4-r000-switch-v3-12-613f7bf5ec08@nvidia.com>
-X-ClientProxiedBy: TY4PR01CA0017.jpnprd01.prod.outlook.com
- (2603:1096:405:2bf::14) To DS0PR12MB9322.namprd12.prod.outlook.com
- (2603:10b6:8:1bd::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
+	Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797486786;
+	bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+	h=From:Subject:Date:To:Cc;
+	b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
+	 AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
+	 n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
+	 +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
+	 NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
+	 6V+j72uQ9m7XQ==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
+Date: Wed, 16 Dec 2026 23:52:43 -0600
+Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -112,89 +53,183 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|CY5PR12MB6178:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8f13b3b9-c297-41cf-7756-08df5bdd70da
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|376014|7416014|366016|11063799006|4143699003|5023799004|921020|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261102123227099003|261021121427099003|261022075727099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	aHkqGA19vl3D+HixNiKtla1+ONsoM9sz3JMnLyvu16gKHIC4IMUO7r+7VL7iCajwxDE7lklPq1HQRjw2CLyti2HJ7JfQB4qVLF/bZ5sYZHiP7CUsGs/vSZ+iPXV4YzNiX+bkYEJ/aAsvHoUym3Ym8feU4OCR63CE5oET1qp0wdJ/1IkVxiOEAQopbHTmD7gKVThfco6vLGs1XB5kqeZ5rw5ebtQxSOn3bLgp2T7S56lpNzEv5Y1TaN+2nxLyPnAauDekuL5/Me/1RaqN5Mua/F6Sz2+8YmAK4VoEQbXeuwfbsUWmPlbWDWYy7CE5yOj+Hdq2mIGV5fpCUaFwfA/sH3HBls7EVvKTGzZF7Y7QeMM3mY+UMzN45PRyCLSwMJGB4dqdSJ0al7qHbIl2slf4jiV0xBNJ+jHbog1Oi9wljjrYMUHVXVj8cJxypjrZ6ppwq/lj+5WebXNL1VF7PrZK/xKqkIBUoauKwHzdkHxMn6opVtLWtjSbtZrJn0fz9danUX/BME8w1WouOLnALJZ6EJ9Avi4BmL4nUsr4gjCtkqr7iUx7H3uDqTvSsXYHcHdtywsKuPzCbqbMNU9OZ8nRxXsRn0184DeJfcXzqrqnKwK2GMde9kyTOjHYBsX/qLZ8qjaZizmJS94Ney3CrTmlfN4C6tvHbc7KdH5W2UdyL9+jQLWoUXNsCUB0smbtYZ/J1vLJ8ueY/RGqWDKPLSwAyg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(376014)(7416014)(366016)(11063799006)(4143699003)(5023799004)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ak9ycUhERERmVjdrTFZFcGxWbloydXU0OS9YTndtdnVqM1UzTUhQM0FPNExo?=
- =?utf-8?B?cC9KT2dENmtmbDVDb0cyVWdEemhaZTZVS2tBR296WHlwWDlSL2MzaG81SUYr?=
- =?utf-8?B?RUFwc3BPak0zbjI2amZYbkxrUmIvT3RhNWRWSXdwVkRrTVJGaStBWGx0R3FD?=
- =?utf-8?B?enMzand2YUpMWkhzV0ViYUlSRDNnTG9yRVZwRVZpdTRQbGFFcFBkMnh0Zm1r?=
- =?utf-8?B?MjYyMEV2VEovYWdhdldrQXFuRktabytnV296M1lRNTZyS2VvNVJZeEptek1J?=
- =?utf-8?B?SUJWdkd0NEVSb1pac0tZdHNjU0dvQTFXcVdGb2dxSytiSnB4dkI5YjllY0VC?=
- =?utf-8?B?cWdhWjRDLzIyYThxTnQxcWJUM2YvakhVTFZyVm5VbVpOVGNINGhaT3NlS091?=
- =?utf-8?B?Z2ZrSC9vcEhNK2JvY0didFltK1owa0xia2lMV3kzN05LcWkrSHZIeW5tWFA2?=
- =?utf-8?B?UXM1Y2dWK25JbDJDZE9GQldwK0lBbWpWOElBU0ptK0VFQ3dCc0VNSy9qM3FX?=
- =?utf-8?B?NGI5bzQ1eUxjdDU1Sk5SYTd0L0cvLy9UTmt6b0FnQ3F4bE9pNjI2VVFOVnFh?=
- =?utf-8?B?Vlh2aVpyVEVSSHNtT3pHQmxWdEt0ZUZobFRPWElwNElBRkVkQTN5eGJOZUFQ?=
- =?utf-8?B?TEdOeDN1bVRuTG1sUzBWUVZkalNWaVJmNEh6WUZpcm5wZzdaYktVdUVaU2F2?=
- =?utf-8?B?cmkwOTVidGRDYVl6Z1BrVUE2L3E2SVpvY211YmNOZkJudUtJRXo4TGJEQUp4?=
- =?utf-8?B?S1V6V0E5YjFNQStoL2hYMjczNnMvVVB2dzEyQ203V1U5N2RnQkl0Y0ZIY20z?=
- =?utf-8?B?Y0xLUHFBUEJkbDRzUXhlcEh4QWtkNHM0c0FBcVBiN2l0YUFSUmlFdllMNi9G?=
- =?utf-8?B?Z0pGbjBCZk9HWFBzM0xOVWw5SUhXTEVXNmoza0hiaUZqUk5TdEw4T2NrQTVU?=
- =?utf-8?B?VDdkWVFxTllPNVg0VUV5Rnh2ZmRibFd1RmI0WUlHa0xKNHJNT256K2pTZ2hq?=
- =?utf-8?B?K1drckpSdjB1WUpMYnE1UGtpSWFSK2VSRkp1R3lFWE5zR0dsRTlDWmJZTGxo?=
- =?utf-8?B?L0NNYnY2dmtnbjc2c2MrcHBBVlBQQlBmUVFEWlJWejFlQWRVbHllUkFWN0RY?=
- =?utf-8?B?a0R4ZkgzQ1RFc3J1d244UERBcmhYdWtWeWFtUUdLQ3VVRURXSUlVS3c3RDBq?=
- =?utf-8?B?a1h6VDJzNm5vdG5WcG10eFJ4Ty8xeTdSc1IzTHhTZUVpb0h0OVpnT1NrSEpE?=
- =?utf-8?B?RzN1Sy9PblNPSWlBcU5MbjlkWDNhbUNXM09zSUhXRjkxZVA3RUJra0sxdzhw?=
- =?utf-8?B?TzJIb3YyOTlsKzdRU3EzalRONGVZaEJzUklwYlRzd05jclZuL0xrakJma2hH?=
- =?utf-8?B?QnRKc29nbHBWQWcxQlp1SndleW1mdFZnSnArbXZ5Y3laVzFCWmwrblBrMlR4?=
- =?utf-8?B?aG4xSEdHc2U3bTROWkFTVG1mQ2Zrd01tV3IyYU9IVHBQaGlVbEdHYmk5OC9n?=
- =?utf-8?B?TlNHYmVndWNNZkM3U21TK0FtNWx2V0xsbjRoa0dqaWF2UGJmampoQjlKeVp1?=
- =?utf-8?B?dTdIWWFEeDl0bmU3UnZiQlpiTTVCNzhBejdxRHFXc0liQmhSTDNKMk9yeGl3?=
- =?utf-8?B?RTJqcnZaVVRrTU1OTUx3bkF6YURYMDFLamlBc3FKcmNGZnBBMS9uMithdGh0?=
- =?utf-8?B?bFBnZkVHcnl2UUNnMFVXbWtSTENEWFg0b29uM0owTmVNc1h5dmVVb1J6YXdN?=
- =?utf-8?B?TTFsUm95ai9ERFViY1ZVbldIY3FDVGVOWmRCNTFncWhBaDFyYmxsVUoyUWF0?=
- =?utf-8?B?ekVVNmJ0VE00QnVxaEo5d3h1bHl5VFRCdU9HQjU0VHQwUUFqZEh4emxLbEVk?=
- =?utf-8?B?bVN3ZnhQem4xL1hWb0hpQlI5WnU3VmpDeGgyV1VHdThJdUdCQlorRGxSYnBW?=
- =?utf-8?B?a3hhZHc0LzdOS3hiSXN5QzZnbVVNM1daenQ2WjRURzkzUFozT2JUL0hwcmJy?=
- =?utf-8?B?Vk8ycSt4MjNsTnhZRDZkb2I1eDhpRG80RE0rejZTbnd1R3BjQWJxSUFtL1Yr?=
- =?utf-8?B?SU9HUFRHZFhOMFVaU3c5VmtuMTVoR2puK2FPODgzVEdTL1hZUW45MkZsZlZL?=
- =?utf-8?B?YVI0VjZWVGk1RkVobFhaKytiQjlZZUJrNUY4U3dJRC9aUVlDMCtBTHhYeEc2?=
- =?utf-8?B?MFNFcGQ4aTVkNU13dHlKY2JOYWxIRzc2Wkhxa2FrYi9rYThYajVRMW9NRlRV?=
- =?utf-8?B?NGVYYWZOYkgwbUNjVGhCd1RkM09sdEl6YkVNMlgxdFFTZFlMZ1JVdzFrTmQz?=
- =?utf-8?B?dFdBb1A3bDJtcUg0bEc1d3NMdXJyRW9zd1pGNFRVd1FNOTd1MjZYUCtlTzBC?=
- =?utf-8?Q?7zoMIQHsROc9JB3PH6p+N8gD58G3EfW6/mP+X1N2ryD1z?=
-X-MS-Exchange-AntiSpam-MessageData-1: 3JuSj0kntSAnFQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f13b3b9-c297-41cf-7756-08df5bdd70da
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 01:31:15.1689
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +4reM2qdYXJ0NYRVONgLDVx+t6DgEKK5oxuU0oy7n1kFgLylsCV3PMispDifEzEO8fa4EtBJntfkSFV5TCn+uw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6178
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
+ e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
+ tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
+ QEmN3USyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-On Wed Dec 16, 2026 at 11:28 AM JST, Alexandre Courbot wrote:
-> From: John Hubbard <jhubbard@nvidia.com>
->
-> Unlike r570's UnloadingGuestDriver RPC, which GSP-RM answers only once
-> it is ready to suspend, r000's GSP_SUSPEND command has no reply, and
-> GSP-RM posts messages while tearing down. Because the GSP event
-> interrupt is already unregistered before unload(), nothing drains the
-> queue during the wait for the RISC-V core to suspend.
->
-> Drain the message queue on each poll iteration of shutdown_gsp(). On
-> r570, drain() returns immediately when no message is pending and
-> consumes any trailing events posted after the UnloadingGuestDriver
-> reply.
->
-> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+The file is not present for drivers that don't set the type.
+
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+---
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
+
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
+
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
+
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and UnregisteredDevice::set_type()
+      drm/nova: report the device type
+      drm/tyr: report the device type
+
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  3 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  3 +-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  3 +-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
+ rust/kernel/drm/mod.rs                    |  1 +
+ 18 files changed, 171 insertions(+), 2 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261208-amd-staging-drm-next-6015a363c743
+
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
