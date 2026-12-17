@@ -1,145 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510395;
-	b=ug9oFXCt3yxadFVMpwiPyi5RNL1Zck6n6xpbe3aqbjDQBCfRT8UMtTDneIHFpDS4u7wN
-	 DyX6GsCtwQP6XRXHFaQO2VSgTWGmzWfNc0I0gFFQd0c+Uq2VJjz+QAppaz6DoXf6N0Rby
-	 cELc29OlubuXAmccvHar2ezwTYaASdST9+8ytJD/08203PdLqfVPMAMgmO7OtF9AdgAq7
-	 C0/U959SE0NxZvZivoYGWViYLTMfCg2hWiKyQdVJWSJjdQ5TH2ZAWK5D2Vlse/r1BNsdp
-	 14w/zg+MdvDL2VHe8/dRdCgW0wzKBmcuK2V+7bsHKNON/7dO+ShKEcNmChqQYyIlkfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510395;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-	b=KSfLAz1u6AWpwt6NPNZm800aqr5EbO7dwQ/oLXyL4KNjUXKXZzQMpv4eYq4I1XmJnjVO
-	 MTbL74xyPXoKmDNR3sdTkO5c9lS14mtwFYAarmuNYCffMxq0q+BZhM2ZqR8CMlRtoYW3l
-	 HlbA3UU/QzFmDBNdZjipN8A+9WA6hMteEkEn3a4s1pBlvZ4A06T+JwGrnohhXSvm58qam
-	 junvlMrpMUWxyVK6JSeybXljkSoNXcqKPfjbJOe+8G4QI8zPxRlyRiefLS+bJVlgnMnaN
-	 LF5ReD/dtUNb9+/sxHTPWQFYCD5B4HalrI1ZQRSMChhxrqGvRRdqIp4e2Nif9rkmefg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9QRyyyo;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797533181;
+	b=DFpQoezsxNy6XyVsLy8IpCqK02u6j0Ngk0/2pf4/Bd/03hJHdND0XbrT5MYXpoePh/WG
+	 IMbH4xw3+Q0GaYwoLNjq9xj781lq88xvegIwuY02ItYEE4KtSlDOnAQqFOYExqHiQgkqu
+	 2zZj36xQ6mcUeXWj9ARPf/8jx478XHcYw4Q8mZ6wvuVZJpVutCk3KAANDGM9GNPcppYnk
+	 6xACJjMGJrMKxR3MzXOCREHemxcT+eHYKvkc/dYQt/No313d3/+WU5ukVTcx12kfi4uPj
+	 iu2rpUSlCS4wTXodIBKmSd/ibXy39486lgXP7iJwoxClE6GaTREFOfQZpqxMrSoCpBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533181;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ophxnD7UqpD0Pjy3KeDxmEwyNRidU54Gt5okih42cb8=;
+	b=ILipBO86yYMSduFJ6h/NWmDueC8AW64WaetdoNlH58jE4gUlSgKJ/uLGWiLJhS5W3b/T
+	 eazdrIjgZhLNkFe7YSl9cK2/7LB8sylU91sdyBM2b+chzNIiF/ouBqlm+8uvLZXHPQSDb
+	 pvWOAaL9Q/ALbmIFQzI2o0dAlPno6m2AEcumxURbGCzkVXfTQ5JycCoeSTjkGsLc4amE9
+	 ITjdZ7xtJKcFpZomKIh3uh//GCwZH6YXbAO1UGlAelXNz4KrkjlX5t2b7mMNDmf0oqJHk
+	 5Ls3MerRKUMnDdrMSUz1EOfMbb4dOEJu/7Pzk0TU+TY3ORGkMDS/bc8xPnurcz5LjjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N0WeRwS7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.12
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012012.outbound.protection.outlook.com [52.101.53.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1195606A323
-	for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 12:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1195606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E69606A323
+	for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 18:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E69606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y9QRyyyo
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so4147015e9.3
-        for <nova-gpu@lists.linux.dev>; Thu, 17 Dec 2026 04:26:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797510393; x=1798115193; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-        b=Y9QRyyyorroGsA8LUGICUdF/MRlH3GBs95gLuKuj7HWfthT4d3uUzAameCaTafRJtm
-         9lGaT88CGSbAQA8x3DXh4md8mxGoERkPGtZu7Ht0Zm/Ol4Dpqxr1Eje4QKEg+0nl2KOK
-         YsY5lA++jquEllkaWEG8G1hMqlkKRrr5k0lsjJFTRG2jx6Dld4HCH3oNOSgiMZxbaIdV
-         33Nr53XT//2JrCNSryBKDOwPLdq8aywEJNc5C35U99LzTaBQgOzuJnCB3NyDtNMq1Yh3
-         ZEeZzsAnoQV4nrk8zspv898mBnA/niqI6s/bFzVWFBXgwlXsBnAGdmIV616tDR/pzJiC
-         ADFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510393; x=1798115193;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/UKM9VwzFTjXoBLq2a8vSWUOGrVzo0mpSrz3Za8a65M=;
-        b=Za4rPIT6OY6UylGnVqeesclblBAMGh+MAnXIlMewUWIVV45EqkWSIwyDk0nsnb8qLn
-         LdWbi3g/xvAWmNwnda9tlLQq0IrVs8Ibl3yb+NrDc1JnJ7CcTQMyOY6zkS3S8Rpb7fy3
-         fOTg5UNBiofqbupJGY0k2Neq/iGe5vOr4Lpi/k+vA9soNsko55Px99SnW2Jx244M5hAi
-         vfaxUqx85CcmKhCX+GIaOO4RGf/sGC1Dw450JxZsiTeKb9HhOvviPZi69sQXtqLzIDmc
-         XHf7yCO2Ijt+NlpRPif3/RywMWy7yPAkx8KH9/W7my+jt30WNtrZ5Ga/3VceBr9QOxKP
-         G9OQ==
-X-Forwarded-Encrypted: i=1; AL+hErErFga7J3ktsNpVwBxuG6p+2Ku0dScYboHHTzmaY6XQTo/C7yE+mqJZJrgvIcTGf4j1TSNIzEOqKQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyaRdTeZZDVJ0N8ir35WBapZLEn8lJ4vlTNNDnn7n3y1kDxcIF
-	6tZkHVjmQMZPJxyBHcvYQF193YH2snezPBnRZHXVxe5Ytaifn2ejsqSb
-X-Gm-Gg: AZFdTZcZfKXiERUNfAkGyTNUrRE4U+CxZrkBArN7f1UhF4DqjeaIUMT3WB9aQUmkBwd
-	p9PaqR59FGXMMSQgpjfp1IY8QTG1ibJhftf4JWNUNrPk4rjsKg9hdLQpXNNi+FfDd3jb++oG4Hg
-	PjUI8XAm29WTaVMSuy23X+D04sLHzgvaUvPyeEoIdZyTmaKq5q/GmAsNYPHAdcZkWFRcuYcnPwi
-	d5JFP/F25lECkJl6Hb5B2TE0m0DAnI7mZz+xM9Ho+tlmsH1jkpiwsro21zFp+OaAPXE1sxsTwx8
-	ONV3rlVTbGhppaJYjY38DJ/O2qXOd0s6o2fyJm46q6mOpoXAE38ggwUG2N1MxBFvL0d4bxItO7G
-	dObTXcTGSdgr8dscOXRbOJQfCK5CmW/reFHJglyNEylcfwITv9Kce9WVOqZmv3vujf8itPlf+pv
-	ebtZhAdZgVQ7EEEgS+7lcXcyYteth66lviUg3SMAXz+HE+Qv1qeFDHFIOfqm/DTbI7lJkvsEwJm
-	5ju97tgEQbuLr97NRW90HYJjDEhv7h9DklfPRvnN+mrx59Lg480hxOXaGzvEjscTEC/ndiOP36o
-	cqoqREXPoVyi/MgmA3QhI7/oZHPJw/bBPzQmeeXWcsmwnJYcspUbZg==
-X-Received: by 2002:a05:600c:384f:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bd9e116e16mr32399125e9.25.1797510392944;
-        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm12613559f8f.32.2026.12.17.04.26.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:26:32 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Zack Rusin <zack.rusin@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	David Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Min Ma <mamin506@gmail.com>,
-	Lizhi Hou <lizhi.hou@amd.com>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	amd-gfx@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	spice-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org,
-	nova-gpu@lists.linux.dev
-Subject: Re: [PATCH v3 10/14] drm/vkms: report the device type
-Date: Thu, 17 Dec 2026 13:26:14 +0100
-Message-ID: <ayPU3gowgWOdwRrv@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org> <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=N0WeRwS7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jhHUFdy1SESD3rC0Q+H8p2f8lExJC209MBjVZHW59G3o+X/YUoXQV8CHZ86DQeoxonnwxs5W/gF2k1oz6BsxI3x5rOgvl4owL2HEG45/jE4RPKlizi7FWqWwBD4VsLu4mJLM+dC+tiUq3UPsB1BWvfd06YPfxRJNwwCXVNYipcjBiLux4sKzTtps+qsvBjlXj+Xlt8J4DYcVpW5YyffE4pjK6Ph6n2192YZX9QcAabcaUVd0f+3JMc/nNW77naeX/HJH7AYNVgER0N7ubmthz4ibYZYIL3Ax2xK2QHcS4L36n2QFgPNhz4+kHOSqxttEhLbF4WWyRR1S7n8g7515lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ophxnD7UqpD0Pjy3KeDxmEwyNRidU54Gt5okih42cb8=;
+ b=kSezs3GpuG9WbZqxhV61zHMdUoVlPHxlCR8OKN7Iwyu/SAT1ySlJghqZ5PDo7NP0PwqtXGPcHtbTpwx06LHj7YfNmMfKYSUkdBDAsOHYt8a9Fk0j+4hWE78cbZZPG2Z+nkhbwY17/n/bBGXpWYbtsD8UnV/ac5QaaiO+yq8G1NI1uJ2EFySX3RZW7eyTH/w2W0b6lRUA8T9PHA/QQfQPyY6RQ81wDIzBu7B6eYQViCp2EAQ1U9FdguBEI7nWO9/x8ScV104PyyXRsjYvoFf/8wuLTqE+84U7F7EKEG//s92zbp2Jz5FfQDDj7JXCk7GlpRp19icXr74vP/LXfvjDPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ophxnD7UqpD0Pjy3KeDxmEwyNRidU54Gt5okih42cb8=;
+ b=N0WeRwS7swkS5gUlHVi29DtwTSZ9L5XlZzWvalxtkc+iBOo46muO/X98tWue+bj4KrBvjgIkN7P6LxvZg1YWI6TNIL31ddcYxJJiQQJ5hMMmRpw6yXB4g4X8nLCYfYCoyWfO8RljTbNJQMs8BEXRO0ZYch6WCLpGAj2Z9o2fmppl1WGAMvf7n1q/4AVRSK5ozfWIyRH0mF8d6IB5ZLNIk0Rk0W3dsH4z9nOYWmhunIyfc1q34McQ+Rv47muPT63Db+zYKWnC4JzeT8RmjmO0my7Mj8Xt6X+c2Str6EacnjefF/bcnIdZEeOF+9s16ckPcize3iuHXIVoaG8chG6pKg==
+Received: from PH0PR13CA0013.namprd13.prod.outlook.com (2603:10b6:510:343::12)
+ by CH3PR12MB8548.namprd12.prod.outlook.com (2603:10b6:610:165::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 18:46:00 +0000
+Received: from SJ1PEPF000037BB.namprd05.prod.outlook.com
+ (2603:10b6:510:343:cafe::2d) by PH0PR13CA0013.outlook.office365.com
+ (2603:10b6:510:343::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Thu, 17
+ Dec 2026 18:45:57 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ SJ1PEPF000037BB.mail.protection.outlook.com (10.167.244.202) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 18:45:56 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 10:45:33 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 10:45:18 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v8 00/32] Introduce NVIDIA vGPU manager
+Date: Fri, 18 Dec 2026 00:14:08 +0530
+Message-ID: <cover.1797530386.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -149,35 +124,251 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BB:EE_|CH3PR12MB8548:EE_
+X-MS-Office365-Filtering-Correlation-Id: 73dddbe6-6398-462c-999f-08df5c6dfca9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|36860700016|376014|23010399003|82310400026|1800799024|56012099006|5023799004|11063799006|261009223027099003|6133799003|3023799007|13003099007|18002099003|260925021911599003|260925022911599003|260925021311599003|261102123227099003|261026121527099003|261022075727099003|261022105027099003|261026130827099003|261021123027099003|261022115727099003|261028144727099003|261021121427099003|261026140227099003|261022113327099003|261021130227099003|10067099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	IbqaSpQ+8zwGQqFFdNayswz5u76JodGxnXiLKEhXBnwbnulSwILbYOAXPQlDX2+5cO+QHpor+ozkfQ1X6gm84MUo3X2X3E5V0u4pNkeb5C55E+hhg0FFlTNO9dJeasa8JUT1JCf83RUxgzqUAzSwKgNeW5BsQAn99SJXhyaPfXTrEACawr9J3L957ZzhfipIz0081E32h15s99K5XuXx/h+9QQ5EgcXwlT8/hyUJmDridQpwpO2z0WmtzI/7riyi56gN8U7bGrm9TOjhklk8XSPYERVA7DsH+Cwr3P+aOvWLoFWXDIRAb9V9gViudbT4eaDY45Zot8oqKzcnEOFilTI4J7ks4LAyPTg9vVJ1g49sE0xHkQ3xi57IxL2CesI920/lsfsp5Cp6BHEoEdKxYdFG6GwRS3p3hdFQq0+0nE8XZp0NftxcbflHXxIB/X89dyXIq9xOiT/0mgYPFG06eKI/1vR23ctD04kn3H0JLLyUn2NxK+I3zYVY0XU2ImeWXKgcLuxxKODPFgGwEtuyelwJ9puHMu79eFQbx702q5QYy4wFI86sAdmR+ywsZaNfDZHyUYCS5X0xzVnvgsgAq3VYgq4L4TbXtK2wgvXIGuRcFcyTcRY2UQuJVgKs44r/tRLfZgIgyEG7wpoDnjKkbYhn5/RS784PyrtmpHbkp2bDiHSX2pZYAMyPeBxz30xdbxfaSlo88+zlCRgE/IJslw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(376014)(23010399003)(82310400026)(1800799024)(56012099006)(5023799004)(11063799006)(261009223027099003)(6133799003)(3023799007)(13003099007)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261102123227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026130827099003)(261021123027099003)(261022115727099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022113327099003)(261021130227099003)(10067099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	5ABH6H9sm/XYP/2v/23OnRIMzikzpOLBkoDl0k8wAGaZn7VIKV+fmAjMbxgSdtLpPiOlLFyIVNGyiqxGEdygNH9Fut+WogN8/KuERsNx6GZr4p5315Fwid3hlg/EUJIDvqSSLeyNW6ni7KgQseYOROrHr2rqpsqIRjce2yHIsP/9+6t6TqcUcMB4NXel/T58gVhDWQP+1+vS0ttzS7D/VjlFpQ0F0lPPYIqkeEFx7P9nVFZAF+Ef7wrEMpjtYAltyffSVjtGEDc3qoMycV0klDUo3CgwwJQGMJ9uoaO/veQm0H0PmrDRLTBCMKVvX/9eXKhU+kTfTW0cqHJavCcQ0EVKeLiLOu/AMgFRoAn0HRpXYR28K17V5t0LaTxdygqhkn26e/JcaK8osM7AuN2xxI4S06zXyVqBMQbqifFC8b4TqwpnMJcgjpSJH+SlU2hc
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:45:56.9810
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73dddbe6-6398-462c-999f-08df5c6dfca9
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037BB.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8548
 
-On Wed, Dec 16, 2026 at 11:52:53PM -0600, Mario Limonciello wrote:
-> Set the DRM device type via drm_dev_set_type() so that the generic
-> dev_type sysfs attribute reports the device as virtual.
-> 
-> Signed-off-by: Mario Limonciello <superm1@kernel.org>
-> ---
->  drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-> index f851cef4ffa68..56984725a4e5f 100644
-> --- a/drivers/gpu/drm/vkms/vkms_drv.c
-> +++ b/drivers/gpu/drm/vkms/vkms_drv.c
-> @@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
->  
->  	vkms_config_register_debugfs(vkms_device);
->  
-> +	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
-> +
->  	ret = drm_dev_register(&vkms_device->drm, 0);
->  	if (ret)
->  		goto out_devres;
-> 
-> -- 
-> 2.53.0
-> 
+Add the nova-core support needed to create and manage NVIDIA vGPU
+instances on the whole-GPU SR-IOV path.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+The overall control path is shown below. This series contains the
+nova-core manager and PF-side lifecycle APIs. Typed PF-service
+publication and the VFIO variant driver are separate series.
+
+ +-----------------------+         +-----------------------+
+ | Linux guest           |         | Windows guest         |
+ | NVIDIA guest driver   |         | NVIDIA guest driver   |
+ +-----------+-----------+         +-----------+-----------+
+             |                                 |
+ +-----------v-----------+         +-----------v-----------+
+ | QEMU (VFIO user)      |         | QEMU (VFIO user)      |
+ +-----------+-----------+         +-----------+-----------+
+             +----------------+----------------+
+                              |
+                      +-------v-------+
+                      |   VFIO core   |
+                      +-------+-------+
+                              |
+        +---------------------v---------------------+
+        | NVIDIA vGPU VFIO variant driver           |
+        +---------------------+---------------------+
+                              |
+              +---------------+----------------------+
+              | binds PCI VF                         | PF lifecycle API
+              |                                      | open / close / reset
+              v                                      v
+     +--------+--------+               +-------------+-------------+
+     |    PCI VF(s)    |               | nova-core (PF driver)     |
+     |  (virtual GPU)  |               |       vGPU Manager        |
+     +--------+--------+               |     VRAM / channels ...   |
+              |                        +-------------+-------------+
+              |                                      |
++-------------v--------------------------------------v----------------+
+|                      NVIDIA physical GPU                            |
+|            VF resources                 PF / GSP / VRAM             |
++---------------------------------------------------------------------+
+
+The manager queries the type assigned to a VF by GSP-RM, reserves its
+channel and VRAM resources, boots and configures the GSP plugin, and
+handles reset and shutdown. Guest VRAM is scrubbed before reuse.
+
+A pinned VRAM slot pool owns the backing VramBlock. Framebuffer slots,
+management heaps, subregions and BAR1 mappings borrow that block.
+
+During normal instance removal, firmware teardown and BAR unmapping
+complete before the instance is removed from the registry.
+A failed teardown keeps the instance and its resources registered
+until device removal.
+
+This continues the rework of the earlier vGPU RFC [2]: firmware-facing
+management belongs to nova-core, while the VFIO driver binds to the VF
+and uses the PF's services. The companion VFIO driver does not need its
+own copies of the RM firmware headers.
+
+Patch overview
+
+  1-6   Boot context, vGPU state, channel IDs, FIFO engines and WPR2.
+  7-11  Typed BAR1 access, unmap lifetime and VRAM allocation.
+ 12-14  Variable-length GMC payloads, command IDs and completion events.
+ 15-20  Plugin bindings, NVKV decoding, page-table placement and slots.
+ 21-28  Plugin boot, communication, shutdown and RPC configuration.
+ 29-30  CeUtils commands and guest VRAM scrubbing.
+ 31     SR-IOV PF lifecycle APIs and per-VF locking.
+ 32     Keep the BAR1 self-test page tables owned by the persistent VMM.
+
+Changes since v7 [8]
+
+  - Use the base's granular GpuMm locking directly and drop the
+    redundant BarUser borrow cleanup.
+  - Put top-down page-table allocation in its own patch ahead of the VRAM
+    slot pool. Reject malformed framebuffer alignments before applying
+    the minimum, and use alignment checks compatible with Rust 1.85.
+  - Limit the PF-wide registry lock to instance lookup, reservation and
+    pool management. Use per-VF locking across firmware waits and VRAM
+    scrubbing.
+  - Distinguish BOOTLOAD and CeUtils requests that never started or were
+    rejected from requests whose outcome is uncertain. Roll back the
+    first case and retain resources for the second.
+  - Clear the control and response pages before plugin boot. Drain posted
+    BAR1 writes before ringing the BAR0 doorbell, and use the shared
+    polling helper for plugin readiness and RPC completion.
+  - Validate the CeUtils semaphore mapping before submitting scrub
+    requests and reuse it across all chunks. Reserve the last channel ID
+    for CeUtils in both the BOOTLOAD and configuration channel counts.
+
+Dependencies
+
+The drm-rust-next base is:
+
+  https://gitlab.freedesktop.org/drm/rust/kernel/-/commit/82eec08ca036053c2d28562a47a2dd51fa8d0720
+
+The complete integration tree, including the prerequisites and the
+companion VFIO driver, is available at:
+	https://github.com/alokk-nvidia/nova-core/tree/nova-vgpu-wip-20261218
+
+Previous versions
+
+v7 posting: [8]
+v6 posting: [7]
+v5 posting: [1]
+v4 posting: [3]
+v3 posting: [4]
+v2 posting: [5]
+v1 posting: [6]
+
+[1]
+https://lore.kernel.org/all/20261124135937.18583-1-alkumar@nvidia.com/
+[2]
+https://lore.kernel.org/kvm/20250903221111.3866249-1-zhiw@nvidia.com/
+[3]
+https://lore.kernel.org/nova-gpu/cover.1793906667.git.alkumar@nvidia.com/
+[4]
+https://lore.kernel.org/nova-gpu/cover.1790580105.git.zhiw@nvidia.com/
+[5]
+https://lore.kernel.org/nova-gpu/20260914074907.1399629-1-zhiw@nvidia.com/
+[6]
+https://lore.kernel.org/nova-gpu/20260905081116.106613-1-zhiw@nvidia.com/
+[7]
+https://lore.kernel.org/nova-gpu/cover.1796191007.git.alkumar@nvidia.com/
+[8]
+https://lore.kernel.org/nova-gpu/cover.1796642647.git.alkumar@nvidia.com/
+
+Alexandre Courbot (4):
+  gpu: nova-core: mm: replace BarUserAccess accessors with typed MMIO
+    view
+  gpu: nova-core: gsp: cmdq: gmc: add types for variable-length payloads
+  gpu: nova-core: gsp: add the vGPU commands to GmcCommandId
+  gpu: nova-core: gsp: cmdq: add send_gmc_command_await_event
+
+Alok Kumar (3):
+  gpu: nova-core: gsp: decode the FIFO engine table
+  gpu: nova-core: mm: allocate page-table pages top-down
+  gpu: nova-core: vgpu: add VRAM slot pool
+
+Zhi Wang (25):
+  gpu: nova-core: gsp: pass boot context through setup helpers
+  gpu: nova-core: vgpu: decouple boot state from the manager
+  gpu: nova-core: gpu: add a channel ID pool for vGPU
+  gpu: nova-core: vgpu: initialize runtime parameters after GSP boot
+  gpu: nova-core: vgpu: reserve the 48-VM WPR2 heap
+  gpu: nova-core: mm: retain BAR1 reservations after unmap failure
+  gpu: nova-core: mm: add VramBlock
+  gpu: nova-core: mm: add VramRegion
+  gpu: nova-core: mm: add BarMapping
+  gpu: nova-core: vgpu: add r000 plugin bindings
+  gpu: nova-core: gsp: factor out NVKV payload conversion
+  gpu: nova-core: vgpu: query VF assignments and properties
+  gpu: nova-core: vgpu: add instance create/destroy
+  gpu: nova-core: vgpu: encode vGPU boot requests
+  gpu: nova-core: vgpu: add GSP plugin communication buffer
+  gpu: nova-core: vgpu: add instance boot
+  gpu: nova-core: vgpu: add instance shutdown
+  gpu: nova-core: vgpu: add GSP plugin RPC transactions
+  gpu: nova-core: vgpu: negotiate the GSP plugin RPC version
+  gpu: nova-core: vgpu: send GSP plugin configuration parameters
+  gpu: nova-core: vgpu: update the GSP plugin BME state
+  gpu: nova-core: vgpu: add CeUtils commands
+  gpu: nova-core: vgpu: scrub guest VRAM with CeUtils
+  gpu: nova-core: vgpu: introduce SR-IOV PF APIs
+  gpu: nova-core: mm: keep BAR1 self-test page tables alive
+
+ drivers/gpu/nova-core/fb.rs                   |  28 +-
+ drivers/gpu/nova-core/gpu.rs                  |  66 +-
+ drivers/gpu/nova-core/gpu/channel.rs          |   4 +
+ drivers/gpu/nova-core/gsp.rs                  |   7 +-
+ drivers/gpu/nova-core/gsp/boot.rs             |  22 +-
+ drivers/gpu/nova-core/gsp/cmdq.rs             |   6 +-
+ drivers/gpu/nova-core/gsp/cmdq/gmc.rs         | 102 ++-
+ drivers/gpu/nova-core/gsp/commands.rs         |  10 +
+ drivers/gpu/nova-core/gsp/commands/gmc.rs     |  90 +--
+ drivers/gpu/nova-core/gsp/fw.rs               |  21 +-
+ drivers/gpu/nova-core/gsp/fw/commands.rs      |  94 ++-
+ .../gpu/nova-core/gsp/fw/r000_00/bindings.rs  |   1 +
+ drivers/gpu/nova-core/gsp/hal/gh100.rs        |   2 +-
+ drivers/gpu/nova-core/gsp/hal/tu102.rs        |   2 +-
+ drivers/gpu/nova-core/gsp/load_exec.rs        |   9 +-
+ drivers/gpu/nova-core/gsp/nvkv.rs             |  31 +-
+ drivers/gpu/nova-core/gsp/nvkv/encode.rs      |  11 +
+ drivers/gpu/nova-core/mm.rs                   |  10 +
+ drivers/gpu/nova-core/mm/bar_user.rs          | 239 ++++--
+ drivers/gpu/nova-core/mm/pagetable/map.rs     |   3 +-
+ drivers/gpu/nova-core/mm/vmm.rs               |  56 +-
+ drivers/gpu/nova-core/mm/vram.rs              | 140 ++++
+ drivers/gpu/nova-core/nova_core.rs            |   6 +
+ drivers/gpu/nova-core/regs.rs                 |  29 +-
+ drivers/gpu/nova-core/sbuffer.rs              |   7 +
+ drivers/gpu/nova-core/vgpu.rs                 | 131 +++-
+ drivers/gpu/nova-core/vgpu/commands.rs        | 488 ++++++++++++
+ drivers/gpu/nova-core/vgpu/fw.rs              |  45 ++
+ drivers/gpu/nova-core/vgpu/fw/commands.rs     | 395 ++++++++++
+ drivers/gpu/nova-core/vgpu/fw/r000_00.rs      |  25 +
+ .../gpu/nova-core/vgpu/fw/r000_00/bindings.rs | 183 +++++
+ drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs | 304 ++++++++
+ drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs  | 179 +++++
+ drivers/gpu/nova-core/vgpu/instance.rs        | 717 ++++++++++++++++++
+ drivers/gpu/nova-core/vgpu/scrubber.rs        | 175 +++++
+ drivers/gpu/nova-core/vgpu/vgpu_api.rs        | 153 ++++
+ drivers/gpu/nova-core/vgpu/vram.rs            | 175 +++++
+ 37 files changed, 3759 insertions(+), 207 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/mm/vram.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/commands.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/commands.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/instance.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/scrubber.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/vgpu_api.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/vram.rs
+
+
+base-commit: f22512e26bc59500b16b010f7967a1fe6f8291da
