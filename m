@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598052;
-	b=XCY3bHDaahbfR3gdObWIupaAR7jmYF7E0C1eucM5AdE3qU+Gy2ZcKohuxgxdQLtMFy63
-	 EybPnRgrkDjcQZ4HeiLyp3KSOWKzqBSFmkjvH0WQl10e8phb9lzl6axb/pUxwg03oUWBg
-	 5tE/itj14GW1J84RzCd2ARmIsGzhgSQ2yiLGeZ4sF0OkN5ZWKRs7cHOmBDtyXntRLkR/1
-	 Dz1j7Nn0m16OLEiCEuQtL0Aiv3itcimEqHsKLR5pIfln6pJ+u7JfqPCF/HwI64aGH7zh2
-	 5nGlrKpHOVHELDSBEqxGJJx0i1GxW8CAiU1ocdhCkW0OD5mAg+w4rC7JKNvAzWLCkGQ==
+	t=1797598269;
+	b=YY57krEUm8ebJBdYAKw7DHGdcVKmh5gRywcDAD7IwF6gCvxl2VDCGqsYV14QXlmTr41v
+	 q/hHHn1heTnE8iztOOmAHdMdwJXYx/+LIYu3biz+M1UbrnyUBgyJ+zGq0+8vPTxY1NiR2
+	 jjmZaCkCETnSKiuLJQ9XkwJ1r5SbtXa2slraYDPhPvGoPQsG5m3VAxuvR4PfLvyIKIe6K
+	 SN3vwWBAIzdavU2UdV1F+eM3YWP+bb9db4wDbDEO0rOrK2iBYO8I8JuG6jgJxcdaJDvqZ
+	 rakZ5gMtwmvplJq7idz/GZlg3uZr9iJY+ZG6J+QzlUoAM9mQdT9fFVRasoDIOj4vkhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598269;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=njj7PifwEkPJ3wX531pqMX4L/0jHEaAl9HBowVv85cM=;
-	b=z0srGVymJ9iYdwRvAo7i2LqEUPMV9VlvnaBWT4lE0A+50yjcU+3Xnx67rz+rX/5MOMnX
-	 2Y7nNnpTUMxJ1NM97nTRoDliQU9v3jctlOgsG28dyMfiv8UVMqQxeZPMDw9t64S/QSzPg
-	 WfuU7iAiX7OMkgvi5bG8Jb27zRoJ8RnWGecZTkcPsKIYJLUhUl1i4Q3PnoQNDyUwbhuGs
-	 I28FygPl2cD1WISfTtcO9iAHblEug0av+RTiJi7rsUAQ4vTtVC6WKXzexbQXeS3COXOt7
-	 cwqB1sVMDXAOD/qOEwFE74bkZYty/VxiHm5+lnmT3fJtkU7FKNr9LGJoGNIkJ3N/KBA==
+	bh=tk37xcawd8FZgI6d4lXsfL6p4TLLxlk90fEUg+Opo+k=;
+	b=z+ySL6tHWACh9+M/YHCmGm+9MmybzlTmt0O61NbQ53NMhcGs7pvyXV8r5X6Lpl8cOw+I
+	 8CjEdkPtaqjUS1qLPoeVLCf6Wwg3A71lU197JVE8rvJPqP0JwPQDtovqaNXtzSQwI1hUv
+	 ziyP/X/l+/bJ10tAblDQQthQnGRMgkSHVLuvqNiTj+fjm1dAIqMiVaTKjLy/vQ7F6ji4O
+	 FsYAVD4I3fINoTl85N0lgnss5ZUIiPNOg9/z7CTasmQPFtklY63W2pB4kIf1tek5EViJv
+	 OkklGvpYSFFUt+HFi5r+OYBJgFWMwj7N04WNcE1o1hhoaMzqvt1ErTHbLQZsBcxqpOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV8hIu4q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8UwqBGy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3F3606A33B
-	for <nova-gpu@lists.linux.dev>; Fri, 18 Dec 2026 12:47:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B94606A68F
+	for <nova-gpu@lists.linux.dev>; Fri, 18 Dec 2026 12:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV8hIu4q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D0B1F000D9;
-	Fri, 18 Dec 2026 12:47:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8UwqBGy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258731F000D9;
+	Fri, 18 Dec 2026 12:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598052;
-	bh=njj7PifwEkPJ3wX531pqMX4L/0jHEaAl9HBowVv85cM=;
+	s=k20260515; t=1797598268;
+	bh=tk37xcawd8FZgI6d4lXsfL6p4TLLxlk90fEUg+Opo+k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nV8hIu4qUXSseCEkhMdLrZLqwRiZGSrPMyoUgFVVya5abK0v7Irg6j9B1hCXdysUC
-	 YcN78u0jUyMRg9q9i0g7pH+72jf0BHZqtIBmcpaTfMaSmHDUYB5d89whydA8mownZD
-	 8mBF4dtcZH0UjOl6stozBlHE0wEwVsUoo45ea7Yjg89+EHeFl7jvRL8IWojmTOUQjz
-	 VVnVIsMYK1beHWE0cAmB4QzsT6S21T02GVYQtWJiml5Jzz2uthSqoFImd8cZyGN4dN
-	 fcxEMzUjsOlbvkLB3DeBJdTQ+syPfsHBREcHI5y0cP6nLS/f1IA2mVD02AB01NtTPu
-	 j2r2LE0Kx2mcA==
-Message-ID: <sashiko-outbox-277660@kernel.org>
+	b=R8UwqBGyW4AQ7f8+OvamNT29znJ7Tb9Lh6UGh4bAl1flcD8eLWsQd37AEYUEG/dEo
+	 Qrxgb9U1Bq3yMg/XogKQexS+9L1AkMxRsKdNxGc7Wy6m1FV1/6dyioJA3xf/LimsOa
+	 3hj5nrUIuKsNLyf4fKbFSrZMkJiaFZmAUJlnBHP3qGtzgjiDa+PkImlF3ruWvV/m3s
+	 zAFe9J+fnKq29SAaPvSGSUNORJdE17WVL3hs8Z0OOkkz9wstIqb8wWUAntFUa1bE+0
+	 JXfwvZr1lEfe7SIkBVLAgBBGh1dP9+hlMFNUeMavYHakj+VqYc9adavjcWIPsLpP/0
+	 vw7bTKaXz1lXw==
+Message-ID: <sashiko-outbox-277675@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/8] gpu: nova-core: gsp: match GSP RPC replies by
- sequence, not just function
+Subject: Re: [PATCH v2 1/8] gpu: nova-core: gsp: cmdq: add a timeout to
+ drain()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
  Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
@@ -51,9 +51,9 @@ To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.o
 Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
  Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
  Wang" <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, ojeda@kernel.org
-In-Reply-To: <20261218-r000-followups-v2-4-208594460e07@nvidia.com>
+In-Reply-To: <20261218-r000-followups-v2-1-208594460e07@nvidia.com>
 References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-4-208594460e07@nvidia.com>
+ <20261218-r000-followups-v2-1-208594460e07@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -65,58 +65,122 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:47:31 +0000
+Date: Fri, 18 Dec 2026 12:51:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: stale function-only RPC match description in
-  interrupts.rst
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] gpu: nova-core: drain() ETIMEDOUT permanently disables GSP
+  IRQ vector
+- [Medium] gpu: nova-core: drain() ETIMEDOUT races with Gpu::new() and
+  IRQ thread
+- [Low] gpu: nova-core: missing Fixes tag for CmdqInner::drain() hang
+  fix
 --
 
-commit dddc725b0ed1b36f4b0d072e9a2ff76cbcbfe803
-Author: John Hubbard <jhubbard@nvidia.com>
+commit 84d5dea50c51c6e80f866a7094adb95c42162951
+Author: Alexandre Courbot <acourbot@nvidia.com>
 
-gpu: nova-core: gsp: match GSP RPC replies by sequence, not just function
-
-This commit writes the sequence number into RPC command headers and
-updates CmdqInner::await_rpc_msg() to match RPC replies on both function
-code and sequence number, logging and dropping stale replies.
-
-> diff --git a/Documentation/gpu/nova/core/interrupts.rst b/Documentation/g=
-pu/nova/core/interrupts.rst
-> index 27fa21f4b10fc..505a51cdf6a1a 100644
-> --- a/Documentation/gpu/nova/core/interrupts.rst
-> +++ b/Documentation/gpu/nova/core/interrupts.rst
-> @@ -583,7 +583,8 @@ GMC replies match on command ID and sequence number, =
-and GMC events arriving
->  during a wait go to the caller's handler; unclaimed replies and unknown =
-command
->  IDs are logged at warning level, and other GMC events are dropped.
-> =20
-> -The RPC sequence number takes no part in the match.
-> +RPC replies match on function code and sequence number, whereas unsolici=
-ted
-> +events match on function code alone.
-> =20
->  The read pointer advances past every valid element, whether it matched o=
-r was
->  an event. An element that fails framing or message-header validation, or
+> gpu: nova-core: gsp: cmdq: add a timeout to drain()
+>
+> CmdqInner::drain() currently loops until the message queue is empty with
+> no deadline. If malfunctioning GSP firmware continuously posts messages,
+> drain() never returns, hanging callers such as shutdown_gsp() or the GSP
+> event IRQ thread.
+>
+> Bound drain() with a 1-second timeout and return ETIMEDOUT if messages
+> are still arriving past the deadline.
+>
+> Suggested-by: Eliot Courtney <ecourtney@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 
 [Severity: Low]
-Should the bullet list earlier in the "Draining the GSP-to-CPU queue"
-section be updated to match?
+This fixes an unbounded-loop hang in CmdqInner::drain().  Should this
+include:
 
-Documentation/gpu/nova/core/interrupts.rst:
-  * A function code that matches the awaited reply: the message is decoded =
-and
-    returned to the caller that sent the command.
-  * Anything else is an event.
+  Fixes: 476abf9f669d ("gpu: nova-core: service GSP events from the SWGEN0 =
+interrupt")
 
-This contradicts the updated paragraph below it and omits that
-CmdqInner::await_rpc_msg() logs a matching function code with a stale
-sequence number at warning level and drops it rather than treating it as
-an event.
+> diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gs=
+p/cmdq.rs
+> index 8d2b29f0e2c0f..83c842f00d51b 100644
+> --- a/drivers/gpu/nova-core/gsp/cmdq.rs
+> +++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+
+[ ... ]
+
+> @@ -741,10 +745,20 @@ fn await_msg_with<R>(
+>      ///
+>      /// # Errors
+>      ///
+> -    /// `EIO` if a message fails framing validation.
+> +    /// - `EIO` if a message fails framing validation.
+> +    /// - `ETIMEDOUT` if messages remain on the queue after [`Self::DRAI=
+N_TIMEOUT`].
+>      fn drain(&mut self) -> Result {
+> +        let start =3D Instant::<Monotonic>::now();
+> +
+>          loop {
+>              match self.consume_element(Delta::ZERO, |message| message.lo=
+g(self.dev)) {
+> +                Ok(()) if start.elapsed() > Self::DRAIN_TIMEOUT =3D> {
+> +                    if self.gsp_mem.gspq_readable_slots() =3D=3D 0 {
+> +                        return Ok(());
+> +                    }
+> +                    dev_err!(self.dev, "GSP receive: drain timed out\n");
+> +                    return Err(ETIMEDOUT);
+> +                }
+>                  Ok(()) =3D> (),
+>                  // No more message pending on the queue, drain is comple=
+te.
+>                  Err(ETIMEDOUT) =3D> return Ok(()),
+
+[Severity: Medium]
+Can returning ETIMEDOUT here permanently disable GSP interrupts even when
+the message queue is healthy?
+
+GspInterrupt::handle_threaded() in drivers/gpu/nova-core/irq/gsp.rs treats
+any error from self.cmdq.drain() as a malformed message stuck at the queue
+head and disables GSP_INTR_0_VECTOR via self.tree.disable_leaf().  Because
+drain() checks wall-clock time while handle_threaded() is preemptible and
+logs each message, a transient scheduling or printk stall over one second
+with another message queued returns ETIMEDOUT and silences both SWGEN0 and
+falcon fault interrupts until device reset.
+
+In Gsp::shutdown_gsp() (drivers/gpu/nova-core/gsp/boot.rs), latching the
+first drain() error likewise stops draining for the rest of the 5-second
+suspend poll and fails shutdown_gsp() with ETIMEDOUT even if the GSP
+suspends cleanly.  Documentation/gpu/nova/core/interrupts.rst (referenced
+by Cmdq::drain()) also still states that a drain only fails on bad framing
+leaving the message at the queue head.
+
+[Severity: Medium]
+Does advancing cpu_read_ptr before returning ETIMEDOUT introduce a
+probe-time race with GspInterrupt::handle_threaded()?
+
+CPU0                              CPU1
+Gpu::new()
+  GspSubtree::new()  (IRQ enabled)
+                                  GspInterrupt::handle_threaded()
+                                    cmdq.drain()
+                                      consumes messages, hits >1s
+                                      returns Err(ETIMEDOUT)
+                                    tree.disable_leaf(GSP_INTR_0_VECTOR)
+  gsp.cmdq.drain()
+    drains remaining messages
+    returns Ok(())                <-- probe succeeds, IRQ disabled
+
+Gpu::new() enables the GSP interrupt subtree before calling the initial
+cmdq.drain()?.  Previously, an EIO error left the bad element at the queue
+head so Gpu::new() also failed, whereas ETIMEDOUT advances cpu_read_ptr and
+lets probe succeed with GSP_INTR_0_VECTOR already disabled.
+
+Separately, GspIrq::new() registers the threaded handler without
+IRQF_ONESHOT, so top-half GspInterrupt::handle() can keep setting
+IRQTF_RUNTHREAD during the 1-second drain().  After handle_threaded() calls
+disable_leaf(), irq_wait_for_interrupt() immediately re-enters it, and with
+no disabled guard it spins in drain() for another full second while holding
+Cmdq::inner.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-r000-follo=
-wups-v2-0-208594460e07@nvidia.com?part=3D4
+wups-v2-0-208594460e07@nvidia.com?part=3D1
