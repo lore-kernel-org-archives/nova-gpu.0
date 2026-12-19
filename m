@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.25
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797653298;
-	b=RiXh82OeD34uEW3sZ7KIzc6gg3U0vnkRAGddwcODBUlaQYHaGZ7xSLrVzz6lvbcN+Zkc
-	 V8jl/5H1DyoLo3Btw/mrJ2+0D+/PKP1NaEpzvlOZcB+9KtDUx6UybH4dIfCj1B1Ft/Xrk
-	 0+TRjRtNfpA9ebOrUkln3NexiSNr4kquAS/dTDaFaV7gSTUCzTf2PoCZh1pWx4XcjXCEt
-	 d6Y9hocklPLXKqGzvy4IczwLJ/iLRRThZdvvGWGkgZSaZhqPGXXgt1IrfTD/OObow5Phm
-	 PW9OnWb9W+GInxNT5XEUhqpMxXpuHz0bpErIT7kwwYcWeb42+D3EO/X8LLs+6L3RZzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653298;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
-	b=XunDIX03nuRy//JfRUOqjhBX4bd+PHJi8KT2lT0JJQyrJihhqh3j0dF3P1+NScILFK8L
-	 x0ros88hbDP57HqE58yH4OszTloqQL0MiRa8nhN54Qh6QzZomi1XOH0m2+FzLnqtVhQXg
-	 zMor9rRDPp++k4w7lZcw8fs8Zpdgw96J8tBfzANWQxhZ+HRHet553brp6fJyW1lEwjiyy
-	 nw3bPbFq0U0kpbstPGn8v9acDejCrGd/8ZG/jg12HX2ATKKz135xafqo75Vzdv2t/8cwR
-	 BuYMhRWR4MKH7/C1ZB04AnZbRWk6M5u2ySFHqZad2cWUMBtd2V1k2pt/+YLhijBb8hA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=orga8i54;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.25
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011025.outbound.protection.outlook.com [52.101.62.25])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797668857;
+	b=MhD9CbCM9UsKNc/A2UcokSPX0+si1PBz5a7+N6Wqa0VThytQeVxKwdrWweBxa/lvMYw1
+	 Wm1ERQ/X0L/lKXDU1a/WVCuR5k104gaoKiV1EiR7EJlq0JesV2zYNeXOT69nFzAyUH8yf
+	 Zv1tiJ7OK1LS4xYt5WVbpC8WQqlDFs4ISErflvupMbFpA+k/4HDM5FCa+tud3I6LN1iFk
+	 Yi/RSTdKaiCHszY3obFLd7O9H0kPYIiNAQ6VDgY9b2uaBwVHY5gjZm499hcfnE/oMJ17I
+	 SgafQiKelV77hFqWh9pZSXlPIrd2ApFrEIrg6ti6szU6T0goSk/kfVmluI/C67zwI9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668857;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
+	b=YcaEJ28VkNMYACiNte66rx0ALJvBXy6ZqDn85afwxtUQtP9db54mbr0k/Yzo/kTdqJ3Q
+	 MIAKqGl02NIpXzRXfXe+JdClTfppU75kZBX9lqxNyqbAkOovQVNCq6jVAXgV2Qw5+4dg2
+	 nDuQpt2PQKdAi+2Do4yZsmpXLBeRm/cTlb/5q99dRctPJ/T9e6czGpsIS2J4tURT1yZSW
+	 sRGXo483p3D05Vom1IikvS4jDrASPvcBZ7KiBNDpp3BWc3hhjz9xJNJMMZ88H7KW8Q2gA
+	 ELH/28GF2FJPm459sOjwefDSVwoNZ0BtkJAB/LKtCl508PclefPf8+3xW74ZkrZBwfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=vgpu.io;
+	spf=pass smtp.mailfrom=vgpu.io;
+	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EDD606A32F
-	for <nova-gpu@lists.linux.dev>; Sat, 19 Dec 2026 04:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88EDD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F42606A331
+	for <nova-gpu@lists.linux.dev>; Sat, 19 Dec 2026 08:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F42606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=orga8i54
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DZAUXkGky4EJRYHAMlVZvsowsXVSgBxcQ/n4SMGAW21HX5Y05t67ZUIdx2WzCUF+9wcsz8QHfUJ5fvMosSBkflkwUNk8Ti9kDePcxdfWOtdmE5TAHmuFyE9yTeZUpo1AKX1ax6FrJk595Ra8ch+h9WRSM/bp0J6yo/IuLWeruFlj0TZsahewMqihAdHAtDi803zYd2HdYC8iRQabvrNpRpCKq3T0Bob/xETZjawh3yn+dT49f2dam+pLwsloByjWRSrP9rsAxWFjC3E3TDdzrV9utL/nO1sgvx5VrmQL4LeJF3fQqCviBPFuXECBLnap8oJXUKXlgdWfnTpYhSLCVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=uS2QPruQDwKvq8IaTifh41ZRUrzc3tYaq9bFjsML+50q+OS8huJOckHWgabB/o7mYrU8PbGxAz65aLuwQkpoJPwnLEKJBDYgNeciI7gIaghynFgv/R/uLxLB3HyPgoihqAjIs/EululR25nfSE0AvxtxwDkVswtPhQDosrQ0DRb9mj3REBAexympiUbZZyBjkmeTd5XrqE3+I7g2tQ+C4bunr/C3eny2UEebRcGjWkxNrkDfO62lY6gXR7UmrcBXx/oGYPLJPpAGfTKJhQFc9Ac1Tpo4I8RkG4nkw65UlhgyBnKgS6l5QX1ah8ced4oe53Sf6Dms0cdZvwioiUbMTQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ExnUNvXwAE+/5kKw04xEYf1CzEd/KuHjb7/YSnn9C20=;
- b=orga8i54scIfh2qPeYejgcHQowhY13M9arE3on23XnHFwGabuVL3Hx5an4tyUiTDZLWrPcTqK4bOzCMro0VQZpuHkXl09kUl3RC+BYxfF96PBC0GRmu++mhqr3ZLyBz4DAUW1/mO4vPowlnQLw2Ly2oUiRrJSVUiSsdHjg8rjkhPQgq2JPoV2VUpKAmHZTyH8LGabrmglI1BfMucaUThXfgvvemLTxYveI29HHbi67DAkK+yJbfnYxUaPemWIlg4lNIu6XPYSsovpa0jVx7tg4DLiYxtTg8KJyqbykKSH9R/aP0E10EE/joEcLfB4lFj/s30Pz/m33vdW5FD1GnbLQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by CH1PR12MB9574.namprd12.prod.outlook.com (2603:10b6:610:2ae::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
- 2026 04:08:12 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0709.014; Sat, 19 Dec 2026
- 04:08:12 +0000
-Message-ID: <58eaca47-4fa1-4cd8-a0fe-995676f63bf9@nvidia.com>
-Date: Fri, 18 Dec 2026 20:08:11 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/8] gpu: nova-core: gsp: boot: ignore events that are
- not load-and-execute
-To: Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Benno Lossin <lossin@kernel.org>, Gary Guo <gary@garyguo.net>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261218-r000-followups-v2-0-208594460e07@nvidia.com>
- <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261218-r000-followups-v2-8-208594460e07@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BY5PR13CA0026.namprd13.prod.outlook.com
- (2603:10b6:a03:180::42) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=Xnj63ucZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
+	s=protonmail2; t=1797668852; x=1797928052;
+	bh=72rB/2UgGBH7EUprCGdvxBzxGVklJw9YrUhUJmZd1CY=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Xnj63ucZzQotDp7lYzm0XKIKn8CbIMplHgd/+n7+qG9QR5bMQUX4cOnfCqjJ1jDq7
+	 vqirmaP/rUrYSot6RVo8r6Xr7SjBtsDTch9hlHFe3bRklS2Nr333YpFy4/LJDEG30Z
+	 dWik7C6lwzZHf4Hlwtv0d6x489le6VY8CFllgymlcAsFTkwiGXfcvctwm/F3MweiqR
+	 t56n3Arg6LRu8dWQ++lF3d4CCjpDX896lXWS8Bw7c5sgDktEGpqkXBg9qLQ/BsPOVt
+	 QyG418T9E+QkKeCZoDV0VaKyOodrqpHkZtZwWrf4mxINyiksIptUvmHuJl5j9wlat7
+	 x7mQCIJOPz7Jg==
+Date: Sat, 19 Dec 2026 08:27:29 +0000
+To: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "dakr@kernel.org" <dakr@kernel.org>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>
+From: Arthur Rasmusson <arthur@vgpu.io>
+Cc: "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
+Message-ID: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io>
+Feedback-ID: 83849675:user:proton
+X-Pm-Message-ID: 479bb146a62227eeb3726bbad76777f45d3ec6a0
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -104,156 +60,204 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|CH1PR12MB9574:EE_
-X-MS-Office365-Filtering-Correlation-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|56012099006|4143699003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|261026140227099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	b8b9gj5ARgHCnFZ31a27lPFCdljBABXeYYSSvN4Tj8M9cXntwHNcJIn2HrzpUWpsPR7lrAijMwv1bX0R/dhxWCHCFzim3/Bdb6nTWLMg/Gx1LXQgtV3N8NhCWWiaLiY3gMpcE0yAf7hSvP6AQFkGmi+dynnBwKtoMQc1+V8fZK3nvQcHkpXu0yfe+zwFq01UV8nQdwKmCszjIP4fBcruBjgH2mQlxVvlIi4otq0RtEQ/xgoJUp+mR7nfuiHuSPLig9P7bfTzfU96sO+F+O6zTs5I/3XGoS+G4BjlMMKrpM6dnk5CoKwzNsdixO6ugo7CCLM8I7KM/M4LYXKplrm3JWOXwyYWpMufUIFuPiNpyMlQvZAMHRSMuXfYOpX3NOxiNVhMJsy/Re3U8lPmYf1VDGBWShlmgepADuuBVD0JDbVQMTom1lTUUvB8/00mNF/0/edboO7DVdgKvkBbxXK5grpgVSmcr64eywvnUewqa3goSpzZryC4cBBeg7RP3siqGauBB9HOjY31NTp4zbpFweK2cO4AwKD6gq6OHpsxZDoA7A/rb9bbZUgOYLt0exb1kkK+h9iqBWwOcfeTFjWjHtao7ibUEK5amJhVLtlYVqlzJriOQb/Lt/mZ6GJS22SrerAGd+k7+HQneKTSXA/N2L8Tz+Gpi3alty5gs9D2rm8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(56012099006)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026140227099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UFVKZHIwQnRpU3lwQWtmTU1CdUJsMThHbVd2RFNtd1Z4VUIrNzBJcE92cXpj?=
- =?utf-8?B?NFhVQklicjU0ZUxrQjB2bHZGc0ZoSlpLTXd4NHo2Q3NVS0RQVXJmeXJxRS9n?=
- =?utf-8?B?UDdWWVlRTEpmQnIzaXd4amRDZG15ZnZSNklqcG9Zcm1MdUNrYTIzbHVyWFVl?=
- =?utf-8?B?S0I4Zkp5TmJlTmZaSWs3dmVYLyttTTM4TmVqT3AvSU5ReVpUQllHenk5dE5F?=
- =?utf-8?B?aTBlamdja2NWWlptWElCRE5sZmJUTTZZYlM5anozQ2Q4M25SaGp2Q1g1VVlK?=
- =?utf-8?B?YkxvQ3M2UXh1UFRDbDZ2c2l2bW5vaWFRK1ZZeDBUaW1VcEJTQmxtQlBjME9G?=
- =?utf-8?B?bVhyUFlMUzNPQVpwb2U3ampNUFpzWElGV2J5K0dNbGZBOVdEVFhXRHFoaDNG?=
- =?utf-8?B?QmdMcXNtUHVNYnNvaC94SFVvKzlqclZVVlR6YTBZQVhRbW5oSmdUbUFLSEli?=
- =?utf-8?B?VmhqYW9TMXhFUlZlTk9KL2gyUTNYUmUyTlc4Vk9EbmhBZk5FUndlRUpRbTJD?=
- =?utf-8?B?N21RcTFNbjhWSEJhTDN4YS9UekZRdEpOOEpnbTg2QUg5cnBBdjJBZWJOdVJ5?=
- =?utf-8?B?N2xGL1ZLSmtYVmlQU1hPRFBQQzF5Y3NZd21xeVYzMENHSXlpRDdqWTRDSU9Q?=
- =?utf-8?B?ZDJwRy9pUW4vNnVuWUxrdFF4dklDZEhMK1BUUHpETEFvNXVFOWgwYnNhTXdC?=
- =?utf-8?B?eGQ1TXAwdVF1STA4OStQRVBDY0duUCtzVWthYTg1cjhDTFR2WmZhSWpoZGkz?=
- =?utf-8?B?NUtjdVFxelhaVWNpaXJFeXNZdy9VV1B6RTFsR1FRRTVxUnFkcSs3SlhvRUh4?=
- =?utf-8?B?WSt5MGtZbEVuMHpMSExZK1V3cVVVWTBXaHJRcFRSTXJzQXhwNzZKaU5vV3hU?=
- =?utf-8?B?SFJYN3ZQUCtOUTA1ZmxLYkF2OEJ4UVZVKzlGSCtCamNjTCs4RU9TUFJFYU5J?=
- =?utf-8?B?OENVcXRrbzFORTJsRExrWEw5T2NwaXFIMkxtekJPbWRSc1JLTmU4R0tGTlUy?=
- =?utf-8?B?a2JHdGRyY3ZTdzdyWDd4YmdCelpvNSsvcXUrRTBHRVdXNGFjZ1ZWNFZXYWVm?=
- =?utf-8?B?TG1VNktxSEtlYjRFanNsU3B3TjZTckw1b3p4M2J2RUZHM0IzSnlWcDR3dlBB?=
- =?utf-8?B?YXBwU1ZKTFZrM2c4cUNSRDFjcDNqNDl4OUhaZHZ0OG5paDhEemNERHBJKzd2?=
- =?utf-8?B?UHFFbzQ2N0ZCMm1QMjBld1gxZldWS3VNTzVTL0x3YnYzYVhBaEhJclppdGFZ?=
- =?utf-8?B?TEJqSHlvN1N4RWoxL0I1K2FWd0ZzNmFuMVpkZlV0dis0YW9KZ2JLRkR5SWFw?=
- =?utf-8?B?KzRCVGFUWE0yTFBFeHA1Z3FnU0lvdlI0cWE4bG9vdDFzZWxPQlZpWGVOMXVw?=
- =?utf-8?B?dlZjbkxsNWpKRUtjZEFHNGlUSHlLQUdWLzdSd2JRRjhoS21wbkY0bUlCRFlI?=
- =?utf-8?B?TUxJOHJ1MWtQY2REMWJGVkVWYmxRKzdkUTlqNlg2OE9CRUlrRkoxYWF6YlJT?=
- =?utf-8?B?cG9LUWlIWXhzYVFsNlJjNm5icVJkeG1uUHB6aDUwZTIrMVNIRTNEeEJ1bnVq?=
- =?utf-8?B?RDRaUVQ0L3Q2T09wYXdSZFhWVFpxL0FLSmV0VTc4a0FnSEdrbGM4VWltZC8r?=
- =?utf-8?B?NFQyQTU0NE83VVRHbWNuY3huaTJZdUVzSDRqWkFZNzU2Q3RqaWJyN05VYU5K?=
- =?utf-8?B?aVB2VjViaDFQcWVvM3BiQmxRakg5Z2M2eEJhZnFrK3U4TndXVnQrcjFwTnVz?=
- =?utf-8?B?UlFiRU5mUkw0MERsWHBmRFZkWEI3UW9LR05ianpDdTRUQ2EvVmJndSttMi9s?=
- =?utf-8?B?bkl0Q296U0Q5UWRPNE1VdC9xRGhTa0x0TkxJemVtNnQ3ZmlmdjA0bWVWclhh?=
- =?utf-8?B?cDdGM2lQMUIweHpLcko2WHdIY2NOZnp5R2lvejNMa3A5dE02NmN3UllMd1JC?=
- =?utf-8?B?S0ZDNEl2TGsxRllZRTVBdUgxbnJLYWp6aVJTUXlvQjRpK1VneDhRZjYyNDVK?=
- =?utf-8?B?VktpdldlWFp1WFAvSVU5T2hPVGdwcllIUkxqb1JNdmNOVmNYL002M3FMMVl2?=
- =?utf-8?B?TjFBcm1nenlVbzJlL3k3OWZUYlVBbG5GUUNCOUVRZjkyQ1dlT05FT2VFendu?=
- =?utf-8?B?aExPVkk0Y0R4TlN0YkdmZXliNzNnN0ppN0FyNjJkbk92N2dScXNLd1o3MXV0?=
- =?utf-8?B?K0NBSkdDVWNEa1BOMlZwMytWbGt3eDhBSVg2Y3dpZ2FVT1VZWXNuYUF3MStk?=
- =?utf-8?B?eGxTSEUxMzZGbzVzeit0MHlFVG4yaTRFTTJrTmxIbHVjQjc3SnVIRExLcVJr?=
- =?utf-8?B?KzR3dEQ5OHhweHdzcFhockhodVBUbTBXTUlTOHdDWXZqYXZUTkhDdz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 16795bea-921a-45b1-2c39-08df5d85b318
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 04:08:12.7941
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SqfnKruTGsan/cLLjayHH3TK0Y9E/5bF7UkJnfH6qGDY4JLyejKKlkbB08yQYGd2vLuh+1WPm127iS3xBsIRJQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9574
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b"; charset=utf-8
 
-On 12/18/26 4:37 AM, Alexandre Courbot wrote:
-> Every GMC event received while waiting for the GSP_INIT reply currently
-> goes to the load-and-execute dispatcher, which rejects anything else
-> with EINVAL. An unrelated event thus fails the boot, where OpenRM
-> carries on.
-> 
-> Make the dispatcher ignore unrelated events, and log them instead by
-> unconditionally calling `log` on all incoming GMC events. A failing
-> load-and-execute handler remains fatal, as it leaves the GSP halted.
-> 
-> Fixes: f22436b834a7 ("gpu: nova-core: switch to the r000 GSP firmware")
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
->  drivers/gpu/nova-core/gsp/cmdq/gmc.rs  |  3 ++-
->  drivers/gpu/nova-core/gsp/load_exec.rs | 13 ++++++-------
->  2 files changed, 8 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> index d38cd1af751e..c0945652a7d7 100644
-> --- a/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/cmdq/gmc.rs
-> @@ -440,8 +440,9 @@ fn await_gmc_reply<C: CommandToGsp>(
->                      );
->                      return Ok(None);
->                  }
-> -                // Regular event, pass to handler.
-> +                // Regular event, log (if unknown) and pass to handler.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
+Content-Type: multipart/mixed;boundary=---------------------253c876048c89a37bbab3ecd3d36dfcb
 
-I think you can just revert the above change to the comment, and let
-the code say it (what is happening with logging) instead. And it
-avoids the confusing "log (if unknown)" part, that way.
+-----------------------253c876048c89a37bbab3ecd3d36dfcb
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-Anyway,
+Hi all,
 
-Reviewed-by: John Hubbard <jhubbard@nvidia.com>
+I am writing to gather early architectural feedback before preparing a
+patch series to upstream vgsp, a GPL-2.0 pure-C VFIO mediated device
+(mdev) host driver (proposed at drivers/vfio/pci/vgsp/) for GSP-capable
+NVIDIA GPUs (Turing TU10x and newer).
+
+vgsp allows multiple Linux and Windows KVM guests to share a single
+physical GPU using unmodified stock guest drivers (Linux NVIDIA open/
+proprietary drivers, Windows 10/11 WHQL WDDM drivers, and open-source
+nvdriver) without requiring SR-IOV VFs or proprietary license servers.
+
+This RFC proposes upstreaming the standalone pure-C driver currently on
+our master branch (v1.0.6), which loads all NVIDIA GSP and Falcon
+firmware through request_firmware() from standard linux-firmware paths.
+Because upstream nova-core is also being developed for GSP-based NVIDIA
+GPUs, we have additionally prototyped a nova-core auxiliary-bus version
+(linked below) and would appreciate maintainer guidance on the preferred
+upstream path before we split the code into a reviewable [PATCH v1]
+series.
+
+1. Architecture and Isolation Model
+-----------------------------------
+
+Modern NVIDIA GPUs offload Resource Manager (RM) control to an on-die
+RISC-V GPU System Processor (GSP). vgsp separates mediation from
+execution:
+
+=C2=A0 a) Mediated control plane (host):
+=C2=A0 =C2=A0 =C2=A0- Each mdev exposes a virtual PCIe function through VF=
+IO (config
+=C2=A0 =C2=A0 =C2=A0 =C2=A0space, BAR0 shadow, MSI-X via eventfd, demand-p=
+aged BAR1 GMMU,
+=C2=A0 =C2=A0 =C2=A0 =C2=A0and a strict per-mdev VRAM quota).
+=C2=A0 =C2=A0 =C2=A0- Guest GSP boot handshakes and GSP-RM message-queue R=
+PCs are
+=C2=A0 =C2=A0 =C2=A0 =C2=A0terminated on the host. vgsp validates guest-su=
+pplied headers,
+=C2=A0 =C2=A0 =C2=A0 =C2=A0handles, sizes, and page-table apertures before=
+ allocating
+=C2=A0 =C2=A0 =C2=A0 =C2=A0physical GPU resources via its own physical GSP=
+-RM session.
+
+=C2=A0 b) Execution plane (physical silicon):
+=C2=A0 =C2=A0 =C2=A0- Guest channels (GR0, Copy Engine, Compute) and GMMU =
+page tables
+=C2=A0 =C2=A0 =C2=A0 =C2=A0(4-level VER2 on Turing/Ampere; 5-level VER3 wi=
+th 2 MiB huge
+=C2=A0 =C2=A0 =C2=A0 =C2=A0leaves on Blackwell) are mirrored onto disjoint=
+ physical VRAM
+=C2=A0 =C2=A0 =C2=A0 =C2=A0slices and hardware runlist channels.
+=C2=A0 =C2=A0 =C2=A0- Teardown runs a mandatory Copy Engine zero-scrub of =
+released
+=C2=A0 =C2=A0 =C2=A0 =C2=A0VRAM (verified leaked_words=3D0) and GPU fault =
+containment; when
+=C2=A0 =C2=A0 =C2=A0 =C2=A0the last mdev is removed, the physical GPU clea=
+nly rebinds back
+=C2=A0 =C2=A0 =C2=A0 =C2=A0to the host driver without a reboot.
+
+2. Reference Implementations (C Master and Nova-Core Version)
+-------------------------------------------------------------
+
+=C2=A0 - Proposed C driver (master branch, v1.0.6):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/tree/mast=
+er/kernel
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/blob/mast=
+er/docs/upstream.md
+
+=C2=A0 - Nova-Core 2nd-level auxiliary-bus version (non-fork prototype,
+=C2=A0 =C2=A0 "nova-core.vgsp" over drivers/gpu/nova-core/ + C ABI proposa=
+l):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/12
+
+=C2=A0 - Stacked optional #![no_std] Rust isolation core prototype
+=C2=A0 =C2=A0 (CONFIG_VFIO_VGSP_RUST for RPC/GMMU/VRAM validation):
+=C2=A0 =C2=A0 =C2=A0 https://github.com/arthurrasmusson/open-iov/pull/13
+
+=C2=A0 - Design comparison (standalone C vs. nova-core adoption):
+=C2=A0 =C2=A0 =C2=A0 https://open-iov.org/index.php/Nova-Core_Adoption_Deb=
+ate
+
+3. Current Hardware Testing and Build State (master, v1.0.6)
+------------------------------------------------------------
+
+=C2=A0 - Turing TU104 (x86_64, Linux 6.8):
+=C2=A0 =C2=A0 * 2-VM multi-tenant suite: sysfs VRAM quota enforcement, tea=
+rdown
+=C2=A0 =C2=A0 =C2=A0 GDDR6 zero-scrub (leaked_words=3D0), concurrent compu=
+te fairness,
+=C2=A0 =C2=A0 =C2=A0 noisy-neighbor containment, 0 GPU faults, clean host =
+rebind.
+=C2=A0 =C2=A0 * 3-hour simultaneous 3-OS mixed-API soak (Linux host + Wind=
+ows 10
+=C2=A0 =C2=A0 =C2=A0 WHQL 621.47 running D3D11/D3D12/Vulkan/OpenGL/CUDA + =
+Linux guest
+=C2=A0 =C2=A0 =C2=A0 620.85.02 running CUDA/Vulkan/OpenGL): 2.7M GSP RPCs,=
+ flat VRAM
+=C2=A0 =C2=A0 =C2=A0 and ioremap accounting, 0 GPU faults, 0 unexpected ke=
+rnel warnings.
+=C2=A0 - Blackwell GB10 (2x DGX Spark, aarch64, Linux 7.0, Secure Boot):
+=C2=A0 =C2=A0 * 2-VM multi-tenant isolation (leaked_words=3D0, 0 faults) a=
+nd
+=C2=A0 =C2=A0 =C2=A0 sustained multi-node TP=3D2 inference soaks over RoCE=
+ (0 faults).
+=C2=A0 - Build and firmware hygiene on master:
+=C2=A0 =C2=A0 * All firmware blobs loaded via request_firmware() with
+=C2=A0 =C2=A0 =C2=A0 MODULE_FIRMWARE() declarations (zero embedded firmwar=
+e or registry
+=C2=A0 =C2=A0 =C2=A0 hex arrays).
+=C2=A0 =C2=A0 * W=3D1 clean on x86_64 and aarch64, 0 errors under checkpat=
+ch.pl
+=C2=A0 =C2=A0 =C2=A0 across kernel/, and release builds (CONFIG_VFIO_VGSP_=
+DEBUG=3Dn)
+=C2=A0 =C2=A0 =C2=A0 strip all debugfs and fault-injection hooks.
+
+4. Planned Cleanup Before [PATCH v1]
+------------------------------------
+
+Before posting actual patches against linux-next, we plan to complete
+the remaining readiness items tracked in docs/upstream.md:
+
+=C2=A0 1) Strip all out-of-tree LINUX_VERSION_CODE / mdev_compat shims.
+=C2=A0 2) Run and resolve sparse (C=3D1) endianness and __iomem/__user che=
+cks.
+=C2=A0 3) Decompose the large C compilation units into bisectable patches
+=C2=A0 =C2=A0 =C2=A0(<2,500 lines per patch) for a focused Turing v1 serie=
+s, with
+=C2=A0 =C2=A0 =C2=A0Documentation/driver-api/vfio-vgsp.rst, sysfs ABI docs=
+, and a
+=C2=A0 =C2=A0 =C2=A0MAINTAINERS entry.
+
+5. Questions for Maintainers
+----------------------------
+
+=C2=A0 1) Subsystem placement: Is drivers/vfio/pci/vgsp/ (as a VFIO mdev
+=C2=A0 =C2=A0 =C2=A0parent driver) the right home, or would VFIO/DRM maint=
+ainers
+=C2=A0 =C2=A0 =C2=A0prefer another location?
+
+=C2=A0 2) Standalone C vs. nova-core coordination: We are proposing to
+=C2=A0 =C2=A0 =C2=A0upstream the pure-C driver (master) first so it does n=
+ot block on
+=C2=A0 =C2=A0 =C2=A0upcoming nova-core RM/FIFO/GR/CE APIs and works on non=
+-SR-IOV
+=C2=A0 =C2=A0 =C2=A0consumer GPUs. Would maintainers prefer this standalon=
+e C v1 path,
+=C2=A0 =C2=A0 =C2=A0or would DRM/nova-core maintainers prefer that we targ=
+et the
+=C2=A0 =C2=A0 =C2=A02nd-level nova-core auxiliary-bus model prototyped in =
+PR #12
+=C2=A0 =C2=A0 =C2=A0instead?
+
+=C2=A0 3) Recommended [PATCH v1] scope: Would a Turing-only v1 series
+=C2=A0 =C2=A0 =C2=A0covering core VFIO/mdev lifecycle, GSP-RM mediation, G=
+MMU
+=C2=A0 =C2=A0 =C2=A0mirroring, and execution (leaving Ampere/Blackwell/GB1=
+0, VFIO
+=C2=A0 =C2=A0 =C2=A0migration v2, and host-video acceleration for follow-o=
+n series)
+=C2=A0 =C2=A0 =C2=A0be the right initial review unit?
+
+=C2=A0 4) uAPI / sysfs review: Are there specific VFIO mdev type, VRAM
+=C2=A0 =C2=A0 =C2=A0quota sysfs, or security boundary expectations we shou=
+ld design
+=C2=A0 =C2=A0 =C2=A0into v1 from the start?
+
+Thank you for your time and feedback.
+
+Best regards,
+Arthur Hanson Rasmusson <arthur@vgpu.io>
+-----------------------253c876048c89a37bbab3ecd3d36dfcb--
+
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wrsEARYKAG0FgmsmP+EJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcme81gfpXcLalUSrgcIUUIlq50IVeg7mGsk0+6cn
+Chvk+xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAABmSwD/ZLLcgbvjfTrAYvGN
+pscin4mP8E7KegXwTwYp97+ohUEBAIoCz8Aqht19Fs1VePMpTIHVrubweFPZ
+vhX00UZw450C
+=icq9
+-----END PGP SIGNATURE-----
 
 
-thanks,
--- 
-John Hubbard
-
->                  None => {
-> +                    gmc_message.log(dev);
->                      on_event(&gmc_message)?;
->                      return Ok(None);
->                  }
-> diff --git a/drivers/gpu/nova-core/gsp/load_exec.rs b/drivers/gpu/nova-core/gsp/load_exec.rs
-> index 624f314af8f2..1ac6b415e35a 100644
-> --- a/drivers/gpu/nova-core/gsp/load_exec.rs
-> +++ b/drivers/gpu/nova-core/gsp/load_exec.rs
-> @@ -120,17 +120,18 @@ fn resume_gsp_rm(
->  }
->  
->  impl GspBootContext<'_, '_> {
-> -    /// Runs the handler of the load-and-execute event `event`.
-> +    /// Runs the handler of `event` if it is a load-and-execute event.
->      ///
->      /// The command ID of `event` selects the handler, and the payload of `event`
->      /// holds the parameters of that handler. Each handler is followed by
->      /// [`resume_gsp_rm`], which receives `libos_dma_address` and
->      /// `bootloader_app_version`.
->      ///
-> +    /// Returns `Ok(())` if `event` is not a load-and-execute event.
-> +    ///
->      /// # Errors
->      ///
-> -    /// - `EINVAL` if the command ID of `event` is not that of a load-and-execute
-> -    ///   event, or if the payload of `event` is shorter than the parameters of
-> +    /// - `EINVAL` if the payload of `event` is shorter than the parameters of
->      ///   the handler.
->      /// - `EIO` if the binary did not start or reported a non-zero status in
->      ///   `MAILBOX0`.
-> @@ -159,10 +160,8 @@ pub(super) fn handle_load_exec_event(
->                  HsBinaryParams::read(&mut payload)
->                      .and_then(|params| self.handle_hs_binary(&params)),
->              ),
-> -            _ => {
-> -                dev_err!(dev, "Not a load-and-execute event: {:?}\n", command);
-> -                return Err(EINVAL);
-> -            }
-> +            // Unhandled event; just keep going.
-> +            _ => return Ok(()),
->          };
->  
->          result
-> 
-
-
+--------bcfe5ed8ad7f1e93978225c988a7157ec0d7222c7294d3c148db02e52515e92b--
 
