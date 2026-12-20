@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687784;
-	b=TLuvffpnBA4010WK71YCAh5h1gh9VwbzV99M/K8mxWjtsNL4z4P606X+lIpXwNP6Xg7f
-	 236LqxsXRVWl4F/aMlnnALh4ZNV8AcuDeLV463gRYjLHXNrjtlrs91PU8x0JtLqmUqA26
-	 HwbtYsSrI9dQAW6TwIZk1SVil+3VcckeA8ckq+L8hkMtBgcchcJcmv/QAkdpmmE8ZYwbd
-	 N7eLZ5huAxZaqMCJDDp557DaLFPaJAWdv3zMpSLeRxOiaXfVBzw52sqMmEZ8hHuweqiQ+
-	 9ZXgsbv1FZkYMkQ4kI6VeTM3uSMUOOANxv46MYoCB1ifyAhYw5ZFH2DVinsDY1DahEA==
+	t=1797787166;
+	b=kCZLMF18wLyvgKivP/7Wg9PLY8t3M3NjxdRwZSVoAKXLQTyZrWgFXUuEOOwvb9vae0Yu
+	 bp8csszkkFmvupb9rlkwIu2L14EfWwckQ/3ErrAD/8tWjNbItJJM5oY4CztKrARdZa1CS
+	 cbjkJMJBvDK/iqANyMSzKaXGER+lbaxQsuZxfYoyAuchbgjZBNxKjs/pNnNol/9uY0xSd
+	 L81anUsOLNHMIgfKHr+9pQiv9tC2hWfkm7W0eFRQlkKaRcFkzw9uEagR3tXzZPWgd1A2i
+	 KtdWZ1b4gZ6vsNfV0n5FTpHegIXDyshUwA4yuiqDg7/BitfEacdzbBJXrcXWcKn3/Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687784;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
-	b=IdGpaS+hR/YPOU8hfbjgK8+Mndj8u01lb/yXAEdDcP9Lyus+DaU8D2gDAe+QL97weMuT
-	 8ln6U1/IKZrJz2hDu/PMWOLvHIXps7mz1yo7QIj8nJ9+cj0/PVsYtAFxKY9OZnxRHvVd1
-	 tuHlZiQLzSdYr9T35nWI2jly+ESom6tD1Ic8jvrRwaEEY3L7EqL7FwApGYlwPDVMBbxiC
-	 qgFQQzfa/vyVcHr6cENwr4AZ+xf0W0aE+ueiXMPbgvMJtQhcXp4lG+/yX83cqxBYdZfYg
-	 IddJ/5wz8qGs2ygflxhfQBbl894nAIgiuN7t2sCJVWf+JjV3l/KKrYBs+l7W0RdjCdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787166;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=KQa5O0CbIivVTYA87Ox494oARBjji39aPVwHBDhue2I=;
+	b=kWX63qVDKA92G3Erpt79mY2KpeLJfPfoJSbeuT8qnm3Nz+FXvxPAu9DvYQw+TMjhJkt7
+	 hsVQk2G39Vi6+AvDznBvoG1KV78CgOZDOAibaFqknW+J8ynMwZhwhlwkmiKaWvpbp3D3s
+	 GDUzARgF9cTbxCWusvC32ajwpQ0NfIlh8f4YeuLOO6u7yb7cTfEIwlb2Y60vpsiAdfgSe
+	 Y6xTXxxdndJn3LbYrkmVcG7gXK80bDOnnmilU8Rd0J5vK6E48I7I1uiIFzmM26Ysf8MHY
+	 lx3KUpSmkg5HDNFdY9ER/hIwqLd8bN5/YMQgGMsbGM1285iERSzDdQ+E42b89+Hbw4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV;
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Rc/pwXho";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E886606A333
-	for <nova-gpu@lists.linux.dev>; Sat, 19 Dec 2026 13:43:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E886606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBA4606A31A;
+	Sun, 20 Dec 2026 17:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=CrGsgZwV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1797687780; x=1797946980;
-	bh=WS47Iha4wqsBd/yWbOVSqjLB/zOG1fXcp0qCQ/AQjzE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=CrGsgZwVE+M85pFL0XBrnTr40e53DyedGvExg6Ukqw4fCFaWrwF+Y2IQYSMDKxraw
-	 U2Lp6oEmByGi+MdrOlTLGFdK4QX0Xz88w86FPbGyEMGF8TSMh25D2jCvDLsJH7lR01
-	 G9lo5xG+bQkKQxYpFIeBfHoJAkn0HLxoI+akCqqLQNQGdTdI+0OPkKt0oL+y0h4j/L
-	 mA9PGQJOcrmHZPKnzGn/yn5mVraEJlcrOTDXct7MvzC3i6bP/tYupGWWhngvhAO4po
-	 yrBKNOu3RF1+V8mx8BUrOljwJ2hemrFSAaAD+uSIc753h5BWJ0vqvHUtmkgn8SXlzi
-	 kMFnpTFpxlOAg==
-Date: Sat, 19 Dec 2026 13:42:57 +0000
-To: Danilo Krummrich <dakr@kernel.org>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "acourbot@nvidia.com" <acourbot@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io>
-In-Reply-To: <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 9a794764b020868426fa3957e33c8cc87922df13
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc/pwXho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149C51F000D9;
+	Sun, 20 Dec 2026 17:19:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797787166;
+	bh=KQa5O0CbIivVTYA87Ox494oARBjji39aPVwHBDhue2I=;
+	h=From:Subject:Date:To:Cc;
+	b=Rc/pwXhovI0cWq3wasaNUdK61dvsFTAXS9iZJ0QmP6/0Z6EUWqBPGuUyGFRf2xHFM
+	 1LYxHHDALjoDtu4c1UCKpaaX83UhiOxlK3TnyP8yLnDIe4Ta7rTYSE1bhM1utS42M/
+	 rCV0xj3wBag4+gz6w1E1MGnjJWwxAwDfl6mSCBDnRMz9CrukF/CCpEEJ+NXrg6sndp
+	 Y4PQX0W/mGciLiBtYFMeiz0xModW5VaLf+Ik0pe+lfS+vAU0I0PZfFAseZvC3W1ynB
+	 e/UPECEEYvKvZocn1aKXNBVsn4qoxovsbouUe48LHAmXhSGGdqS9A9gUWtOQqB4uOt
+	 kZI15nzwcdh7A==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v4 00/14] drm: add a generic dev_type sysfs attribute
+Date: Sun, 20 Dec 2026 11:19:16 -0600
+Message-Id: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -64,52 +53,196 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4"; charset=utf-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNyw6CMBQFf4V07SV9WdAV/2FYlPYCVSmmRYIh/
+ LuAGzfG5SRz5swkYnAYyTmZScDRRdf7FeQhIabVvkFwdmXCKVeM0xx0ZyEOunG+ARs68DgNoCg
+ 7aqGEyaQg6/QRsHbTnr2UH47P6opm2Fqb0bo49OG1/45s8/5cjAwYGHWqM13ZSjJRrFpq+o5sB
+ 6P4SjD1IyGAgs1VLanMlap5ccPg8Z72oSHlsixvY52YyQ4BAAA=
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: multipart/mixed;boundary=---------------------3944c88e6c464ec4596995f42be0cdae
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
------------------------3944c88e6c464ec4596995f42be0cdae
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+The file is not present for drivers that don't set the type.
 
-On Sat Dec 19, 2026 at 1:26 PM CET, Danilo Krummrich wrote:
-> The Nova driver project provides the designated upstream solution for
-> the hardware and features described above.
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+---
+Changes in v4:
+- In drm/i915, check intel_vgpu_active() and report DRM_DEV_TYPE_VIRTUAL
+  for Intel GVT-g guest vGPUs, as flagged by Sashiko AI review.
+- Replace UnregisteredDevice::set_type() with an Option<DeviceType>
+  parameter on UnregisteredDevice::new() (dropping DeviceType::Unknown),
+  update existing Rust callers (shmem KUnit test, nova, and tyr), and
+  pass the device type directly in drm/nova and drm/tyr, as suggested by
+  Danilo Krummrich.
+- Pick up Reviewed-by tags from Oarora Etimis and Louis Chauvet on
+  drm/vkms, and from Lizhi Hou on accel/amdxdna.
+- Link to v3: https://patch.msgid.link/20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org
 
-Hi Danilo,
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
 
-Nova's vGPU path (Zhi's vGPU manager and VFIO variant driver on
-nova-core) is SR-IOV based, so it only covers NVIDIA's vGPU-capable
-parts. vgsp targets the GPUs it does not: GeForce and other non-SR-IOV
-parts, running unmodified stock guest drivers.
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
-Is mediated sharing of non-SR-IOV GPUs planned for Nova? If so, please
-point me to it and I'll align with it rather than duplicate it.
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
 
-If the answer is that this should be built on nova-core, I'm open to
-discussing what that would take.
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and pass it to UnregisteredDevice::new()
+      drm/nova: report the device type
+      drm/tyr: report the device type
 
-Thanks,
-Arthur
------------------------3944c88e6c464ec4596995f42be0cdae--
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  7 +++++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  6 +++-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  6 +++-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 26 +++++++++++++++++
+ rust/kernel/drm/gem/shmem.rs              |  2 +-
+ rust/kernel/drm/mod.rs                    |  1 +
+ 19 files changed, 180 insertions(+), 3 deletions(-)
+---
+base-commit: 078561e859fc2ad49dd792a5e8a96606664dd236
+change-id: 20261208-amd-staging-drm-next-6015a363c743
 
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsmidMJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmdBwQ6H2CXb8pxvEwt2bodzbi1H2O0K2nuwkdH3
-r9Jk9xYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAAefAD/eFwNg7GVaFrC6eWq
-mtINTaSdRQHj0ueKNIEYghVrZ54A/1Q6LueRa2PiS+z+46036bNUWxIAQwN8
-XqgAM6d5B0kD
-=rrMw
------END PGP SIGNATURE-----
-
-
---------c904cda020ae502421181652b3aaa7151f70acdf03578f024cccc752d86e25e4--
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
