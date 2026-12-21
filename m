@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.59
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797823820;
-	b=oPC1bpaCCs4akR4hf5FlP/ctStoFub/fQNvbBwRu6wZHw88zvkEeDiAG2iNY7p9IHLdY
-	 BaGgJ4e59d3byYJwhh+uAvwZxGp1bJHBV6znv30SOWY9aOAMyk3pgJDLKrhulZ6bwjFRr
-	 CJYE2d5KHlfMX5i5LC0ttW4VwQN1HMp8QcTcGZeTlQsBFhCtBP5T4n4nvljur+S9m7Gq/
-	 Vpw8Qn4ksFwK852qqstX6qNzfHKVi3/LocuZJH7/OrUAKouFz5abWSYLem4sD6QBl378q
-	 Iy7GlvJ4vfuFcEM2hIKjebX4hOErhYac6o9bh/ZhkHViMEaEjIu4ENUKTDu5ZBUsoCw==
+	t=1797823825;
+	b=M3gyMhbcFAbd1HXrl7g5prOwfgerUgUO3y+HW1KNC9TEW5K6sCOdEqbQo1JD4aK1Ekc+
+	 boemXOS4l2iB4jylFUCJ43KZbjQul3H7HU9nTEahymrWDjzM+hVO1BCPdIKnAG+Kw3wIg
+	 y3BDHQxve0Uitlk7MVi+WnODaU9ONow4ZQr4hL64J+ooxZ9miEuv8MVmzLgAkFOVqOnWu
+	 +jyGIwgqMNn1t158znn/U5Rk6NCwls0re53nLpj7KOikVdgFXUQ/l9DiJtMZ/E1xyPHvy
+	 1AITqX/NuuZZ5O5kx4xArVUo24TOviMBu/piq2BhgFZ+vDpGpihngyVsslFYy0EK8ug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797823820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823825;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,60 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Vp+Td2bPVyeklvU2NjPHyWPYkx2UR1SkTox4XBWXU+Q=;
-	b=LgxGIUpazd7xtSHpdjHvyCOttcNF2/eY63hoAKmVVO8V4zmgY/VhP5pmnoOhgGmP/lwx
-	 15XbDcBKpVxsxUnCoaUjKeGiE/D/IKF9u1pTW2ZVgdklZhc6pExQ0yThPcjn1scDUdxsp
-	 9NH6Mh9vzjEiP8Of0UKwUpJnrfUbmMS8xnU1gEsQvuRgBLxUwEwjwzWep41pjHAEUN1kS
-	 tKOklz0xhQXC94/o/33O5L7uj1ydzjGfOGSNb6EvdlN9qdt9ksuvU5aFhZyGdhFnqlKbb
-	 W0GFn1U/2i6NSCw7xzIrGf+baRCkmRgkbcdkdIsO8jjTr11JL6V5TKDqmUNzZBtr9nQ==
+	bh=ZR9s6jbdeCsqgF/dwafecAK9fAvhxXVhwz3p6WNLPQ4=;
+	b=aokoUW5nYnlFLPn+ToR0ou/XqJfrsF906gCYmRicz1fehFq2W1I3ojw2S3zpa+49t7Jk
+	 dIko8TBMD86gBRwNaitHmrihn92gvDwfo+X0NHFnArut/RF0d5BIjbBWsiOK2aN5MbT3n
+	 J3NIxAPF39zpZpRe1nt1XHPg9mjmP3NBMaC8zWkc7jJqLWO7FXqxiZW2PMG8vegamWe55
+	 n3MWGJ9fHIOJk/g4B5jDaY67+NuO9tvKM4uJsCteZiQa7CQ6e6j5280g6++mDgu5hMUGE
+	 Jvqm5bwJjLJMlP9bZHWiefCY+WT43WSmGhZrASavkq7WWfZIkgVZGtPF/kZSjF7wpFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h5izirJf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.58
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013058.outbound.protection.outlook.com [40.93.196.58])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="o81osus/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.59
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013059.outbound.protection.outlook.com [40.107.201.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A2C606A33A;
-	Mon, 21 Dec 2026 03:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A2C606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FD5606A68D;
+	Mon, 21 Dec 2026 03:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2FD5606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h5izirJf
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=o81osus/
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ORIRUvWxFhn40niA2WON+ZfOq6Q5C67Egjt2amZJCwWwQpWz8VNx9pHviyx+ZmBjbX0s/PpkwtzV4BWB8iwaxzwg9jbSbZ9HpRCJQnTjCUeeG/Bz9c3jh0CaM3GXdcykrrxRJk622mo7GPkiz+jNJHRI7XbiKwKzkEtT+PCkmUBH2jQzPWiWWI3gFJhYFLFj3VGsKugLhfsxnkGI0N1Ua22MoYva7Qzn57v+ZdSLEU2wOs/r7BWeFyw50ikm0l9sYOXwGxy4fo8m25AX6u+3UkA0jJvhs/Wo780A/qyUo12Uk43Ms5ffghg4OCIeXOvLQAUmsfF1WAaS0XhTdLfJhg==
+ b=pZ0+bzZQGf5E8uC7EDai7u+bpnkXEewv5iGADq0yYrRed52C408aB5b3A25LALoNl0HqgPpIo6v8IlKOl+2JJ7Pf4rma92LrEiORS8tbqvdw5vJgajskkHZOCjUq3PjaOdFSjDLwxDqy+4fTshcXIyDJinAFtXo8zlvmLScpq9JHDDwiekquW/5sj5UCLkyoQN8xuAxZ3o7hGOCpu7JBW4Y9QHDGSzODBBIO6tRe7b/PCUbb3YciDcz6KdhtzUlUaQwf7ibbdEoXNULWzFrCkqzFNbwrvWRBCz3GPx3LZTBF5ZmYzV8gBWNZkR7a4CSqCpzaM+ZPFtvY04t9NyshAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Vp+Td2bPVyeklvU2NjPHyWPYkx2UR1SkTox4XBWXU+Q=;
- b=q0VhUSGHnTHAKnuO9q1pmGgDnVcwDXR21iOqS+DoM7nTt2lM21kkkO7syBpUv0kksIN5ea2koqnAj/xYh626ZfsO9qKgNTVyi+QvRX9ahVWiE/zbPNC767CTxExhvlW6jZ9/UAgCi4+7nMvK5rGLmpD+2XS6LaS5qFahVq65A0nMVEH8Q8MvYDNa5xDzLB0E4qmCIL05fOfbRSeYpVe/220OVThW1z8X6vOZeDFgd7EaTNdWR8bVLBirUtkcr6lDYCxIJ9jyppKl33F3jBPNc1N7OCADdYRPDkrPilnAAuLrLW1pPuQbwo9EvkdNBnefYngpvPGN3pAmwoUkEHQMIg==
+ bh=ZR9s6jbdeCsqgF/dwafecAK9fAvhxXVhwz3p6WNLPQ4=;
+ b=JaXwxPTda+IGsJT7j86AYn10uwJTooWy51jFGBDR8NUk2S8R9owXWEUNUNDKUSrBB68VENVYDWXZhN8D0Mffbxp+UTF7IbNC7gw2s6A2nnrVYocR6L0y1WXVDEmMUla+wJhFJ0Y0mdB/qLa/7m/GbfoZKfyVSlky6VWkKD8xpLbIKWTblqgxi8MTP6NuBZXFWRFTM2I2iFMHx61znQ+9VGHj8nkTsUaCjsGIE2CGyoYgSlNaASDeQKVz53dRH2rSwsxNroLRXVmWiUH1teGX/7szqysrw2IVxTifKvCLd6q4G1pUx1lsfAGN6u+5mEIHG2oPeN0hhly7tqapVkNhfA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Vp+Td2bPVyeklvU2NjPHyWPYkx2UR1SkTox4XBWXU+Q=;
- b=h5izirJfbLo3utPf2e753qmPT1XBMw1K/4VzZ511IIKPMzGV1+Yje9ZbWm8hwqyHd2dksSs57rAh7KfMyT2sN16zWVnCwLQ1U1FIKNlEn5jk1IlqXqWMy1I7QJOuxmM0V32fm0wsiKgSloGGTfE7HqdA7uj4HSCvJRO7pwlrd6syeMC4BplaBbSwYmM8nEYKPjhIUt4f5/gNv9mVIIyDFfQR6ewWMkMslTIucyqwgW53uPmyqDXJ2Yw/l3ONxb8d7leEt/bgwm8o5TJS4OSxPJ9d9kxJmMmYl1mQ01KhpvMmM4fZWssgqIUWq89KaF1Q+//0cuRxHcCZdcFl+YL1Zw==
+ bh=ZR9s6jbdeCsqgF/dwafecAK9fAvhxXVhwz3p6WNLPQ4=;
+ b=o81osus/y0eDWRwN2WzdI+bHp2nvrVWoXyOEzcEXd+jF3W8GZ43jUUAH9tl8h6xDruw7BbuLESMrLJ9Toehaf8OGXz5CmFMSVfMA3fsIDC2222oxsPxq+LuhAba43x91W4cCEi657eNe5Jmz/YZOV4zFjS3HOqXQ7tTwG45f/uyrvyFTavOYPHrf3lGqPIoh4bsY8Dc0+dGhD7R79nu4C7r/wMEzeP3JX2ib7+FBqe6+CFDofp0JLepTy2XFgQvYgRixFlbQXncL73HpZ5eaNYIeFQlVDBYzIHytnyRZJnBQbfbaAAGLm+/xvubFS52nWoIe08Sennq6t3rpReTNCw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
  by BN7PPF9E4583E15.namprd12.prod.outlook.com (2603:10b6:40f:fc02::6dc) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 03:30:15 +0000
+ 2026 03:30:22 +0000
 Received: from MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
  ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 03:30:15 +0000
+ 03:30:21 +0000
 From: Alexandre Courbot <acourbot@nvidia.com>
-Date: Mon, 21 Dec 2026 12:30:05 +0900
-Subject: [PATCH 1/8] gpu: nova-core: minor bindings update
+Date: Mon, 21 Dec 2026 12:30:07 +0900
+Subject: [PATCH 3/8] gpu: nova-core: enable
+ zerocopy_derive_union_into_bytes
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-b4-dma-zerocopy-v1-1-9d65b236783c@nvidia.com>
+Message-Id: <20261221-b4-dma-zerocopy-v1-3-9d65b236783c@nvidia.com>
 References: <20261221-b4-dma-zerocopy-v1-0-9d65b236783c@nvidia.com>
 In-Reply-To: <20261221-b4-dma-zerocopy-v1-0-9d65b236783c@nvidia.com>
 To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
@@ -100,8 +101,8 @@ Cc: John Hubbard <jhubbard@nvidia.com>,
  rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
  Alexandre Courbot <acourbot@nvidia.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: TYCP286CA0180.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c6::13) To MW4PR12MB6873.namprd12.prod.outlook.com
+X-ClientProxiedBy: TY6P286CA0034.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:3b7::15) To MW4PR12MB6873.namprd12.prod.outlook.com
  (2603:10b6:303:20c::17)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
@@ -114,99 +115,109 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|BN7PPF9E4583E15:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce1f027f-2260-4116-9562-08df5f12ba1d
+X-MS-Office365-Filtering-Correlation-Id: ea2d31be-68d6-4376-da30-08df5f12be10
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10070799003|6133799003|10067099003|261009223027099003|18002099003|22082099003|921020|261021121427099003|261021123027099003|11063799006|56012099006|261102123227099003;
+	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|10070799003|6133799003|10067099003|261009223027099003|18002099003|22082099003|3023799007|921020|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|11063799006|56012099006|261102123227099003|261102130727099003;
 X-Microsoft-Antispam-Message-Info:
-	Yft9sktJHqcZkSHb5aGderVB9adG4OUKgGSlLcoCzwvVZjwn22qFa3UySQSkUClKm8vnE3KTZGPVCwLDXsaaTWKbvnsDiRVgG+pJeBWeItOY6Hzl03IfYd82lwkcS8X0pqOs9z30fy6A4TR+92rj+ddWUXjzgMlPd3I7/MyJjmwJyd70eE3WmqHzykWtBwOq7NYa8HVF/KO+pqyjvLUWXxWJDViAWRp29HyInjQkpgLSl29ku8QwD7KumjqUY4kFhIDGu4SvX8JDQDqSjAXbXfwIVvXNelJgOj2NZxzEEfk0GXdjGDhlOip4ZCrt+QXVksGVRN8Xk43/KxVoU13r+yao5LjrgB2bcU4nshWZx33qUi++BOgfOAtZKAljEL0oQzsYuOacK3LycdikrrGLBPhaXFutF/U7ls4KTLshWEqPHcOKu0cOuX+mQ8MLdDnoeMn45Dw5hy9yr7pioJPFdgnzgyapzOvVymxIag1o+ipMq5LlsvqRgqFlEKChoXZaiPnvUF/2fksLQCVD5pT94PXA97yMJYTU2H3uP6AofgxT2545kW9G2HskyBpisjGsUn9GnSxpvFYbYjGHKHfJmLCfztaVnx7+/reb8g9Yek2dEjElS6oGex9DY9gA6qP8i7YddlNM1DMu6uJGl1Wv9S0T1ogMinXkUfSqzgg7NBHWmNiGqNwhKDjIRdJomFiTq1q0A7CNk7Q+tIVs6gZwCw==
+	inyFve+fn1Vs4GEdgco/I7XS1fj31BpyvLMgo4GxeMkM0+CPkx4d5zusMpvEw1yKOoEIbwEO/+VkUUfzMkCoLLHKisFcXm/AGqi61MAhz8yp0CMMgdsSowfzV6uf9ndJE439f4HNhKa+qZatU1UsM0KRnU4qdbZjGyV222m3L813Dey0r7Tp4EI88+KGQwv8KQtVXZ1hxN4cIjUZ2ktI5AFqXslKYICkZxwLKzhhRObOtK7xlMuv0n/fUHx80eD/B/RWffJCyQVXcxt4N66cteXc/m0dYV35Bec/Fx7AAVlFYVkb3ba85Ko9mL+nX3s10V6U9FVj3Brz+Y787ynixj8q86wlqqjewdOkzZQ52d6QJxGkckfz2zyrCcfonC2aIsi52PQYnuQ2hiPsGXVaFYGarDhDWiDTZlu6QAsPoaSC69rsz0GcRD5gjHag0hSOJttii0OLn8CoIMUYG7vwSJeJDPomHD+RnVvXqWubxIVwpnw1bhx6rDj/MBSCbQukZtRFmkAVtogoDe46d7kVc3MAUwKlENN4KBybUXP8lvSnj1GDxHzZ4pXY2BhvnAtjTfbFnWlR8kRkzs7Jzfu2KLJeRxx2nPRMNHEKyvyugc51Q/NiJRoQXNF7sFfc/sk43/1GCb21/v0qbgaMwQ2RfQCb0DEjJlTPHrmhs/BfthIIoMqU1wimcQAIvi7oQZbaHWjDSTQ/ueyWLgsJKW1f7g==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10070799003)(6133799003)(10067099003)(261009223027099003)(18002099003)(22082099003)(921020)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(10070799003)(6133799003)(10067099003)(261009223027099003)(18002099003)(22082099003)(3023799007)(921020)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(261102123227099003)(261102130727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WWtDWkVtRGRSQ0JkZUtDMSs1TjI0UzFaNytneVBwd28vWUhKZFZRSlJ6RFZU?=
- =?utf-8?B?UWUyTEVyODh4REIxWGxSb0FmVDNCd2pSaGRNVWJZR1g4bVh0T2U4SEZOYWtr?=
- =?utf-8?B?Q1FFV21OUHdtNmFCUmJ3SVI5MjI0TWVuZzRrRnFSVnoxdDdMa3RNQ0pNUkJ0?=
- =?utf-8?B?Rnl4dUpiMW11ZndRVDE2eHY0TlI1bmZaazl6MGl6Rm5xZVBpR2JuVEkyaXhp?=
- =?utf-8?B?bXJYazdtUzFzR2NPTExXbGpmQWJsOTlBQjNuTElIWjQydUc5aFphbE9Icjl1?=
- =?utf-8?B?dkdOcXRTdWd1V0tOeU13dmRJYUpUbGh5ZXhYWGUzS2plWkJ2UlhaaXNob1N5?=
- =?utf-8?B?V3p0a3NUNjIxL0lCSUZ1Y29jQzJwTzAwWUN5amVpSFhZY2RlSEJXYWlGRVVF?=
- =?utf-8?B?bGdJdkI0dVpDc3dLRlpMTGlLUjhZYTFHd1BTSE5mQXpIMDUwRzRKZmhUcEx2?=
- =?utf-8?B?dVdlQ1o5RDhZZVI4dU11SVN5OVdHbjZFTmxobTJ0ekhRcnI2ckk2MGl0SlVN?=
- =?utf-8?B?cWRNOS9lc3IzckpNc0VhZFpZVTVBTkpOc0pFTjdHOXdDK09HS2tCY2F2MGRu?=
- =?utf-8?B?dmlacGJkRjR5MXZoWEZ5VC9LYVNNVWp4dHdkcTN6bnZ5NUs4S3hBWmdsd2Fo?=
- =?utf-8?B?NFRwR3V2K052TjdVNFhNaEpJVWpibkk5ck1JYVdOSkg1K1FESDM2eCtYYmZT?=
- =?utf-8?B?QjVzU1ZiOEV3QmpFWnBVNjlMQ0tkbUpLSWJIWUNITHgxMHovamRPaFJock9D?=
- =?utf-8?B?dVV6cDczbG0wWHFEWkVwa3pORmxlcG44MDhBVDMvdDUvaVRxSE5XWmcrMGx4?=
- =?utf-8?B?SStzODNKSGpGdXlHRlBIQnhHeWsvZ2R3ZFBtbEJLM2lOMHUzTEJnb0ZqTE8z?=
- =?utf-8?B?M2tnN2RvUFg1a1NZMVZCUDRKSDRvL0NjSUo5TUlTU0RKSTdoVENxOE53c1p1?=
- =?utf-8?B?Vk9HUGlrdkZuZWk4VHc5eXNQTzJieUxoUVNyMm84cGNpS1o5TXBDYWFpU1Jm?=
- =?utf-8?B?b3RnQmt2V0FKZGJ5bHdDbGdQRUhkOGhKOXVZbGQvV0ViTlNOdmdRYUZrY3My?=
- =?utf-8?B?dlNHNkZXNHFaZ1lqVE9yTmp3RDF6elZXYXNxY2JTRHYzb092QXZPenZRVWE4?=
- =?utf-8?B?M1NiNDVWTXVrWUxQUnZ6YllFaDI0T0kvOUNTOXhubEpxOGk1M3ovSTdOWXV5?=
- =?utf-8?B?QnQvamQvQ0lLanZUZW5mdnUzMnVvT0J3ZEpSNmZaRGd6Y3pUOXBYbUtPc1k1?=
- =?utf-8?B?c2FBcVFvMFdJcFF2dDFBUGVoREtCQnhzaTIyL3BsZ2RYOHN4K29qNDVzanIv?=
- =?utf-8?B?b24zNlBsdjdSQWVLZDhDdXY0cG5jc3FkRlI4ekdUakg2L3dWUEpnN3A4NlBi?=
- =?utf-8?B?dG1Ud3lzcFdodkhMdTRpdUl1b2JSV1FOZUZSNGkrOEF3ZmdGcUZaQ2lRb2Rq?=
- =?utf-8?B?TnJxdjkzeUFzQmpIRCt2ekRaTzBJazVUZmZvSURPN3ZDMTdYeDllVnFkUVgr?=
- =?utf-8?B?ZUpYVkxqMTEzeE1KZ2hBMHpjKzQ1S1hjR29jL0FEVkxNaUc3NW9zMnhpMWxE?=
- =?utf-8?B?TDF4MlgvVHJybEZHS2VmMzVHelE0Qi9rcUU1V2VNcTc0cGY5RXZkeDErRTVl?=
- =?utf-8?B?Tmp3di9SVktvV0VLd3FGOHlDTWxhN1MwK0NPTXgxWDJuVGhWM0FvRVRwdmdX?=
- =?utf-8?B?dmlFOHAwblFRS2NPb0JlUzlDbDBNUzZiNW16RTRmVUF6Zk9VV3FDamY2RXR5?=
- =?utf-8?B?L3dxRFFJS00xTktMNVgxM1dockVpWkhiUnErU2hFOHV0UjUxdDgrVWNuQ1dP?=
- =?utf-8?B?UkNycFBReU5GLzFJcGRyRWxESW9BMmxrd2toR3d1eVZHQXBvSytkbXdxakly?=
- =?utf-8?B?c0RocUxXWWtCYzBRRVNtbm9XQWE4NUloWWVGd0pPZEg5WnUrSWZTdzE1REs5?=
- =?utf-8?B?L25HcnJFOWdZd2R1Qmpxelo2RExCMjg1ZDdEK2FoZkR3ZSszUXZiOTNmc1ph?=
- =?utf-8?B?RlB3RmU5eUlLZmtuZnd2STFGeFlrNmNPUTY0eDBER2gzZkRxY2trTENmSTFR?=
- =?utf-8?B?Zmh1Y25NbFdWSGFHSEtwdklmV0JVWTN6ci80RlZqY1pBaWJZQ1Q2bE0wS2FD?=
- =?utf-8?B?aDBkQjBId2paN1ZqdmNJMGIyZUdrMlJoMUZXWWlUanRBUjZlRkZyRlpIaDFX?=
- =?utf-8?B?M2phUy90TUpYSDZlb2M0ZkY0L0ZGSXBRYlNscWNGRzhQN2RoVGlmdTRMb2RI?=
- =?utf-8?B?ZEVBMnBkclQrRXhvbjRoWlhKYjZJZENmSmNkeEEzNzM1REtXdzVnUmo4L0p4?=
- =?utf-8?B?Unk2WUpjbmxqdXlJVFk4Q2R0SWJlQVVCNjluK3R5dmRndDBsZTlkV0JXKzFZ?=
- =?utf-8?Q?zrxg+ltMdPtrPov7lObmUoFzl4gGJupUX8NoFRyySkfOt?=
-X-MS-Exchange-AntiSpam-MessageData-1: oAPAr1ncN0IPFw==
+	=?utf-8?B?elV3QUx4TWtIOFcvZEJqY1M0UjNnenpMRXVCM2w1TFpZa0dYdS9mUHNlMzZQ?=
+ =?utf-8?B?c3JCL2x1VUQyRjJyK0hxZU16UkFxTHZWT3hTUzB4WUNxak9xdDZaQXBpdjBH?=
+ =?utf-8?B?aGZ0Z1RBY2VHWlp4aTU3dDNYR25IV2laM0NMc1AvQzlmOGZia2pSbC9mUVdZ?=
+ =?utf-8?B?TDV1cmZjanRZam1FL2lobDF6SVd4czhSeGxlc2JhNnlvcm5Ybmd5b2l6b0U2?=
+ =?utf-8?B?MTNabWh1YlJOSFNBeUFmVStEalZqb1MzeStoMm1vR1k5ZWRYaVNiKzI5TCt1?=
+ =?utf-8?B?SlZjOEJJZHBreWNsSlM4M1VJQmQrdHZ4K1F1bGp6Q2xSSXh1TmhJZzJJbzdM?=
+ =?utf-8?B?TmozRkFxR0FQTURNQ2ZhSnk4Q3pyK2FSUkthY2YwSCsyRkRVcll3SXJDNjI0?=
+ =?utf-8?B?dFQzMk9oQjJxQ2RKV1ArbmpaSEtuRTM2UXkrZXNCcEhEMld0SUZNVUp0L3lr?=
+ =?utf-8?B?ZS80YkpaNmkxYkVLRTZiVXhlNUgrTC9QTXdRS0FqZzRjeThFMXg2RnBYZ3E1?=
+ =?utf-8?B?UXhPZ3hMUE5BRG1SaUp0SlJJSTNqaHY4eUtJZ2ZoR2JuTTVMd1crM0lJSmw4?=
+ =?utf-8?B?dlFXTWRrWlBEdzBiWThMem54ZFZnOS91Uk5taVF5cUZmSDBFVlRpQ0xHbGpu?=
+ =?utf-8?B?azgyT3hzSThNMkVFRVlPa2loNVVJM2JUK3BRTXRNck5QcEdkLzllb1hRZmdM?=
+ =?utf-8?B?YlZBcm91TFBvcitUdHlpRzVHNkxaTDgxZHlYcWt3MWU1RjI4UWIwbmdMOXFu?=
+ =?utf-8?B?L0hNQWQrMTM3bEl4eTcyazZOSU0xZFpFSmR0YjJNTmQ3VS9aWmZyYVlpcVVl?=
+ =?utf-8?B?SmNhbk50SVZtTjhFek1jVXBROFhKbmNLMHBLU2tMMVVpSnNxdEJlN3l5d013?=
+ =?utf-8?B?ZTlNV0tHcXNTZUt6aU5BT1JWcmZiODZUOUNndGZBZzFQV1lDZDkyUCt0TzZK?=
+ =?utf-8?B?Wm5DUzQyQzhZc3VhZW5ib1BUWHN0dGVoaHh1MU81bjQ4dTBnMVBjOW8yZ3pF?=
+ =?utf-8?B?S0U0QzZFSWVUMUNKbno3alJZRENKSCsvMzdoblJwL2M2aXV5ZnY3WDREYURn?=
+ =?utf-8?B?UzJrT0g1d1oxNFlQUXVVQnRhL0ZWTGZ5TkNmeGMveGU2a0hjSkltYkFwSjVR?=
+ =?utf-8?B?aXZVdlZHYjRaLzVUSndteGFRTmtyUUdOeHMyeCtlQkR0dEhPa0tYU1ZONFRm?=
+ =?utf-8?B?TWZOT3BFNnFmT21YWXFhNHdLRURFejlicG9mZURWUGxQaTA5Q0pNbGR4cThN?=
+ =?utf-8?B?eXg4Vldvam9SemtRRzhaTmJwWE1USWt0NjJUTmc1M09wQTZFN205RUZJdDNK?=
+ =?utf-8?B?c2Q0UkhpTzRZd2V3WW00OVNzN1NFcFJEZTV4ejQ4OE85Y0owdG1BRVlCNld2?=
+ =?utf-8?B?L1M3cy8reXExU0MvMFd2c053bjhlSVk5VzZXUEMxZzZ1dzBkUGozYW5zUU5x?=
+ =?utf-8?B?Y1VwV04waTN1VGEyZU9nVzlqRjA1Uzlja2RhdEttQ3BiSzhzbjlkVXFncUVV?=
+ =?utf-8?B?NWc4VGJEV2R6ay8xUGhFU0grSHhpYWRjcFFScEVtNzVDUjlNVC80OGRKcUpp?=
+ =?utf-8?B?Q2JuamtBV1R3WlF0R2RMRWxhK2pXYkJaTHlkNW9mOVJGWmJpZldzYUlMTnY4?=
+ =?utf-8?B?dFhKbW8vM256T0VyTWhzeVNjcGNkYW96cGI5bnVOV1BVcDR6NVhCcVY1cjdM?=
+ =?utf-8?B?NDN6aXNjYlJrQndJSllWRU5QOFFidUt2eUlnSUVSZytUMVY1dXhrSHFBOVJF?=
+ =?utf-8?B?OHlKdmE0cmdMU1MrZkNHcXlBR0duK3Z1U3JDY2ZONmxkbkZaRnJYdHBQbWM4?=
+ =?utf-8?B?cHVRbFJMaTRmUk9RanlEb3hPMXd3VjY2VnVEdzh4eGE1TGtNUlgwZS9ZY0xH?=
+ =?utf-8?B?TWsxM2NDaE5DdXQ3ckQxckIrNU1MeGlFL0ZyK2svYmk4WGNDR1BtYUE2Y001?=
+ =?utf-8?B?M00waHB5K2RadjlQUThZZnFlU1c2TnVwRFJXNWd6ODlRTGdWejN1dWZ5SFVr?=
+ =?utf-8?B?bVdmZjFzWEUzSk1KZjhqUisvbGJxTGVjaUJHV0FzQXlWOEFockRsZWtsVS9q?=
+ =?utf-8?B?QjBWRUp1dERaWEhYMnVnTVZib3dVSjFiaG5hRWpFNUwvWHVlSG1UUk5tMysv?=
+ =?utf-8?B?RStRVDVWSFJTbWw3YWR4aVIrQy9PZVRDbUYzS0hJY2JXRFQwcUFwRVpWak5H?=
+ =?utf-8?B?bzdpWlNmVFRiMCtzRUc0aWNUeE81ckYyZk1wVnFLeGRsMHl2Q1llZXNEZ0JU?=
+ =?utf-8?B?VkpUbnJNaG1uOXBENFdiSVZWK205WkZrcjhISmdTZkZDclU2Q2NqQmdNdlJS?=
+ =?utf-8?B?SGtuYlQzbHJacWRDaFMwbkRlWVkwRllPS1AzTGN6MVVKdXNpS1ZZNUxHZjNy?=
+ =?utf-8?Q?AMBMG9ueA66w63XxYVUMCf4rc5rEs82zE1PS5sKna6omz?=
+X-MS-Exchange-AntiSpam-MessageData-1: 4QZFHe+eBwQZoA==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce1f027f-2260-4116-9562-08df5f12ba1d
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea2d31be-68d6-4376-da30-08df5f12be10
 X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:30:14.9983
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 03:30:21.5560
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9R7DdE9JpZh1FMoA18ETLKdyiHkKL52EWj31DX8HUJztVPMaqwefy9clxb3+ZeTDIiprVxeuqyUsblSNOljQ0Q==
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZVWIGaxNRKSVMRUYq+TL8SCnANX+WCViP88ekBPs2rPZItuhawdvcMG33WFH5GrHYjbAXSPKARfclNWvyG/c4w==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPF9E4583E15
 
-Recent versions of bindgen mark a couple of functions `const`. Update
-the bindings with the latest generated code.
+Several Nova firmware ABI structs contain C unions generated by bindgen,
+making them unable to use Zerocopy's `IntoBytes` derive. The
+`kernel::transmute` module did allow us to provide an unsafe
+implementation for it, but Zerocopy does not.
 
+Enabling `zerocopy_derive_union_into_bytes` is the only way to switch
+these types (and the code using them in Nova) to Zerocopy. The reason
+why it is not the default is that the rules for unions are not
+formalized yet, but it is believed to be sound on all current Rust
+toolchains, and is actually safer than manually implementing the traits
+since the derive macros at least statically ensure that the types have a
+safe layout (no padding and variants of equal size).
+
+Thus, enable `zerocopy_derive_union_into_bytes` on nova-core so we can
+complete its conversion to Zerocopy and remove all the unsafe
+implementations of `FromBytes`/`AsBytes`.
+
+Link: https://github.com/Rust-for-Linux/linux/issues/1241
 Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/Makefile | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-index 90243331ef9b..a40b9faf5ae9 100644
---- a/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-+++ b/drivers/gpu/nova-core/gsp/fw/r000_00/bindings.rs
-@@ -38,12 +38,12 @@ pub const fn new() -> Self {
-         __BindgenUnionField(::core::marker::PhantomData)
-     }
-     #[inline]
--    pub unsafe fn as_ref(&self) -> &T {
--        ::core::mem::transmute(self)
-+    pub const unsafe fn as_ref(&self) -> &T {
-+        unsafe { ::core::mem::transmute(self) }
-     }
-     #[inline]
--    pub unsafe fn as_mut(&mut self) -> &mut T {
--        ::core::mem::transmute(self)
-+    pub const unsafe fn as_mut(&mut self) -> &mut T {
-+        unsafe { ::core::mem::transmute(self) }
-     }
- }
- impl<T> ::core::default::Default for __BindgenUnionField<T> {
+diff --git a/drivers/gpu/Makefile b/drivers/gpu/Makefile
+index e372fc02139f..aedd16a00a50 100644
+--- a/drivers/gpu/Makefile
++++ b/drivers/gpu/Makefile
+@@ -57,8 +57,10 @@ $(obj)/nova-core/nova_core_exports.o: private cmd_gensymtypes_c = \
+ 		$(obj)/nova-core/nova_core.o
+ endif
+ 
+-# Output nova-core's crate metadata for use by nova-drm at compile time.
++# Output nova-core's crate metadata for use by nova-drm at compile time, and
++# allow deriving zerocopy's `IntoBytes` on `#[repr(C)]` unions in GSP bindings.
+ RUSTFLAGS_nova-core/nova_core.o += \
++	--cfg zerocopy_derive_union_into_bytes \
+ 	--emit=metadata=$(objtree)/$(obj)/nova-core/libnova_core.rmeta
+ 
+ # Allow nova-drm to import nova-core's types.
 
 -- 
 2.56.1
