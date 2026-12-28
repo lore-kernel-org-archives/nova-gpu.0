@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468219;
-	b=EYCXKgZ+GSoImFbwexGzGfA88/VQik6tAVLqxVLJKqDKsTemsTQvOCAdaJcUBZv3+a/7
-	 8mMvceiyfjNpJI4RRPJSA7XJJ3UoH6ZTclIarR+oQs17m8HHfpuwGNrkZYPNA8ZGtgLmF
-	 a8jANafRT0+AW/LMjQnpS/K9X4HllxqxjncwmXnR8wlT0rtdUDSnaC4LSzhH2NDzv6GOX
-	 0G28yIuRnD6vDUZdudztgWwVnV0IcHP+tVrhyCXouHmpwJ+DbvP5aKd19y2MkEdWU9p7m
-	 0Z7460GoEcN7xeZxigcV+XWxfcHGeKoZm4yDQNRLpAtniu9GpOeNwfFoOZGYkJYVj5Q==
+	t=1798468495;
+	b=x2iCVTcmuKQTyrSHmpAQgWnlWLtUbH9Iy02GY741YLhZELtgknrXYF1pF9cW64bfm6jj
+	 KhpLPyLY7IQNuODiw4cyfXiRmwcMw3K/NihqfQjhAetqC7TEZhiKvDkTg7NJjhzC2fCxO
+	 ZrbbxBBZZnWch9cstaAC5a2tGWFcXnsRoh47e/q2XO0vSBzxzqfO2lYxYaM16+g4DKO+w
+	 0To15cEtgIFZnJDZp6AWEaFHx2WCqp3kw/SmQHOx7bYxu+8ca73kni9gWzNKr3tbSmpkL
+	 B21H8/b1GvvOK9Ap3dkR8koshOnUi812A+V75b3JI3AzCuu9hlTfJx+Ih8hizhe4O5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468495;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LdQsdReSQQ3TGjPP3bwemwlL7rhIExZ4lYM4eh2E7FA=;
-	b=gD4f/4e84rfhKhTbzeRWpYxtNAxY6oR13vLqC2OqcfREoV9l1aNdz7IjDvpvYadE59Gj
-	 m6wP3E8vChZbRoTPHYxKVfNNZBsKP4Bo8LsC/eXUUQB0ERwDaq0CFb0jyNjIk7zAgmW6h
-	 naaCzThLzdxRe5qC22X2Nw+WqZuQhFNrHk862Pxq1gu0532yYue5n6UKH4Pvpb29Eb0P6
-	 RE7pzu2ULmcstfLRp1SUH0KyTHvzglqS69OXAroY0zbVpX6K4A4Q1lmO2aJK5j1NwDxA5
-	 enT5UvPuXtvZ+WOM5k3zD82anj/ltOqOI4G/Soe30g48s9xP3GiB/Ki3XG00n9D8oRQ==
+	bh=zvM+BVk8FN04AGHVb49tIo32sTXGezuYJVpUYZw75EI=;
+	b=CI4GfMzOimc/mqp7pRa102eCVcuEr78Xk6kVyga+yA24KUCWVP9VvT9Rw26I0fbfj1dE
+	 2rfMMnAkjI76ZFNcvHSBKtj9XoDtK7BEmwEvfqxYbanC+9b8saHYJQzfQ6YexIGuU66lY
+	 JO1xPe3GaNuuHNmG1pgS/QcT+zr61OG/9L+aMe+hxQItOZneNVQkqKFGJWTdGcbomHDhk
+	 ZZLEcL+WGkdutRFcoyyB9Z6Etr3IUwIxVwcRoC/5Q0vmuDS8r0fsy4w2j7Xx2vm/UiSrM
+	 4ULD1o/RKyXHeBuO+XDGNQgq94QSbSij5uWdAmdNX4eOdsU7wwi1wtrJ0Q0EnLxrj/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2ajA7iV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8ZzsPVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333CC606A697
-	for <nova-gpu@lists.linux.dev>; Mon, 28 Dec 2026 14:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504D2606A683
+	for <nova-gpu@lists.linux.dev>; Mon, 28 Dec 2026 14:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2ajA7iV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572E51F000D9;
-	Mon, 28 Dec 2026 14:30:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8ZzsPVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633F01F000DB;
+	Mon, 28 Dec 2026 14:34:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798468218;
-	bh=LdQsdReSQQ3TGjPP3bwemwlL7rhIExZ4lYM4eh2E7FA=;
+	s=k20260515; t=1798468494;
+	bh=zvM+BVk8FN04AGHVb49tIo32sTXGezuYJVpUYZw75EI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z2ajA7iVYb+cOTvyAYki7nt2FI+W4bJEbx4jmocaS113o737vOxmn24W10tKmOF7A
-	 jKfhJXaqvND8UyQLuRqqQJLtBIasemYzpPwm6wIgQjagmuP6bXMBsR67yybZqX358h
-	 H42E25yIflH57k0mKrmqhb9m4Ec36f5PkgL4X91Ovof/ZZ6ZvYqJ8xRPO037+yuQ7Y
-	 /w5NYAUbKGLU8ZYMOgdwB8/ARTRj5B2oJMJiLbFFEgXYGld8joQ154/tKyyxXqFxxi
-	 y6FQCekg/Nm+lp6oR8qWwAwK8fUy9RZqYUcT8RQcJoY0mggYBie7ZOJP+TdybxfUeu
-	 g+DG902ikxZxA==
-Message-ID: <sashiko-outbox-290530@kernel.org>
+	b=c8ZzsPVU2JwnCIn6wWTraccxyf60snN4mL56OOrIRy3twKMYtwzHsdzteWWktq8+J
+	 X+JRD9xYhwKlHKozgq5xK70Wk7ojHJm+7XyVJTXIAVBucRQeqhFD4dQDHCbgWhwH/A
+	 EpLKrGXBWUdkve5oL97X6LMtmckHqwcL8oWijqAIiEtOhumvcroaCavyal2D/yKMLd
+	 WU39FDKyXstWUT7yuBt//xEleb6reQA5HOG3o6OAYrFvKsD8ZGI4KibKmKMXCp08XV
+	 SdC6o+55hOpiE3O/yZU7Y3O1Z5NLbgJEvvaV7/KR1Mh+1xi74XLWh1eHHsfgdcB4Zd
+	 yPmAdRwhP5Q8Q==
+Message-ID: <sashiko-outbox-290537@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] gpu: nova-core: fsp: separate command status from
- transport errors
+Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boost clocks when booting
+ GSP-RM on FSP architectures
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.org>, "Alice
  Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona
@@ -51,9 +51,9 @@ To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich" <dakr@kernel.o
 Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur
  Tabi" <ttabi@nvidia.com>, "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi
  Wang" <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-gb-clk-boost-v1-3-d420211c3024@nvidia.com>
+In-Reply-To: <20261228-gb-clk-boost-v1-5-d420211c3024@nvidia.com>
 References: <20261228-gb-clk-boost-v1-0-d420211c3024@nvidia.com>
- <20261228-gb-clk-boost-v1-3-d420211c3024@nvidia.com>
+ <20261228-gb-clk-boost-v1-5-d420211c3024@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: nova-gpu@lists.linux.dev
@@ -65,73 +65,54 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 14:30:17 +0000
+Date: Mon, 28 Dec 2026 14:34:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] gpu: nova-core: send_sync_fsp() doc comment contradicts error
-  handling
+- [Medium] nova-core: Gh100::boot() arms unload_guard before enabling
+  FSP clock boost
 --
 
-commit 1b9dd1228c270790686d46c31613d66fe52cf6f0
+commit 4567cda3cee17ea32e20f58f8a1b4030d2eb25db
 Author: Alexandre Courbot <acourbot@nvidia.com>
 
-gpu: nova-core: fsp: separate command status from transport errors
+gpu: nova-core: gsp: boost clocks when booting GSP-RM on FSP architectures
 
-This commit splits Fsp::send_sync_fsp() into send_sync_fsp_status(), which
-returns the FSP command error code in an inner Result separate from
-transport and malformed-response errors, and a send_sync_fsp() wrapper
-that logs and converts command errors to EIO.
+This commit queries FSP for clock boost support, advertises it in GSP_INIT,
+enables clock boost before booting GSP-FMC on Hopper/Blackwell, and
+disables it during unload.
 
-> diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
-> index 44cac2013ad35..ecc45cffb3de5 100644
-> --- a/drivers/gpu/nova-core/fsp.rs
-> +++ b/drivers/gpu/nova-core/fsp.rs
+> diff --git a/drivers/gpu/nova-core/gsp/hal/gh100.rs b/drivers/gpu/nova-co=
+re/gsp/hal/gh100.rs
+> index ef908649b3fd9..df7ac8efedcfa 100644
+> --- a/drivers/gpu/nova-core/gsp/hal/gh100.rs
+> +++ b/drivers/gpu/nova-core/gsp/hal/gh100.rs
 
 [ ... ]
 
-> @@ -475,16 +481,29 @@ fn send_sync_fsp<M>(&mut self, dev: &device::Device=
-, msg: &M) -> Result<KVec<u8>
->          }
+> @@ -172,6 +184,7 @@ fn boot<'gpu>(
 > =20
->          if error_code !=3D 0 {
-> +            return Ok(Err(error_code));
-> +        }
-> +
-> +        Ok(Ok(response_buf))
-> +    }
-> +
-> +    /// Sends a message to FSP and waits for the response.
-> +    ///
-> +    /// Returns the full response buffer on success. Transport errors ar=
-e logged and folded into
-> +    /// `EIO`.
-> +    fn send_sync_fsp<M>(&mut self, dev: &device::Device, msg: &M) -> Res=
-ult<KVec<u8>>
-> +    where
-> +        M: MessageToFsp,
-> +    {
-> +        self.send_sync_fsp_status(dev, msg)?.map_err(|error_code| {
->              dev_err!(
->                  dev,
->                  "NVDM command {:?} failed with error {:#x}\n",
->                  M::NVDM_TYPE,
->                  error_code
->              );
-> -            return Err(EIO);
-> -        }
-> -
-> -        Ok(response_buf)
-> +            EIO
-> +        })
->      }
+>          let fsp =3D unload_guard.1.fsp.as_mut().ok_or(ENODEV)?;
+> =20
+> +        fsp.send_clock_boost(dev, ClockBoostState::Enabled)?;
+>          fsp.boot_fmc(dev, &fb_sizes, &args)?;
 
-[Severity: Low]
-Should this doc comment say FSP command errors rather than transport
-errors?  send_sync_fsp() propagates transport errors from
-send_sync_fsp_status() unchanged via ?, while map_err() logs and folds
-only the inner FSP command error code into EIO.
+[Severity: Medium]
+Should unload_guard be armed after send_clock_boost(Enabled) succeeds?
+
+Because unload_guard is already active here, an error from
+send_clock_boost() drops the guard and runs FspUnloadBundle::run() even
+though clock boost was never enabled and boot_fmc() was never called.
+
+FspUnloadBundle::run() then polls for GSP halt and sends an unpaired
+ClockBoostState::Disabled command, since send_clock_boost() only checks
+clock_boost_supported().  After a timeout in Falcon::recv_msg(), that
+overwrites FSP EMEM at offset 0 and adds another 2-second stall.
+
+Extracting ctx.fsp and enabling clock boost before constructing
+unload_guard would avoid running the unload path on this failure while
+keeping the same drop order relative to args.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-gb-clk-boo=
-st-v1-0-d420211c3024@nvidia.com?part=3D3
+st-v1-0-d420211c3024@nvidia.com?part=3D5
