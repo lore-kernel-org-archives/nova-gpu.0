@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.40
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798456157;
-	b=U+RUrxBFj+BdfIboFrDrUdQCjrOqo42gn3y3cHqnGC1hmVq7SjuGBYSIi1IVagiQleox
-	 JgRjMOKfa6wOLw+3NHREipfd6jcXPN1gGBELRY5KUM/i+woi25tGsOzV5K3+aPARgVamw
-	 QwI4rqXcK4zVJEz3D/4T4wSTo34UocDqQoFvLS2YXngPvomMK6iwhEFrrilqtAUHLxX3G
-	 qQyFu9+U+lQwrpHUxenhuhc5fYXTGH7Q7tG45OcVH8OCv1J5JWlCSIPIUIe+icPPHtiLd
-	 zIE71PsbttGJxtIVKo7CimmAxxdp0+QEok7CamGX+MGBzLq7JF+lTE53UvFb9VXqY2Q==
+	t=1798456162;
+	b=nvfbzdF7qMV+LITTPn/88DWRQ4M47ORyxB4mp9Ei8gG5OEkXhBjXFLH6zF6N7ZeCG+xg
+	 HuwAIiStRHY1/fjWwG/7Y/klVpNxH51QIl4AxIfd/GCUPw/HYm0VO4XtcMYC5efauKHpb
+	 An0g4a6uQmp2Hzlz0bvnM7EcllrIDCqHGudHZ3C7RcdVc514U31aip5m8qQzmS5hNewpj
+	 MP3vc1RnmJkwhaOHYgq48eLl/DmXQ5bXQU7jIeowsJCwd6kR28RVyAjEQC65SRDNva7Ue
+	 9ieMppgKVCVm+3wH7z/YRzv9PgsM7KbvnOLtlXTZ4dZtf76SINFhxYrxA9WXCRrtIOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456162;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
@@ -26,75 +26,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rlQHt6laqBajmnOAvCr1Ki6WuN8u4rKMimfwq0d3tHE=;
-	b=UAZTTwESTXIYlo4ygaMGfUKaD6OfU8+BTFYcxzZXMrPP68BFOAJuO3UEvXzZp6hXP5ID
-	 /qYJGsuy8KP2Y5uhA8lpIXUsT6idMuHg0RYnq/Wca/n+w9UWMj9gFObty1kHgle1SrOi/
-	 Db1C+rVNzqN98hnA489AAzijifiYKp+Z5QRb1J6oEgpcJ9tLNyjPqbcJu2AxhmpjEN/ze
-	 evNwiVHU8Sv9peeY1jKRl4bmU3mBC/K4ZV5so86GZScqE9gkiODDzZgJJW0eSFZHadHhi
-	 2pwULyxQbZx9onmwtgMwdjjF/L0a3rvJQ7lC93JPpoWRSVGM/hWHaG7aO7+R/E+8jTg==
+	bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
+	b=i2S/mSvVCOLSkoKpNXwAH50zDnDJr/t9WWrthUoW4NCkR3COEHANoB2Mo40ZyYvX8rzx
+	 U6GnKYH+gCEu6jzuss2ITkbJ8iHkmTIRNl3dQ2JGXL4o21U4ag9huflLeD3FJmHGjuaRC
+	 0p17haVvrUyYn53gjV6UluIxaz4KwzTX7zveG5iDBoPBof+xbs5T6Ih8MfosbQhaulkZ2
+	 zxhAC4kQUTy1y6zzdvRy/8yDzGGhL4DDH5JQ1l+z2cR8vc0ivdgpz4ztFvy3jnP8Pfs+g
+	 Fm+e1PL42m3KRUsdc1yYX67CXPrPpP/FToXLztd7/5YC+A4tCghZZM2aArCZ1fRSXDQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WmWEPa4p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.40
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012040.outbound.protection.outlook.com [40.93.195.40])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LZjTkLef;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.6
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010006.outbound.protection.outlook.com [52.101.56.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDDB606A68D
-	for <nova-gpu@lists.linux.dev>; Mon, 28 Dec 2026 11:09:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BDDB606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E3D606A6A1
+	for <nova-gpu@lists.linux.dev>; Mon, 28 Dec 2026 11:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67E3D606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WmWEPa4p
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LZjTkLef
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MQX2BoJF73LpdokoNcKcBBR5oWZioXhqoiWKjvAZnOslF1vcSaHbcSOFdweQU+IPK/Bt0cGlRO3+blTVQtqkX7GfGffcijXCwZ6bxVn8lTW0nu80j+amifN69JrObkGICviqvA884SiHBNbnCjP2/h3GSD83U5CD2Vx0ThJQzVRFftsEL0/savg7xlP/azA19FlJwP9EFmcDv1iI8cMRPAu6fb+4SLOu8GQcmPHepzPm9/aR7pbiVllWernQbzSAF/ZNM7CuTZ5CvvoQiftkgQLr8TRrKZSld6cO5e1/j07NMPA71qVT+LW20DgmcHuUGG3WirygJMN3zDlR7/+EDg==
+ b=lzoQnTxirJcmOFycbQzodob7c4HjtdVm4aZOLcPoz3ks4VH+Qo3jNUL7g0VJs18o7OTDcJNjjy/EhMXfH6lDN1v+LfBhlYZ4gIDBGzaex4Sj1HpZwAO6G+1OyBq6AJ3vBbHBnOhwYEks6A09ADDriBIRL/2qkOwaHBN6MbW34yiGwQ0te7uQ+ka4gZulbH8x3tu1RAcbP160Jh8aPnF/YJwfGaw9w58/3TulPNMgVJxnEvMCazyfWKxPwPAPNylGYLIjY/e24/C8PD/EwxK2YkJunsLD5ba2rnTmWlrmNUgjGsXYrfLbypW0ooCpsxxc9avvVEVrQhTxNB/FidrF4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rlQHt6laqBajmnOAvCr1Ki6WuN8u4rKMimfwq0d3tHE=;
- b=bakN+jGOzHI9j1YvAF3AwUP4VY+ZynDUAKEN1Li8MXyRn6LniUK3UOICGnPpZNtLs/Nf208bR+lr62Pzj03gwItBVrP+6lArBbzWCRovoqKs4t5XuBGm5YMTf8FB2p56no6NEPaUUogqFoAD3pkzR4ZSHPOgOJwa3jQTMZ3zLcZbfaM3I6snyAD5h60Il/7uBF4M2TAehr1iisyVvxvEQxLuSid5XRGv0XW9oRAaQw6Tc/uN9xng9kmUwDhthhEG66zklsmEofovp1nwlcZiYmUywgPSh5PdhlIUFdnIXrgwfzEuByXzqVA+kL+7AUkFNXrXPR4xJQKSAR6ABFHaHg==
+ bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
+ b=Q3uvrjCzlAJKTCxmP8gZAAkbto4Y8pQ9TT/xprw2zssSikrFBnXe1HXZuaRXAMdnMfuNnnYoTpDzjs4lEuDjoF1XFcDb1t9NvemzBItrk9jbAYbJmtMDXeGwEDcNRrC6Ew/7ul4mP+UP808dWsOOoJ9lo6+bYcgrHDkEJ18mVF9/lzzl1hMvSkOTxnn1cLWYaVXq67x85jWwQnTYxAs1iLdXihXnksthRNEEdGbeNqUKjJtA4ac4TByziVa+vd2qQyfVgjsqAEuz3wQ9gC2zGwi43EStTYgPZcoZE22JvurVhFti9q6oiWHhSf5Nru/RZjLd4+GfzX+vtLal5HUZ9g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rlQHt6laqBajmnOAvCr1Ki6WuN8u4rKMimfwq0d3tHE=;
- b=WmWEPa4pIUjuJA+6vGWz8AQl2bIC+f15A+JSBN+jjaqLCcboa0LYJE3xXdVY2L60Ir6mMCS+6pPrsMRhb0z0UOSATyWykoNybMmpRp0p8UkhnYFY1dnRc2cdwPdWR4WxMrtz+5iXUgS9rq7KKEHZH9cZgOiuar8loatT/IrE92ccY3Priqvid51GjcUHnw4dmd1qfOrBiQ1CQ00AoYHpryRqtL8caKmuggiGfTVyFCHIkuyJF53oP7QA/m7gEPpyBgsI9MjOxrhCfqtZvid3ooQF02byFZPEd4tJWz1Y5ZAiVE7yKLlyYnqQGh0Mn5Y0utvqvgUMfxLigm/QFonH7g==
-Received: from BN0PR04CA0148.namprd04.prod.outlook.com (2603:10b6:408:ed::33)
- by MN0PR12MB5715.namprd12.prod.outlook.com (2603:10b6:208:372::11) with
+ bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
+ b=LZjTkLef+X9HmCy926aM1Wu7vkhV8kUXSqLZY3Wb1C7WT6+8oAX3pfyg5gy0Z525NvnnI22nA2yHuTQMBMM0rto6Ad5/+VBiHpdgb4XYL4l+xJmX73R/noeePUg517Kb0Yn5/4HM125uYN9hkPfvB058GPt9MP/mXbmqEkjGigkUObBvb7KX6sb+jdctP0WqzoxUSPSPcPcn7zS/Z5GZaWHxPtPlNMQaYxIash7f+SulX9ULHPeJvzNtKsyzWUwxuXxdWdDi7mPWQxE6UFcQ/qy1YEb6rp/1u6KGNNbklrWhZptM58morprOku8NpK6DLwFy8zAH50GNj6FyLTyN9A==
+Received: from BL1PR13CA0119.namprd13.prod.outlook.com (2603:10b6:208:2b9::34)
+ by SJ0PR12MB8092.namprd12.prod.outlook.com (2603:10b6:a03:4ee::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Mon, 28 Dec
- 2026 11:09:11 +0000
-Received: from LV8PEPF0000005C.namprd02.prod.outlook.com
- (2603:10b6:408:ed:cafe::a1) by BN0PR04CA0148.outlook.office365.com
- (2603:10b6:408:ed::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 11:09:11 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 11:09:13 +0000
+Received: from BN7PEPF000000A0.namprd04.prod.outlook.com
+ (2603:10b6:208:2b9:cafe::37) by BL1PR13CA0119.outlook.office365.com
+ (2603:10b6:208:2b9::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Mon, 28
+ Dec 2026 11:09:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- LV8PEPF0000005C.mail.protection.outlook.com (10.167.245.132) with Microsoft
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN7PEPF000000A0.mail.protection.outlook.com (10.167.248.152) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 11:09:11 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
- 2026 03:08:55 -0800
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 03:09:00 -0800
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail204.nvidia.com
+ (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
- 2026 03:08:51 -0800
+ 2026 03:08:59 -0800
 Received: from inno-dell.home (10.127.8.9) by mail.nvidia.com (10.129.68.9)
  with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 28
- Dec 2026 03:08:45 -0800
+ Dec 2026 03:08:54 -0800
 From: Zhi Wang <zhiw@nvidia.com>
 To: <dakr@kernel.org>, <acourbot@nvidia.com>
 CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
@@ -104,9 +104,9 @@ CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
 	<ecourtney@nvidia.com>, <apopple@nvidia.com>, <nova-gpu@lists.linux.dev>,
 	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, Zhi Wang
 	<zhiw@nvidia.com>
-Subject: [PATCH 3/4] gpu: nova-core: fwsec: check command descriptor sizes at build time
-Date: Mon, 28 Dec 2026 13:08:17 +0200
-Message-ID: <20261228110818.3098203-4-zhiw@nvidia.com>
+Subject: [PATCH 4/4] gpu: nova-core: firmware: factor out FirmwareObject::from_slice()
+Date: Mon, 28 Dec 2026 13:08:18 +0200
+Message-ID: <20261228110818.3098203-5-zhiw@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228110818.3098203-1-zhiw@nvidia.com>
 References: <20261228110818.3098203-1-zhiw@nvidia.com>
@@ -124,64 +124,146 @@ Content-Type: text/plain
 X-NV-OnPremToCloud: ExternallySecured
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005C:EE_|MN0PR12MB5715:EE_
-X-MS-Office365-Filtering-Correlation-Id: 00d710a5-a3c5-4848-19a7-08df64d3003a
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A0:EE_|SJ0PR12MB8092:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4c72e09c-10c1-4999-d8e2-08df64d3009a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|82310400026|376014|1800799024|7416014|23010399003|36860700016|11063799006|56012099006|18002099003|22082099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022075727099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|376014|7416014|261223233116899003|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261021121427099003|261021123027099003|261022075727099003|261028144727099003|261026140227099003|261022115727099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	0OxWOpGJp3EIFOruRY3dnvTY2nMaEAfPo+G50IyfRSupev+s3RLqvpodQXZOeWLomQdXR+fVHdhNs2j443ao9KF/Tlr+IE45MGUCbyeyQctluWcfiAILyVXGEFy1HXRIKY9elEsUexyJT2iHoXoiLYC6h1H6FVNvMO6Mjf1rqe9oHz4A59lYe+GkTGu31b6+qYbGRYCrY6VLM7BhCaL2MHSLszgH3ENKq/H+qbxXVss/97jk7NSiQ3/KBBNZdN6BD5uyqkR7MQFecTiPy8Uq703sMWwCAFUFKhip+IhTrIgLPF50AMdh+X1dOwW+1WL/Svv+fSjebcfYhIVRcCxYpYFDVj8G7Iy5nRv7K7prXYgRDGzQBpPU11hRa3+IMkdhnLgpG/qJxf5Ju9lYd8fDuy3vQTzsQhq6xSYAhOa9DtvjUWuj97x1E9JzSwStSnuNWsXWfId+/77a29z/C/Exqgl3PUkr15l0tBhTetaV/lM0lcf+D16ZWsxogsNdOPK3lpPIfm+ewblPBiudcHN+ifGIYeOEE5+4jTxUijBcXQxPh3TYP9H8Uin+QeurZ9zF9PkukaWX0a0oNZbfod5VfGR6uezHFCtn/z6OS4G8I6TDhyvNZslVwAvF6tSDItd0ZKjsGKtba6nk8xDRjCvrI8nQhZqqY03pE5eghLuqaBkz1fZgiyidCRzkk1Rn1fqxPMy9IbXxAekxUPbxQatVYA==
+	dgqcnaCG5YvHuLYjs/w7Y0u6A30BXL2JhrpzVWf9ZEnvOGqSoPOEfQTA/WmdWT/y2zjDXCka+tjFF0xcWW8GTTB0xVBDH0rRiXAW9pDqe1yG6KOIeak7tb9nvX+0k0GWD1dxx37iyJJxTcx7yRAduNdp3/NRmMpBBSSS451Rg2EBICk+mZc9NygPIouffHVTgFYS5Nvch/I5qE0yug07Vq1XjiqayXpvL/QD0/On4N4gUqNh88/FGYXb7CkDKTWioafkRDXf7lu20XSk87VJ237yvuc2qFeim8I6gB0T5Zj1Wsea6l/LJlIDIOMsYa+zxivZVL/ktT5iVsJ8qMWvGcjP3TgTPoHvK9X769qPNgXFSUpS2qxRyqZrzbeJB6ddtVuURe8N2VEq6EZdECNIzrxTMSUJ6YX7rHCvgbiGtkfK1JE3HlUTFTqMSyFx/iNNqnZewyejyp5yxBIAW1UQxNoldNkHB/fKeamQ5jMiFtPecLDE2wDdSPj6JEHNxNxMvmrCHMr5XIZBHvSpBS36Zopl1dQg3Oe+Rw65EXkMSHeaDJ/TiIjCBnEvAJVos2QC+ATOL29XI3ozFLP/UpgnU/Y7Uv2AmC5+ibuNptp26WiBDbJgtmgGgR/H2SMa5+tdZSAqp3AEwGPIzMZ/o3kKnQE6jGdA3vJt1foe8KFsFhEPeU4lbUCa+zq0xbiPebdeDBWpoFxj9McliSolDYrrBg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(261223233116899003)(82310400026)(376014)(1800799024)(7416014)(23010399003)(36860700016)(11063799006)(56012099006)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(261223233116899003)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261022115727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	aNAmTOygzkvc5FFQ+LIhJ4u3XWqODEHf2mOPlXQkBmNRw3YabW7Tie7hT4bQBu/tSiWEYprzUqk5lLErLyr+aFJ91V+ldo/XW0LY65i/ASUtmSUcm1UMh+8efkgSenw/k/cyKzvLuASwBKhpIPd3UyDL/pxMRAa+Nln0J80liqTlb41YIxavrITwCxWjGeexEl1Jj/3c2mY4bLRkFzRtVPRRlMFhS1dUi0BFmdTHz87+8mTXG3VWUDwkewER0hJzRbsB4SBMzW9n6rNE4y92vFkf+GtcxeA0vyZZQwh769Y8HKobuPE7DePLgw4G4hEy09pvDUQQAwQNOMcVGUySVGNhGG1JIrHhyRO6n/MU1HavRVXUCYzokfmsEYEi540DuCqkFU9st9gzhg5dPOO6B5bEhUyZNTwPqntQdd9kn5/Ru7emcqvRrgKNZI2jnYKU
+	vaen4JeCsMeYw/8VyZJ08skUO/b1z94GEU0x7Z4yuodJ95UvfVQ6kkTpjixBm9hnK5ZGod0UU93k5KiL5X7YFNOlALPaL+OB+jhXtJo48NPIuTtRJIeEElPTUm3anAK8JXIHIGZojuC2AKucm6PTiJr9XBCqbaA2WsHVusbQd/XE/PfeFXhLRwX6q+mJNkxySCWnSzXDlfrCO5mJdn7+g4AUC92L56w+C32rp4MIXp2v3f2SytuYJJI8JWBc23YlnJtEd828qoEHDkBOZLfeuxKxSagLdwkTJdGg7hSN5oaAsvFA72b1MOXBaky2XqJ1yp+oVXHG2TAODK6Dr95DWiKsOVda6BElKjeUcOA3eGhGtmkjivB1F42cDCk6gjDw5AAGk5bDlsF+NgwWB6s1s53jGk82699rfIelEkI/X+E2WeMoH3mnfGudUHkTh/zR
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:09:11.2756
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:09:11.9121
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 00d710a5-a3c5-4848-19a7-08df64d3003a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4c72e09c-10c1-4999-d8e2-08df64d3009a
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005C.namprd02.prod.outlook.com
+	BN7PEPF000000A0.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5715
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8092
 
-Now cv!() has been introduced for checking the known size at compile time.
-Replace u32:try_from() with cv!() to make an oversized descriptor a build
-error.
+Booter and FWSEC constructors duplicate the code that copies a byte
+slice into a KVVec and wraps it in an unsigned FirmwareObject.
+
+Move the allocation and copy into FirmwareObject::from_slice().
 
 No functional change is intended.
 
 Signed-off-by: Zhi Wang <zhiw@nvidia.com>
 ---
- drivers/gpu/nova-core/firmware/fwsec.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/nova-core/firmware.rs        |  7 +++++++
+ drivers/gpu/nova-core/firmware/booter.rs | 18 ++----------------
+ drivers/gpu/nova-core/firmware/fwsec.rs  |  8 +++-----
+ 3 files changed, 12 insertions(+), 21 deletions(-)
 
+diff --git a/drivers/gpu/nova-core/firmware.rs b/drivers/gpu/nova-core/firmware.rs
+index fce7dbff4cf4..402c91c5f65b 100644
+--- a/drivers/gpu/nova-core/firmware.rs
++++ b/drivers/gpu/nova-core/firmware.rs
+@@ -237,6 +237,13 @@ impl SignedState for Signed {}
+ trait FirmwareSignature<F: FalconFirmware>: AsRef<[u8]> {}
+ 
+ impl<F: FalconFirmware> FirmwareObject<F, Unsigned> {
++    fn from_slice(data: &[u8]) -> Result<Self> {
++        let mut ucode = KVVec::new();
++        ucode.extend_from_slice(data, GFP_KERNEL)?;
++
++        Ok(Self(ucode, PhantomData))
++    }
++
+     /// Patches the firmware at offset `signature_start` with `signature`.
+     fn patch_signature<S: FirmwareSignature<F>>(
+         mut self,
+diff --git a/drivers/gpu/nova-core/firmware/booter.rs b/drivers/gpu/nova-core/firmware/booter.rs
+index cebbbb6ab90b..a589c90090d5 100644
+--- a/drivers/gpu/nova-core/firmware/booter.rs
++++ b/drivers/gpu/nova-core/firmware/booter.rs
+@@ -5,8 +5,6 @@
+ //! running on [`Sec2`], that is used on Turing/Ampere to load the GSP firmware into the GSP falcon
+ //! (and optionally unload it through a separate firmware image).
+ 
+-use core::marker::PhantomData;
+-
+ use kernel::{
+     device,
+     dma::Coherent,
+@@ -32,8 +30,7 @@
+         },
+         FirmwareObject,
+         FirmwareSignature,
+-        Signed,
+-        Unsigned, //
++        Signed, //
+     },
+     gpu::Chipset,
+ };
+@@ -71,15 +68,6 @@ pub(crate) struct BooterFirmware {
+     ucode: FirmwareObject<Self, Signed>,
+ }
+ 
+-impl FirmwareObject<BooterFirmware, Unsigned> {
+-    fn new_booter(data: &[u8]) -> Result<Self> {
+-        let mut ucode = KVVec::new();
+-        ucode.extend_from_slice(data, GFP_KERNEL)?;
+-
+-        Ok(Self(ucode, PhantomData))
+-    }
+-}
+-
+ #[derive(Copy, Clone, Debug, PartialEq)]
+ pub(crate) enum BooterKind {
+     Loader,
+@@ -127,9 +115,7 @@ pub(crate) fn new(
+             ucode_id: u8::try_from(ucode_id).map_err(|_| EINVAL)?,
+         };
+ 
+-        let ucode = tlv
+-            .get_bytes(b"BLOB")
+-            .and_then(FirmwareObject::<Self, _>::new_booter)?;
++        let ucode = FirmwareObject::<Self, _>::from_slice(tlv.get_bytes(b"BLOB")?)?;
+ 
+         // Obtain the version from the fuse register, and extract the corresponding
+         // signature.
 diff --git a/drivers/gpu/nova-core/firmware/fwsec.rs b/drivers/gpu/nova-core/firmware/fwsec.rs
-index 3f5a1e5fd9cd..059fdb37d5c3 100644
+index 059fdb37d5c3..4e04195bf288 100644
 --- a/drivers/gpu/nova-core/firmware/fwsec.rs
 +++ b/drivers/gpu/nova-core/firmware/fwsec.rs
-@@ -276,7 +276,7 @@ fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<S
+@@ -12,8 +12,6 @@
  
-             frts_cmd.read_vbios = ReadVbios {
-                 ver: 1,
--                hdr: u32::try_from(size_of::<ReadVbios>())?,
-+                hdr: cv!(size_of::<ReadVbios>()),
-                 addr: 0,
-                 size: 0,
-                 flags: 2,
-@@ -288,7 +288,7 @@ fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<S
-             {
-                 frts_cmd.frts_region = FrtsRegion {
-                     ver: 1,
--                    hdr: u32::try_from(size_of::<FrtsRegion>())?,
-+                    hdr: cv!(size_of::<FrtsRegion>()),
-                     addr: u32::try_from(frts_addr >> 12)?,
-                     size: u32::try_from(frts_size >> 12)?,
-                     ftype: NVFW_FRTS_CMD_REGION_TYPE_FB,
+ pub(crate) mod bootloader;
+ 
+-use core::marker::PhantomData;
+-
+ use kernel::{
+     device::{
+         self,
+@@ -206,8 +204,8 @@ fn boot_addr(&self) -> u32 {
+ 
+ impl FirmwareObject<FwsecFirmware, Unsigned> {
+     fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<Self> {
+-        let mut ucode = KVVec::new();
+-        ucode.extend_from_slice(data, GFP_KERNEL)?;
++        let mut image = Self::from_slice(data)?;
++        let ucode = &mut image.0;
+ 
+         let hdr_offset = desc
+             .imem_load_size()
+@@ -296,7 +294,7 @@ fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<S
+             }
+ 
+             // Return early as we found and patched the DMEMMAPPER region.
+-            return Ok(Self(ucode, PhantomData));
++            return Ok(image);
+         }
+ 
+         Err(ENOTSUPP)
 -- 
 2.56.1
 
