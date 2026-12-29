@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798535416;
-	b=ZxE35mOJzhXyJKw0eGlnvcCsgjAE99KQoMnD3ReIye7r1EiwcbMi0G6DctFYy6lbRZJN
-	 N1BwhDa9PXEXM2IhKvh9XwbHyB+TjeXtb5Xd0X+NDPEV4yqQ/GyfNst2P+zcqfWbuv9zI
-	 08tyl17Asokt+pvoo9r3+3GerR65MOw2INUe2jabJhCqNZovudcP6cpThrw0uhAZjUtjw
-	 mLX8jsWXjju58JbJLz5o3alMa46eGmrijFVQXfNQNnQM/bQEycOZ4tlGfAoH0Qi1KUX+K
-	 Bd0mP2gZa72abHVhIPh6HTMyi+M2GrwI6d69BzC3UeKWg489qmJa5PQpyvJfHCuH/0A==
+	t=1798552517;
+	b=hxK39LzlCrrTouA+r/EWhL+oB/t/y4cToIFhTu6UzI5tTCPzzko3bw+7RF7nRJNrJyRM
+	 8lpP36mTII/6s+m7XtQmyFWLSFEfTk1bkHSQNE6JSEZqE1FoIWl4aCEq85vcHmxtgi1d+
+	 z3JUS8VsvwUrj2pdgN9XMXKVAs6+Mz05Ox4Eu3ub5H0rHkbxXsXU+B+BrT8wx3j5eQeVO
+	 1EA/WEYqIl8rf2Ms9Wt+qxOBv6CIozWFz1kCQHYJiUu/IbrvzElY5Hwk9lMcTvKWroiC4
+	 GBZ8aHr2AdpwKghqwpimhc8eLpEx0HDffPy4adA+wbp+AY7sG1ehw7nfIGOz/yOwM4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552517;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -26,88 +26,95 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
-	b=Hw+AKREF5yOFdqquYN2uEfvQEqoEhUjtDxkLWZpo7WMn8YSCMhoIY/SzkeLSt+NQ8l1k
-	 sbEabJkmbCdre+JUuATAuWtE1RsUiX9Sh+AcP+HqRScE6dVLXCl/1FQG3j26FbZmjsAWs
-	 r8nZf0eghNwgNZbjkM/swpazWWX6Cwxf981PnpZzuVHMS/P2tNYo3r27hQhD4pkN1Iw01
-	 v8iQP/veHoKK/UC0Rj1QOVl92jmUoSzFXeyHlC4/jslU1mA40G3ZM2e0OatPDZF+u9aNr
-	 IKEELw60IgPGLhUYoizJzXbZ5KdlxsjUhN00KBeXFUAnTWnHLjnxA8g2UUM3vsNEECg==
+	bh=MczEKMlzwknJAn5KVMnu5nLhsIR0N+OQYdhARpcU1Jo=;
+	b=GL1EHNZzE7ChvSdqzt12Lu4aISzJJ10Mn56hEmNVhVeZE2/xvfIeLQPMBcy15LXumgSS
+	 IT4zuruW8+yDxHl1hsb+czPryAdY5O/apIy9xuadrXifmO3Y+CapGaQcFK/akfQtOPv7H
+	 o70kBVi26g5Y+vHwcbLngJ//HUPws0ZBm94wZzAmrediKkLGq9BoqiFk4XFB6BQ1uD+xj
+	 9M4IU7nTQ/OjmmIy+6FX5JlYpgAOxrf7l7NW5E1ad2YuzKixkksjJ1B+qJrUE+3D0GKen
+	 PCO06tSiMV1TpqGLc0YzKHdEXs3PssRqsVOauM3hPFsQQHEbPP0bAgIh5M+0kM0Xz7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B62OeGvQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.27
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012027.outbound.protection.outlook.com [40.107.200.27])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dvp3rHQF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.34
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010034.outbound.protection.outlook.com [52.101.56.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B338F606A682
-	for <nova-gpu@lists.linux.dev>; Tue, 29 Dec 2026 09:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B338F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED40606A335
+	for <nova-gpu@lists.linux.dev>; Tue, 29 Dec 2026 13:55:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED40606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B62OeGvQ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dvp3rHQF
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MmKpU+NMnx+J3nf8m5ZYcwnxTuyeMvZKVc7LHmjLSAEzo+hdaccmNdJ0RIwXf1kdUsj5CAsxLQjtmN3xdz3q/RpBebsnSakPI/PIdRtixjAGtwuSNtC1p2wp8wE90IsMExmRKOTyvRwB6oIf6JFwv/QAxd2e+oOVA7INjizGSwL9//k0yBgfaebCyeanphLLfJcA0qyIb4keE80atQJCJM8zAP73Na9CQvhVyqAJQN9vB4S50b2wY3J1hcg/Q0slJksHZBjtZcSt10mm4ZqeW8sLO0CEa9s99EvzVtLqABf6uggn0NYAujVtF+XY3c0vk37JsxtwBHvQOc7oytAMtA==
+ b=rBIe5CQXRfcVgYcICWYWYeakF8DJE7U7O8+/LAdJq4JbNVoWR/HgARMCWdo+Me7wjyrySBZB/A03jkcp8Rp7girTl+YhqRG1JGVhMa86lbEKOya2h1v42BAMyEasZ53ZugqEEoBy41mPzpyTIemEXisB3+v0QywZWFG6le+pDtcYYxwxWnH0tz7GhDHC7kpIF51b8PvLlVCkG2NT5oC2j4Y0+WnrPJZV2Yf929XBaavKPNh1wWFmm6ZcQTnz//nL6DrU3Ez2YqB7r2RkbIyrQfvY3MI4Oaus+zFbg9Wb2Nh4Ytw1oNXyu5WGA1Kg7pZe+sGsoEsgwbyUpvceqaGjDg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
- b=Q1ih5eqd3XiJIqVEL/AEYjtjFiJuVut2QdmuUyqTy5phqYtY2ARxeD2Z9yxme9Xf466lXDF88b6CKW4RiTKC/uCiiI3tcowjM4mv/5kkqHhRTa0I9/tL1nkiMFKvLQTh/9R5T8uotK1UBkqUg0DuJCX2mKO+IcKFTRGCsXrsoBVVjd/t1rCoMO7ufJimABImrk5fVLImSK+WuuG5GZMXdM7qG1N9ta9UcUjD0Hi5t1BZUDqZGInGXuOPyl0pFc6L+W2fPd21mkN+xeuau561rk9MgPNHlo7KchBijI4m80MxnUrncCpBQ7DxnYN/L0YPx0oRkHQVxKNYn60jkeiILQ==
+ bh=MczEKMlzwknJAn5KVMnu5nLhsIR0N+OQYdhARpcU1Jo=;
+ b=Ln/OOGD7vZuGx4UhmselBpNASffKDwkqOraHlBYmmeAh+ZK+A2LHq9VVk7CTGACKq/eM0wpLKuTwylwntqlCq9D3xWSlEN98yO+3EsYqMX7jRzjqqb5NgfBRS3+Un1qIDP2q7Mg/LAIwo/rj5ljApe24n7JzMzbxmKGFR9mQzstdyAbgsOp3OJTNzBLaC4Lx3dqp98ZjpUB829d+/Fl/9TQSRrJ7GZJpYKsIFfJ0JeqmljFgxSXrGEB4tlsywRfAsFD6bTbjpZ/fvousAHUSXotqTZFeyZJpmbM8lAmYj162m4WNnCsguQgzEZ0SnPumZzgeCYPQyClwA73x4DGGGw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
- b=B62OeGvQOO3oREmLDBcw9LDZKqfKuyVXzxhFt42X6dwA5FfitKiYafbye5an8fb2zneeOWKNA/c4POcBtGF2c3FeYXCwenutM4qDAP1c6v8GXE9tMRnuc2jehvOgTgTi0aDRvYUW3hacaaESGCbXdS0CgQFT1YRaAVuwrvHuY1K43/Pr0WV7yyJXwCWWecm7DmBdJFXkXhmWzhZRzohdfDsVQnBa1WIvl+V7GvHUDcsnflpK1N8JWFTLda94pC4DDUsK1/xBIZJj02QUhrjTQ3iDF/O1o+EBPnJjpBLqKwew2WO5J2hF0ix3/HbzUt98JrxJgQVktc/ofD0zmMwF0A==
-Received: from PH7PR02CA0020.namprd02.prod.outlook.com (2603:10b6:510:33d::28)
- by SA1PR12MB999108.namprd12.prod.outlook.com (2603:10b6:806:4a2::13) with
+ bh=MczEKMlzwknJAn5KVMnu5nLhsIR0N+OQYdhARpcU1Jo=;
+ b=Dvp3rHQFpKCGlM0uIWL01kEsXTan+KJmnvvT52SZj0vGwPlqkSnyS8wpPpRVLjvl8xHZZuwRLM2lG+Ip7gvvFP354E7k3dytp1XnGvL4PEOLM4FEIzknOtxSBTiIaHRy/gJwhDY55j8BQbm4bAIzPPA3Nroz5nBAA97Rfxj5KYoQSqnaC5EvjYlqNzvFaPVykY89Js8ifGEE6ceon+KYdriVKDha8aL6zyJV30sAkM0v2OQEFj6MuU638eYUETroJhnAVQlPS1v+G5Wu2x1EUa7whvRJ7867ppax1CxEdU+qsXC1gQwmElBjw3Akf9/149iE94JJrW9wRTP5yu4ojw==
+Received: from MW4P220CA0025.NAMP220.PROD.OUTLOOK.COM (2603:10b6:303:115::30)
+ by DM4PR12MB6374.namprd12.prod.outlook.com (2603:10b6:8:a3::18) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 09:10:10 +0000
-Received: from PH7PEPF0000000E.namprd21.prod.outlook.com
- (2603:10b6:510:33d:cafe::8) by PH7PR02CA0020.outlook.office365.com
- (2603:10b6:510:33d::28) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend
- Transport; Tue, 29 Dec 2026 09:10:10 +0000
+ 2026 13:55:08 +0000
+Received: from EA8PEPF0000000B.namprd05.prod.outlook.com
+ (2603:10b6:303:115:cafe::aa) by MW4P220CA0025.outlook.office365.com
+ (2603:10b6:303:115::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Tue, 29
+ Dec 2026 13:55:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- PH7PEPF0000000E.mail.protection.outlook.com (10.167.243.100) with Microsoft
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ EA8PEPF0000000B.mail.protection.outlook.com (10.167.249.234) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.0 via Frontend Transport; Tue, 29 Dec 2026 09:10:10 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 13:55:08 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 29 Dec
- 2026 01:10:00 -0800
-Received: from drhqmail202.nvidia.com (10.126.190.181) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ 2026 05:54:57 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 01:10:00 -0800
-Received: from inno-dell.home (10.127.8.9) by mail.nvidia.com (10.126.190.181)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Tue, 29
- Dec 2026 01:09:54 -0800
-From: Zhi Wang <zhiw@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>
-CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
-	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
-	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
-	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
-	<ecourtney@nvidia.com>, <apopple@nvidia.com>, <nova-gpu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, Zhi Wang
-	<zhiw@nvidia.com>
-Subject: [PATCH] gpu: nova-core: wait for FSP to become idle before sending a command
-Date: Tue, 29 Dec 2026 11:09:52 +0200
-Message-ID: <20261229090952.3742729-1-zhiw@nvidia.com>
-X-Mailer: git-send-email 2.56.1
+ 15.2.2562.58; Tue, 29 Dec 2026 05:54:41 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v9 00/29] Introduce NVIDIA vGPU manager
+Date: Tue, 29 Dec 2026 19:23:53 +0530
+Message-ID: <cover.1798550026.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -119,84 +126,251 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF0000000E:EE_|SA1PR12MB999108:EE_
-X-MS-Office365-Filtering-Correlation-Id: d0991d64-94a0-4246-90ec-08df658b8a2e
+X-MS-TrafficTypeDiagnostic: EA8PEPF0000000B:EE_|DM4PR12MB6374:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05f51466-0208-4b1c-c71d-08df65b35943
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|261223233116899003|7416014|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|261026121527099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|261223233116899003|376014|7416014|82310400026|23010399003|1800799024|18002099003|10067099003|261026130827099003|260925021311599003|260925022911599003|260925021911599003|261021130227099003|261021135927099003|261021121427099003|261021123027099003|261022115727099003|261026121527099003|261022113327099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261102123227099003|6133799003|5023799004|11063799006|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	dQAQmrBL6psSRwhjLlaTR/ZQ+q0T1fKZEzf8OT8eLMNuVHQ/K1crlqLu7tuYw4MQyS9H9SAefbPFAhKPQq8eW0mAdTMEjenKDCjwWr7GUVejK/HJnpFmCexbEvScoZpOxWdCSYzWKGSNknUDdNQ0H7LaN9DMjH9HzBGkwzAMci3MK9tHBpFED3ilmnqhoqf8zDf8LwOGMG79StFCQ0IyFdnn+oDIxTnSXpkoOZHk3KAZf2MyQJAYh4Qjt4d29ROFEmVDcj4IN/CHJib/sTArwWuSfoe4W/FVvslsw7q8wuksQgduCC9yzMAPg2dKcrm+LOqdTZj9gtQl8GWQb+dZUfRh4fwe0xgOeiwxmYUoBQj71QOzyRihJdQQkFac0JmMWjTQjONCKGV7HIEJvzsIvkY9HGDMIsBp/gez1iI+cICrgtE1shTj/EkaoxonIxcbRQZL166pmT1qggYAI6a6bnkV1r5wek30gHQykkqpKPjA8Wf9jAX+sxekaNq+7NhhUPLcbXVKse36zzTGy/7gKin4iRZUMA0jdSb2Sq/lQeLNPLLbQ4NmFPTo2dY2CB3gv+9NLztaotVdS0j03C2/NKCHlcOyi3fEjNMG4hZJiwh5SVf/M93bp9Ar3JVP5hshFFPwwUo7iISzKtWn66TTUFrqGoiKnC3ggBd91lxgMzi/K0JHCIk64u4pH0foYgJEGNEHTFAxjAaajDA8Q33aaA==
+	AbAQeRtclMS1Now5Y+HrITHvaZr29PVwUO7H5+fVNRszWl+lAIQ8PVGJnb9BK+kWeB68Q/vpdJRWksUyArz6dtB1pcTg7Va6dBf1DwSgJsWHg3ZqoGXlHWzYU9mM01WJQ4lJekJrorod75GD2r8NDW6GOs+/TfZCJnAe2zaXJWnVj1/2W8OuU+fsfMUYPiYcoguAajZtlW2+GK46MSYfZzku6aEZQQk1t6nv7CePFlxClF6lPlI4SV9k6Cwkd+QCUGuOuScP1gbY1wi/bBs1v9eb+qDZneEa59GHAYWwHs7KfIlYDDNoYsWfZ/g2yyC+fvsjf8BhQ7IbuEyTZdb9AHDS6eYbwpt2pYPLkkQXf7eXYnSKml1Roll2ysswUV3CYNQ7F76U0EHj11ICRmk/OWoU245wHAb4Td96V7fnMDN7ZTA96EYZQlJpaB7Etx0vyf6q4HfgjMoUDgw2FdgSGqARjTRekKMWqUjBcsf9zHbtB9UksMhfVr+akkmbkuXbJbjbFAK59eB/X/s3WW0qrChQR/+GWKWX/1ittWojl2vgiO1RYoKzMplNOOjDGpdZ15GK9INSlvJQXWD3Srfm/XMsRI1qs12dsgqCl/56RfbXSydgReZ0MDsUe+dKv+sBWhsOaIo+M0AREbhQ12BbKWBhQtBSVyWfpyygrXfLwLcY8vv08wmJG1moeSBap0xdTE1FWetOg6rSKgQ4GRZlEw==
 X-Forefront-Antispam-Report:
-	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(261223233116899003)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(261026121527099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(261223233116899003)(376014)(7416014)(82310400026)(23010399003)(1800799024)(18002099003)(10067099003)(261026130827099003)(260925021311599003)(260925022911599003)(260925021911599003)(261021130227099003)(261021135927099003)(261021121427099003)(261021123027099003)(261022115727099003)(261026121527099003)(261022113327099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261102123227099003)(6133799003)(5023799004)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	mziypH1BT116u/n1eS5r5K+QjzpyTqEEoFQo0ES2yx0VMMLFEBvwLZ6/bUG6buV5Z+myxlLkI6Q5f6gnKAl+4LuN60KJ43yQWXjXeQFBXgD2Sswwq3fVP25zaf4y99a0ZBknNM8IwvCDgXJcfOrfO0Xai/3eyepn5OHtOPSwSpaJAF2FFvrpfSr07J4TkLIFAFrN6ruoNIhXwLGGFjbDb3zrJWYgmBx+crT7NJXoNp2tCg3dI7CS/4VcpzGskyH7serbKpX/aOO2mNAnQFedk9xzoK1So3tDHFXoVxB/6mooI/cqkzRXuXfc3ELbilqS8N3XMSzSKOJ7qrW5tm5sqyJ3LvEEUM5a96ggd+Uk+pypTt3BxdohQ3oT62JI8Jm2DQcdtdtIC2oy29Ss/Io+c9Q03YGflMiBffjKDsPqowPKAp0a2v/jL+Jk9oFBgpkO
+	5vS90WGsEEpfLbq9afMi2mgthxWfNPglSyxZV1wXimOcMDvJIcVrtWCWmJVCsZ+r+JCW4u8V/RSlqAEF3Je3DT/pa9LxIKqhplNskFoKM8/0D+YyxfYTs+3eyfPiyghQZkSCV/yuG4VupHjM/Adx98DOaaTFwLAoxzmcKvwuOghtuDtZ8wy3uWVT1MsWbUyENx/wDdchbcbWnusr2xrNgL2RaXgW8wu6gl3W378UhTyOl+r/XQmtTzHm/FG7g10+/yt+4LYn+zkd3JQ5ov4LCwdt0s328h9LP+EJV95nj8XIsYTqmaxMXu6BGHYll+tbWO13iKX1FylLSlZMurjNM0vcqCzdJAHfj5VPQlyzwrD81O2IgyGq0MA2AVVzlz3AQhrZjBE04uqd7qvuaq/J2WdV2Ww2zVzn3ZQziJD5Z53/MeZkQ4I44G/EC3Qf/+1+
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 09:10:10.2162
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 13:55:08.0377
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d0991d64-94a0-4246-90ec-08df658b8a2e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05f51466-0208-4b1c-c71d-08df65b35943
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	PH7PEPF0000000E.namprd21.prod.outlook.com
+	EA8PEPF0000000B.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999108
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6374
 
-FSP may still be busy after the driver has consumed the response to the
-previous command. In this case, the message queue is empty while the
-command queue still has HEAD != TAIL.
+Add the nova-core support needed to create and manage NVIDIA vGPU
+instances on the whole-GPU SR-IOV path.
 
-Writing the next command to the shared EMEM at this point can race with FSP
-finishing the previous command. On my GB202, this always causes PRC command
-(ReadVgpuMode) after CapsQuery to fail with error 0x202.
+The overall control path is shown below. This series contains the
+nova-core manager and PF-side lifecycle APIs. Typed PF-service
+publication and the VFIO variant driver are separate series.
 
-Wait for both the queues to become empty before writing the next command to
-EMEM, as OpenRM does.
+ +-----------------------+         +-----------------------+
+ | Linux guest           |         | Windows guest         |
+ | NVIDIA guest driver   |         | NVIDIA guest driver   |
+ +-----------+-----------+         +-----------+-----------+
+             |                                 |
+ +-----------v-----------+         +-----------v-----------+
+ | QEMU (VFIO user)      |         | QEMU (VFIO user)      |
+ +-----------+-----------+         +-----------+-----------+
+             +----------------+----------------+
+                              |
+                      +-------v-------+
+                      |   VFIO core   |
+                      +-------+-------+
+                              |
+        +---------------------v---------------------+
+        | NVIDIA vGPU VFIO variant driver           |
+        +---------------------+---------------------+
+                              |
+              +---------------+----------------------+
+              | binds PCI VF                         | PF lifecycle API
+              |                                      | open / close / reset
+              v                                      v
+     +--------+--------+               +-------------+-------------+
+     |    PCI VF(s)    |               | nova-core (PF driver)     |
+     |  (virtual GPU)  |               |       vGPU Manager        |
+     +--------+--------+               |     VRAM / channels ...   |
+              |                        +-------------+-------------+
+              |                                      |
++-------------v--------------------------------------v----------------+
+|                      NVIDIA physical GPU                            |
+|            VF resources                 PF / GSP / VRAM             |
++---------------------------------------------------------------------+
 
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
----
- drivers/gpu/nova-core/falcon/fsp.rs | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+The manager queries the type assigned to a VF by GSP-RM, reserves its
+channel and VRAM resources, boots and configures the GSP plugin, and
+handles reset and shutdown. Guest VRAM is scrubbed before reuse.
 
-diff --git a/drivers/gpu/nova-core/falcon/fsp.rs b/drivers/gpu/nova-core/falcon/fsp.rs
-index 8e1236ae83e8..058657eaa4d8 100644
---- a/drivers/gpu/nova-core/falcon/fsp.rs
-+++ b/drivers/gpu/nova-core/falcon/fsp.rs
-@@ -140,6 +140,15 @@ fn poll_msgq(&self) -> Result<u32> {
-         }
-     }
- 
-+    fn is_idle(&self) -> bool {
-+        let cmd_head = self.bar.read(regs::NV_PFSP_QUEUE_HEAD::at(0)).address();
-+        let cmd_tail = self.bar.read(regs::NV_PFSP_QUEUE_TAIL::at(0)).address();
-+        let msg_head = self.bar.read(regs::NV_PFSP_MSGQ_HEAD::at(0)).val();
-+        let msg_tail = self.bar.read(regs::NV_PFSP_MSGQ_TAIL::at(0)).val();
-+
-+        cmd_head == cmd_tail && msg_head == msg_tail
-+    }
-+
-     /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
-     ///
-     /// Trailing bytes shorter than a 32-bit word are zero-padded in EMEM.
-@@ -154,6 +163,13 @@ pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
-         // Update queue pointers. TAIL points at the last DWORD written.
-         let tail_offset = u32::try_from(padded_len - 4).map_err(|_| EINVAL)?;
- 
-+        read_poll_timeout(
-+            || Ok(self.is_idle()),
-+            |&idle| idle,
-+            Delta::from_micros(100),
-+            Delta::from_millis(FSP_MSG_TIMEOUT_MS),
-+        )?;
-+
-         self.write_emem(packet);
- 
-         self.bar.write(
--- 
-2.56.1
+A pinned VRAM slot pool owns the backing VramBlock. Framebuffer slots,
+management heaps, subregions and BAR1 mappings borrow that block.
 
+During normal instance removal, firmware teardown and BAR unmapping
+complete before the instance is removed from the registry.
+A failed teardown keeps the instance and its resources registered
+until device removal.
+
+This continues the rework of the earlier vGPU RFC [2]: firmware-facing
+management belongs to nova-core, while the VFIO driver binds to the VF
+and uses the PF's services. The companion VFIO driver does not need its
+own copies of the RM firmware headers.
+
+Patch overview
+
+   1-3   Channel IDs, FIFO engines, and vGPU runtime parameters.
+   4-8   Typed BAR1 access, unmap lifetime, and VRAM allocation.
+   9-11  Variable-length GMC payloads, command IDs, and completion events.
+  12-17  Plugin bindings, NVKV decoding, page-table placement, VRAM slots,
+         and instance creation and destruction.
+  18-25  Plugin boot, communication, shutdown, and RPC configuration.
+  26-27  CeUtils commands and guest VRAM scrubbing.
+  28     SR-IOV PF lifecycle APIs and per-VF locking.
+  29     Keep the BAR1 self-test page tables owned by the persistent VMM.
+
+Changes since v8 [9]
+
+  - Rebase on the current drm-rust-next tip. It already includes the
+    first two v8 patches, which pass the GSP boot context through setup
+    and decouple vGPU boot state from the manager.
+  - Use the firmware metadata's WPR2 heap sizing and drop the separate
+    48-VM WPR2 heap patch.
+  - Decode FIFO engine counts through their u32 schema type and preserve
+    the byte layout of NVKV arrays.
+  - Roll back failed BAR1 mapping installs. Retain the BAR1 reservation
+    and backing VRAM if invalidation or the TLB flush fails.
+  - Remove stale dead_code expectations in the patches that add their
+    callers so those intermediate commits build with CONFIG_WERROR=y.
+  - Use the shared polling helper for CeUtils completion. Keep close
+    available after a safe reset scrub failure and retain resources if
+    scrub completion or semaphore unmapping is uncertain.
+
+This series is based on: [PATCH v2 0/8] gpu: nova-core: r000 follow-up fixes and cleanups [10]
+
+The drm-rust-next base is:
+	https://gitlab.freedesktop.org/drm/rust/kernel/-/commit/a46b451f01976c7ad7c32213ffd749511b4eeb14
+
+The complete integration tree, including the prerequisites and the
+companion VFIO driver, is available at:
+	https://github.com/alokk-nvidia/nova-core/tree/nova-vgpu-wip-20261229
+
+Previous versions
+
+v8 posting: [9]
+v7 posting: [8]
+v6 posting: [7]
+v5 posting: [1]
+v4 posting: [3]
+v3 posting: [4]
+v2 posting: [5]
+v1 posting: [6]
+
+[1]
+https://lore.kernel.org/all/20261124135937.18583-1-alkumar@nvidia.com/
+[2]
+https://lore.kernel.org/kvm/20250903221111.3866249-1-zhiw@nvidia.com/
+[3]
+https://lore.kernel.org/nova-gpu/cover.1793906667.git.alkumar@nvidia.com/
+[4]
+https://lore.kernel.org/nova-gpu/cover.1790580105.git.zhiw@nvidia.com/
+[5]
+https://lore.kernel.org/nova-gpu/20260914074907.1399629-1-zhiw@nvidia.com/
+[6]
+https://lore.kernel.org/nova-gpu/20260905081116.106613-1-zhiw@nvidia.com/
+[7]
+https://lore.kernel.org/nova-gpu/cover.1796191007.git.alkumar@nvidia.com/
+[8]
+https://lore.kernel.org/nova-gpu/cover.1796642647.git.alkumar@nvidia.com/
+[9]
+https://lore.kernel.org/nova-gpu/cover.1797530386.git.alkumar@nvidia.com/
+[10]
+https://lore.kernel.org/nova-gpu/20261218-r000-followups-v2-0-208594460e07@nvidia.com/
+
+Alexandre Courbot (4):
+  gpu: nova-core: mm: replace BarUserAccess accessors with typed MMIO
+    view
+  gpu: nova-core: gsp: cmdq: gmc: add types for variable-length payloads
+  gpu: nova-core: gsp: add the vGPU commands to GmcCommandId
+  gpu: nova-core: gsp: cmdq: add send_gmc_command_await_event
+
+Alok Kumar (3):
+  gpu: nova-core: gsp: decode the FIFO engine table
+  gpu: nova-core: mm: allocate page-table pages top-down
+  gpu: nova-core: vgpu: add VRAM slot pool
+
+Zhi Wang (22):
+  gpu: nova-core: gpu: add a channel ID pool for vGPU
+  gpu: nova-core: vgpu: initialize runtime parameters after GSP boot
+  gpu: nova-core: mm: retain BAR1 reservations after unmap failure
+  gpu: nova-core: mm: add VramBlock
+  gpu: nova-core: mm: add VramRegion
+  gpu: nova-core: mm: add BarMapping
+  gpu: nova-core: vgpu: add r000 plugin bindings
+  gpu: nova-core: gsp: factor out NVKV payload conversion
+  gpu: nova-core: vgpu: query VF assignments and properties
+  gpu: nova-core: vgpu: add instance create/destroy
+  gpu: nova-core: vgpu: encode vGPU boot requests
+  gpu: nova-core: vgpu: add GSP plugin communication buffer
+  gpu: nova-core: vgpu: add instance boot
+  gpu: nova-core: vgpu: add instance shutdown
+  gpu: nova-core: vgpu: add GSP plugin RPC transactions
+  gpu: nova-core: vgpu: negotiate the GSP plugin RPC version
+  gpu: nova-core: vgpu: send GSP plugin configuration parameters
+  gpu: nova-core: vgpu: update the GSP plugin BME state
+  gpu: nova-core: vgpu: add CeUtils commands
+  gpu: nova-core: vgpu: scrub guest VRAM with CeUtils
+  gpu: nova-core: vgpu: introduce SR-IOV PF APIs
+  gpu: nova-core: mm: keep BAR1 self-test page tables alive
+
+ drivers/gpu/nova-core/gpu.rs                  |  58 +-
+ drivers/gpu/nova-core/gpu/channel.rs          |   4 +
+ drivers/gpu/nova-core/gsp.rs                  |   3 +-
+ drivers/gpu/nova-core/gsp/cmdq.rs             |   6 +-
+ drivers/gpu/nova-core/gsp/cmdq/gmc.rs         | 102 ++-
+ drivers/gpu/nova-core/gsp/commands.rs         |  10 +
+ drivers/gpu/nova-core/gsp/commands/gmc.rs     |  72 +-
+ drivers/gpu/nova-core/gsp/fw.rs               |  14 +
+ drivers/gpu/nova-core/gsp/fw/commands.rs      |  73 ++
+ drivers/gpu/nova-core/gsp/load_exec.rs        |   9 +-
+ drivers/gpu/nova-core/gsp/nvkv.rs             |  26 +-
+ drivers/gpu/nova-core/gsp/nvkv/encode.rs      |  11 +
+ drivers/gpu/nova-core/mm.rs                   |  10 +
+ drivers/gpu/nova-core/mm/bar_user.rs          | 244 ++++--
+ drivers/gpu/nova-core/mm/pagetable/map.rs     |   3 +-
+ drivers/gpu/nova-core/mm/vmm.rs               |  88 ++-
+ drivers/gpu/nova-core/mm/vram.rs              | 140 ++++
+ drivers/gpu/nova-core/nova_core.rs            |   6 +
+ drivers/gpu/nova-core/regs.rs                 |  29 +-
+ drivers/gpu/nova-core/sbuffer.rs              |   7 +
+ drivers/gpu/nova-core/vgpu.rs                 | 115 ++-
+ drivers/gpu/nova-core/vgpu/commands.rs        | 488 ++++++++++++
+ drivers/gpu/nova-core/vgpu/fw.rs              |  45 ++
+ drivers/gpu/nova-core/vgpu/fw/commands.rs     | 395 ++++++++++
+ drivers/gpu/nova-core/vgpu/fw/r000_00.rs      |  25 +
+ .../gpu/nova-core/vgpu/fw/r000_00/bindings.rs | 183 +++++
+ drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs | 318 ++++++++
+ drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs  | 179 +++++
+ drivers/gpu/nova-core/vgpu/instance.rs        | 731 ++++++++++++++++++
+ drivers/gpu/nova-core/vgpu/scrubber.rs        | 182 +++++
+ drivers/gpu/nova-core/vgpu/vgpu_api.rs        | 153 ++++
+ drivers/gpu/nova-core/vgpu/vram.rs            | 175 +++++
+ 32 files changed, 3763 insertions(+), 141 deletions(-)
+ create mode 100644 drivers/gpu/nova-core/mm/vram.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/commands.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/commands.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/gsp_plugin_rpc.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/instance.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/scrubber.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/vgpu_api.rs
+ create mode 100644 drivers/gpu/nova-core/vgpu/vram.rs
+
+
+base-commit: a46b451f01976c7ad7c32213ffd749511b4eeb14
+prerequisite-patch-id: d26376d76b3396072d03394d9417210d3ca3bb0c
+prerequisite-patch-id: b26b6349d2455060014efb49b149c9e5db7bae42
+prerequisite-patch-id: a77a59995794edb1471653c9bea9a1de1d76b711
+prerequisite-patch-id: 1fe523e02e2e267afacc3797f05e7b3b1d9f2eb3
+prerequisite-patch-id: c5aea7e3e13cf23a46ac4c213caac9f695a9ef72
+prerequisite-patch-id: 211ab69ccc149589bedfa1e00dbad505f94f65c9
+prerequisite-patch-id: 63e8bb77a51e86ba67879986e49fbcf35f4f33d7
+prerequisite-patch-id: 0bb3dd23de4df3fb5eb059b997474d47ed4db20b
