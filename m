@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498869;
-	b=YH/Rs32mjSQnEhs9kMoSRTdVDf3VZoNVgXRN0pYq9f1I4OD8vR8PRqw6ugG7CeElm+rE
-	 76OwQwg/qARkSxXpNrYbZpjGzmyY31c60xOG6VLs0g0FuSNbkqy4SwoIVLFJIy7Fi/v7B
-	 ENYUC766S2Psijp4kHijyhvlix0AkCgu9Kh3jnqYJYLQaXWr2k1e8qEsN6fB3fM5b2ZKD
-	 EC6Gf9xMa4uQvZe0T74yXwRJUEZg6KWeTGiLh+6R0le9MeWofF7DS2DbAoloN7DPYc8dw
-	 xeWdhNQ4fqm6nsxIPrRIHpdP+9Ki2a0rFly9xiR3WiJ+t5POKL2aOMBvyUgTaBVkWAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498869;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DV7BMOcG34GyrxJZRSoGBlFcEQskSXwD21ieZJi6PQI=;
-	b=FMaP3BG2UmcVWUf+j5sIJwh+Ndm+f8Dzr+BZfQUmGXrScsj2CxUuZBb8TJ3mZbPqlzYG
-	 iNOZNCJZkQELORASP3Ncj6OoZmgI3bWZCc9ZXVcfFeRNLalDLg/CaiEUKxCcUtGIRQCdT
-	 vTy1pQ1wjY6K2U5eeFRnsaFLAjxuw8ShkiLCzaErCpFAfRbjatBHpdo9ypV228+WGxUzw
-	 sdgK6G9qU0ATdKNitclGEQKwhPFMp6S1c5SEd4i6J53qrjFoinZ6NsThjf7xXA+pzzfrW
-	 LjPfZIXXs1KeGh+o447hjAAXK2opQPM1MPuBWaN28rHihevqQase2RWA53QlQAuOKAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GWp0//Fq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798507491;
+	b=mOzKLRCdzX7ROoBg0flfB0PowGrZJKp3a335Ojo3lD4rsCh4HOaXDezkqD5WraGGg0Ez
+	 /zuo7nmEgRsvgcwwXhVFE6s8e0o2ZjMIVJLjJXxbsn0bRyxCA9vfIDmbtBxmzXtgQ9Kl9
+	 hLPAuHtTaWGEYv8IOOK8+UDG94Iu2Z6Nr57fF6j8zkcixwamluiWy0hfQoyvndpe2Cdqd
+	 DwdWRTeYqWVuwNmKrK6pWebOymw6eaBm9/af/UoXFfUmA5PxmgPNkJEbHGzZiOOIiwpuc
+	 XFuDUpEsRPv2OfX7NMIYZtE6xvZ/px1w/mbiGY70kstvNJJDcZKDaZBc/WNAv5l73Xg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507491;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
+	b=t79E52Q8uG5nPvda7dAZ0NOLu+Qw6RGRt4Qs6KO0p5/Af+wThcv/kRfY2ZJPxpJvTwot
+	 vexIAZGifI/+COQy+Cr4tn+2GqrFRccYgafM2A2v0E2V1MC0bzmUTbsFjs3bo6L+TLIoz
+	 zCYF9Lj9je+GX/9HnyCniDzcuhsDr2knXgt0kj3RxO1fnbunrIuflTgx/XXJxhBHXoRWc
+	 P+++avBJfZg3woFlH9zP/WidY9f8bd2S7HnxIjHHHeYBnCe2VUIQA2VkW+O/ZmUcGCZaz
+	 JY/t7zoWQITqvESShL86dIqx0w4xSKyGN+H/eBhXm4SlfAFVdl3qpZ4Bbd0VkF0xi0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoyw1lvX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.24
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011024.outbound.protection.outlook.com [40.93.194.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6C6606A31F;
-	Mon, 28 Dec 2026 23:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF889606A31F;
+	Tue, 29 Dec 2026 01:24:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF889606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GWp0//Fq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F4C1F000D9;
-	Mon, 28 Dec 2026 23:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798498868;
-	bh=DV7BMOcG34GyrxJZRSoGBlFcEQskSXwD21ieZJi6PQI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GWp0//FqSpiJx6l/A5OUJhzLvZA/mm978NC19hUB9JRRluJbJEWBYLoBfC9ac3Xdq
-	 AwG69+sHgoNNuWMJzGnrh74gv9SAGnwA/tGmIebmPNPeTJiD89/T8zzvf4ywIQojNa
-	 //Icw7951F1+H4AGB4R5Qv/+u+yz7biNpLCkG5gCOULNpcAxNHc0UTKjvOGBX2S8PL
-	 gz+GQHnPabByDuHiCYq5EE06nVu4aRN3VP7tdg+Ix7ue5qM8CF3pOL/IOj8XbDJSsL
-	 i2ou7j4Ik/KYrmU9fgp467cI+NqO8xmw2pCi+NbPKeyTZS4qPm6oX0CNJ5iq1g+gSE
-	 Q4taX4RK03qkg==
-Message-ID: <sashiko-outbox-290974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/7] rust: pci: rework device enabling API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Maurice Hieronymus" <mhi@mailbox.org>, "Danilo Krummrich" <dakr@kernel.org>, "Bjorn
- Helgaas" <bhelgaas@google.com>, =?utf-8?b?S3J6eXN6dG9mIFdpbGN6ecWEc2tp?= <kwilczynski@kernel.org>, "Miguel
- Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?b?QmrDtnJuIFJveSBCYXJvbg==?= <bjorn3_gh@protonmail.com>, "Benno
- Lossin" <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
- Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Lyude Paul" <lyude.paul@maintainer.cc>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Lucas Costa" <2000.costalucas@gmail.com>, linux-pci@vger.kernel.org, nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
-References: <20261228-b4-rust-pci-edu-driver-v6-0-b865661fb8b2@mailbox.org>
- <20261228-b4-rust-pci-edu-driver-v6-2-b865661fb8b2@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoyw1lvX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KWtAakLhiXEbOWoQsJiLE8Tko4u6j1e3rZ24B7k0q97w9xhFnad73zou5H+9C+gahwq5oGXZbLR7PjoXV1WPaIjQlu4TOBp3M/+5qMhHmTx1wQo92nvAIAaqR1jrLYG3LnvWxvBM7jnf9dXZgh7wXVUnNGos1iCcv7R+4FSAS12Wf1lnca4shkFI3LlT+BSnr/uCTe2KX+HP/srNn8DzpesZH4mIACnc1Zf69N8+YR6i/rIugThxFqKwTR48iaCIUg/GD5tUeBiBRWqgD6o6epDX4uILY0+bPdf0OMGkviMXRJYG9kjn8p6/a7RBiExKfabEoTQdUouHkZhLrN1mFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
+ b=WY5IDcG+OvbMwHi068/DjG4y8MG0Et+r6i4AkQgGC+LnQXmDVSjYp/NF328dDfkkX5Rugl29oxT//fuFTg65XnR5/cp89UaZmxdES45Qiudraki/pUBqBZSXFniXt1UXR3T7sFGoJXlu43q2/7KO4Nbr7mR4dPAtTtl/kRZf4Un7q8EhQy/1SCx7+AtAMwZDJ+454PfRxxHRRtpARg7yMt/vsNAWHzfdlXnQ7WLKr/rBPCP7n77WzfWOGclqH8/IZQV7VDWYEjN+2SRIdMy2OOYhqvGvkUA/z8fT10b9zVQAry7PWBLYh+FWpEjvPFBIkjSvgWQrrQco5hqYpQ4+MQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/a/OUUcsg8Te5uIFz2UpLmKFFlmAL5aOkT+1DCwLl5E=;
+ b=uoyw1lvXI6l9EmQL8qhQpkuaq6YOgkzx+V4tj2TzqJ8zPOOiws9JB063X9CWQ5jhq8rcNwl6GmYSiZKI2j+V9wJzAwd6yV4KTdWdCDclourn53l+ciKOnY8sdNkH1xl6rGlKxrMd3c3aUL9jHun/HJxhF8eIDD1lcJu4CtyKzaag2kubSoXKleXMJsQIDHniaj5nRxaQGw50ZyJZ9fCvDXpPDGFXVE+PmnivIOsmQeUnPAIq37kegKg65lTYx7d0GhZ6VQL7OlCxE2OKl4ukJmapzcpnmLvfnIDAhnrqBudeqVA38WE3Oj8AcWYtHSxUEFar48RhLrqwnmnLnb8nXQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by SJ5PPFA5F0E981D.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::99d) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 01:24:45 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0731.011; Tue, 29 Dec 2026
+ 01:24:45 +0000
+Message-ID: <a141508c-b88e-45e3-b6cd-a7029d6e3411@nvidia.com>
+Date: Mon, 28 Dec 2026 17:24:43 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/5] gpu: nova-core: gsp: boost clocks when booting GSP-RM
+ on FSP architectures
+To: sashiko-reviews@lists.linux.dev, Alexandre Courbot <acourbot@nvidia.com>,
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org
+References: <20261228-gb-clk-boost-v1-0-d420211c3024@nvidia.com>
+ <20261228-gb-clk-boost-v1-5-d420211c3024@nvidia.com>
+ <sashiko-outbox-290537@kernel.org>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <sashiko-outbox-290537@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0P220CA0007.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:41b::15) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -68,166 +103,112 @@ List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:01:07 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|SJ5PPFA5F0E981D:EE_
+X-MS-Office365-Filtering-Correlation-Id: efe04254-688b-4150-2745-08df654a854b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|376014|23010399003|366016|1800799024|11062099010|22082099003|18002099003|10067099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|7136999003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	yL0rc/l/6KTOExtk0JBtM6B3rdT33SxpFuQy703njmc17hhb39ak29/pFkGL6+XzFp8zgqF1g/mvr+Ji8eby+mDw/VPTQwCmU21y2sQ4NA7eu0iVihrViSx2OdML8ghqP1EyR0ebGTm8llliPIx7TN1QBNkXzw5E/eZIywnD9dDVeJSa/Q5nTgGLsqU6MByb9uZskWhKVvDvycYeHlXEYhjJPcL99sWoi+e2kiZLQjN8TPTWqw8/N2tS+Er4tCzpIZmISOfyWyQTMBFfvAVC6+zbzhq+8hKe2eXVT7BOPJ9TxQfz0/9Kfqj3J3rBOS4uRNHZoDrSxQuE/dUJl+yNN1SDVfM//zmM6k+aNZncOW8p/xKSW+AAEWSE09bQawscwwzjYoP+O37nB+eWL6r1NXP0g4RGKc5A/GL/KiqCrCrGYeqQr/IqAtPk1/qLHVwvI0pDFYZmTWL+cTpY5ENN3xg3eVMPBnpAZvqvLUh6ipatNNnFLmm8nciGGYv/1oJ8N1/7JhYgyeDSuB+cGxDDkjo6E+3JW3zr7dk1HT5IoBjLvTUdG6/4inyJBSmLOuTqsdAJG/hfE4ou1uZj2g1vlbIldH1Luzl05rdDIVaKrfDQ+KysermEXUZwoGlC8s9/bRr1jIp+EZ/jUlRZJ31Ve21ahxIn1olodlqzsMbI/Mg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(376014)(23010399003)(366016)(1800799024)(11062099010)(22082099003)(18002099003)(10067099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(7136999003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SDNDS1QreGVVTHdjL0pwbVc3K0FKL2g0VlBlTG5DOWEvOHAwYkpWL0RBV3Rn?=
+ =?utf-8?B?bXY2dkpIcnZMaDBOMHVaeUhWTk1KcTVHL1BYeFFKSG1wd2ZqemtkSHc2Q2hZ?=
+ =?utf-8?B?TzhKZ0JHUDRvWnNPL3J6S2wrZUthdEo4ME5OZzJZMjNleW15TzN4aTJHZkZp?=
+ =?utf-8?B?a0RDRllOSmJMTXBWN2JmeFVnK25JeEFoUHNQNkZJdzY1RW5heFc2eWU4dXZw?=
+ =?utf-8?B?dXVSaEtrUUlqV08vRVRCaUoyMVFnTTZGRysxVjY3TVE3OXFYM3IveE9pdDdr?=
+ =?utf-8?B?aVhUS1FJcDRwa2VMcDNvOTlFVExvSGtIUE5lYnRWZkJ6YkRrNFk3WktFTjcx?=
+ =?utf-8?B?R3U0Z0lFeUJrb2ZWdTFoTGNueXMreTVIRnNjZzVDZC8xRks5bkErdTRWOXlK?=
+ =?utf-8?B?K0E1YlZCYWE0MUhlcllZWVV5WDZhTlZnOEtNYWFrU2N2eUZnQldoM2M5ZHpV?=
+ =?utf-8?B?WEtPOXFQM0t1K3gwUlNENkFwN2VHclhMVy83c2lTRWo5WTJiMTg2L3p3WWdS?=
+ =?utf-8?B?c3lhM3J2Y1E2cy84OEw3dUVLNXdxcStzaDJvVVVtUHdjTjJQaTZzeHVESDBZ?=
+ =?utf-8?B?WUg3S3lQSDQrN1V1ak9VejBncnk0UWlnZDByL3RJN3F3SXRiZWd4ZldFRTFS?=
+ =?utf-8?B?MWN0cm4raml4a3FmVE00OUZOeDhVQjB6UEgzMGFRVnBOa3RWM2RWTlp5ekpG?=
+ =?utf-8?B?T1pVaFI2RkNrUk90dXZvU0E1emZUV1BaK1hDU0NYbHlZRXlDV2w2ZmdqelJw?=
+ =?utf-8?B?SUUyL2lNM1Jxd0RDbTlaZ0JpaWkxRHliaDhpVk9KcTA5c1JHTitzM25kLzU4?=
+ =?utf-8?B?NzhGZ0ZaUUdtR1Y5N0NPZFhkSkpOYklValNvdk1sZ0t3TEpXc0ZyMWcvV0R5?=
+ =?utf-8?B?YW5WUXBCQzhsUnIya0FTWDllVVFHZU5USDcydlhTcU5HelE3cXZ6bjdBQzRS?=
+ =?utf-8?B?SHVLVXdDRGZqd09EYTVwUlh3OWhSWFF5TS82NnIxRERIbjlQeXE5dlBVVW1U?=
+ =?utf-8?B?bnduVkliSmt1bEY2bkllUExxRktySk9RMjU1L1RseE91U2tQcHROd3ZXdzdi?=
+ =?utf-8?B?cE45MU10dXZORzF4UUpWZ1JuRklLdWcrdC9MTm0xYjFhbXV0UUFNMjhVd2NU?=
+ =?utf-8?B?YTM1Q3ZvMEpoMjRDc0lhOEZhL1lONmt4ZkFWOWdLeFBXUG9oYUtXZmxsZlFT?=
+ =?utf-8?B?WDM4MUhWeEEyRmNPNmFjaC9mMEd2SHd0NTZUSXAyRHlJRUgxc1pvQ0NjYnpu?=
+ =?utf-8?B?Z3JNdnRDZUgzQ3Y3U3cyaHlpZWRiQWZJZlBWczJYa0EzWGJYY0RWbHpLdkpC?=
+ =?utf-8?B?cHFZbE1GZHNuZm5WeG1XQ1ZyUlM5YWZOSmxCVE00ZjgwMkVSeDcxZnB6OU5X?=
+ =?utf-8?B?Ny8xczlVNTdST0hFbkh3UkhORlo2M2VtMDlTM1Y4emZhZk53Qm5UdjFSRFdr?=
+ =?utf-8?B?QktjQUhkZUsvR05YYnA5K3dzaldJNE1XTFNkMk9MU0RSY1Noc2M3YjdKSExx?=
+ =?utf-8?B?YlJGZ2s0bkMzakxzSnZKRUFOZWgxbU1MYy82Z003NzBGcXBiZHlVSy84aElF?=
+ =?utf-8?B?UmQrMHM5cXZvR3FOdkZMbTlWektxR3doTFl4eWF4RmUrWkRkTjB1UThJUHdB?=
+ =?utf-8?B?S3llY1RCb2VjRUVhUVppd2grSkw2SFBEWlRrY3I4WTJleFJOKzBYbHBLYTN4?=
+ =?utf-8?B?TXExUTRmSWpKTUxJeUpQVEp6K3RSTGFlSXlQODhVNmtOWUx4VDIyRmJjTnh0?=
+ =?utf-8?B?NU9DYXFsb2Q4MGxMb3VyeGM3RXdKZDRIUkViMjVndWM5MXkrVE5Oc25qcGpX?=
+ =?utf-8?B?aXRGVEMxaVZHcmk2bHh0VE5HVnRhNVh3ejQranFhdHdSRGsxelo2REpZM1pv?=
+ =?utf-8?B?QVk4K3kzVEgxN3JsVy93KzkxVUJvd1dFSjN3VGg3SUpzaFhVdFEyRGFjM0N5?=
+ =?utf-8?B?MWsrTDdLUXZPcEVIS0tEajErSzdqeGhLMUl0azlSbVIwVXZrYlFxWHhBK3Zr?=
+ =?utf-8?B?N0IvaFV5bjdyOEljT3RpYi9YOHVJT25BeHlKYWN0M1ZsQUxnYlR4MDgzcVFV?=
+ =?utf-8?B?RWV1RWxpS1NUMTUwN2FHejFacW5aQktrZzFTaWlDYWFMelI4Q1Z3WUhMYy9I?=
+ =?utf-8?B?N2JqNzJPUEtha1hQL2dBVE92OW1SUmh2ZTdTMzZIQ285M012KzA4ZUlIL3pK?=
+ =?utf-8?B?bUwwWHRiMkVGVXNMcmRSL1MrbGRsMVVnUGptVnhsakxzQ1ZZeGN1S2huNnNI?=
+ =?utf-8?B?VzdsUGZSUXp5bUhFb21URFl5NHNzZ3c5ZVJBMFY0c3ZDUGpLWnVtRTlBTExN?=
+ =?utf-8?B?R0dEZWdKd1I4clpXdmY5dFIxNkpTNFpVYy9kbG1KeTF3bkxCOHRzdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: efe04254-688b-4150-2745-08df654a854b
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 01:24:44.9746
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QW+0+qrm/f2bv5qVDYJAP4uUZ3hI0yYhCIhM8ursU0c9jJPmrpjeIFAXS/nGbU0KX2WMbmcEJBqR9uk8osa1xg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFA5F0E981D
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] rust: pci: replacing enable_device_mem() breaks unassigned
-  I/O BAR devices
-- [Medium] rust: pci: DeviceEnableGuard allows unlocked
-  pci_disable_device() drop
-- [Low] rust: pci: missing Fixes trailer for enable_device_mem()
-  enable-count leak
---
+On 12/28/26 6:34 AM, sashiko-bot@kernel.org wrote:
+...
+>> @@ -172,6 +184,7 @@ fn boot<'gpu>(
+>>  
+>>          let fsp = unload_guard.1.fsp.as_mut().ok_or(ENODEV)?;
+>>  
+>> +        fsp.send_clock_boost(dev, ClockBoostState::Enabled)?;
+>>          fsp.boot_fmc(dev, &fb_sizes, &args)?;
+> 
+> [Severity: Medium]
+> Should unload_guard be armed after send_clock_boost(Enabled) succeeds?
 
-commit b58895a4aecf0870b6224c8fab96531aaa0d7c9e
-Author: Maurice Hieronymus <mhi@mailbox.org>
+OK, this is actually pretty funny.
 
-> rust: pci: rework device enabling API
->
-> `enable_device_mem()` wraps the unmanaged `pci_enable_device_mem()` and
-> has no disable counterpart, so the enable count is leaked on driver
-> unbind and the device does not come back up on a subsequent probe.
->
-> Replace it with `enable_device()`, which wraps `pci_enable_device()`
-> and returns a `DeviceEnableGuard<'a>`: dropping the guard runs
-> `pci_disable_device()`. The guard borrows the device's bound scope
-> (`&'a Device<Bound>`), so it cannot outlive the driver binding, and
-> since it is the only way to enable the device from safe code, the
-> enable count always stays balanced.
->
-> Obtaining the guard still requires a `&Device<Core>`, i.e. a bus
-> callback. Unlike `pci_enable_device_mem()`, `pci_enable_device()`
-> enables I/O and memory resources.
->
-> Convert nova-core and the SR-IOV samples, storing the guard as the last
-> field of the driver data so the device is disabled only after everything
-> else is torn down.
->
-> Link: https://lore.kernel.org/rust-for-linux/DJOEYVBS17MJ.1YD3TNGQBWHNK@k=
-ernel.org
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Maurice Hieronymus <mhi@mailbox.org>
+Let me first say that I deeply appreciate the hard work on the part
+of Sashiko's maintainers. Sashiko has *dramatically* improved on
+Rust for Linux over the last year, and I can see that it will soon
+be indispensable here.
 
-[Severity: Low]
-This fixes a pre-existing enable-count leak on driver unbind.  Should it
-include a Fixes tag pointing to the commit that introduced
-enable_device_mem()?
+However, in this case, I do think that we can leave things just as
+they are. There is no need to optimize for speed of execution in
+the failure case. :)
 
-  Fixes: 1bd8b6b2c5d3 ("rust: pci: add basic PCI device / driver abstractio=
-ns")
+> 
+> Because unload_guard is already active here, an error from
+> send_clock_boost() drops the guard and runs FspUnloadBundle::run() even
+> though clock boost was never enabled and boot_fmc() was never called.
+> 
+> FspUnloadBundle::run() then polls for GSP halt and sends an unpaired
+> ClockBoostState::Disabled command, since send_clock_boost() only checks
+> clock_boost_supported().  After a timeout in Falcon::recv_msg(), that
+> overwrites FSP EMEM at offset 0 and adds another 2-second stall.
+> 
+> Extracting ctx.fsp and enabling clock boost before constructing
+> unload_guard would avoid running the unload path on this failure while
+> keeping the same drop order relative to args.
+> 
 
-[ ... ]
+Maybe so, but it doesn't seem worth it to me.
 
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 88f4e1cd5a9aa..6ba92609a88ec 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -827,6 +827,26 @@ pub fn driver_has_sriov_configure(&self) -> bool {
->      }
->  }
-> =20
-> +/// A guard that keeps the device's I/O and memory resources enabled.
-> +///
-> +/// # Invariants
-> +///
-> +/// The device's enable count was incremented once for this guard; dropp=
-ing the guard decrements
-> +/// it again.
-> +#[must_use =3D "if unused, the device will be immediately disabled"]
-> +pub struct DeviceEnableGuard<'a> {
-> +    dev: &'a Device<device::Bound>,
-> +}
-> +
-> +impl Drop for DeviceEnableGuard<'_> {
-> +    #[inline]
-> +    fn drop(&mut self) {
-> +        // SAFETY: `self.dev.as_raw()` is a valid pointer to a `struct p=
-ci_dev`, and by the type
-> +        // invariant this guard holds one increment of the device's enab=
-le count.
-> +        unsafe { bindings::pci_disable_device(self.dev.as_raw()) };
-> +    }
-> +}
-> +
->  impl<'a> Device<device::Core<'a>> {
 
-[Severity: Medium]
-Can safe Rust code drop DeviceEnableGuard without holding device_lock?
+thanks,
+-- 
+John Hubbard
 
-DeviceEnableGuard holds &'a Device<device::Bound>, which is Sync, so safe
-code can move the guard out of driver data (e.g. into a Mutex<Option<...>>)
-and drop it while bound without holding device_lock.  Once enable_cnt hits
-zero, pci_disable_device() mutates device state without locking:
-
-CPU0 (driver thread, unlocked)    CPU1 (Core callback, device_lock)
-drop(DeviceEnableGuard)
-  pci_disable_device()
-    enable_cnt: 1 -> 0
-                                  enable_device()
-                                    pci_enable_device()
-                                      enable_cnt: 0 -> 1
-                                      do_pci_enable_device()
-    do_pci_disable_device()       set_master()
-      PCI_COMMAND RMW               dev->is_busmaster =3D 1
-    dev->is_busmaster =3D 0         <-- data race on pci_dev bitfield
-
-Because is_busmaster shares a 32-bit C bitfield word in struct pci_dev with
-fields such as msi_enabled, msix_enabled, and state_saved, an unlocked drop
-is a C bitfield data race and can corrupt PCI_COMMAND or bus-mastering
-state against concurrent Core callbacks or PCI PM.
-
-Following VfRegistration::new() in rust/kernel/pci/iov.rs, could
-enable_device() require an unsafe contract that the guard stays in driver
-private data (so Drop only runs under device_lock), or use devres?
-
-> @@ -840,10 +860,18 @@ pub fn sriov_get_totalvfs(&self) -> Option<NonZero<=
-u16>> {
->          NonZero::new(total_vfs as u16)
->      }
-> =20
-> -    /// Enable memory resources for this device.
-> -    pub fn enable_device_mem(&self) -> Result {
-> +    /// Enable I/O and memory resources for this device.
-> +    ///
-> +    /// The device stays enabled for the lifetime of the returned guard;=
- dropping the guard
-> +    /// disables the device again. The guard borrows the device's bound =
-scope, so it cannot
-> +    /// outlive the driver binding.
-> +    #[inline]
-> +    pub fn enable_device(&self) -> Result<DeviceEnableGuard<'_>> {
->          // SAFETY: `self.as_raw` is guaranteed to be a pointer to a vali=
-d `struct pci_dev`.
-> -        to_result(unsafe { bindings::pci_enable_device_mem(self.as_raw()=
-) })
-> +        to_result(unsafe { bindings::pci_enable_device(self.as_raw()) })=
-?;
-> +
-> +        // INVARIANT: `pci_enable_device()` succeeded, so the enable cou=
-nt was incremented once.
-> +        Ok(DeviceEnableGuard { dev: self })
->      }
-> =20
->      /// Enable bus-mastering for this device.
-
-[Severity: Medium]
-Does removing enable_device_mem() and switching callers to enable_device()
-regress probe on systems where a device's legacy I/O BAR is unassigned?
-
-pci_enable_device() enables both IORESOURCE_MEM and IORESOURCE_IO, so
-pci_enable_resources() returns -EINVAL if any standard I/O BAR is
-unassigned or unclaimed.
-
-On platforms without PCI I/O port windows (such as ARM64 or RISC-V hosts),
-memory-only drivers like nova-core and the Intel 82576 SR-IOV PF sample
-(whose C igb_probe() explicitly uses pci_enable_device_mem()) will fail to
-probe.
-
-Since pci_disable_device() pairs with both pci_enable_device() and
-pci_enable_device_mem(), could enable_device_mem() be kept returning
-DeviceEnableGuard so memory-only drivers do not require I/O BARs?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-b4-rust-pc=
-i-edu-driver-v6-0-b865661fb8b2@mailbox.org?part=3D2
