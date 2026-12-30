@@ -1,75 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644381;
-	b=Nr/IHqJWR69iAmxvoNBVl850UdnHxUAEs25bD9DVX9cbmvcgmG9z2oS/HYTGTfBfbZ/r
-	 mLzK1ICTQReCCd1fpxbtaJlY6Hd8PV+HgrNP+EEtcnTzFc52NMHFsTmmqnCZ8pqkSQXlk
-	 ftwl6lA/YWVqWEIwdIjpli/ocfW6bOoWnbARFUxJySX5fDvhZ6X/clatPGAtccUihOdXn
-	 5f+VAbWmUja/Y6sGlEdp9l1pxXw4qR6EqUttA/Q9qJhIqPtcuyfQS2YBnvx5ixQ5TlfVY
-	 9mpsX5MrWFyGLsfRrAyvPfCBtSP/HDSTkrrDvEJIdtt+foQmzOtgCZal3/B4GdRbp/A==
+	t=1798647064;
+	b=u8AShofK3kUiFa+Uzkd+xJmL8w6Zk97b0XFJvP7QvHb5OTlqKvoohf0HW+Zpp5WOXmCn
+	 xA93lv/rhbMYp8r352xfHjxHNAwgopdL559/yGr7I2vNyuyv1I4Gj2ogvI/BrJGULbbfd
+	 APAC5eIlhAEKoeHYz9Ro8sByTdxF3j7JQCsNqs+RPVyqAb7lG4dKsyfwdJ+AFm5GVqrQh
+	 WRFxrDBR7+WgvJPjq005IbDYxmFc5hi17LtdoRmPVvsEWHi7ch47bmW25mSxO0oHpfXGC
+	 ZWRvV3h0Gtplld2adYtF7U+IvyZm4flFfpmR02eVVBQ1uC19+sl0yH4PG8Qwddql6WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644381;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sCK9a3+5fkEJqrAiINPQUuwvbIvUBk9o3sB5A8Wl1/Q=;
-	b=2wuRzMt/DwDC5BJc8wOgMtBxyy9s1S5UytsI1y9CWaI8pR1a2wTdkjb2rlvo22uSrwEL
-	 vNTXVq2ibMtgvXzPAemTBJPyP6fq9ugEX3I6ZKhANIFx5cfa7Y/MvgTw1gvmKJ248VteQ
-	 y7aRsV/UdV3JcCzK1zcowKKJQ3zu6ZBW3g6n4dWpm07lgz2EzOfiOyt3woFboJStIbS2W
-	 5wG9dI7lftArX0+LdDC7OHcPPk2YqSHHxS5JpzpD9lsqjI8p+Nn8hMTVhRb7BZTTdRQF1
-	 OYC3pnRXmm7Hs8q9/7QLboTXxb4WvfCWyH8ToKSnciwcZjBDerXN8MlCoFYCedeWfHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647064;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
+	b=GRiEdlSG92AySiuRmfpM1ueQiIGFCeSgwrMg3HGLvFarkfmvGT5UZMO2TKr1JIsERvSy
+	 Th4B3pPx2bMEq3bHdtrKypXUMI+TcBIgRLDWVNUj3LpSYqNR4ZHEezXNjouj6qWL3lw/1
+	 VvThVCww5p0UR8eKvhT98vO6Rf+j6ZXiy6J4wv1QNzRdVfirMiBOzSg1CPL5d2MYbPcpP
+	 YrkvGKUCrvhGHV9aFuJU+9rKf+JVE5tAIHA5OaHx/3gYDlGHUMdLirPWSHUT9I7hx0uZu
+	 tbgNM4ns4twHgjAakrFdLwScHU5gibXuosuh13fUWOua7tpyfr6P6n2cDD7brXqQ9Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EEa95w/i";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUm0Er/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35239606A684
-	for <nova-gpu@lists.linux.dev>; Wed, 30 Dec 2026 15:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD195606A683;
+	Wed, 30 Dec 2026 16:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEa95w/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAD41F000DC;
-	Wed, 30 Dec 2026 15:26:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUm0Er/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B0B1F000DA;
+	Wed, 30 Dec 2026 16:10:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644380;
-	bh=sCK9a3+5fkEJqrAiINPQUuwvbIvUBk9o3sB5A8Wl1/Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EEa95w/iwK2QCAppvpM2aIhqDbe6AfgpklGH0/ScoOLwMJ/UT1laF7Wi1JHZAGXMo
-	 ih4xE2kv8QL+ZexjmTWBJdo6Zi82e+laFUqwgr0eKBWbaG/glU0zAMPbz90tdGlExH
-	 U4L21Wp0svm/WB2B1jlPHVR7w3VDPPcZ0BIMktYqdNyf35H91I1E4qogk86ZzS8l6R
-	 LK0MMxMVS6TejJDQW3UFRfOXrh71wnfrc4J9ogmwJ+QhI0Hhh1cbJtO3j+28X8UG6d
-	 s4a79RYy7VOuXbz87ZgPiv4A7E4EvmBOvo8KtRrBuEOmWqKxwmiKLStSCdI5dL+9R+
-	 RDAmv2boftLRg==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0E865198003A;
-	Wed, 30 Dec 2026 10:26:18 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 10:26:18 -0500
-X-ME-Sender: <xms:mSI1az1AEtA43Yjwo-z6pEZQb0Sme9oPS-yYXadmMC8-C6j06TuOyg>
-    <xme:mSI1aze_0n3LioLWBiTe7KYCiWy6AFzZs5otFjNfGnaIjNi5o6Xkdr6XPrOHfwAzV
-    4dDLZfFWyX660U_MEdr2VG0rqzN6f2J4sYR-KhaOv7sesC9gdLCBSCg>
-X-ME-Received: <xmr:mSI1a9KT8X46VsKtI_yhcf0qpGUnv708BybYIGfCAUKbfdLTw00gxvVEWEe-H8U4Uug>
-X-ME-Proxy-Cause: dmFkZTFJ+0nQ3QARCqlPNq120sUuFR1vw79Jd5CX/8WTrdydvywG2kTNjuaUmZ/KYqHeVS
-    ATyzjgbblIyRJtP3cBRC+KHhxiW/zlXnzIMnIg0sg/kmGk4txGWEWh4K6GkolEPpucsgIi
-    L9lPvodm0hIiEaeRan9K+swqZLw9YCrbtwniIDKRI3jgGNXVFxaQ8iSiQPq+MDS2f0gxx7
-    WhrCkhoep8RmiNsyFY1IEvqEZ3UyZAX2hrRyEvVKlnfYz2mcl8JTi+AWvjYaBejQwkSosF
-    ugjpAPaWAAqzlhQhMBWpRVaI0TjpAIwUEu9uReiiGYefDO8G3yaaBtOFuKPHVCxO+d8kAn
-    aCJdMNAXf3uOFUGC8WE6QIV+BZFA/vpowJMUwqSBx4Ux5oLlSmWZjTgdrRV9aXz9QkUszc
-    n6joWiStu4aXZ2NhJVx25swFDDFzrVd4g5TzQbCfxg+F4cpw5Pkbf+eRdymPyZxk6G6R3p
-    H9nokPex5HhMCGzAwo2FhN2OxameOa9oc/K3nn3+rVWUaCgMOJQVX7HdeuwocnXtRbXZGS
-    DOeh/m0x4Bfw4PvFkh2E/OiuUVQzNm2y+0kGtc9w937GuKMZ16UJUroKk21+sJ6qUHVNpC
-    BE/nwmRtsKkQ2m+jXDSATLpbgdHu8DbibnG8MTKQ9pJMnF4B16fT7xjgrFHw
-X-ME-Proxy: <xmx:miI1axFTOX2WdOLBohNPEzo78bRfwg2s66sZJsr9lj02BfME5V4tRA>
-    <xmx:miI1a86tWznJO9cBpemmD619dAX1bVqQV6qLEB1V302eFw0cusAayQ>
-    <xmx:miI1a01y-7zOMZTkQ4PYVJwVohYAj5TF101AmsoAR906F8peNWH3Bg>
-    <xmx:miI1awgrrDZHxHcbchtkMXq57EsHWx8oRpMIcWva76A9kREgXPt6lQ>
-    <xmx:miI1a4S6DbaRm9H4JZA4f2etMzYPPb6-qTTtHSM2G2-gKO5zozRy_nQC>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 10:26:14 -0500 (EST)
-Message-ID: <f1f120c7-263a-4c2a-badf-3237a5e33ffb@kernel.org>
-Date: Wed, 30 Dec 2026 16:26:13 +0100
+	s=k20260515; t=1798647064;
+	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=UUm0Er/o+VuiPSU53vp9oGzjeeOgOIgO1Qkv06dF0qmShloEkwh9zqpcO3jRQr4Ee
+	 bFPKOf0EBJK26gNS9mnBpg4KzHSYUuRuMTJMpcOsyJ7PnCEr7p13hjBc1MBR3gi53G
+	 DvPX6ty8jHLxRsO6P0/nkTpNHPhvmi1C1fm8/UygSFAlq4z47HO3el7CEAlHY7tYo+
+	 M8n76tueJ/lGdT/UwLRlKgG07OTgi/hKzRddLvJBLpVPksGFy5XO/k9hseA5/QhS2r
+	 13N4pQwjcanPkmlQzk/q/+dXaDbp6s6UArRMCviKarf15gSOIq08Pjw+ThvY7vdvWx
+	 bFu8A2sO4P7rg==
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -78,50 +48,112 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] gpu: nova-core: wait for FSP to become idle before
- sending a command
-To: Zhi Wang <zhiw@nvidia.com>
-Cc: acourbot@nvidia.com, airlied@gmail.com, simona@ffwll.ch,
- ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, apopple@nvidia.com,
- nova-gpu@lists.linux.dev, linux-kernel@vger.kernel.org, zhiwang@kernel.org
-References: <20261230093717.210513-1-zhiw@nvidia.com>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261230093717.210513-1-zhiw@nvidia.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 17:10:54 +0100
+Message-Id: <DNY761XTLSLO.3T4WVMZKER4SX@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware
+ control interface
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+References: <cover.1798620169.git.alkumar@nvidia.com>
+ <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
+In-Reply-To: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
 
-On 12/30/26 10:37 AM, Zhi Wang wrote:
->      /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
-> +    /// Waits for both queues to become empty before writing `packet`. Returns `ETIMEDOUT` if
-> +    /// either queue remains busy.
->      ///
->      /// Returns `EINVAL` if `packet` is empty or its length is not 4-byte aligned.
->      pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
->          if packet.is_empty() {
->              return Err(EINVAL);
->          }
-> +        read_poll_timeout(
-> +            || Ok(self.is_idle()),
-> +            |&idle| idle,
-> +            Delta::from_micros(100),
+On Wed Dec 30, 2026 at 10:30 AM CET, Alok Kumar wrote:
+> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfi=
+g
+> index 2e11e46c99c7..457e0213bd05 100644
+> --- a/drivers/gpu/nova-core/Kconfig
+> +++ b/drivers/gpu/nova-core/Kconfig
+> @@ -17,6 +17,18 @@ config NOVA_CORE
+> =20
+>  	  If M is selected, the module will be called nova-core.
+> =20
+> +config NOVA_CORE_FWCTL
+> +	bool "Firmware control for Nova Core"
+> +	depends on NOVA_CORE && FWCTL=3Dy
+> +	select RUST_FWCTL_ABSTRACTIONS
+> +	default y
+> +	help
+> +	  Enable a firmware control device for each Nova GPU. Userspace tools
+> +	  can use it to query supported vGPU types and manage their assignments=
+.
+> +	  The FWCTL framework must be built into the kernel.
+> +
+> +	  Say N to omit the firmware control endpoint.
 
-In recv_msg() we use the same timeout, but a 10ms interval to recheck (which
-seems reasonable).
+I don't want this to be behind a Kconfig, it increases the test matrix and =
+I
+(currently) don't see any value excluding this code from the build.
 
-Given that we expect a much lower latency here, is the timeout still a good fit?
+In the majority of cases the plugged-in GPU isn't known in advance and coul=
+d
+very well support vGPU, so this should generally be enabled.
 
-> +            Delta::from_millis(FSP_MSG_TIMEOUT_MS),
+I could imagine some embedded use cases (e.g. with Tegra chips) in the futu=
+re
+where we truely don't need FWCTL. But even then I'm not sure it matters too=
+ much
+pulling in FWCTL, as it is as tiny as a subsystem can be.
 
-The only other user of this is recv_msg() and it also calls Delta::from_millis()
-on it.
+In any case, we can always add a Kconfig later on if we really need to. But=
+, if
+we start considering this, I'd rather have this decoupled properly by movin=
+g it
+on the auxiliary bus.
 
-Can we just remove FSP_MSG_TIMEOUT_MS and instead define FSP_MSG_TIMEOUT as
-Delta?
+I also don't think that at this point we can entirely rule out that we won'=
+t use
+FWCTL for things that are not vGPU exclusive, so let's just keep it within
+nova-core for now, without Kconfig.
 
-> +        )?;
+> @@ -178,6 +190,22 @@ fn probe<'bound>(
+>                      NovaCoreApi::new(pdev, gpu),
+>                  )?
+>              },
+> +
+> +            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
+> +            _fwctl: {
+> +                let fwctl_dev =3D fwctl::Device::<NovaCoreFwCtl>::new(pd=
+ev.as_ref())?;
+> +
+> +                // SAFETY: The device is newly allocated, unregistered, =
+and parented to `pdev`.
+> +                // The self-referential borrow keeps `gpu` alive until f=
+wctl is unregistered
+> +                // and its callbacks are drained. `NovaCore` is dropped =
+before `pdev` unbinds.
+> +                unsafe {
+> +                    fwctl::Registration::new(
+> +                        pdev.as_ref(),
+> +                        &fwctl_dev,
+> +                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
+> +                    )?
+> +                }
+> +            },
+
+What happens if a user issues RPCs when the GPU is not in vGPU mode? We sho=
+uld
+not register the fwctl class device when the GPU is not in vGPU mode.
+
+Thanks,
+Danilo
