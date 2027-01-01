@@ -1,45 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647064;
-	b=u8AShofK3kUiFa+Uzkd+xJmL8w6Zk97b0XFJvP7QvHb5OTlqKvoohf0HW+Zpp5WOXmCn
-	 xA93lv/rhbMYp8r352xfHjxHNAwgopdL559/yGr7I2vNyuyv1I4Gj2ogvI/BrJGULbbfd
-	 APAC5eIlhAEKoeHYz9Ro8sByTdxF3j7JQCsNqs+RPVyqAb7lG4dKsyfwdJ+AFm5GVqrQh
-	 WRFxrDBR7+WgvJPjq005IbDYxmFc5hi17LtdoRmPVvsEWHi7ch47bmW25mSxO0oHpfXGC
-	 ZWRvV3h0Gtplld2adYtF7U+IvyZm4flFfpmR02eVVBQ1uC19+sl0yH4PG8Qwddql6WQ==
+	t=1798800569;
+	b=S7lYM6tXM7SDkuIJFtophH1y0CWRZIZNJhntkS2QGsPYphdRPt7uAtx6VyDyO8iUTV4L
+	 m5ZbwyS7fTl4ZjVXddwik+kpdFXWbGmw6S7sZbsH3qeEQg2sJYb/2KCJ8dT+ZarI+t7xT
+	 92We5L/p8dAZ7EyPFcDcbqZU0zQrhnml51hOMIrsHBc+QwuZNpjyeFQIAWq4Fy8aJUQ6j
+	 4kQO0c95/mjKZbzIIAnOvNsVNs1R/3UDmxGUsA3kaSpTqvL+RvByDk5qmSTVDtsGlIYh+
+	 LjHS9FyemVOKHphyIhKHe/a+bdx35vYAasNJ3/C4lEu07PEafh43iFrqdOfYu4LxWVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647064;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	b=GRiEdlSG92AySiuRmfpM1ueQiIGFCeSgwrMg3HGLvFarkfmvGT5UZMO2TKr1JIsERvSy
-	 Th4B3pPx2bMEq3bHdtrKypXUMI+TcBIgRLDWVNUj3LpSYqNR4ZHEezXNjouj6qWL3lw/1
-	 VvThVCww5p0UR8eKvhT98vO6Rf+j6ZXiy6J4wv1QNzRdVfirMiBOzSg1CPL5d2MYbPcpP
-	 YrkvGKUCrvhGHV9aFuJU+9rKf+JVE5tAIHA5OaHx/3gYDlGHUMdLirPWSHUT9I7hx0uZu
-	 tbgNM4ns4twHgjAakrFdLwScHU5gibXuosuh13fUWOua7tpyfr6P6n2cDD7brXqQ9Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798800569;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=hFhtgzTmq3j3Gqjd21vGfVmIBL53K1IX6rgnvlVCK74=;
+	b=Ym12ILGaFB6mUczXF7sENut+UBPqjiF8rBpfwa6sGP8gqIADRTWr7s32QsHKajedtSjC
+	 mNv7IdbjrDwBzmau/yJejFIZBr6TJzGN97sHqnil+5u1AMUOgHDBU7WrFD5pp/YTedzUW
+	 3JbUhYDnSMGdVgQDI3tWRtirD+jvH3C5xN6E2BrCZiMOkU1aShLmVrfku7+wsdIY+c60k
+	 M4/KKM9EtibVGHoy+SkNeHKEFRnOcu3OiM/bu3AdQb67ICEw3WLBUFuCK8rCokE/ndSrl
+	 JzitAUWi8DM9VwzrTIfk29gjj2EEWQyInN4blYfOKgkNOhQqAngwgPJfblOBevzlyLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UUm0Er/o";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8oeAGL2;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD195606A683;
-	Wed, 30 Dec 2026 16:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB0C606A31F
+	for <nova-gpu@lists.linux.dev>; Fri,  1 Jan 2027 10:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB0C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUm0Er/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B0B1F000DA;
-	Wed, 30 Dec 2026 16:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647064;
-	bh=0lTWg3I34Vv0YCWjERi9PdxlCIikPIqFP0Fh2FoPIeE=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=UUm0Er/o+VuiPSU53vp9oGzjeeOgOIgO1Qkv06dF0qmShloEkwh9zqpcO3jRQr4Ee
-	 bFPKOf0EBJK26gNS9mnBpg4KzHSYUuRuMTJMpcOsyJ7PnCEr7p13hjBc1MBR3gi53G
-	 DvPX6ty8jHLxRsO6P0/nkTpNHPhvmi1C1fm8/UygSFAlq4z47HO3el7CEAlHY7tYo+
-	 M8n76tueJ/lGdT/UwLRlKgG07OTgi/hKzRddLvJBLpVPksGFy5XO/k9hseA5/QhS2r
-	 13N4pQwjcanPkmlQzk/q/+dXaDbp6s6UArRMCviKarf15gSOIq08Pjw+ThvY7vdvWx
-	 bFu8A2sO4P7rg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8oeAGL2
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso7618681f8f.1
+        for <nova-gpu@lists.linux.dev>; Fri, 01 Jan 2027 02:49:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798800567; x=1799405367; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hFhtgzTmq3j3Gqjd21vGfVmIBL53K1IX6rgnvlVCK74=;
+        b=T8oeAGL2liCamtswzRe9R9bSfrTPQlcRpD74pf0yDbPsILaOHqaYGC2HPFvNFN90PH
+         gULYXF98guVYo0cxkygR4vrfpq5wXx92URXa63OYqTiBILnzVMAJTfikL/STkfVo+7sb
+         IQwbZzjmXSpSXM+l9sbZL4x0fxrL+rQ7g+pHgjY9INSnzd4HMDpRphERf8hh2QcBPLu3
+         uBdusDr1W9megeUijhfyL94WlDJjECSUbRU1JFOtKLcNv536YCDAx6pmZmSEFcD2JsFL
+         ycWicWOefyncWp4rM6dr9TWJsqo8ClVhH32N8YYzcJVuY1I421G4BgC1DOIOAEe7E+Ef
+         9uxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798800567; x=1799405367;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=hFhtgzTmq3j3Gqjd21vGfVmIBL53K1IX6rgnvlVCK74=;
+        b=obM0ubdFbwJepbV2ZMyerwRegqh4+4iq7aTpBVqdJpzMZUmwIue//xJtLV7ADC4MQk
+         SZjtQrfj88SCIPuLrZYaSMlHG5UZ0W7/FaRDV5lo4OKY5z7fGjRnucyXbYgg6c/pRU9C
+         XLn/RB3hD3Go+F/dhc1fLk4jcKLuY/0gnFG9XTu81e/ufydE3p8vEMncPDBA0WO1LDFU
+         9QX8ylyR4Yvk80pk7puebd2Mvszvqh7aW+hD8vezKxAWm1K0Ev9wJ0yCfd/oGxSjVD5Y
+         jWpHZ9JPWI7OvzXB4jKj0qn42vCWBULxRcvA+flVUpFh+8No/RwT5AXLe1rQG8VHYY7L
+         2Www==
+X-Gm-Message-State: AB4q+uEk7T3Kbs8HBTuYQlkybZ7mWBvfvWiufd1mYC/l67PE8p3QBfAm
+	Od/KpEYUXvjoU2b5bVplVDuXm94prdfNCNlAKnBGBlxcLiWNKTf3mDZv
+X-Gm-Gg: AZFdTZfW7OiPL70TTB0LBXLV1jyYlfOp7Cnvh3KLG0O7Qa+qhKOD9X4C702if8VZy6p
+	RzMFn2zc8QpUDOb/B2x9QqgQ4bivBfZUwMW+xJXjDzOUOtvSzWZApQfLeb3yu0p33h8Xb3lmGyn
+	jsB0Z1XdzRdqSNCWtCrygnZ6s8goAEKJHE+dxhmVN4FU7NvtSN7kJFrpwFVoXEjDezHiVcYSxwj
+	4UGIffszrjm8yV1F6S86WIyT/i1ZFfGjgdgIF17584Euo4S8zhDfSn0D6gEHinC4TL/ytzr8+/R
+	kUqVseP6iDUcnks03A/6Kdjw8fT10Q8KXUVbbAXz0ooD3ER8FoyZaTdypzVdMClIkZ/Nb8h+2sl
+	Jz96CQBwe6TlWyr+vpQBsp17vhY2o5EASxsvvnTBsTxrgy92NnHKKc4rjDsUK6s3ox+Yk/n02km
+	AYSOS1CXHTiMTYroVorJbLZzox1a/yfZiRz9oHEWqcXWrYJuZee/qSCytL/A6xXPXAhhw4BGTms
+	G2LAIXFInL1c+jezoM9EXZmpejotkIKtFpm5xk/GzflZ8uHLxJZy5dN5bzT/EtUYBdEcBf5S/Hv
+	HDbE+ESld6TPh2CbanLBhgXUo5vQk2Zbf7D8wn2JWmGxZAC0dpr/+5XPPU2zgXYUxh1pKFkqS5a
+	1sN8+kvxN0prz89J+icA9p5Hshr+Qs4wXLc6HFWexwg==
+X-Received: by 2002:a05:6000:2886:b0:4f1:515c:6e8b with SMTP id ffacd0b85a97d-4f1515c7304mr37258578f8f.41.1798800567137;
+        Fri, 01 Jan 2027 02:49:27 -0800 (PST)
+Received: from [127.0.1.1] (2a01cb0007c59900b62e99fffe1db0d5.ipv6.abo.wanadoo.fr. [2a01:cb00:7c5:9900:b62e:99ff:fe1d:b0d5])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm56576570f8f.39.2027.01.01.02.49.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:49:26 -0800 (PST)
+From: Amin GATTOUT <amin.gattout@gmail.com>
+Date: Fri, 01 Jan 2027 11:49:20 +0100
+Subject: [PATCH] drm: nova: fix comment referencing ObjectRef
 X-Mailing-List: nova-gpu@lists.linux.dev
 List-Id: <nova-gpu.lists.linux.dev>
 List-Post: <mailto:nova-gpu@lists.linux.dev>
@@ -48,112 +89,51 @@ List-Subscribe: <mailto:nova-gpu+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:nova-gpu+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:nova-gpu+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 17:10:54 +0100
-Message-Id: <DNY761XTLSLO.3T4WVMZKER4SX@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 1/1] gpu: nova-core: add fwctl driver for firmware
- control interface
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-References: <cover.1798620169.git.alkumar@nvidia.com>
- <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
-In-Reply-To: <22165a091f415e1a5dca886687af767060f05465.1798620169.git.alkumar@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270101-fix-comment-v1-1-633eebc1d9a3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDI3MDQwND3bTMCt3k/Nzc1LwSXQszs5RE8xRTk2TjFCWgjoKiVKA02LTo2Np
+ aAF7/tT9dAAAA
+X-Change-ID: 20270101-fix-comment-866da7d54c3d
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Dave Airlie <airlied@redhat.com>, Maxime Ripard <mripard@kernel.org>
+Cc: nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ Amin GATTOUT <amin.gattout@gmail.com>
+X-Mailer: b4 0.14.3
 
-On Wed Dec 30, 2026 at 10:30 AM CET, Alok Kumar wrote:
-> diff --git a/drivers/gpu/nova-core/Kconfig b/drivers/gpu/nova-core/Kconfi=
-g
-> index 2e11e46c99c7..457e0213bd05 100644
-> --- a/drivers/gpu/nova-core/Kconfig
-> +++ b/drivers/gpu/nova-core/Kconfig
-> @@ -17,6 +17,18 @@ config NOVA_CORE
-> =20
->  	  If M is selected, the module will be called nova-core.
-> =20
-> +config NOVA_CORE_FWCTL
-> +	bool "Firmware control for Nova Core"
-> +	depends on NOVA_CORE && FWCTL=3Dy
-> +	select RUST_FWCTL_ABSTRACTIONS
-> +	default y
-> +	help
-> +	  Enable a firmware control device for each Nova GPU. Userspace tools
-> +	  can use it to query supported vGPU types and manage their assignments=
-.
-> +	  The FWCTL framework must be built into the kernel.
-> +
-> +	  Say N to omit the firmware control endpoint.
+The documentation of lookup_handle() refers to an ObjectRef type which
+does not exist.
 
-I don't want this to be behind a Kconfig, it increases the test matrix and =
-I
-(currently) don't see any value excluding this code from the build.
+The function return an ARef, so update the documentation accordingly.
 
-In the majority of cases the plugged-in GPU isn't known in advance and coul=
-d
-very well support vGPU, so this should generally be enabled.
+Fixes: cdeaeb9dd762 ("drm: nova-drm: add initial driver skeleton")
+Signed-off-by: Amin GATTOUT <amin.gattout@gmail.com>
+---
+ drivers/gpu/drm/nova/gem.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I could imagine some embedded use cases (e.g. with Tegra chips) in the futu=
-re
-where we truely don't need FWCTL. But even then I'm not sure it matters too=
- much
-pulling in FWCTL, as it is as tiny as a subsystem can be.
+diff --git a/drivers/gpu/drm/nova/gem.rs b/drivers/gpu/drm/nova/gem.rs
+index 2a21ff8ba579..5dbbf9e97491 100644
+--- a/drivers/gpu/drm/nova/gem.rs
++++ b/drivers/gpu/drm/nova/gem.rs
+@@ -40,7 +40,7 @@ pub(crate) fn new(dev: &NovaDevice, size: usize) -> Result<ARef<gem::Object<Self
+         gem::Object::<Self>::new(dev, aligned_size, ())
+     }
+ 
+-    /// Look up a GEM object handle for a `File` and return an `ObjectRef` for it.
++    /// Look up a GEM object handle for a `File` and return an `ARef` for it.
+     #[inline]
+     pub(crate) fn lookup_handle(
+         file: &drm::File<NovaDriver>,
 
-In any case, we can always add a Kconfig later on if we really need to. But=
-, if
-we start considering this, I'd rather have this decoupled properly by movin=
-g it
-on the auxiliary bus.
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20270101-fix-comment-866da7d54c3d
 
-I also don't think that at this point we can entirely rule out that we won'=
-t use
-FWCTL for things that are not vGPU exclusive, so let's just keep it within
-nova-core for now, without Kconfig.
+Best regards,
+-- 
+Amin GATTOUT <amin.gattout@gmail.com>
 
-> @@ -178,6 +190,22 @@ fn probe<'bound>(
->                      NovaCoreApi::new(pdev, gpu),
->                  )?
->              },
-> +
-> +            #[cfg(CONFIG_NOVA_CORE_FWCTL)]
-> +            _fwctl: {
-> +                let fwctl_dev =3D fwctl::Device::<NovaCoreFwCtl>::new(pd=
-ev.as_ref())?;
-> +
-> +                // SAFETY: The device is newly allocated, unregistered, =
-and parented to `pdev`.
-> +                // The self-referential borrow keeps `gpu` alive until f=
-wctl is unregistered
-> +                // and its callbacks are drained. `NovaCore` is dropped =
-before `pdev` unbinds.
-> +                unsafe {
-> +                    fwctl::Registration::new(
-> +                        pdev.as_ref(),
-> +                        &fwctl_dev,
-> +                        NovaCoreFwCtlData::new(gpu.get_ref().cmdq()),
-> +                    )?
-> +                }
-> +            },
-
-What happens if a user issues RPCs when the GPU is not in vGPU mode? We sho=
-uld
-not register the fwctl class device when the GPU is not in vGPU mode.
-
-Thanks,
-Danilo
